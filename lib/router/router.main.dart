@@ -1,0 +1,144 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/data/const/share_alice.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
+import 'package:lapaz/presentation/home_page/home.page.dart';
+import 'package:lapaz/presentation/login/login.page.dart';
+import 'package:lapaz/presentation/order/menu_cubit/menu_cubit.dart';
+import 'package:lapaz/presentation/order/order.page.dart';
+import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
+import 'package:lapaz/presentation/splash/splash.page.dart';
+import 'package:lapaz/router/router.path.dart';
+import 'package:rxdart/rxdart.dart';
+
+final router = GoRouter(
+  observers: [MyNavigatorObserver()],
+  navigatorKey: ShareAlice.alice.getNavigatorKey(),
+  routes: [
+    GoRoute(path: '/', builder: (context, state) => const SplashPage()
+        // MultiBlocProvider(
+        //   providers: [
+        //     BlocProvider(
+        //       create: (context) => LoginCubit(
+        //           authenticationRepository:
+        //               context.read<AuthenticationRepository>()),
+        //     ),
+        //   ],
+        //   child: const SplashPage(),
+        // ),
+        ),
+    GoRoute(
+      path: MainRouterPath.routerLogin,
+      builder: (context, state) => LoginPage(
+        authenticationRepository: context.read<AuthenticationRepository>(),
+      ),
+    ),
+    GoRoute(
+      path: MainRouterPath.routerHomePage,
+      builder: (context, state) => const HomePage(),
+    ),
+    GoRoute(
+      path: MainRouterPath.routerOrderPage,
+      builder: (context, state) => MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            lazy: false,
+            create: (context) => MenuCubit(),
+          ),
+          BlocProvider(
+            create: (context) => ReceptionCubit(),
+          ),
+        ],
+        child: const OrderPage(),
+      ),
+    ),
+
+    // GoRoute(
+    //   path: MainRouterPath.routerPasswordCreate,
+    //   builder: (context, state) => MultiBlocProvider(
+    //     providers: [
+    //       BlocProvider(
+    //         create: (context) {
+    //           var listData = state.extra;
+    //           var otp = '';
+    //           var email = '';
+    //           if (listData is List &&
+    //               listData.isNotEmpty &&
+    //               listData[0] is String) {
+    //             otp = listData[0]!;
+    //           }
+    //           if (listData is List &&
+    //               listData.length > 1 &&
+    //               listData[1] is String) {
+    //             email = listData[1]!;
+    //           }
+    //           return PasswordCreateCubit(
+    //               context.read<AuthenticationRepository>(),
+    //               otp: otp,
+    //               email: email);
+    //         },
+    //       ),
+    //     ],
+    //     child: const PasswordCreatePage(),
+    //   ),
+    // ),
+  ],
+);
+
+class MyNavigatorObserver extends NavigatorObserver {
+  static var listRoute = <String>[];
+  static final BehaviorSubject<String> currentRouter =
+      BehaviorSubject<String>();
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    listRoute.add(route.settings.name ?? '');
+    if (listRoute.isNotEmpty) {
+      currentRouter.add(listRoute.last);
+    }
+    print('didPush route ${listRoute.join(',')}');
+  }
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    listRoute.remove(route.settings.name ?? '');
+    if (listRoute.isNotEmpty) {
+      currentRouter.add(listRoute.last);
+    }
+    print('didPop route ${listRoute.join(',')}');
+  }
+
+  @override
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    listRoute.remove(route.settings.name ?? '');
+    if (listRoute.isNotEmpty) {
+      currentRouter.add(listRoute.last);
+    }
+    print('didRemove route ${listRoute.join(',')}');
+  }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    listRoute.remove(oldRoute?.settings.name ?? '');
+    listRoute.add(newRoute?.settings.name ?? '');
+    if (listRoute.isNotEmpty) {
+      currentRouter.add(listRoute.last);
+    }
+    print('didReplace route ${listRoute.join(',')}');
+  }
+}
+
+extension RouterMain on BuildContext {
+  void popUntilPath(String routePath) {
+    final router = GoRouter.of(this);
+    while (router.location != routePath) {
+      if (!router.canPop()) {
+        return;
+      }
+
+      debugPrint('Popping ${router.location}');
+      router.pop();
+    }
+  }
+}

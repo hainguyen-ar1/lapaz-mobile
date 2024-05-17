@@ -1,0 +1,54 @@
+import 'package:lapaz/const/strings/string_region.dart';
+
+class StringContent {
+  static StringRegion monday = StringRegion(jp: '月', us: 'mon', vn: 'T2'); //月曜日
+  static StringRegion tuesday =
+      StringRegion(jp: '火', us: 'tue', vn: 'T3'); //火曜日
+  static StringRegion wednesday =
+      StringRegion(jp: '水', us: 'wed', vn: 'T4'); //水曜日
+  static StringRegion thursday =
+      StringRegion(jp: '木', us: 'thu', vn: 'T5'); //木曜日
+  static StringRegion friday = StringRegion(jp: '金', us: 'fri', vn: 'T6'); //金曜日
+  static StringRegion saturday =
+      StringRegion(jp: '土', us: 'sat', vn: 'T7'); //土曜日
+  static StringRegion sunday = StringRegion(jp: '日', us: 'sun', vn: 'CN'); //日曜日
+  static StringRegion login = StringRegion(jp: 'サインイン', us: '', vn: '');
+  static StringRegion hintLogin =
+      StringRegion(jp: 'IDとパスワードを入力してください。', us: '', vn: '');
+  static StringRegion hintIdLogin =
+      StringRegion(jp: 'ログインIDを入力', us: '', vn: '');
+  static StringRegion hintPassLogin =
+      StringRegion(jp: 'パスワードを入力', us: '', vn: '');
+  static StringRegion btnLogin = StringRegion(jp: 'ログイン', us: '', vn: '');
+  static StringRegion navHome = StringRegion(jp: 'ホーム', us: 'HOME', vn: '');
+  static StringRegion navStaffCall =
+      StringRegion(jp: '店員呼出', us: 'STAFF CALL', vn: '');
+  static StringRegion navMessage =
+      StringRegion(jp: 'チャット', us: 'MESSAGE', vn: '');
+  static StringRegion navOrder = StringRegion(jp: '注文', us: 'ORDER', vn: '');
+  static StringRegion privacyMode =
+      StringRegion(jp: 'プライバシーモード', us: '', vn: '');
+  static StringRegion callIdol = StringRegion(jp: 'タレントを呼び出す', us: '', vn: '');
+  static StringRegion privateHeader =
+      StringRegion(jp: '邪魔しないでください', us: '', vn: '');
+  static StringRegion dialogCallStaffTitle =
+      StringRegion(jp: '店員呼出', us: '', vn: '');
+  static StringRegion dialogCallStaffContent =
+      StringRegion(jp: '店員をお呼び出しでしょうか? (Staff call)');
+  static StringRegion cancel = StringRegion(jp: 'キャンセル');
+  static StringRegion call = StringRegion(jp: '呼び出す');
+  static StringRegion calling = StringRegion(jp: '呼び出し中...');
+  static StringRegion happyWaiting = StringRegion(jp: 'お待ちください...');
+  static StringRegion chat = StringRegion(jp: 'チャット');
+  static StringRegion endCall = StringRegion(jp: 'ホームに戻る');
+  static StringRegion staffOnly = StringRegion(jp: 'STAFF ONLY');
+  static StringRegion nextStep = StringRegion(jp: '続行するアクションを選択してください');
+  static StringRegion completeTable = StringRegion(jp: 'お客さま入れ替え完了');
+  static StringRegion delChat = StringRegion(jp: 'チャット履歴クリア');
+  static StringRegion logout = StringRegion(jp: 'ログアウト?');
+  static StringRegion confirmLogout = StringRegion(jp: '本当にログアウトしてもよろしいですか?');
+  static StringRegion no = StringRegion(jp: 'いいえ');
+  static StringRegion home = StringRegion(jp: 'ホームへ');
+  static StringRegion detailRecept = StringRegion(jp: '注文詳細');
+  static StringRegion historyRecept = StringRegion(jp: '注文履歴');
+}

@@ -1,0 +1,172 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/const/strings/string.content.dart';
+import 'package:lapaz/const/style/color.asset.dart';
+import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/presentation/share_widget/simp_button.dart';
+
+extension ExtensionDialog on BuildContext {
+  Future showDialogVertical({
+    required String title,
+    required String content,
+    Widget? iconTop,
+    Widget? buttonLv1,
+    Widget? buttonLv2,
+    Widget? buttonLv3,
+    VoidCallback? onTapLv1,
+    VoidCallback? onTapLv2,
+    VoidCallback? onTapLv3,
+    bool? canClickOutside,
+  }) async {
+    await showDialog(
+      context: this,
+      barrierDismissible: canClickOutside ?? false,
+      builder: (context) {
+        return Center(
+          child: Container(
+            width: 360,
+            // height: 206,
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(32)),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(bottom: (iconTop != null) ? 32 : 0),
+                  child: iconTop ?? const SizedBox(),
+                ),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style:
+                      MyTextStyle.weight500With(size: 20, lineHeight: 24 / 20)
+                          .copyWith(color: MyColor.neutral900),
+                ),
+                const SizedBox(
+                  height: 32,
+                ),
+                Text(content,
+                    textAlign: TextAlign.center,
+                    style:
+                        MyTextStyle.weight400With(size: 14, lineHeight: 18 / 14)
+                            .copyWith(color: MyColor.neutral500)),
+                const SizedBox(
+                  height: 32,
+                ),
+                Padding(
+                  padding:
+                      EdgeInsets.only(bottom: (buttonLv1 != null) ? 16 : 0),
+                  child: GestureDetector(
+                    onTap: () {
+                      onTapLv1?.call();
+                    },
+                    child: buttonLv1 ?? const SizedBox(),
+                  ),
+                ),
+                Padding(
+                  padding:
+                      EdgeInsets.only(bottom: (buttonLv2 != null) ? 16 : 0),
+                  child: GestureDetector(
+                    onTap: () {
+                      onTapLv2?.call();
+                    },
+                    child: buttonLv2 ?? const SizedBox(),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    onTapLv3?.call();
+                  },
+                  child: buttonLv3 ?? const SizedBox(),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future showDialogAcceptOrNot(
+      {required String title,
+      required String content,
+      required Function() onClick,
+      String? buttonContent,
+      bool? canClickOutside,
+      String? buttonCancel}) async {
+    await showDialog(
+      context: this,
+      barrierDismissible: canClickOutside ?? false,
+      builder: (context) {
+        return Center(
+          child: WrapDisableMultiClick(
+            onTap: () {},
+            child: Container(
+              width: 360,
+              // height: 206,
+              decoration: BoxDecoration(
+                  color: Colors.white, borderRadius: BorderRadius.circular(32)),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style:
+                        MyTextStyle.weight500With(size: 20, lineHeight: 24 / 20)
+                            .copyWith(color: MyColor.neutral900),
+                  ),
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  Text(content,
+                      textAlign: TextAlign.center,
+                      style: MyTextStyle.weight400With(
+                              size: 14, lineHeight: 18 / 14)
+                          .copyWith(color: MyColor.neutral500)),
+                  const SizedBox(
+                    height: 32,
+                  ),
+                  // ButtonNoneAnimate(
+                  //     onTap: onClick, buttonContent: buttonContent),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SimpleButton(
+                        type: TypeSimpButton.grey,
+                        content: buttonCancel ?? 'cancel',
+                        width: 148,
+                        height: 52,
+                        textStyle: MyTextStyle.weight700With(
+                                size: 16, lineHeight: 24 / 16)
+                            .copyWith(color: MyColor.neutral700),
+                        onTap: () {
+                          pop();
+                        },
+                      ),
+                      const Spacer(),
+                      SimpleButton(
+                        type: TypeSimpButton.orange,
+                        content: buttonContent ?? 'next',
+                        width: 148,
+                        height: 52,
+                        textStyle: MyTextStyle.weight700With(
+                                size: 16, lineHeight: 24 / 16)
+                            .copyWith(color: Colors.white),
+                        onTap: onClick,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

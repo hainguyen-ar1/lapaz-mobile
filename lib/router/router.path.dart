@@ -1,0 +1,6 @@
+class MainRouterPath {
+  static const String routerMain = '/main';
+  static const String routerLogin = '/login';
+  static const String routerHomePage = '/homePage';
+  static const String routerOrderPage = '/orderPage';
+}

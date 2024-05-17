@@ -1,0 +1,108 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+class PrefUtil {
+  static late final SharedPreferences preferences;
+  static bool _init = false;
+  static Future init() async {
+    if (_init) return;
+    preferences = await SharedPreferences.getInstance();
+    _init = true;
+    return preferences;
+  }
+
+  static setValue(String key, Object value) {
+    switch (value.runtimeType) {
+      case String:
+        preferences.setString(key, value as String);
+        break;
+      case bool:
+        preferences.setBool(key, value as bool);
+        break;
+      case int:
+        preferences.setInt(key, value as int);
+        break;
+      default:
+    }
+  }
+
+  static Object getValue(String key, Object defaultValue) {
+    switch (defaultValue.runtimeType) {
+      case String:
+        return preferences.getString(key) ?? "";
+      case bool:
+        return preferences.getBool(key) ?? false;
+      case int:
+        return preferences.getInt(key) ?? 0;
+      default:
+        return defaultValue;
+    }
+  }
+
+  static String? getToken() {
+    return preferences.getString('token');
+  }
+
+  static String? getTokenFirebase() {
+    return preferences.getString('token_firebase');
+  }
+
+  static List<String>? getListAsyncData() {
+    return preferences.getStringList('async_data');
+  }
+
+  static String? getAdminCode() {
+    return preferences.getString('admin_code');
+  }
+
+  static String? getImei() {
+    return preferences.getString('imei');
+  }
+
+  static String? getRefreshToken() {
+    return preferences.getString('refresh_token');
+  }
+
+  static String? getEmailUser() {
+    return preferences.getString('mail');
+  }
+
+  static setToken({required String token}) async {
+    await preferences.setString('token', token);
+  }
+
+  static setFirstCam({required bool isFirst}) async {
+    await preferences.setBool('first_camera', isFirst);
+  }
+
+  static bool? getIsFirstCamera() {
+    return preferences.getBool('first_camera');
+  }
+
+  static setTokenFirebase({required String token}) async {
+    await preferences.setString('token_firebase', token);
+  }
+
+  static setListAsyncData({required List<String> elementAsync}) async {
+    await preferences.setStringList('async_data', elementAsync);
+  }
+
+  static clearListAsyncData() async {
+    await preferences.remove('async_data');
+  }
+
+  static setAdminCode({required String code}) async {
+    await preferences.setString('admin_code', code);
+  }
+
+  static setMailUser({required String mail}) async {
+    await preferences.setString('mail', mail);
+  }
+
+  static setRefreshToken({required String refreshToken}) async {
+    await preferences.setString('refresh_token', refreshToken);
+  }
+
+  static clearPref() async {
+    return await preferences.clear();
+  }
+}

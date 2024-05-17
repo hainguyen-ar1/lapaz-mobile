@@ -1,0 +1,22 @@
+String withFileName({required String fileName}) {
+  return 'assets/$fileName';
+}
+
+class AssetPath {
+  String get icHome => withFileName(fileName: 'ic_home.svg');
+  String get icBell => withFileName(fileName: 'ic_bell.svg');
+  String get icMess => withFileName(fileName: 'ic_mess.svg');
+  String get icOrder => withFileName(fileName: 'ic_order.svg');
+  String get bgrSplash => withFileName(fileName: 'bgr_splash.png');
+  String get bgrNavBar => withFileName(fileName: 'bgr_navbar.png');
+  String get icLogin => withFileName(fileName: 'logo_login.svg');
+  String get logo => withFileName(fileName: 'logo.svg');
+  String get lineMeo => withFileName(fileName: 'line_meo.svg');
+  String get qc => withFileName(fileName: 'qc.svg');
+  String get banner => withFileName(fileName: 'banner.png');
+  String get avatarCall => withFileName(fileName: 'avatar_call.png');
+  String get icTick => withFileName(fileName: 'ic_tick.svg');
+  String get icErr => withFileName(fileName: 'ic_err.svg');
+  String get icCart => withFileName(fileName: 'ic_cart.svg');
+  String get icClock => withFileName(fileName: 'ic_clock.svg');
+}

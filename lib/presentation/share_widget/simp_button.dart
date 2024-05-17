@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+
+class SimpleButton extends StatelessWidget {
+  final TypeSimpButton type;
+  final String content;
+  final double width;
+  final double height;
+  final TextStyle? textStyle;
+  final VoidCallback? onTap;
+  const SimpleButton(
+      {super.key,
+      required this.type,
+      required this.content,
+      required this.width,
+      this.textStyle,
+      required this.height,
+      this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => onTap?.call(),
+      child: Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: type.color,
+          border: Border.all(color: type.borderColor, width: 3),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Center(
+          child: Align(
+            alignment: Alignment.center,
+            child: Text(
+              content,
+              textAlign: TextAlign.center,
+              style: textStyle ??
+                  MyTextStyle.weight700With(size: 16, lineHeight: 24 / 16)
+                      .copyWith(color: type.textColor),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
