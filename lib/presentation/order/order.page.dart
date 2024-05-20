@@ -10,21 +10,17 @@ class OrderPage extends StatelessWidget {
     return Scaffold(
         body: Row(
       children: [
-        Expanded(
-          flex: 2,
-          child: Container(
-            height: double.infinity,
-            color: Colors.white,
-            child: const MenuOrder(),
-          ),
+        Container(
+          height: double.infinity,
+          width: MediaQuery.of(context).size.width*2 / 3,
+          color: Colors.white,
+          child: const MenuOrder(),
         ),
-        Expanded(
-          flex: 1,
-          child: Container(
-            height: double.infinity,
-            color: Colors.white,
-            child: const ReceptionOrder(),
-          ),
+        Container(
+          height: double.infinity,
+          width: MediaQuery.of(context).size.width / 3,
+          color: Colors.white,
+          child: const ReceptionOrder(),
         ),
       ],
     ));
