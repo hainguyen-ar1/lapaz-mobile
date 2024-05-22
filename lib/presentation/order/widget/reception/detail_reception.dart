@@ -13,7 +13,9 @@ class DetailReception extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          height: MediaQuery.of(context).size.height - 264,
+          height: MediaQuery.of(context).size.height -
+              264 -
+              24, //24 safe area header
           child: Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 24, top: 24, right: 24),

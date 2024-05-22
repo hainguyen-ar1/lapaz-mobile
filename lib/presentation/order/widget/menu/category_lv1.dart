@@ -7,27 +7,29 @@ class CategoryLv1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-        child: ListView.builder(
-      shrinkWrap: true,
-      itemCount: 20,
-      itemBuilder: (context, index) {
-        return Container(
-          decoration: BoxDecoration(
-            color: MyColor.secondary500,
-            border: Border(
-              bottom: BorderSide(color: MyColor.neutral100),
+    return Expanded(
+      child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: 20,
+        scrollDirection: Axis.vertical,
+        itemBuilder: (context, index) {
+          return Container(
+            decoration: BoxDecoration(
+              color: MyColor.secondary500,
+              border: Border(
+                bottom: BorderSide(color: MyColor.neutral100),
+              ),
             ),
-          ),
-          height: 67,
-          child: Center(
-            child: Text(
-              'ごはんと麺',
-              style: MyTextStyle.weight500With(size: 16, lineHeight: 20 / 16),
+            height: 67,
+            child: Center(
+              child: Text(
+                'ごはんと麺',
+                style: MyTextStyle.weight500With(size: 16, lineHeight: 20 / 16),
+              ),
             ),
-          ),
-        );
-      },
-    ));
+          );
+        },
+      ),
+    );
   }
 }

@@ -6,13 +6,13 @@ class CategoryLv2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
+    return SingleChildScrollView(
       child: ListView.builder(
-        // shrinkWrap: true,
+        shrinkWrap: true,
         scrollDirection: Axis.horizontal,
         itemCount: 20,
         itemBuilder: (context, index) {
-          return ItemCategory2(isSeleted: true, name: "チキン");
+          return const ItemCategory2(isSeleted: true, name: "チキン");
         },
       ),
     );

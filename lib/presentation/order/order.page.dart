@@ -8,21 +8,23 @@ class OrderPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: Row(
-      children: [
-        Container(
-          height: double.infinity,
-          width: MediaQuery.of(context).size.width*2 / 3,
-          color: Colors.white,
-          child: const MenuOrder(),
-        ),
-        Container(
-          height: double.infinity,
-          width: MediaQuery.of(context).size.width / 3,
-          color: Colors.white,
-          child: const ReceptionOrder(),
-        ),
-      ],
+        body: SafeArea(
+      child: Row(
+        children: [
+          Container(
+            height: double.infinity,
+            width: MediaQuery.of(context).size.width * 2 / 3,
+            color: Colors.white,
+            child: const MenuOrder(),
+          ),
+          Container(
+            height: double.infinity,
+            width: MediaQuery.of(context).size.width / 3,
+            color: Colors.white,
+            child: const ReceptionOrder(),
+          ),
+        ],
+      ),
     ));
   }
 }
