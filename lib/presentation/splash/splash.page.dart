@@ -5,6 +5,8 @@ import 'package:lapaz/const/assets/image.asset.dart';
 import 'package:lapaz/const/component/error/error.cubit.dart';
 import 'package:lapaz/const/component/error/error.cubit.state.dart';
 import 'package:lapaz/const/component/error/error.dialog.dart';
+import 'package:lapaz/const/dialog/dialog_show_info.dart';
+import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
 import 'package:lapaz/router/router.path.dart';
@@ -40,9 +42,12 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
         if (state.status == ErrorStatus.showing) {
           showDialog(
             context: context,
-            builder: (context) => ErrorDialog(
-                // messageError: state.widget,
-                ),
+            builder: (context) => DialogShowInfo(
+              content: state.messageErr,
+              onAccept: () {
+                context.read<ErrorCubit>().closeDialog();
+              },
+            ),
           );
         }
       },
