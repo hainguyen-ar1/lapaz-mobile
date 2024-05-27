@@ -50,6 +50,7 @@ class TimerHoldingAdmin {
                   .read<AuthenticationBloc>()
                   .add(const AuthenticationLogoutRequested());
             },
+            onCancel: () {},
           );
         },
       );

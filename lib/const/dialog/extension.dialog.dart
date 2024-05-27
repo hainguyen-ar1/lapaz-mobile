@@ -94,6 +94,7 @@ extension ExtensionDialog on BuildContext {
       {required String title,
       required String content,
       required Function() onClick,
+      required Function() onCancel,
       String? buttonContent,
       bool? canClickOutside,
       String? buttonCancel}) async {
@@ -146,6 +147,7 @@ extension ExtensionDialog on BuildContext {
                             .copyWith(color: MyColor.neutral700),
                         onTap: () {
                           pop();
+                          onCancel();
                         },
                       ),
                       const Spacer(),

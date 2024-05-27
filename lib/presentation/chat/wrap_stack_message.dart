@@ -19,12 +19,27 @@ class WrapStackMessage extends StatelessWidget {
               previous.showMessagePopup != current.showMessagePopup,
           builder: (context, state) {
             return state.showMessagePopup
-                ? const Row(
+                ? Row(
                     children: [
-                      Spacer(),
-                      Padding(
-                        padding: EdgeInsets.only(top: 25, right: 25),
-                        child: MessagePopup(),
+                      const Spacer(),
+                      BlocBuilder<NavbarCubit, NavbarState>(
+                        buildWhen: (previous, current) =>
+                            previous != current &&
+                            (previous.currentPageView !=
+                                    current.currentPageView ||
+                                previous.showNavBar != current.showNavBar),
+                        builder: (context, state) {
+                          return state.showNavBar
+                              ? Padding(
+                                  padding: state.currentPageView == 1
+                                      ? const EdgeInsets.only(
+                                          top: 85, bottom: 96, right: 25)
+                                      : const EdgeInsets.only(
+                                          top: 25, right: 25),
+                                  child: const MessagePopup(),
+                                )
+                              : const SizedBox();
+                        },
                       ),
                     ],
                   )

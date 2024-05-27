@@ -10,7 +10,9 @@ import 'package:lapaz/presentation/private_page/center_view_private.dart';
 import 'package:lapaz/presentation/share_widget/header_timer.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  const HomePage({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,31 +27,63 @@ class HomePage extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
-            child: Column(
+            child: Stack(
               children: [
-                const HeaderAppbar(),
-                Expanded(
-                  child: WrapStackMessage(
-                    child: PageView(
-                      controller: context.read<NavbarCubit>().pageController,
-                      // physics: const NeverScrollableScrollPhysics(),
-                      children: const [
-                        CenterViewHomePage(),
-                        CenterViewCall(),
-                        CenterViewPrivate(),
-                      ],
-                    ),
-                  ),
-                ),
                 BlocBuilder<NavbarCubit, NavbarState>(
                   buildWhen: (previous, current) =>
                       previous != current &&
-                      previous.indexSelected != current.indexSelected,
+                      previous.currentPageView != current.currentPageView,
                   builder: (context, state) {
-                    return NavBar(
-                      typeNavBar: state.indexSelected,
+                    return Column(
+                      children: [
+                        SizedBox(
+                          height: state.currentPageView == 1 ? 0 : 60,
+                        ),
+                        Expanded(
+                          child: WrapStackMessage(
+                            child: PageView(
+                              controller:
+                                  context.read<NavbarCubit>().pageController,
+                              // physics: const NeverScrollableScrollPhysics(),
+                              children: const [
+                                CenterViewHomePage(),
+                                CenterViewCall(),
+                                CenterViewPrivate(),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: state.currentPageView == 1 ? 0 : 96,
+                        )
+                      ],
                     );
                   },
+                ),
+                Column(
+                  children: [
+                    BlocBuilder<NavbarCubit, NavbarState>(
+                      buildWhen: (previous, current) =>
+                          previous != current &&
+                          previous.showNavBar != current.showNavBar,
+                      builder: (context, state) {
+                        return state.showNavBar
+                            ? const HeaderAppbar()
+                            : const SizedBox();
+                      },
+                    ),
+                    const Spacer(),
+                    BlocBuilder<NavbarCubit, NavbarState>(
+                      buildWhen: (previous, current) =>
+                          previous != current &&
+                          previous.indexSelected != current.indexSelected,
+                      builder: (context, state) {
+                        return NavBar(
+                          typeNavBar: state.indexSelected,
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ],
             ),
