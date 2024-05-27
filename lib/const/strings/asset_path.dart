@@ -19,4 +19,6 @@ class AssetPath {
   String get icErr => withFileName(fileName: 'ic_err.svg');
   String get icCart => withFileName(fileName: 'ic_cart.svg');
   String get icClock => withFileName(fileName: 'ic_clock.svg');
+  String get icPlus => withFileName(fileName: 'ic_plus.svg');
+  String get icReduce => withFileName(fileName: 'ic_reduce.svg');
 }

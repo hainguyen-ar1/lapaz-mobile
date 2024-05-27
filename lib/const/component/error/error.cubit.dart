@@ -6,12 +6,17 @@ import 'error.cubit.state.dart';
 class ErrorCubit extends Cubit<ErrorState> {
   ErrorCubit() : super(const ErrorState());
 
-  void showDialog( {Widget? widgetShow}) {
-    emit(state.copyWith(
-        status: ErrorStatus.showing, widget: widgetShow));
+  void showDialog({VoidCallback? anotherAction, String? messageErr}) {
+    if (anotherAction != null) {
+      anotherAction();
+    } else {
+      emit(state.copyWith(
+          status: ErrorStatus.showing, messageErr: messageErr ?? ''));
+    }
   }
 
   void closeDialog() {
-    emit(state.copyWith(status: ErrorStatus.close, widget: null));
+    print('---close dialog');
+    emit(state.copyWith(status: ErrorStatus.close));
   }
 }

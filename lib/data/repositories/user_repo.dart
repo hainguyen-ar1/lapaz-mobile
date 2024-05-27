@@ -1,3 +1,4 @@
+import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/login/response.user.model.dart';
 import 'package:lapaz/data/model/login/user.model.dart';
 import 'package:lapaz/data/services/user_services.dart';
@@ -16,7 +17,7 @@ class UserRepository {
 
   signUp(Map<String, dynamic> map) {}
 
-  Future<ResponseModel<UserModel>> logInWithEmailAndPassword(
+  Future<WrapResponse<UserModel>> logInWithEmailAndPassword(
       String email, String password) async {
     return _serviceUser.logInWithEmailAndPassword(email, password);
   }
@@ -30,7 +31,7 @@ class UserRepository {
     _userChange.add(user);
   }
 
-  Future<ResponseModel<UserModel>> logInWithToken(String token) async {
+  Future<WrapResponse<UserModel>> logInWithToken(String token) async {
     return await _serviceUser.getUserModel(token);
   }
 }

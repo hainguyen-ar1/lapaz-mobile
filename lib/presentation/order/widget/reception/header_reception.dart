@@ -21,7 +21,7 @@ class HeaderReception extends StatelessWidget {
           color: Colors.white,
           border: Border(
               // bottom: BorderSide(color: MyColor.neutral200),
-              left: BorderSide(color: MyColor.neutral200)),
+              left: BorderSide(color: MyColor.neutral100)),
         ),
         child: Column(
           children: [
@@ -31,7 +31,7 @@ class HeaderReception extends StatelessWidget {
               decoration: const BoxDecoration(
                 color: Colors.white,
                 border: Border(
-                  bottom: BorderSide(color: MyColor.neutral200),
+                  bottom: BorderSide(color: MyColor.neutral100),
                 ),
               ),
               child: Row(

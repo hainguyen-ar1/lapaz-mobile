@@ -26,7 +26,7 @@ class _ErrorDialogState extends State<ErrorDialog> {
   Widget build(BuildContext context) {
     return MyDialog(
       onClickOutSide: () {
-        // context.read<ErrorCubit>().closeDialog();
+        context.read<ErrorCubit>().closeDialog();
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,

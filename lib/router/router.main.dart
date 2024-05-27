@@ -5,6 +5,7 @@ import 'package:lapaz/data/const/share_alice.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
+import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/order/menu_cubit/menu_cubit.dart';
 import 'package:lapaz/presentation/order/order.page.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
@@ -30,8 +31,10 @@ final router = GoRouter(
         ),
     GoRoute(
       path: MainRouterPath.routerLogin,
-      builder: (context, state) => LoginPage(
-        authenticationRepository: context.read<AuthenticationRepository>(),
+      builder: (context, state) => BlocProvider(
+        create: (context) => LoginCubit(
+            authenticationRepository: context.read<AuthenticationRepository>()),
+        child: const LoginPage(),
       ),
     ),
     GoRoute(

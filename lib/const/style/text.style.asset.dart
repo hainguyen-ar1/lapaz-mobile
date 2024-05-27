@@ -147,6 +147,12 @@ class MyTextStyle {
     fontSize: 14,
     height: 15 / 14,
   );
+  static const TextStyle w5_1418 = TextStyle(
+    fontWeight: FontWeight.w500,
+    fontSize: 14,
+    height: 18 / 14,
+  );
+
   static const TextStyle w4_1217 = TextStyle(
     fontWeight: FontWeight.w400,
     fontSize: 12,

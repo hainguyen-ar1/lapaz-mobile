@@ -1,6 +1,9 @@
 // ignore_for_file: empty_catches, deprecated_member_use
 import 'dart:io';
 
+import 'package:lapaz/data/model/base/status_response.dart';
+import 'package:lapaz/data/model/base/wrap_response.dart';
+import 'package:lapaz/data/model/base_service_model/enum_base.dart';
 import 'package:lapaz/data/model/error/error.exception.dart';
 import 'package:lapaz/data/model/error/error.model.dart';
 import 'package:lapaz/data/model/login/login.res.dart';
@@ -34,9 +37,9 @@ class ServiceUser extends BaseService {
     }
   }
 
-  Future<ResponseModel<UserModel>> logInWithEmailAndPassword(
+  Future<WrapResponse<UserModel>> logInWithEmailAndPassword(
       String email, String password) async {
-    ResponseModel<UserModel> responseUserModel = ResponseModel<UserModel>();
+    WrapResponse<UserModel> responseUserModel = WrapResponse<UserModel>();
     Map<String, String> requestBodyLogin = {
       "email": email,
       "password": password
@@ -50,35 +53,42 @@ class ServiceUser extends BaseService {
           return ResponseLoginModel.fromJson(data ?? {});
         },
       );
-      if (responseData != null &&
-          responseData.token != null &&
-          responseData.token != "") {
-        responseUserModel = await getUserModel(responseData.token!);
-      } else if (responseData?.status != null &&
-          responseData?.status == "error") {
-        responseUserModel.errorModel = ErrorModel(
-          title: responseData?.message,
-          content: responseData?.detail,
-        );
-        return responseUserModel;
-      }
+      responseUserModel.statusResponse = StatusResponse(
+        status: StatusRes.success.text,
+        title: responseData?.message ?? 'Success',
+        content: responseData?.detail ?? 'login ok',
+      );
+      return responseUserModel;
+
+      // if (responseData != null &&
+      //     responseData.token != null &&
+      //     responseData.token != "") {
+      //   responseUserModel = await getUserModel(responseData.token!);
+      // } else {
+      //   responseUserModel.statusResponse = StatusResponse(
+      //     title: responseData?.message ?? 'Error',
+      //     content: responseData?.detail ?? 'Login - An unknown error',
+      //   );
+
+      //   return responseUserModel;
+      // }
     } catch (e) {
-      responseUserModel.errorModel = ErrorModel(
-        title: "",
-        content: "",
+      responseUserModel.statusResponse = StatusResponse(
+        title: "Error",
+        content: "Login - An unknown error",
       );
     }
     return responseUserModel;
   }
 
-  Future<ResponseModel<UserModel>> getUserModel(String token) async {
-    ResponseModel<UserModel> responseUserModel = ResponseModel();
+  Future<WrapResponse<UserModel>> getUserModel(String token) async {
+    WrapResponse<UserModel> responseUserModel = WrapResponse();
     try {
       // await saveToken(token);
-      return ResponseModel(
+      return WrapResponse(
           response: const UserModel(
         id: 1,
-        nickName: 'hainugyen',
+        nickName: 'hainguyen',
       ));
     } catch (e) {}
     return responseUserModel;

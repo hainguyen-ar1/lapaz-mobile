@@ -73,6 +73,7 @@ class NavBar extends StatelessWidget {
                   context
                       .read<NavbarCubit>()
                       .changeIndexSelected(indexSelected: TypeNavBar.message);
+                  context.push(MainRouterPath.routerOrderPage);
                 },
               ),
               const SizedBox(

@@ -51,4 +51,6 @@ class StringContent {
   static StringRegion home = StringRegion(jp: 'ホームへ');
   static StringRegion detailRecept = StringRegion(jp: '注文詳細');
   static StringRegion historyRecept = StringRegion(jp: '注文履歴');
+  static StringRegion total = StringRegion(jp: '合計');
+  static var loginError = StringRegion(jp: 'ログインエラーが発生しました');
 }

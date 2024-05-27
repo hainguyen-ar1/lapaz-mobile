@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 
@@ -20,7 +21,7 @@ class SimpleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return WrapDisableMultiClick(
       onTap: () => onTap?.call(),
       child: Container(
         width: width,
