@@ -34,7 +34,9 @@ class CenterViewPrivate extends StatelessWidget {
             height: 34,
           ),
           SimpleButton(
-              onTap: () => context.read<NavbarCubit>().changePageView(index: 1),
+              onTap: () => context
+                  .read<NavbarCubit>()
+                  .changePageView(type: PageViewType.call),
               type: TypeSimpButton.orange,
               content: StringContent.callIdol.text,
               width: 228,

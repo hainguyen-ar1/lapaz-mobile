@@ -9,9 +9,10 @@ class NavbarCubit extends Cubit<NavbarState> {
   final PageController pageController = PageController();
   NavbarCubit()
       : super(const NavbarState(
-          indexSelected: TypeNavBar.home,
+          indexSelected: TypeNavBar.none,
           showMessagePopup: false,
           currentPageView: 1,
+          showNavBar: true,
         ));
   changeIndexSelected({required TypeNavBar indexSelected}) {
     emit(
@@ -25,11 +26,12 @@ class NavbarCubit extends Cubit<NavbarState> {
   closeMessage() {
     emit(state.copyWith(
       showMessagePopup: false,
-      indexSelected: TypeNavBar.home,
+      indexSelected: TypeNavBar.none,
     ));
   }
 
-  changePageView({required int index}) {
+  changePageView({required PageViewType type}) {
+    var index = type.index;
     if ((index - state.currentPageView).abs() == 1) {
       pageController.animateToPage(index,
           duration: const Duration(milliseconds: 300),
@@ -39,4 +41,10 @@ class NavbarCubit extends Cubit<NavbarState> {
     }
     emit(state.copyWith(currentPageView: index));
   }
+
+  touchShowNavBar() {
+    emit(state.copyWith(showNavBar: !state.showNavBar));
+  }
 }
+
+enum PageViewType { home, call, private }

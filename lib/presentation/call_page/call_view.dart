@@ -1,0 +1,110 @@
+import 'package:agora_rtc_engine/agora_rtc_engine.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
+import 'package:lapaz/presentation/call_page/waiting_idol_view.dart';
+import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
+
+class CallView extends StatelessWidget {
+  final bool inCalling;
+  const CallView({
+    super.key,
+    required this.inCalling,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Center(
+          child: StreamBuilder<int?>(
+              stream: context.read<CustomerCallCubit>().callRepo.viewPartner,
+              // stream: callRepo.viewPartner,
+              builder: (context, snapshot) {
+                return GestureDetector(
+                  onTap: () {
+                    print('----tap callll');
+                  },
+                  child: _remoteVideo(
+                    engine: context.read<CustomerCallCubit>().callRepo.engine,
+                    channel: "10",
+                    remoteUid: snapshot.data ?? 0,
+                    inCalling: inCalling,
+                    touch: () {
+                      context.read<NavbarCubit>().touchShowNavBar();
+                    },
+                  ),
+                );
+              }),
+        ),
+        inCalling
+            ? BlocBuilder<NavbarCubit, NavbarState>(
+                buildWhen: (previous, current) =>
+                    previous != current &&
+                    previous.showNavBar != current.showNavBar,
+                builder: (context, state) {
+                  return state.showNavBar
+                      ? Align(
+                          alignment: Alignment.topLeft,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 84, left: 24),
+                            child: SizedBox(
+                              width: 240,
+                              height: 150,
+                              child: Center(
+                                  child: ClipRRect(
+                                borderRadius: BorderRadius.circular(24),
+                                child: AgoraVideoView(
+                                  controller: VideoViewController(
+                                    rtcEngine: context
+                                        .read<CustomerCallCubit>()
+                                        .callRepo
+                                        .engine,
+                                    canvas: const VideoCanvas(uid: 0),
+                                  ),
+                                ), // your widget
+                              )),
+                            ),
+                          ),
+                        )
+                      : const SizedBox();
+                },
+              )
+            : const SizedBox(),
+      ],
+    );
+  }
+
+  // Display remote user's video
+  Widget _remoteVideo(
+      {required int remoteUid,
+      required RtcEngine engine,
+      required String channel,
+      required VoidCallback touch,
+      required bool inCalling}) {
+    if (remoteUid != 0) {
+      return GestureDetector(
+        onTap: () {
+          print('----tap in remote video');
+          touch();
+        },
+        child: AgoraVideoView(
+          controller: VideoViewController.remote(
+            rtcEngine: engine,
+            canvas: VideoCanvas(uid: remoteUid),
+            connection: RtcConnection(channelId: channel),
+          ),
+        ),
+      );
+    } else {
+      return GestureDetector(
+        onTap: () {
+          touch();
+        },
+        child: WaitingIdol(
+          showButtonBackToHome: !inCalling,
+        ),
+      );
+    }
+  }
+}

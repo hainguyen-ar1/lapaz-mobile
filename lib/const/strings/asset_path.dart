@@ -21,4 +21,9 @@ class AssetPath {
   String get icClock => withFileName(fileName: 'ic_clock.svg');
   String get icPlus => withFileName(fileName: 'ic_plus.svg');
   String get icReduce => withFileName(fileName: 'ic_reduce.svg');
+  String get icCamera => withFileName(fileName: 'ic_camera.svg');
+  String get icCameraDisable => withFileName(fileName: 'ic_cam_disable.svg');
+  String get icMic => withFileName(fileName: 'ic_mic.svg');
+  String get icMicDisable => withFileName(fileName: 'ic_mic_disable.svg');
+  String get icEndCall => withFileName(fileName: 'ic_endcall.svg');
 }
