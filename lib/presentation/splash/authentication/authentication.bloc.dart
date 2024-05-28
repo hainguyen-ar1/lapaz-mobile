@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lapaz/data/model/login/profile_user.res.dart';
+import 'package:lapaz/data/model/login/response/get_user.res.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 
 part 'authentication.event.dart';
@@ -12,7 +12,7 @@ class AuthenticationBloc
     extends Bloc<AuthenticationEvent, AuthenticationState> {
   final AuthenticationRepository authenticationRepository;
 
-  late final StreamSubscription<ProfileUser?> _userSubscription;
+  late final StreamSubscription<UserData?> _userSubscription;
 
   AuthenticationBloc({required this.authenticationRepository})
       : super(const AuthenticationState.none()) {

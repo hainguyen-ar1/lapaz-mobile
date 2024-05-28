@@ -12,7 +12,7 @@ import 'package:lapaz/data/model/error/error.exception.dart';
 // const String host = 'http://54.168.123.80';
 // const String host = 'http://192.168.1.159:3000/api/v1';
 // const String host = 'https://tops-eel-blindly.ngrok-free.app/api/v1';
-const String host = 'http://192.168.181.67:3000/api/v1';
+const String host = 'http://192.168.181.98:3000/api/v1';
 const String appIdAgora = 'dde173f80f0e423b982456dbb05fcb9d';
 var instance = ShareAlice.getAlice2();
 

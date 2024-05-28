@@ -2,10 +2,10 @@
 import 'package:lapaz/data/model/base/status_response.dart';
 
 class WrapResponse<T> {
-  StatusResponse? statusResponse;
-  T? response;
+  StatusResponse statusResponse;
+  T response;
   WrapResponse({
-    this.statusResponse,
-    this.response,
+    required this.statusResponse,
+    required this.response,
   });
 }

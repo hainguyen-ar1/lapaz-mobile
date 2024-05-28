@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/data/model/enum/page_view.enum.dart';
 import 'package:lapaz/presentation/call_page/center_view_call.dart';
 import 'package:lapaz/presentation/chat/wrap_stack_message.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
@@ -37,7 +38,10 @@ class HomePage extends StatelessWidget {
                     return Column(
                       children: [
                         SizedBox(
-                          height: state.currentPageView == 1 ? 0 : 60,
+                          height:
+                              state.currentPageView == TypePageView.call.index
+                                  ? 0
+                                  : 60,
                         ),
                         Expanded(
                           child: WrapStackMessage(
@@ -54,7 +58,10 @@ class HomePage extends StatelessWidget {
                           ),
                         ),
                         SizedBox(
-                          height: state.currentPageView == 1 ? 0 : 96,
+                          height:
+                              state.currentPageView == TypePageView.call.index
+                                  ? 0
+                                  : 96,
                         )
                       ],
                     );

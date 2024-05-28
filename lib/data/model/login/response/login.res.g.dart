@@ -1,23 +1,23 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'response.login.model.dart';
+part of 'login.res.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-ResponseLoginModel _$ResponseLoginModelFromJson(Map<String, dynamic> json) =>
-    ResponseLoginModel(
+LoginResponse _$LoginResponseFromJson(Map<String, dynamic> json) =>
+    LoginResponse(
       status: json['status'] as String?,
       token: json['token'] as String?,
+      userType: json['user_type'] as String?,
       message: json['message'] as String?,
-      detail: json['detail'] as String?,
     );
 
-Map<String, dynamic> _$ResponseLoginModelToJson(ResponseLoginModel instance) =>
+Map<String, dynamic> _$LoginResponseToJson(LoginResponse instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'token': instance.token,
       'message': instance.message,
-      'detail': instance.detail,
+      'token': instance.token,
+      'user_type': instance.userType,
     };
