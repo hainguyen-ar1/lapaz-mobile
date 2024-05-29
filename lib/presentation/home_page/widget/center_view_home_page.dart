@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/component/error/error.cubit.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
@@ -28,7 +29,13 @@ class CenterViewHomePage extends StatelessWidget {
                         context
                             .read<NavbarCubit>()
                             .changePageView(type: PageViewType.call);
-                        context.read<CustomerCallCubit>().call();
+                        context.read<CustomerCallCubit>().startCall(
+                            onError: (errMessage) {
+                          context
+                              .read<ErrorCubit>()
+                              .showDialog(messageErr: errMessage);
+                        });
+                        // context.read<CustomerCallCubit>().call();
                       },
                       // context.push(MainRouterPath.routerCalPage),
                       type: TypeSimpButton.orange,

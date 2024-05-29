@@ -1,4 +1,14 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
+import 'package:lapaz/const/strings/my_error.dart';
+import 'package:lapaz/data/model/base/status_error.dart';
+import 'package:lapaz/data/model/base/status_response.dart';
+import 'package:lapaz/data/model/base/status_success.dart';
+import 'package:lapaz/data/model/base/wrap_response.dart';
+import 'package:lapaz/data/model/base_service_model/enum_base.dart';
+import 'package:lapaz/data/model/base_service_model/get_status_res.dart';
+import 'package:lapaz/data/model/base_service_model/simp_response.dart';
+import 'package:lapaz/data/model/call/join_call.res.dart';
+import 'package:lapaz/data/model/call/start_call.res.dart';
 import 'package:lapaz/data/services/base_services.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:rxdart/rxdart.dart';
@@ -9,7 +19,8 @@ class CallService extends BaseService {
   BehaviorSubject<int?> userRemoteUid = BehaviorSubject<int?>();
 
   RtcEngine get engine => _engine;
-  Future<void> connectToAgora(String token, String channelName) async {
+  Future<void> connectToAgora(
+      {required String token, required String channelName}) async {
     await initAgora();
     ChannelMediaOptions options = const ChannelMediaOptions(
       clientRoleType: ClientRoleType.clientRoleBroadcaster,
@@ -58,7 +69,7 @@ class CallService extends BaseService {
         onUserOffline: (RtcConnection connection, int remoteUid,
             UserOfflineReasonType reason) {
           userRemoteUid.add(null);
-          endCall();
+          endCallAgora();
         },
         onLeaveChannel: (connection, stats) {
           userJoinRoom.add(null);
@@ -72,7 +83,7 @@ class CallService extends BaseService {
     await _engine.startPreview();
   }
 
-  endCall() async {
+  endCallAgora() async {
     await _engine.leaveChannel();
     await _engine.release();
     userRemoteUid.add(null);
@@ -103,5 +114,48 @@ class CallService extends BaseService {
       print("Loi: $e");
       return false;
     }
+  }
+
+  Future<WrapResponse<StartCallRes>> startCall() async {
+    var res = await postWithBody(
+      api: 'calls/start',
+      body: {},
+      onConvert: (p0) => StartCallRes.fromJson(p0 ?? {}),
+    );
+    return WrapResponse(
+      statusResponse: isSuccess(status: res?.status)
+          ? StatusSucess()
+          : StatusError(content: res?.message ?? MyError.startCallFailure),
+      response: res ?? StartCallRes(),
+    );
+  }
+
+  Future<WrapResponse<JoinCallRes>> joinCall(String channelName) async {
+    var res = await postWithBody(
+      api: 'calls/$channelName/join',
+      body: {},
+      onConvert: (p0) => JoinCallRes.fromJson(p0 ?? {}),
+    );
+    return WrapResponse(
+      statusResponse: isSuccess(status: res?.status)
+          ? StatusSucess()
+          : StatusError(content: res?.message ?? MyError.joinCallFailure),
+      response: res ?? JoinCallRes(),
+    );
+  }
+
+  Future<WrapResponse<SimpResponse>> endCall(
+      {required String channelName}) async {
+    var res = await postWithBody(
+      api: 'calls/$channelName/end',
+      body: {},
+      onConvert: (p0) => SimpResponse.fromMap(p0 ?? {}),
+    );
+    return WrapResponse(
+      statusResponse: isSuccess(status: res?.status)
+          ? StatusSucess()
+          : StatusError(content: res?.message ?? MyError.endCallFailure),
+      response: res ?? SimpResponse(),
+    );
   }
 }
