@@ -3,17 +3,19 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:alice/core/alice_http_extensions.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/data/const/share_alice.dart';
 import 'package:lapaz/data/const/shared_storage.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
+// import 'package:lapaz/data/const/web_storage.dart';
 import 'package:lapaz/data/model/error/error.exception.dart';
+import 'package:lapaz/data/const/storage.dart'
+    if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
+    if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
 
-// const String host = 'http://54.168.123.80';
-// const String host = 'http://192.168.1.159:3000/api/v1';
-// const String host = 'https://tops-eel-blindly.ngrok-free.app/api/v1';
-const String host = 'http://192.168.181.98:3000/api/v1';
-const String appIdAgora = 'dde173f80f0e423b982456dbb05fcb9d';
 var instance = ShareAlice.getAlice2();
 
 class BaseService {
@@ -25,14 +27,17 @@ class BaseService {
     print("url get: $host/$route");
     print("headers get: $headers");
     var headerToken = {
-      "Token": PrefUtil.getToken() ?? '',
+      "Token": (buildType == TypeUserLogin.tablet)
+          ? PrefUtil.getToken() ?? ''
+          : storage.getToken() ?? '',
+      // "Token": ,
       // "Content-Type": "application/json",
       "Accept": "*/*",
     };
     try {
       var response = await client
           .get(Uri.parse('$host/$route'), headers: headers ?? headerToken)
-          .timeout(Duration(seconds: 5))
+          .timeout(const Duration(seconds: 5))
           .interceptWithAlice(instance);
       if (onConvert == null) return response.statusCode as T;
       var decodedResponse =
@@ -54,10 +59,13 @@ class BaseService {
       required Map<String, dynamic> body}) async {
     var client = http.Client();
     var headerToken = {
-      "Token": '',
+      "Token": (buildType == TypeUserLogin.tablet)
+          ? PrefUtil.getToken() ?? ''
+          : storage.getToken() ?? '',
+      // "Token": ,
+      // "Content-Type": "application/json",
       "Accept": "*/*",
     };
-    // var headerToken = {"Token": PrefUtil.getToken() ?? ''};
     try {
       print("url post: $host/$api");
       print("request: $body");
@@ -91,7 +99,9 @@ class BaseService {
       required Map<String, dynamic> body}) async {
     var client = http.Client();
     var headerToken = {
-      "Token": PrefUtil.getToken() ?? '',
+      "Token": (buildType == TypeUserLogin.tablet)
+          ? PrefUtil.getToken() ?? ''
+          : storage.getToken() ?? '',
       "Content-Type": "application/json",
       "Accept": "*/*",
     };
@@ -166,7 +176,9 @@ class BaseService {
     var client = http.Client();
     try {
       var headerToken = {
-        "Token": PrefUtil.getToken() ?? '',
+        "Token": (buildType == TypeUserLogin.tablet)
+            ? PrefUtil.getToken() ?? ''
+            : storage.getToken() ?? '',
         "Accept": "*/*",
         "content-type": "application/json",
       };

@@ -8,10 +8,12 @@ import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_c
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
+import 'package:lapaz/presentation/login/login_web.page.dart';
 import 'package:lapaz/presentation/order/menu_cubit/menu_cubit.dart';
 import 'package:lapaz/presentation/order/order.page.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/splash/splash.page.dart';
+import 'package:lapaz/presentation_idol/home_page_idol/home_page_idol.dart';
 import 'package:lapaz/router/router.path.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -20,6 +22,7 @@ final router = GoRouter(
   navigatorKey: ShareAlice.alice.getNavigatorKey(),
   routes: [
     GoRoute(path: '/', builder: (context, state) => const SplashPage()),
+    //LOGIN
     GoRoute(
       path: MainRouterPath.routerLogin,
       builder: (context, state) => BlocProvider(
@@ -28,6 +31,15 @@ final router = GoRouter(
         child: const LoginPage(),
       ),
     ),
+    GoRoute(
+      path: MainRouterPath.routerLoginIdol,
+      builder: (context, state) => BlocProvider(
+        create: (context) => LoginCubit(
+            authenticationRepository: context.read<AuthenticationRepository>()),
+        child: const LoginIdolPage(),
+      ),
+    ),
+    //HOME
     GoRoute(
       path: MainRouterPath.routerHomePage,
       builder: (context, state) => RepositoryProvider(
@@ -38,10 +50,25 @@ final router = GoRouter(
             callRepo: context.read<CallRepo>(),
           ),
           // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
-          child: HomePage(),
+          child: const HomePage(),
         ),
       ),
     ),
+    GoRoute(
+      path: MainRouterPath.routerHomePageIdol,
+      builder: (context, state) => RepositoryProvider(
+        lazy: false,
+        create: (context) => CallRepo(),
+        child: BlocProvider(
+          create: (context) => CustomerCallCubit(
+            callRepo: context.read<CallRepo>(),
+          ),
+          // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+          child: const HomePageIdol(),
+        ),
+      ),
+    ),
+
     GoRoute(
       path: MainRouterPath.routerOrderPage,
       builder: (context, state) => MultiBlocProvider(

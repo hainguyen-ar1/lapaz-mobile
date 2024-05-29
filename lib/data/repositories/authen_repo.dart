@@ -1,5 +1,9 @@
 // import 'package:aco_call_app/constants/form_input/password.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/data/const/shared_storage.dart';
+import 'package:lapaz/data/const/storage.dart'
+    if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
+    if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/base_service_model/enum_base.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
@@ -45,7 +49,11 @@ class AuthenticationRepository {
       var res = await _serviceUser.login(
           email: email, password: password, type: type);
       if (res.statusResponse.status == StatusRes.success.text) {
-        PrefUtil.setToken(token: res.response.token ?? '');
+        if (buildType == TypeUserLogin.tablet) {
+          PrefUtil.setToken(token: res.response.token ?? '');
+        } else {
+          storage.saveToken(token: res.response.token ?? '');
+        }
         logInWithToken();
       }
       return res;
@@ -70,7 +78,8 @@ class AuthenticationRepository {
   }
 
   void requestEmptyTokenUser() {
-    PrefUtil.clearPref();
+    storage.removeToken();
+
     userForAuthen.add(null);
   }
 

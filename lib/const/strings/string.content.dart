@@ -53,4 +53,5 @@ class StringContent {
   static StringRegion historyRecept = StringRegion(jp: '注文履歴');
   static StringRegion total = StringRegion(jp: '合計');
   static var loginError = StringRegion(jp: 'ログインエラーが発生しました');
+  static var goLandingPage = StringRegion(jp: '公式ウェブサイトへ');
 }

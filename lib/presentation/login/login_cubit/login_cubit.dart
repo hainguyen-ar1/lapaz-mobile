@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
-import 'package:lapaz/data/model/enum/type_user.login.dart';
-import 'package:lapaz/data/model/login/response/get_user.res.dart';
 import 'package:lapaz/data/model/login/response/login.res.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 
@@ -26,9 +25,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<WrapResponse<LoginResponse>> login() async {
     var res = await authenticationRepository.login(
-        email: state.userName,
-        password: state.password,
-        type: TypeUserLogin.tablet);
+        email: state.userName, password: state.password, type: buildType);
     return res;
   }
 }

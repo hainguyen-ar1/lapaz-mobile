@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/assets/image.asset.dart';
 import 'package:lapaz/const/component/error/error.cubit.dart';
 import 'package:lapaz/const/component/error/error.cubit.state.dart';
-import 'package:lapaz/const/component/error/error.dialog.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/dialog/dialog_show_info.dart';
-import 'package:lapaz/const/strings/string.content.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
 import 'package:lapaz/router/router.path.dart';
@@ -59,11 +59,39 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
             case AuthenticationStatus.authenticated:
               context.popUntilPath('/');
               // var token = await MySharedPreferences.getToken();
+              // context.push(MainRouterPath.routerHomePage);
+              switch (buildType) {
+                case TypeUserLogin.tablet:
+                  context.push(MainRouterPath.routerHomePage);
+                  break;
+                case TypeUserLogin.admin:
+                  // TODO: Handle this case.
+                  break;
+                case TypeUserLogin.talent:
+                  context.push(MainRouterPath.routerHomePageIdol);
+                  break;
+                case TypeUserLogin.kitchen:
+                  // TODO: Handle this case.
+                  break;
+              }
 
-              context.push(MainRouterPath.routerHomePage);
               break;
             case AuthenticationStatus.unauthenticated:
-              context.push(MainRouterPath.routerLogin);
+              switch (buildType) {
+                case TypeUserLogin.tablet:
+                  context.push(MainRouterPath.routerLogin);
+                  break;
+                case TypeUserLogin.admin:
+                  // TODO: Handle this case.
+                  break;
+                case TypeUserLogin.talent:
+                  context.push(MainRouterPath.routerLoginIdol);
+                  break;
+                case TypeUserLogin.kitchen:
+                  // TODO: Handle this case.
+                  break;
+              }
+
               break;
             default:
           }

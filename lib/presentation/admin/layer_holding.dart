@@ -18,8 +18,8 @@ class LayerHolding extends StatelessWidget {
       child: Container(
         height: 100,
         width: 100,
-        color: Colors.red,
-        // color: Colors.transparent,
+        // color: Colors.red,
+        color: Colors.transparent,
       ),
     );
   }
