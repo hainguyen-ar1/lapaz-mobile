@@ -35,7 +35,8 @@ class ServiceUser extends BaseService {
             statusResponse: StatusSucess(), response: res ?? LoginResponse());
       } else {
         return WrapResponse(
-            statusResponse: StatusError(content: MyError.loginFailure),
+            statusResponse:
+                StatusError(content: res?.message ?? MyError.loginFailure),
             response: LoginResponse());
       }
     } on ErrorLoginException {

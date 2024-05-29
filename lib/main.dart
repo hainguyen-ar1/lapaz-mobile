@@ -11,6 +11,7 @@ import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dar
 import 'package:lapaz/router/router.main.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   ShareAlice.alice;

@@ -1,0 +1,7 @@
+import 'package:lapaz/data/model/enum/type_user.login.dart';
+
+const TypeUserLogin buildType = TypeUserLogin.tablet;
+final Uri homePageUrl =
+    Uri.parse("https://policies.tinder.com/community-guidelines/intl/en/");
+const String host = 'http://192.168.181.98:3000/api/v1';
+const String appIdAgora = 'dde173f80f0e423b982456dbb05fcb9d';
