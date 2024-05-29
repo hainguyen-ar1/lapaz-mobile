@@ -42,6 +42,10 @@ class PrefUtil {
     return preferences.getString('token');
   }
 
+  static setToken({required String token}) async {
+    await preferences.setString('token', token);
+  }
+
   static String? getTokenFirebase() {
     return preferences.getString('token_firebase');
   }
@@ -64,10 +68,6 @@ class PrefUtil {
 
   static String? getEmailUser() {
     return preferences.getString('mail');
-  }
-
-  static setToken({required String token}) async {
-    await preferences.setString('token', token);
   }
 
   static setFirstCam({required bool isFirst}) async {

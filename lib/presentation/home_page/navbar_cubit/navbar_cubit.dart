@@ -2,16 +2,17 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/enum/button_navbar.type.dart';
+import 'package:lapaz/data/model/enum/page_view.enum.dart';
 
 part 'navbar_state.dart';
 
 class NavbarCubit extends Cubit<NavbarState> {
   final PageController pageController = PageController();
   NavbarCubit()
-      : super(const NavbarState(
+      : super(NavbarState(
           indexSelected: TypeNavBar.none,
           showMessagePopup: false,
-          currentPageView: 1,
+          currentPageView: TypePageView.home.index,
           showNavBar: true,
         ));
   changeIndexSelected({required TypeNavBar indexSelected}) {

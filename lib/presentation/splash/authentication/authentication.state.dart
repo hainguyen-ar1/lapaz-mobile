@@ -8,14 +8,14 @@ class AuthenticationState extends Equatable {
     this.user,
   });
 
-  const AuthenticationState.authenticated(ProfileUser tokenUser)
+  const AuthenticationState.authenticated(UserData tokenUser)
       : this._(status: AuthenticationStatus.authenticated, user: tokenUser);
 
   const AuthenticationState.unauthenticated()
       : this._(status: AuthenticationStatus.unauthenticated);
 
   final AuthenticationStatus status;
-  final ProfileUser? user;
+  final UserData? user;
 
   @override
   List<Object?> get props => [status, user];

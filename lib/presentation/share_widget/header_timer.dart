@@ -6,6 +6,7 @@ import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/const/style/time.convert.dart';
+import 'package:lapaz/data/model/enum/page_view.enum.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/share_widget/clock_header.dart';
 
@@ -38,7 +39,7 @@ class HeaderAppbar extends StatelessWidget {
                 previous != current &&
                 previous.currentPageView != current.currentPageView,
             builder: (context, state) {
-              return state.currentPageView == 2
+              return state.currentPageView == TypePageView.private.index
                   ? Text(
                       StringContent.privateHeader.text,
                       style: MyTextStyle.weight500With(

@@ -102,12 +102,12 @@ class LoginPage extends StatelessWidget {
                                       var res = await context
                                           .read<LoginCubit>()
                                           .login();
-                                      if (res.statusResponse?.status !=
+                                      if (res.statusResponse.status !=
                                           StatusRes.success.text) {
                                         // ignore: use_build_context_synchronously
                                         context.read<ErrorCubit>().showDialog(
                                             messageErr:
-                                                res.statusResponse?.content ??
+                                                res.statusResponse.content ??
                                                     '');
                                       }
                                     }

@@ -11,10 +11,10 @@ class AuthenticationLogoutRequested extends AuthenticationEvent {
 class _AuthenticationUserChanged extends AuthenticationEvent {
   const _AuthenticationUserChanged(this.user);
 
-  final ProfileUser? user;
+  final UserData? user;
 }
 
 class _AuthenticationTokenUserChanged extends AuthenticationEvent {
   _AuthenticationTokenUserChanged(this.user);
-  final ProfileUser? user;
+  final UserData? user;
 }

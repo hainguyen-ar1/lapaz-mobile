@@ -2,11 +2,9 @@
 import 'package:lapaz/data/const/shared_storage.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/base_service_model/enum_base.dart';
-import 'package:lapaz/data/model/base_service_model/get_status_res.dart';
-import 'package:lapaz/data/model/login/login.res.dart';
-import 'package:lapaz/data/model/login/profile_user.res.dart';
-import 'package:lapaz/data/model/login/response.user.model.dart';
-import 'package:lapaz/data/model/login/user.model.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
+import 'package:lapaz/data/model/login/response/get_user.res.dart';
+import 'package:lapaz/data/model/login/response/login.res.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/data/services/user_services.dart';
 import 'package:rxdart/rxdart.dart';
@@ -19,64 +17,40 @@ class AuthenticationRepository {
   }) : _userRepository = userRepository ?? UserRepository();
 
   final UserRepository _userRepository;
-  final userForAuthen = BehaviorSubject<ProfileUser?>();
+  final userForAuthen = BehaviorSubject<UserData?>();
   bool isRegister = false;
   String? tokenFirebase;
-  Stream<ProfileUser?> get userForAuthenStream {
+  Stream<UserData?> get userForAuthenStream {
     return userForAuthen.stream;
   }
 
-  Stream<UserModel?> get user {
+  Stream<UserData?> get user {
     return _userRepository.user;
   }
 
-  UserModel? get currentUser {
+  UserData? get currentUser {
     return _userRepository.getUser();
   }
 
-  UserModel updateUer(UserModel userModel) {
+  UserData updateUer(UserData userModel) {
     _userRepository.updateUser(userModel);
     return userModel;
   }
 
-  Future<LoginResponse> login(
-      {required String email, required String password}) async {
+  Future<WrapResponse<LoginResponse>> login(
+      {required String email,
+      required String password,
+      required TypeUserLogin type}) async {
     try {
-      var res = await _serviceUser.login(email: email, password: password);
+      var res = await _serviceUser.login(
+          email: email, password: password, type: type);
+      if (res.statusResponse.status == StatusRes.success.text) {
+        PrefUtil.setToken(token: res.response.token ?? '');
+        logInWithToken();
+      }
       return res;
     } catch (e) {
       rethrow;
-    }
-  }
-
-  Future<WrapResponse<UserModel>> logInWithEmailAndPassword({
-    required String email,
-    required String password,
-  }) async {
-    var user = await _userRepository.logInWithEmailAndPassword(email, password);
-    // var userF = ProfileUser(
-    //     status: 'success',
-    //     message: 'nothing',
-    //     data: DataProfile(
-    //         user_id: 1, user: const UserModel(id: 1, nickName: 'hai')));
-    // userForAuthen.add(userF);
-    if (user.statusResponse?.status == StatusRes.success.text) {
-      userForAuthen.add(ProfileUser()); //authen for splash page
-    }
-    if (user.response != null) {
-      // var userF = ProfileUser(
-      //     status: 'success',
-      //     message: 'nothing',
-      //     data: DataProfile(
-      //         user_id: 1, user: const UserModel(id: 1, nickName: 'hai')));
-      // userForAuthen.add(userF);
-      // await _userRepository.sendTokenFirebase(gettTokenFirebase() ?? "");
-
-      _userRepository.updateUser(user.response);
-      updateUer(user.response!);
-      return user;
-    } else {
-      return user;
     }
   }
 
@@ -86,61 +60,19 @@ class AuthenticationRepository {
 
   Future<void> logInWithToken() async {
     print('---call logInWithToken');
-    var user = ProfileUser(
-        status: 'success',
-        message: 'nothing',
-        data: DataProfile(
-            user_id: 1, user: const UserModel(id: 1, nickName: 'hai')));
-    // var user = await _serviceUser.getMyProfile();
-    if (getStatusRes(status: user.status) == StatusRes.success &&
-        user.data?.user != null) {
-      userForAuthen.add(user); //authen for splash page
-      updateUer(user.data!.user!); //update user for userRepo
+    var res = await _serviceUser.getUserModel();
+    if (res.statusResponse.status == StatusRes.success.text) {
+      userForAuthen.add(res.response.data);
+      updateUer(res.response.data!);
     } else {
       userForAuthen.add(null);
     }
   }
 
-  // Future<UserModel?> getProfile() async {
-  //   var user = await _serviceUser.getMyProfile();
-  //   return user.data?.user;
-  // }
-
   void requestEmptyTokenUser() {
     PrefUtil.clearPref();
     userForAuthen.add(null);
   }
-
-  // Future<bool> register({
-  //   required String email,
-  //   required String name,
-  //   required List<String> hobbies,
-  //   required List<String> favoritedMangas,
-  //   required List<String> favoritedFoods,
-  //   required List<String> favoritedCharacteristics,
-  // }) async {
-  //   try {
-  //     await _serviceUser.register(
-  //       email: email,
-  //       name: name,
-  //       hobbies: hobbies,
-  //       favoritedMangas: favoritedMangas,
-  //       favoritedFoods: favoritedFoods,
-  //       favoritedCharacteristics: favoritedCharacteristics,
-  //     );
-
-  //     return true;
-  //   } catch (e) {
-  //     rethrow;
-  //   }
-  // }
-
-  void updateUserFromTutorial() {
-    final user = _userRepository.getUser();
-    // userForAuthenChange.add(user);
-  }
-
-  //Forgot password
 
   String? gettTokenFirebase() {
     if (tokenFirebase != null) return tokenFirebase;
