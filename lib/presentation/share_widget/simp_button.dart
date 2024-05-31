@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
@@ -9,7 +10,7 @@ class SimpleButton extends StatelessWidget {
   final double width;
   final double height;
   final TextStyle? textStyle;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
   const SimpleButton(
       {super.key,
       required this.type,
@@ -17,19 +18,19 @@ class SimpleButton extends StatelessWidget {
       required this.width,
       this.textStyle,
       required this.height,
-      this.onTap});
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return WrapDisableMultiClick(
-      onTap: () => onTap?.call(),
+      onTap: onTap,
       child: Container(
         width: width,
         height: height,
         decoration: BoxDecoration(
           color: type.color,
-          border: Border.all(color: type.borderColor, width: 3),
-          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: type.borderColor, width: 3.0.toSizeWidth),
+          borderRadius: BorderRadius.circular(16.0.toSizeHeight),
         ),
         child: Center(
           child: Align(
@@ -38,7 +39,7 @@ class SimpleButton extends StatelessWidget {
               content,
               textAlign: TextAlign.center,
               style: textStyle ??
-                  MyTextStyle.weight700With(size: 16, lineHeight: 24 / 16)
+                  MyTextStyle.weight700With(size: 16.0.toSizeHeight, lineHeight: 24.0.toSizeHeight)
                       .copyWith(color: type.textColor),
             ),
           ),

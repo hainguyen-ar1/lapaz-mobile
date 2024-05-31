@@ -11,10 +11,9 @@
             // "args": ["-d", "chrome","--web-port", "8000"],
         },
         {
-            "name": "lapaz (profile mode)",
+            "name": "lapaz mobile",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "profile"
         },
         {
             "name": "lapaz (release mode)",

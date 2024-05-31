@@ -70,6 +70,7 @@ class BottomDetailReception extends StatelessWidget {
           ),
           SimpleButton(
               type: TypeSimpButton.orange,
+              onTap: () => {},
               content: "注文確定 (Comfirm)",
               width: MediaQuery.of(context).size.width / 3 - 48,
               height: 52)
