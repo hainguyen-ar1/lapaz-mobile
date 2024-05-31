@@ -24,7 +24,7 @@ Map<String, dynamic> _$StartCallResToJson(StartCallRes instance) =>
 StartCallData _$StartCallDataFromJson(Map<String, dynamic> json) =>
     StartCallData(
       agoraToken: json['agora_token'] as String?,
-      channelName: json['channel_name'] as int?,
+      channelName: (json['channel_name'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$StartCallDataToJson(StartCallData instance) =>

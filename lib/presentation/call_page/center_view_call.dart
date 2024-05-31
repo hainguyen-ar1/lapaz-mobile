@@ -87,10 +87,10 @@ class CenterViewCall extends StatelessWidget {
                                   WrapDisableMultiClick(
                                     onTap: () {
                                       context.read<CustomerCallCubit>().endCall(
-                                          onError: (e) {
+                                          onError: (errMessage) {
                                         context
                                             .read<ErrorCubit>()
-                                            .showDialog(messageErr: e);
+                                            .showDialog(messageErr: errMessage);
                                       });
                                     },
                                     child:

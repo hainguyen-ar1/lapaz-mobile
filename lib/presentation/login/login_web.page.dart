@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lapaz/const/component/error/error.cubit.dart';
@@ -10,6 +9,8 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/base_service_model/enum_base.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/data/model/firebase/users_firebase.dart';
+import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/login/widget/login_input.dart';
 import 'package:lapaz/presentation/login/widget/password_input.dart';

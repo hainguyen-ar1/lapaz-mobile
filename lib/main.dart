@@ -1,11 +1,15 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/component/connectivity/connectivity.wrapper.dart';
 import 'package:lapaz/const/component/error/error.wrapper.dart';
 import 'package:lapaz/const/component/loading/loading.wrapper.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/data/const/share_alice.dart';
 import 'package:lapaz/data/const/shared_storage.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
+import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
 import 'package:lapaz/router/router.main.dart';
@@ -15,15 +19,37 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   ShareAlice.alice;
+  if (buildType == TypeUserLogin.tablet) {
+    await Firebase.initializeApp();
+  } else {
+    await Firebase.initializeApp(
+        options: const FirebaseOptions(
+            apiKey: "AIzaSyA5fKnB9FmGH9hZ60T-Qf-lUFicO9tkxKQ",
+            authDomain: "lapaz-e71ed.firebaseapp.com",
+            projectId: "lapaz-e71ed",
+            storageBucket: "lapaz-e71ed.appspot.com",
+            messagingSenderId: "238590770514",
+            appId: "1:238590770514:web:14ac71b07c58749f4c4e8b",
+            measurementId: "G-Y07306W7CB"));
+  }
+
   await PrefUtil.init();
   final authenticationRepository = AuthenticationRepository();
-  runApp(MyApp(authenticationRepository));
+  final firebaseRepo = FirebaseRepo();
+  runApp(MyApp(
+    authenticationRepository: authenticationRepository,
+    firebaseRepo: firebaseRepo,
+  ));
   authenticationRepository.logInWithToken();
 }
 
 class MyApp extends StatelessWidget {
   final AuthenticationRepository authenticationRepository;
-  const MyApp(this.authenticationRepository, {super.key});
+  final FirebaseRepo firebaseRepo;
+  const MyApp(
+      {super.key,
+      required this.authenticationRepository,
+      required this.firebaseRepo});
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +57,7 @@ class MyApp extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider.value(value: authenticationRepository),
+        RepositoryProvider.value(value: firebaseRepo),
       ],
       child: MultiBlocProvider(
         providers: [

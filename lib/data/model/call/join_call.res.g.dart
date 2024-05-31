@@ -23,7 +23,7 @@ Map<String, dynamic> _$JoinCallResToJson(JoinCallRes instance) =>
 
 DataJoinCall _$DataJoinCallFromJson(Map<String, dynamic> json) => DataJoinCall(
       agoraToken: json['agora_token'] as String?,
-      channelName: json['channel_name'] as int?,
+      channelName: (json['channel_name'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$DataJoinCallToJson(DataJoinCall instance) =>

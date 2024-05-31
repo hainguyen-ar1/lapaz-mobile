@@ -1,4 +1,4 @@
-//[:tablet, :admin, :talent, :kitchen]
+///[:tablet, :admin, :talent, :kitchen]
 enum TypeUserLogin {
   tablet,
   admin,
