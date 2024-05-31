@@ -1,3 +1,7 @@
+import 'package:lapaz/data/model/base/wrap_response.dart';
+import 'package:lapaz/data/model/base_service_model/simp_response.dart';
+import 'package:lapaz/data/model/call/join_call.res.dart';
+import 'package:lapaz/data/model/call/start_call.res.dart';
 import 'package:lapaz/data/services/call_service.dart';
 
 class CallRepo {
@@ -13,12 +17,13 @@ class CallRepo {
       _callService.userRemoteUid.asBroadcastStream();
   Stream<int?> get viewCurrent => _callService.userJoinRoom.asBroadcastStream();
 
-  Future<void> listenConnecting(token, channelName) async {
-    await _callService.connectToAgora(token, channelName);
+  Future<void> listenConnecting(
+      {required String token, required String channelName}) async {
+    await _callService.connectToAgora(token: token, channelName: channelName);
   }
 
-  endCall() {
-    _callService.endCall();
+  endCallAgora() {
+    _callService.endCallAgora();
     print('endCall repository');
   }
 
@@ -28,5 +33,21 @@ class CallRepo {
 
   void changeCamera({required bool cameraOn}) {
     cameraOn ? _callService.onCamera() : _callService.offCamera();
+  }
+
+  Future<WrapResponse<StartCallRes>> startCall() async {
+    final res = await _callService.startCall();
+    return res;
+  }
+
+  Future<WrapResponse<JoinCallRes>> joinCall(String channelName) async {
+    final res = await _callService.joinCall(channelName);
+    return res;
+  }
+
+  Future<WrapResponse<SimpResponse>> endCall(
+      {required String channelName}) async {
+    final res = await _callService.endCall(channelName: channelName);
+    return res;
   }
 }

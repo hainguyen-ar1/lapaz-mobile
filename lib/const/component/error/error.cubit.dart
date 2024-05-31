@@ -6,7 +6,7 @@ import 'error.cubit.state.dart';
 class ErrorCubit extends Cubit<ErrorState> {
   ErrorCubit() : super(const ErrorState());
 
-  void showDialog({VoidCallback? anotherAction, String? messageErr}) {
+  void showDialog({VoidCallback? anotherAction, required String? messageErr}) {
     if (anotherAction != null) {
       anotherAction();
     } else {

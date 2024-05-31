@@ -47,7 +47,7 @@ class CallView extends StatelessWidget {
                       ? Align(
                           alignment: Alignment.topLeft,
                           child: Padding(
-                            padding: const EdgeInsets.only(top: 84, left: 24),
+                            padding: const EdgeInsets.only(top: 24, left: 24),
                             child: SizedBox(
                               width: 240,
                               height: 150,
