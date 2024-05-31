@@ -12,6 +12,7 @@ import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
+import 'package:lapaz/presentation/splash/splash.bloc.dart';
 import 'package:lapaz/router/router.main.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -67,6 +68,7 @@ class MyApp extends StatelessWidget {
             ),
           ),
           BlocProvider(create: (_) => NavbarCubit()),
+          BlocProvider(create: (_) => SplashBloc()),
         ],
         child: ConnectivityWrapper(
           child: ErrorWrapper(

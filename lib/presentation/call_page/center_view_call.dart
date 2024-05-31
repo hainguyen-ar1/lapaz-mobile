@@ -7,7 +7,10 @@ import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/presentation/call_page/call_view.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
+import 'package:lapaz/presentation/call_page/idol_call_view/idol_view.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
+
+import 'idol_call_view/idol_view_cubit.dart';
 
 class CenterViewCall extends StatelessWidget {
   const CenterViewCall({
@@ -22,6 +25,12 @@ class CenterViewCall extends StatelessWidget {
       builder: (context, state) {
         return Stack(
           children: [
+            state.callEnd
+                ? BlocProvider(
+                    create: (context) => IdolCallViewCubit(),
+                    child: IdolCallView(),
+                  )
+                : const SizedBox.shrink(),
             CallView(
               inCalling: !state.callEnd,
             ),

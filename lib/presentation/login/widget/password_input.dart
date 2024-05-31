@@ -29,10 +29,11 @@ class PasswordInput extends StatelessWidget {
                   lineHeight: 20.0.toSizeHeight)
               .copyWith(color: MyColor.neutral200),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.0.toSizeHeight),
+            borderRadius: BorderRadius.circular(16.0.toSizeWidth),
           ),
           isCollapsed: true,
-          contentPadding: EdgeInsets.symmetric(vertical: 16.0.toSizeHeight, horizontal: 16.0.toSizeWidth),
+          contentPadding: EdgeInsets.symmetric(
+              vertical: 16.0.toSizeHeight, horizontal: 16.0.toSizeWidth),
         ));
   }
 }
