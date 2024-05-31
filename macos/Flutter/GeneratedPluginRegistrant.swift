@@ -9,8 +9,8 @@ import agora_rtc_engine
 import alice
 import cloud_firestore
 import connectivity_plus
-import flutter_inappwebview_macos
 import firebase_core
+import flutter_inappwebview_macos
 import flutter_local_notifications
 import iris_method_channel
 import package_info_plus
@@ -24,8 +24,8 @@ func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
   AlicePlugin.register(with: registry.registrar(forPlugin: "AlicePlugin"))
   FLTFirebaseFirestorePlugin.register(with: registry.registrar(forPlugin: "FLTFirebaseFirestorePlugin"))
   ConnectivityPlugin.register(with: registry.registrar(forPlugin: "ConnectivityPlugin"))
-  InAppWebViewFlutterPlugin.register(with: registry.registrar(forPlugin: "InAppWebViewFlutterPlugin"))
   FLTFirebaseCorePlugin.register(with: registry.registrar(forPlugin: "FLTFirebaseCorePlugin"))
+  InAppWebViewFlutterPlugin.register(with: registry.registrar(forPlugin: "InAppWebViewFlutterPlugin"))
   FlutterLocalNotificationsPlugin.register(with: registry.registrar(forPlugin: "FlutterLocalNotificationsPlugin"))
   IrisMethodChannelPlugin.register(with: registry.registrar(forPlugin: "IrisMethodChannelPlugin"))
   FPPPackageInfoPlusPlugin.register(with: registry.registrar(forPlugin: "FPPPackageInfoPlusPlugin"))
