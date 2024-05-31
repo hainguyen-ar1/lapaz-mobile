@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/component/error/error.cubit.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/presentation/call_page/call_view.dart';
@@ -85,9 +86,12 @@ class CenterViewCall extends StatelessWidget {
                                   ),
                                   WrapDisableMultiClick(
                                     onTap: () {
-                                      context
-                                          .read<CustomerCallCubit>()
-                                          .endCall();
+                                      context.read<CustomerCallCubit>().endCall(
+                                          onError: (e) {
+                                        context
+                                            .read<ErrorCubit>()
+                                            .showDialog(messageErr: e);
+                                      });
                                     },
                                     child:
                                         SvgPicture.asset(AssetPath().icEndCall),
