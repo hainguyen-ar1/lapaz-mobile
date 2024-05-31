@@ -5,9 +5,16 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "lapaz",
+            "name": "lapaz mobile",
             "request": "launch",
             "type": "dart",
+            "program": "lib/main.dart",
+        },
+        {
+            "name": "lapaz web ",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
             "args": ["-d", "chrome","--web-port", "8000"],
         },
         {

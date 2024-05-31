@@ -1,11 +1,11 @@
 // ignore_for_file: empty_catches, deprecated_member_use
 
 import 'package:lapaz/const/strings/my_error.dart';
+import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
-import 'package:lapaz/data/model/base_service_model/enum_base.dart';
-import 'package:lapaz/data/model/base_service_model/get_status_res.dart';
+import 'package:lapaz/data/model/base/get_status_res.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/model/error/error.exception.dart';
 import 'package:lapaz/data/model/login/response/get_user.res.dart';

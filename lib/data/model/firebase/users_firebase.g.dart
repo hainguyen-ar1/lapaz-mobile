@@ -8,7 +8,7 @@ part of 'users_firebase.dart';
 
 UserFirebase _$UserFirebaseFromJson(Map<String, dynamic> json) => UserFirebase(
       id: (json['id'] as num?)?.toInt(),
-      status: json['status'] as String?,
+      status: $enumDecodeNullable(_$StatusUserFirebaseEnumMap, json['status']),
       store: json['store'] as String?,
       userType: json['user_type'] as String?,
       zone: json['zone'] as String?,
@@ -17,8 +17,16 @@ UserFirebase _$UserFirebaseFromJson(Map<String, dynamic> json) => UserFirebase(
 Map<String, dynamic> _$UserFirebaseToJson(UserFirebase instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'status': instance.status,
+      'status': _$StatusUserFirebaseEnumMap[instance.status],
       'store': instance.store,
       'user_type': instance.userType,
       'zone': instance.zone,
     };
+
+const _$StatusUserFirebaseEnumMap = {
+  StatusUserFirebase.available: 'available',
+  StatusUserFirebase.waiting: 'waiting',
+  StatusUserFirebase.surving: 'surving',
+  StatusUserFirebase.finished: 'finished',
+  StatusUserFirebase.dontDistrub: 'dontDistrub',
+};

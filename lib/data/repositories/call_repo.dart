@@ -1,5 +1,5 @@
 import 'package:lapaz/data/model/base/wrap_response.dart';
-import 'package:lapaz/data/model/base_service_model/simp_response.dart';
+import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/call/join_call.res.dart';
 import 'package:lapaz/data/model/call/start_call.res.dart';
 import 'package:lapaz/data/services/call_service.dart';
@@ -40,8 +40,9 @@ class CallRepo {
     return res;
   }
 
-  Future<WrapResponse<JoinCallRes>> joinCall(String channelName) async {
-    final res = await _callService.joinCall(channelName);
+  Future<WrapResponse<JoinCallRes>> joinCallServer(
+      {required String tabletId}) async {
+    final res = await _callService.joinCall(tabletId: tabletId);
     return res;
   }
 

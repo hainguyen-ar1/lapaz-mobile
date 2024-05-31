@@ -25,13 +25,21 @@ class CallView extends StatelessWidget {
                   onTap: () {
                     print('----tap callll');
                   },
-                  child: _remoteVideo(
-                    engine: context.read<CustomerCallCubit>().callRepo.engine,
-                    channel: "10",
-                    remoteUid: snapshot.data ?? 0,
-                    inCalling: inCalling,
-                    touch: () {
-                      context.read<NavbarCubit>().touchShowNavBar();
+                  child: BlocBuilder<CustomerCallCubit, CustomerCallState>(
+                    buildWhen: (previous, current) =>
+                        previous != current &&
+                        previous.channelName != current.channelName,
+                    builder: (context, state) {
+                      return _remoteVideo(
+                        engine:
+                            context.read<CustomerCallCubit>().callRepo.engine,
+                        channel: state.channelName,
+                        remoteUid: snapshot.data ?? 0,
+                        inCalling: inCalling,
+                        touch: () {
+                          context.read<NavbarCubit>().touchShowNavBar();
+                        },
+                      );
                     },
                   ),
                 );
@@ -44,29 +52,39 @@ class CallView extends StatelessWidget {
                     previous.showNavBar != current.showNavBar,
                 builder: (context, state) {
                   return state.showNavBar
-                      ? Align(
-                          alignment: Alignment.topLeft,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 24, left: 24),
-                            child: SizedBox(
-                              width: 240,
-                              height: 150,
-                              child: Center(
-                                  child: ClipRRect(
-                                borderRadius: BorderRadius.circular(24),
-                                child: AgoraVideoView(
-                                  controller: VideoViewController(
-                                    rtcEngine: context
-                                        .read<CustomerCallCubit>()
-                                        .callRepo
-                                        .engine,
-                                    canvas: const VideoCanvas(uid: 0),
-                                  ),
-                                ), // your widget
-                              )),
-                            ),
-                          ),
-                        )
+                      ? StreamBuilder<int?>(
+                          stream: context
+                              .read<CustomerCallCubit>()
+                              .callRepo
+                              .viewCurrent,
+                          builder: (context, snapshot) {
+                            return Align(
+                              alignment: Alignment.topLeft,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.only(top: 24, left: 24),
+                                child: SizedBox(
+                                  width: 240,
+                                  height: 150,
+                                  child: Center(
+                                      child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(24),
+                                    child: AgoraVideoView(
+                                      controller: VideoViewController(
+                                        rtcEngine: context
+                                            .read<CustomerCallCubit>()
+                                            .callRepo
+                                            .engine,
+                                        canvas: const VideoCanvas(uid: 0),
+                                        // canvas: VideoCanvas(
+                                        //     uid: snapshot.data ?? 1),
+                                      ),
+                                    ), // your widget
+                                  )),
+                                ),
+                              ),
+                            );
+                          })
                       : const SizedBox();
                 },
               )
@@ -85,7 +103,7 @@ class CallView extends StatelessWidget {
     if (remoteUid != 0) {
       return GestureDetector(
         onTap: () {
-          print('----tap in remote video');
+          print('----tap in remote video $channel $remoteUid');
           touch();
         },
         child: AgoraVideoView(

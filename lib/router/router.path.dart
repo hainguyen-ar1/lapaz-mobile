@@ -5,4 +5,5 @@ class MainRouterPath {
   static const String routerHomePage = '/homePage';
   static const String routerHomePageIdol = '/homePageIdol';
   static const String routerOrderPage = '/orderPage';
+  static const String routerIdolCallPage = '/idolCallPage';
 }

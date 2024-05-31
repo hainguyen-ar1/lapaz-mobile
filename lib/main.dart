@@ -10,12 +10,15 @@ import 'package:lapaz/data/const/shared_storage.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/firebase_repo.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
 import 'package:lapaz/presentation/splash/splash.bloc.dart';
 import 'package:lapaz/router/router.main.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+final GlobalKey<NavigatorState> homePageKey = GlobalKey<NavigatorState>();
+final GlobalKey<NavigatorState> callPageKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,21 +38,26 @@ void main() async {
   }
 
   await PrefUtil.init();
-  final authenticationRepository = AuthenticationRepository();
+  final userRepository = UserRepository();
+  final authenticationRepository =
+      AuthenticationRepository(userRepository: userRepository);
   final firebaseRepo = FirebaseRepo();
   runApp(MyApp(
     authenticationRepository: authenticationRepository,
     firebaseRepo: firebaseRepo,
+    userRepository: userRepository,
   ));
   authenticationRepository.logInWithToken();
 }
 
 class MyApp extends StatelessWidget {
   final AuthenticationRepository authenticationRepository;
+  final UserRepository userRepository;
   final FirebaseRepo firebaseRepo;
   const MyApp(
       {super.key,
       required this.authenticationRepository,
+      required this.userRepository,
       required this.firebaseRepo});
 
   @override
@@ -58,6 +66,7 @@ class MyApp extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider.value(value: authenticationRepository),
+        RepositoryProvider.value(value: userRepository),
         RepositoryProvider.value(value: firebaseRepo),
       ],
       child: MultiBlocProvider(

@@ -4,8 +4,8 @@ import 'package:lapaz/data/const/shared_storage.dart';
 import 'package:lapaz/data/const/storage.dart'
     if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
     if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
+import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
-import 'package:lapaz/data/model/base_service_model/enum_base.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/model/login/response/get_user.res.dart';
 import 'package:lapaz/data/model/login/response/login.res.dart';
@@ -17,8 +17,8 @@ class AuthenticationRepository {
   final ServiceUser _serviceUser = ServiceUser();
 
   AuthenticationRepository({
-    UserRepository? userRepository,
-  }) : _userRepository = userRepository ?? UserRepository();
+    required UserRepository userRepository,
+  }) : _userRepository = userRepository;
 
   final UserRepository _userRepository;
   final userForAuthen = BehaviorSubject<UserData?>();

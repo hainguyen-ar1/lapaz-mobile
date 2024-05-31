@@ -2,8 +2,8 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:lapaz/data/model/base_service_model/enum_base.dart';
-import 'package:lapaz/data/model/base_service_model/get_status_res.dart';
+import 'package:lapaz/data/model/base/res.enum.dart';
+import 'package:lapaz/data/model/base/get_status_res.dart';
 import 'package:lapaz/data/model/login/user.model.dart';
 
 class ProfileUser {

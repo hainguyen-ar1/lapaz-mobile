@@ -1,5 +1,5 @@
+import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/base/status_response.dart';
-import 'package:lapaz/data/model/base_service_model/enum_base.dart';
 
 class StatusSucess extends StatusResponse {
   final String? title;

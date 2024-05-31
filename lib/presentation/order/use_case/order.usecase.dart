@@ -1,4 +1,4 @@
-import 'package:lapaz/data/model/base_service_model/enum_base.dart';
+import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/order/dish.res.dart';
 import 'package:lapaz/data/repositories/order_repo.dart';
 

@@ -1,12 +1,10 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
-import 'package:lapaz/data/model/base/status_response.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
-import 'package:lapaz/data/model/base_service_model/enum_base.dart';
-import 'package:lapaz/data/model/base_service_model/get_status_res.dart';
-import 'package:lapaz/data/model/base_service_model/simp_response.dart';
+import 'package:lapaz/data/model/base/get_status_res.dart';
+import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/call/join_call.res.dart';
 import 'package:lapaz/data/model/call/start_call.res.dart';
 import 'package:lapaz/data/services/base_services.dart';
@@ -26,13 +24,16 @@ class CallService extends BaseService {
       clientRoleType: ClientRoleType.clientRoleBroadcaster,
       channelProfile: ChannelProfileType.channelProfileCommunication,
     );
-
-    print('joind group $token và $channelName');
+    print('-----joind call: $token và $channelName');
     try {
       await _engine.joinChannel(
+        // token: "",
         token: token,
+        // channelId: "12",
         channelId: channelName,
-        uid: 3,
+        uid: 0,
+        // uid: buildType.index + 1,
+        // uid: 3,
         options: const ChannelMediaOptions(),
       );
     } catch (e) {
@@ -57,13 +58,14 @@ class CallService extends BaseService {
     _engine.registerEventHandler(
       RtcEngineEventHandler(
         onError: (ErrorCodeType err, String msg) {
-          print('[onError] err: $err, msg: $msg');
+          print('---[onError] err: $err, msg: $msg');
         },
         onJoinChannelSuccess: (RtcConnection connection, int elapsed) {
+          print('----connection.localUid: ${connection.localUid}');
           userJoinRoom.add(connection.localUid);
         },
         onUserJoined: (RtcConnection connection, int remoteUid, int elapsed) {
-          print('userJoin $remoteUid');
+          print('---userJoin $remoteUid');
           userRemoteUid.add(remoteUid);
         },
         onUserOffline: (RtcConnection connection, int remoteUid,
@@ -73,7 +75,7 @@ class CallService extends BaseService {
         },
         onLeaveChannel: (connection, stats) {
           userJoinRoom.add(null);
-          print('leaveChannel');
+          print('---leaveChannel');
         },
         onTokenPrivilegeWillExpire: (RtcConnection connection, String token) {},
       ),
@@ -130,9 +132,9 @@ class CallService extends BaseService {
     );
   }
 
-  Future<WrapResponse<JoinCallRes>> joinCall(String channelName) async {
+  Future<WrapResponse<JoinCallRes>> joinCall({required String tabletId}) async {
     var res = await postWithBody(
-      api: 'calls/$channelName/join',
+      api: 'calls/$tabletId/join',
       body: {},
       onConvert: (p0) => JoinCallRes.fromJson(p0 ?? {}),
     );

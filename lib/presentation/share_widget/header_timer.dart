@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:lapaz/const/style/time.convert.dart';
+// import 'package:intl/intl.dart';
+// import 'package:lapaz/const/style/time.convert.dart';
 
 class HeaderAppbar extends StatelessWidget {
   const HeaderAppbar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var date = DateTime.now();
-    var dateShow =
-        '${DateFormat('yyyy/MM/dd').format(date)} (${DateFormat('EEEE').format(date).getDayOfWeek()}), ';
+    // var date = DateTime.now();
+    // var dateShow =
+    //     '${DateFormat('yyyy/MM/dd').format(date)} (${DateFormat('EEEE').format(date).getDayOfWeek()}), ';
     return const SizedBox(
       height: 0,
       width: double.infinity,

@@ -4,7 +4,6 @@ class ShareAlice {
   static Alice alice = Alice(
     showNotification: false,
     showInspectorOnShake: false,
-    darkTheme: false,
     maxCallsCount: 1000,
   );
 

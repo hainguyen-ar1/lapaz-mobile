@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:lapaz/data/model/firebase/status_user.enum.dart';
 
 part 'users_firebase.g.dart';
 
@@ -16,7 +17,7 @@ class UserFirebase {
       _$UserFirebaseFromJson(json);
 
   final int? id;
-  final String? status;
+  final StatusUserFirebase? status;
   final String? store;
   @JsonKey(name: 'user_type')
   final String? userType;

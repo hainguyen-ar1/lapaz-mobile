@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lapaz/data/const/share_alice.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
+import 'package:lapaz/data/repositories/idol_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
@@ -13,6 +14,8 @@ import 'package:lapaz/presentation/order/menu_cubit/menu_cubit.dart';
 import 'package:lapaz/presentation/order/order.page.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/splash/splash.page.dart';
+import 'package:lapaz/presentation_idol/call_idol/call_idol.page.dart';
+import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/home_page_idol/home_page_idol.dart';
 import 'package:lapaz/router/router.path.dart';
 import 'package:rxdart/rxdart.dart';
@@ -56,18 +59,31 @@ final router = GoRouter(
     ),
     GoRoute(
       path: MainRouterPath.routerHomePageIdol,
-      builder: (context, state) => RepositoryProvider(
-        lazy: false,
-        create: (context) => CallRepo(),
+      builder: (context, state) => MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider(
+            lazy: false,
+            create: (context) => CallRepo(),
+          ),
+          RepositoryProvider(
+            lazy: false,
+            create: (context) => IdolRepo(),
+          ),
+        ],
         child: BlocProvider(
-          create: (context) => CustomerCallCubit(
+          create: (context) => CallIdolCubit(
             callRepo: context.read<CallRepo>(),
+            tabletId: '1',
           ),
           // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
           child: const HomePageIdol(),
         ),
       ),
     ),
+    // GoRoute(
+    //   path: MainRouterPath.routerHomePageIdol,
+    //   builder: (context, state) => const HomePageIdol(),
+    // ),
 
     GoRoute(
       path: MainRouterPath.routerOrderPage,
@@ -84,36 +100,34 @@ final router = GoRouter(
         child: const OrderPage(),
       ),
     ),
-
     // GoRoute(
-    //   path: MainRouterPath.routerPasswordCreate,
-    //   builder: (context, state) => MultiBlocProvider(
-    //     providers: [
-    //       BlocProvider(
-    //         create: (context) {
-    //           var listData = state.extra;
-    //           var otp = '';
-    //           var email = '';
-    //           if (listData is List &&
-    //               listData.isNotEmpty &&
-    //               listData[0] is String) {
-    //             otp = listData[0]!;
-    //           }
-    //           if (listData is List &&
-    //               listData.length > 1 &&
-    //               listData[1] is String) {
-    //             email = listData[1]!;
-    //           }
-    //           return PasswordCreateCubit(
-    //               context.read<AuthenticationRepository>(),
-    //               otp: otp,
-    //               email: email);
-    //         },
-    //       ),
-    //     ],
-    //     child: const PasswordCreatePage(),
-    //   ),
-    // ),
+    //   path: MainRouterPath.routerIdolCallPage,
+    //   builder: (context, state) => const IdolCallPage(),
+    // )
+    GoRoute(
+      path: MainRouterPath.routerIdolCallPage,
+      builder: (context, state) => MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider(
+            lazy: false,
+            create: (context) => CallRepo(),
+          ),
+          RepositoryProvider(
+            lazy: false,
+            create: (context) => IdolRepo(),
+          ),
+        ],
+        child: BlocProvider(
+          lazy: false,
+          create: (context) => CallIdolCubit(
+            callRepo: context.read<CallRepo>(),
+            tabletId: '1',
+          ),
+          // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+          child: const IdolCallPage(),
+        ),
+      ),
+    ),
   ],
 );
 

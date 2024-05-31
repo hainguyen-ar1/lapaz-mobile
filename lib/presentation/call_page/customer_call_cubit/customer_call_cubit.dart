@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 
 part 'customer_call_state.dart';
@@ -16,24 +15,27 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
             agoraToken: '',
             channelName: ''));
 
-  startCall({required Function(String) onError}) async {
+  startCall(
+      {required Function(String) onError,
+      required Function(String) onSuccess,
+      required String tabletId}) async {
     var res = await callRepo.startCall();
     res.when(success: (response) async {
-      var resJoinCall =
-          await callRepo.joinCall('${response.data?.channelName}');
+      onSuccess('${response.data?.channelName}');
+      var resJoinCall = await callRepo.joinCallServer(tabletId: tabletId);
       resJoinCall.when(success: (response) {
-        call(
+        callAgora(
             channelName: '${response.data?.channelName}',
             agoraToken: response.data?.agoraToken ?? '');
       }, error: (error) {
-        onError(error.title ?? '');
+        onError(error.content ?? '');
       });
     }, error: (error) {
-      onError(error.title ?? '');
+      onError(error.content ?? '');
     });
   }
 
-  void call({required String channelName, required String agoraToken}) {
+  void callAgora({required String channelName, required String agoraToken}) {
     emit(CustomerCallState(
         micOn: true,
         cameraOn: true,
@@ -49,7 +51,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     res.when(success: (response) {
       debugPrint('---call api end call success');
     }, error: (error) {
-      onError(error.title ?? '');
+      onError(error.content ?? '');
     });
     emit(state.copyWith(callEnd: true));
   }
