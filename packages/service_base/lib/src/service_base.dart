@@ -11,7 +11,7 @@ import 'package:http_parser/http_parser.dart';
 import 'package:models/models.dart';
 
 const String host = ConstKeyModel.baseHost;
-  
+
 class BaseService {
   Future<T?> get<T>(
       {required String route,
@@ -24,7 +24,7 @@ class BaseService {
     try {
       var response = await client
           .get(Uri.parse('$host/$route'), headers: headers)
-          .timeout(Duration(seconds:timeout?? 10));
+          .timeout(Duration(seconds: timeout ?? 10));
       print("response: ${response.statusCode}");
       print("response: ${response.body}");
       if (onConvert == null) return response.statusCode as T;
@@ -32,7 +32,7 @@ class BaseService {
           jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
       return onConvert(decodedResponse);
     } catch (e) {
-      print('BaseService get ${route} $e');
+      print('BaseService get $e');
     } finally {
       client.close();
     }
@@ -210,7 +210,8 @@ class BaseService {
   }) async {
     var httpClient = http.Client();
     var request = http.Request('GET', Uri.parse(route));
-    var response = httpClient.send(request).timeout(Duration(seconds: timeout ?? 5));
+    var response =
+        httpClient.send(request).timeout(Duration(seconds: timeout ?? 5));
 
     List<List<int>> chunks = [];
     int downloaded = 0;

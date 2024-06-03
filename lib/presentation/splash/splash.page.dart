@@ -62,6 +62,7 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
               // var token = await MySharedPreferences.getToken();
               // context.push(MainRouterPath.routerHomePage);
               context.read<SplashBloc>().getAllData();
+              
               switch (buildType) {
                 case TypeUserLogin.tablet:
                   context.push(MainRouterPath.routerHomePage);

@@ -16,5 +16,5 @@ class ConstKeyModel {
       "twitterauth://authorize?consumer_key=$apiKeyTwitter&consumer_secret=$apiSecretKeyTwitter&oauth_callback=$redirectURITwitterDeeplink";
 
   static const String socketService = 'wss://pcumedh3ka.execute-api.ap-northeast-1.amazonaws.com/production';
-  static const String baseHost = '192.168.181.32:3000';
+  static const String baseHost = 'http://192.168.181.98:3000/api/v1';
 }
