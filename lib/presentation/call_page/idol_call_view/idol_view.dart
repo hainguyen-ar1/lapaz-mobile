@@ -1,14 +1,15 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:path_provider/path_provider.dart';
 
 import 'idol_view_cubit.dart';
 
 class IdolCallView extends StatefulWidget {
-  IdolCallView({super.key});
+  const IdolCallView({super.key});
 
   @override
   State<IdolCallView> createState() => _IdolCallViewState();
@@ -29,18 +30,13 @@ class _IdolCallViewState extends State<IdolCallView> {
         if (state.isEmpty) {
           return const SizedBox.shrink();
         }
+        InAppWebViewSettings initialSettings = _getInAppWebViewSettings();
+        String path = _getInAppWebViewPath(state);
         return InAppWebView(
-          initialSettings: InAppWebViewSettings(
-              allowFileAccessFromFileURLs: true,
-              supportZoom: false,
-              transparentBackground: true
-
-              //           webViewAssetLoader: WebViewAssetLoader(
-              // domain: "my.custom.domain.com",
-              // pathHandlers: [ResourcesPathHandler(path: 'file://$path/')])
-              ),
-          initialUrlRequest:
-              URLRequest(url: WebUri('file://${state}/index.html')),
+          initialSettings: initialSettings,
+          initialUrlRequest: URLRequest(
+              url: WebUri(
+                  path)),
           onLoadStart: (controller, url) {
             print('start webview');
 
@@ -61,14 +57,14 @@ class _IdolCallViewState extends State<IdolCallView> {
           onConsoleMessage: (controller, consoleMessage) {},
           onLoadStop: (controller, url) {
             print('onLoadStop webview');
-            Future.delayed(Duration(seconds: 3), () {
+            Future.delayed(const Duration(seconds: 3), () {
               _controller?.evaluateJavascript(source: """
                                 window.dispatchEvent(new CustomEvent("changeVrm", {detail: ${jsonEncode({
                     'idolName': 'Sena_Saotome_normal.vrm',
                   })}}));
                             """);
             });
-            Future.delayed(Duration(seconds: 6), () {
+            Future.delayed(const Duration(seconds: 6), () {
               _controller?.evaluateJavascript(source: """
                                 window.dispatchEvent(new CustomEvent("changeBvh", {detail: ${jsonEncode({
                     'idolBvh': 'VRMA_04',
@@ -80,5 +76,56 @@ class _IdolCallViewState extends State<IdolCallView> {
         );
       },
     );
+  }
+
+  InAppWebViewSettings _getInAppWebViewSettings() {
+    if (Platform.isAndroid) {
+      return InAppWebViewSettings(
+        allowFileAccessFromFileURLs: true,
+            supportZoom: false,
+            transparentBackground: true,
+            webViewAssetLoader: WebViewAssetLoader(
+                domain: "my.custom.domain.com",
+                pathHandlers: [MyCustomPathHandler(path: '/test/')]),
+      );
+    } else if (Platform.isIOS) {
+      return InAppWebViewSettings(
+        allowFileAccessFromFileURLs: true,
+              supportZoom: false,
+              transparentBackground: true
+      ); 
+    }
+   return InAppWebViewSettings(
+        allowFileAccessFromFileURLs: true,
+              supportZoom: false,
+              transparentBackground: true
+      ); 
+  }
+
+  String _getInAppWebViewPath(String state) {
+    if (Platform.isAndroid) {
+      return 'https://my.custom.domain.com/test/$state/index.html';
+    } else if (Platform.isIOS) {
+      return 'file://${state}/index.html';
+    }
+    return '';
+  }
+}
+
+class MyCustomPathHandler extends CustomPathHandler {
+  MyCustomPathHandler({required super.path});
+
+  @override
+  Future<WebResourceResponse?> handle(String path) async {
+    print("noooo ${path}");
+    try {
+      final data = await File('$path').readAsBytes();
+      return WebResourceResponse(
+        data: data.buffer.asUint8List(),
+      );
+    } catch (e) {
+      print(e);
+    }
+    return WebResourceResponse(data: null);
   }
 }

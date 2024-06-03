@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:models/response/setting.file.response.dart';
 import 'package:service_base/service_base.dart';
-import 'package:path_provider/path_provider.dart';
 
 class SettingService extends BaseService {
   Future<SettingFileResponse?> getAllData(
@@ -32,10 +31,6 @@ class SettingService extends BaseService {
     //   }
     //   print(json);
     // } else {}
-    // Await the http get response, then decode the json-formatted response.
-  }
 
-  Future<List<int>> downloadFile(String path) async {
-    return await downloadFile(path);
   }
 }
