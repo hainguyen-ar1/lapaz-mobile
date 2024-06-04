@@ -19,11 +19,14 @@ class GetTabletResponse {
 @JsonSerializable()
 class DataTablet {
   final StatusUserFirebase? status;
+  final int? id;
+  @JsonKey(name: "number_of_zone")
+  final String? numberOfZone;
   final Zone? zone;
   factory DataTablet.fromJson(Map<String, dynamic> json) =>
       _$DataTabletFromJson(json);
 
-  DataTablet({this.status, this.zone});
+  DataTablet({this.status, this.zone, this.id, this.numberOfZone});
   Map<String, dynamic> toJson() => _$DataTabletToJson(this);
 }
 

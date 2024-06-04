@@ -54,4 +54,7 @@ class StringContent {
   static StringRegion total = StringRegion(jp: '合計');
   static var loginError = StringRegion(jp: 'ログインエラーが発生しました');
   static var goLandingPage = StringRegion(jp: '公式ウェブサイトへ');
+  static var listDevice = StringRegion(jp: '端末一覧');
+  static var textButtonWaitingTable = StringRegion(jp: '待機中');
+  static var textButtonSurvingTable = StringRegion(jp: '待機中');
 }

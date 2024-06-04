@@ -22,14 +22,9 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     var res = await callRepo.startCall();
     res.when(success: (response) async {
       onSuccess('${response.data?.channelName}');
-      var resJoinCall = await callRepo.joinCallServer(tabletId: tabletId);
-      resJoinCall.when(success: (response) {
-        callAgora(
-            channelName: '${response.data?.channelName}',
-            agoraToken: response.data?.agoraToken ?? '');
-      }, error: (error) {
-        onError(error.content ?? '');
-      });
+      callAgora(
+          channelName: '${response.data?.channelName}',
+          agoraToken: response.data?.agoraToken ?? '');
     }, error: (error) {
       onError(error.content ?? '');
     });

@@ -4,6 +4,7 @@ import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/base/get_status_res.dart';
 import 'package:lapaz/data/model/idol/get_tablet.res.dart';
+import 'package:lapaz/data/model/idol/get_zone.res.dart';
 import 'package:lapaz/data/services/base_services.dart';
 
 class IdolServices extends BaseService {
@@ -18,5 +19,17 @@ class IdolServices extends BaseService {
             ? StatusSucess()
             : StatusError(content: res?.message ?? MyError.getTabletFailure),
         response: res ?? GetTabletResponse());
+  }
+
+  Future<WrapResponse<GetZoneRes>> getZone({required String storeId}) async {
+    var res = await get(
+      route: 'talent/zones?store_id=$storeId',
+      onConvert: (p0) => GetZoneRes.fromJson(p0 ?? {}),
+    );
+    return WrapResponse(
+        statusResponse: isStatusSuccess(status: res?.status)
+            ? StatusSucess()
+            : StatusError(content: res?.message ?? MyError.getZoneFailure),
+        response: res ?? GetZoneRes());
   }
 }

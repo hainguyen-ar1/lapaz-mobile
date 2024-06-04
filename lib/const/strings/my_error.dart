@@ -7,4 +7,5 @@ class MyError {
   static const String joinCallFailure = 'Join call failure';
   static const String endCallFailure = 'End call failure';
   static const String getTabletFailure = 'Get tablet for talent failure';
+  static const String getZoneFailure = 'Get zone for talent failure';
 }

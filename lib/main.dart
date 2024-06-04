@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -84,6 +86,13 @@ class MyApp extends StatelessWidget {
             child: LoadingWrapper(
               child: MaterialApp.router(
                 debugShowCheckedModeBanner: false,
+                scrollBehavior: const MaterialScrollBehavior().copyWith(
+                  dragDevices: {
+                    buildType == TypeUserLogin.tablet
+                        ? PointerDeviceKind.touch
+                        : PointerDeviceKind.mouse
+                  },
+                ),
                 theme: ThemeData(
                     primarySwatch: Colors.blue,
                     fontFamily: 'NotoSansJP',

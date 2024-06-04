@@ -1,4 +1,5 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
@@ -120,7 +121,7 @@ class CallService extends BaseService {
 
   Future<WrapResponse<StartCallRes>> startCall() async {
     var res = await postWithBody(
-      api: 'calls/start',
+      api: '${buildType.name}/calls/start',
       body: {},
       onConvert: (p0) => StartCallRes.fromJson(p0 ?? {}),
     );
@@ -134,7 +135,7 @@ class CallService extends BaseService {
 
   Future<WrapResponse<JoinCallRes>> joinCall({required String tabletId}) async {
     var res = await postWithBody(
-      api: 'calls/$tabletId/join',
+      api: '${buildType.name}/calls/$tabletId/join',
       body: {},
       onConvert: (p0) => JoinCallRes.fromJson(p0 ?? {}),
     );
@@ -149,7 +150,7 @@ class CallService extends BaseService {
   Future<WrapResponse<SimpResponse>> endCall(
       {required String channelName}) async {
     var res = await postWithBody(
-      api: 'calls/$channelName/end',
+      api: '${buildType.name}/calls/$channelName/end',
       body: {},
       onConvert: (p0) => SimpResponse.fromMap(p0 ?? {}),
     );

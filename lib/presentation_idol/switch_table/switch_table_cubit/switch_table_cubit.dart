@@ -1,0 +1,41 @@
+import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/data/model/idol/get_tablet.res.dart';
+import 'package:lapaz/data/model/idol/get_zone.res.dart';
+import 'package:lapaz/data/repositories/idol_repo.dart';
+
+part 'switch_table_state.dart';
+
+class SwitchTableCubit extends Cubit<SwitchTableState> {
+  final IdolRepo idolRepo;
+  SwitchTableCubit({required this.idolRepo})
+      : super(
+          SwitchTableState(
+            zones: GetZoneRes(data: []),
+            tablets: GetTabletResponse(data: []),
+            zoneSelectedIndex: 0,
+          ),
+        ) {
+    getZone();
+  }
+
+  void getZone() async {
+    var res = await idolRepo.getZone(storeId: '1');
+    if (res.response.data != null) {
+      getTableOfZone(zoneId: res.response.data![0].id ?? 0);
+    }
+    emit(state.copyWith(zones: res.response));
+  }
+
+  void getTableOfZone({required int zoneId}) async {
+    var res = await idolRepo.getTabletAvilableForTalent(
+        storeId: '1', zoneId: '$zoneId');
+    print(res.response.data);
+    emit(state.copyWith(tablets: res.response));
+  }
+
+  void changeZoneSelectedIndex({required int index, required int zoneId}) {
+    emit(state.copyWith(zoneSelectedIndex: index));
+    getTableOfZone(zoneId: zoneId);
+  }
+}

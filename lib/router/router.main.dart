@@ -17,6 +17,7 @@ import 'package:lapaz/presentation/splash/splash.page.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol.page.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/home_page_idol/home_page_idol.dart';
+import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
 import 'package:lapaz/router/router.path.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -70,12 +71,21 @@ final router = GoRouter(
             create: (context) => IdolRepo(),
           ),
         ],
-        child: BlocProvider(
-          create: (context) => CallIdolCubit(
-            callRepo: context.read<CallRepo>(),
-            tabletId: '1',
-          ),
-          // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (context) => CallIdolCubit(
+                callRepo: context.read<CallRepo>(),
+                tabletId: '1',
+              ),
+              // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+            ),
+            BlocProvider(
+              lazy: false,
+              create: (context) =>
+                  SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
+            ),
+          ],
           child: const HomePageIdol(),
         ),
       ),

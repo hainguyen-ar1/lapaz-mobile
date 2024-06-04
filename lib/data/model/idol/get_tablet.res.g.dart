@@ -34,11 +34,15 @@ DataTablet _$DataTabletFromJson(Map<String, dynamic> json) => DataTablet(
       zone: json['zone'] == null
           ? null
           : Zone.fromJson(json['zone'] as Map<String, dynamic>),
+      id: (json['id'] as num?)?.toInt(),
+      numberOfZone: json['number_of_zone'] as String?,
     );
 
 Map<String, dynamic> _$DataTabletToJson(DataTablet instance) =>
     <String, dynamic>{
       'status': _$StatusUserFirebaseEnumMap[instance.status],
+      'id': instance.id,
+      'number_of_zone': instance.numberOfZone,
       'zone': instance.zone,
     };
 
