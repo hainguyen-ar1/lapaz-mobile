@@ -12,10 +12,12 @@ extension SizeExtension on double {
   }
 
   double get toSizeHeight {
-    var heightData = WidgetsBinding
-            .instance.platformDispatcher.views.first.physicalSize.height /
-        WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
-    print('heightData: $heightData');
+    var heightData = (WidgetsBinding
+                .instance.platformDispatcher.views.first.physicalSize.height /
+            WidgetsBinding
+                .instance.platformDispatcher.views.first.devicePixelRatio) -
+        24;
+    print('---heightData: $heightData');
 
     return heightData * this / (buildType == TypeUserLogin.tablet ? 744 : 1080);
   }

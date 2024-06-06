@@ -8,14 +8,14 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import 'idol_view_cubit.dart';
 
-class IdolCallView extends StatefulWidget {
-  const IdolCallView({super.key});
+class IdolVrmCallView extends StatefulWidget {
+  const IdolVrmCallView({super.key});
 
   @override
-  State<IdolCallView> createState() => _IdolCallViewState();
+  State<IdolVrmCallView> createState() => _IdolVrmCallViewState();
 }
 
-class _IdolCallViewState extends State<IdolCallView> {
+class _IdolVrmCallViewState extends State<IdolVrmCallView> {
   @override
   void initState() {
     super.initState();
@@ -32,47 +32,50 @@ class _IdolCallViewState extends State<IdolCallView> {
         }
         InAppWebViewSettings initialSettings = _getInAppWebViewSettings();
         String path = _getInAppWebViewPath(state);
-        return InAppWebView(
-          initialSettings: initialSettings,
-          initialUrlRequest: URLRequest(
-              url: WebUri(
-                  path)),
-          onLoadStart: (controller, url) {
-            print('start webview');
+        return GestureDetector(
+          onTap: () {
+            print('-----tap webview');
+          },
+          child: InAppWebView(
+            initialSettings: initialSettings,
+            initialUrlRequest: URLRequest(url: WebUri(path)),
+            onLoadStart: (controller, url) {
+              print('start webview');
 
-            print(url);
-          },
-          onWebViewCreated: (controller) {
-            _controller = controller;
-          },
-          onReceivedError: (controller, request, error) {
-            print('error webview');
+              print(url);
+            },
+            onWebViewCreated: (controller) {
+              _controller = controller;
+            },
+            onReceivedError: (controller, request, error) {
+              print('error webview');
 
-            print(error);
-          },
-          onReceivedServerTrustAuthRequest: (_, challenge) async {
-            return ServerTrustAuthResponse(
-                action: ServerTrustAuthResponseAction.PROCEED);
-          },
-          onConsoleMessage: (controller, consoleMessage) {},
-          onLoadStop: (controller, url) {
-            print('onLoadStop webview');
-            Future.delayed(const Duration(seconds: 3), () {
-              _controller?.evaluateJavascript(source: """
-                                window.dispatchEvent(new CustomEvent("changeVrm", {detail: ${jsonEncode({
-                    'idolName': 'Sena_Saotome_normal.vrm',
-                  })}}));
-                            """);
-            });
-            Future.delayed(const Duration(seconds: 6), () {
-              _controller?.evaluateJavascript(source: """
-                                window.dispatchEvent(new CustomEvent("changeBvh", {detail: ${jsonEncode({
-                    'idolBvh': 'VRMA_04',
-                  })}}));
-                            """);
-            });
-            print(url);
-          },
+              print(error);
+            },
+            onReceivedServerTrustAuthRequest: (_, challenge) async {
+              return ServerTrustAuthResponse(
+                  action: ServerTrustAuthResponseAction.PROCEED);
+            },
+            onConsoleMessage: (controller, consoleMessage) {},
+            onLoadStop: (controller, url) {
+              print('onLoadStop webview');
+              Future.delayed(const Duration(seconds: 3), () {
+                _controller?.evaluateJavascript(source: """
+                                  window.dispatchEvent(new CustomEvent("changeVrm", {detail: ${jsonEncode({
+                      'idolName': 'Sena_Saotome_normal.vrm',
+                    })}}));
+                              """);
+              });
+              Future.delayed(const Duration(seconds: 10), () {
+                _controller?.evaluateJavascript(source: """
+                                  window.dispatchEvent(new CustomEvent("changeBvh", {detail: ${jsonEncode({
+                      'idolBvh': 'VRMA_04',
+                    })}}));
+                              """);
+              });
+              print(url);
+            },
+          ),
         );
       },
     );
@@ -82,24 +85,22 @@ class _IdolCallViewState extends State<IdolCallView> {
     if (Platform.isAndroid) {
       return InAppWebViewSettings(
         allowFileAccessFromFileURLs: true,
-            supportZoom: false,
-            transparentBackground: true,
-            webViewAssetLoader: WebViewAssetLoader(
-                domain: "my.custom.domain.com",
-                pathHandlers: [MyCustomPathHandler(path: '/test/')]),
+        supportZoom: false,
+        transparentBackground: true,
+        webViewAssetLoader: WebViewAssetLoader(
+            domain: "my.custom.domain.com",
+            pathHandlers: [MyCustomPathHandler(path: '/test/')]),
       );
     } else if (Platform.isIOS) {
       return InAppWebViewSettings(
-        allowFileAccessFromFileURLs: true,
-              supportZoom: false,
-              transparentBackground: true
-      ); 
+          allowFileAccessFromFileURLs: true,
+          supportZoom: false,
+          transparentBackground: true);
     }
-   return InAppWebViewSettings(
+    return InAppWebViewSettings(
         allowFileAccessFromFileURLs: true,
-              supportZoom: false,
-              transparentBackground: true
-      ); 
+        supportZoom: false,
+        transparentBackground: true);
   }
 
   String _getInAppWebViewPath(String state) {

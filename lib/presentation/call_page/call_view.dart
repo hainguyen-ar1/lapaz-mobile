@@ -2,8 +2,11 @@ import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
+import 'package:lapaz/presentation/call_page/idol_call_view/idol_view.dart';
 import 'package:lapaz/presentation/call_page/waiting_idol_view.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
+
+import 'idol_call_view/idol_view_cubit.dart';
 
 class CallView extends StatelessWidget {
   final bool inCalling;
@@ -30,7 +33,22 @@ class CallView extends StatelessWidget {
                         previous != current &&
                         previous.channelName != current.channelName,
                     builder: (context, state) {
-                      return _remoteVideo(
+                      return
+                          // BlocProvider(
+                          //   create: (context) => IdolCallViewCubit(),
+                          //   child: GestureDetector(
+                          //     onTap: () {
+                          //       context.read<NavbarCubit>().touchShowNavBar();
+                          //       print('----toucher idol');
+                          //     },
+                          //     child: Container(
+                          //         height: double.infinity,
+                          //         width: double.infinity,
+                          //         // color: Colors.red,
+                          //         child: const IdolVrmCallView()),
+                          //   ),
+                          // );
+                          _remoteVideo(
                         engine:
                             context.read<CustomerCallCubit>().callRepo.engine,
                         channel: state.channelName,
@@ -102,18 +120,22 @@ class CallView extends StatelessWidget {
       required bool inCalling}) {
     if (remoteUid != 0) {
       return GestureDetector(
-        onTap: () {
-          print('----tap in remote video $channel $remoteUid');
-          touch();
-        },
-        child: AgoraVideoView(
-          controller: VideoViewController.remote(
-            rtcEngine: engine,
-            canvas: VideoCanvas(uid: remoteUid),
-            connection: RtcConnection(channelId: channel),
-          ),
-        ),
-      );
+          onTap: () {
+            print('----tap in remote video $channel $remoteUid');
+            touch();
+          },
+          child: BlocProvider(
+            create: (context) => IdolCallViewCubit(),
+            child: const IdolVrmCallView(),
+          )
+          // AgoraVideoView(
+          //   controller: VideoViewController.remote(
+          //     rtcEngine: engine,
+          //     canvas: VideoCanvas(uid: remoteUid),
+          //     connection: RtcConnection(channelId: channel),
+          //   ),
+          // ),
+          );
     } else {
       return GestureDetector(
         onTap: () {

@@ -219,7 +219,8 @@ class BaseService {
     response.asStream().listen((http.StreamedResponse r) {
       r.stream.listen((List<int> chunk) {
         // Display percentage of completion
-        print('downloadPercentage: ${downloaded / r.contentLength! * 100}');
+        print(
+            'downloadPercentage ${route}: ${downloaded / (r.contentLength ?? -1) * 100}');
 
         chunks.add(chunk);
         downloaded += chunk.length;

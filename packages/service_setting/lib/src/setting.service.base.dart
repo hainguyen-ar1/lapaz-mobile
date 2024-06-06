@@ -9,7 +9,7 @@ class SettingService extends BaseService {
   Future<SettingFileResponse?> getAllData(
       Map<String, String> headerToken, bool isFirstTime) async {
     var res = get<SettingFileResponse>(
-        route: 'tablet/vrms/download?is_first_time=${isFirstTime ? 1 : 0})',
+        route: 'tablet/vrms/download?is_first_time=${isFirstTime ? 1 : 0}',
         headers: headerToken,
         onConvert: (json) {
           return SettingFileResponse.fromJson(json ?? {});
@@ -31,6 +31,5 @@ class SettingService extends BaseService {
     //   }
     //   print(json);
     // } else {}
-
   }
 }

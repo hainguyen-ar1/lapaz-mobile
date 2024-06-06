@@ -6,6 +6,7 @@ import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
+import 'package:lapaz/presentation/call_page/idol_call_view/idol_view_cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
@@ -49,11 +50,15 @@ final router = GoRouter(
       builder: (context, state) => RepositoryProvider(
         lazy: false,
         create: (context) => CallRepo(),
-        child: BlocProvider(
-          create: (context) => CustomerCallCubit(
-            callRepo: context.read<CallRepo>(),
-          ),
-          // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (context) => CustomerCallCubit(
+                callRepo: context.read<CallRepo>(),
+              ),
+              // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+            ),
+          ],
           child: const HomePage(),
         ),
       ),

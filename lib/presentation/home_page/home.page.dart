@@ -48,7 +48,7 @@ class HomePage extends StatelessWidget {
                             child: PageView(
                               controller:
                                   context.read<NavbarCubit>().pageController,
-                              // physics: const NeverScrollableScrollPhysics(),
+                              physics: const NeverScrollableScrollPhysics(),
                               children: const [
                                 CenterViewHomePage(),
                                 CenterViewCall(),

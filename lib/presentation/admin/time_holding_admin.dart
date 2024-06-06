@@ -15,7 +15,7 @@ class TimerHoldingAdmin {
   static Timer? timer;
 
   static startOperation({required BuildContext context}) {
-    timer = Timer(const Duration(milliseconds: 4000), () {
+    timer = Timer(const Duration(milliseconds: 2000), () {
       print('---data push to AdminPage');
       context.showDialogVertical(
         canClickOutside: true,
@@ -33,10 +33,16 @@ class TimerHoldingAdmin {
             content: StringContent.delChat.text,
             width: 312,
             height: 52),
-        buttonLv3: Text(
-          StringContent.logout.text,
-          style: MyTextStyle.weight700With(size: 16, lineHeight: 24 / 16)
-              .copyWith(color: MyColor.error500),
+        buttonLv3: Container(
+          height: 24,
+          width: 244,
+          alignment: Alignment.center,
+          color: Colors.transparent,
+          child: Text(
+            StringContent.logout.text,
+            style: MyTextStyle.weight700With(size: 16, lineHeight: 24 / 16)
+                .copyWith(color: MyColor.error500),
+          ),
         ),
         onTapLv3: () {
           context.pop();
