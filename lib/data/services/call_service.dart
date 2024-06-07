@@ -17,6 +17,7 @@ class CallService extends BaseService {
   late RtcEngine _engine;
   BehaviorSubject<int?> userJoinRoom = BehaviorSubject<int?>();
   BehaviorSubject<int?> userRemoteUid = BehaviorSubject<int?>();
+  BehaviorSubject<bool?> userRemoteIsTalking = BehaviorSubject<bool?>();
 
   RtcEngine get engine => _engine;
   Future<void> connectToAgora(
@@ -80,10 +81,26 @@ class CallService extends BaseService {
           print('---leaveChannel');
         },
         onTokenPrivilegeWillExpire: (RtcConnection connection, String token) {},
+        onAudioVolumeIndication: (connection, speakers, speakerNumber, totalVolume) {
+          var hasPartner = false;
+          for (var element in speakers) { 
+            if(element.uid == userRemoteUid.value){
+              hasPartner = true;
+              if((element.volume ?? 0) > 10){
+                userRemoteIsTalking.add(true);
+                return;
+              }
+            } 
+          }
+          if(hasPartner){
+            userRemoteIsTalking.add(false);
+          }
+        },
       ),
     );
     await _engine.setClientRole(role: ClientRoleType.clientRoleBroadcaster);
     await _engine.enableVideo();
+    await _engine.enableAudioVolumeIndication(interval: 1000, smooth:  3, reportVad: true);
     await _engine.startPreview();
   }
 

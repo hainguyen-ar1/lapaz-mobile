@@ -9,7 +9,8 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'idol_view_cubit.dart';
 
 class IdolVrmCallView extends StatefulWidget {
-  const IdolVrmCallView({super.key});
+  final Stream<bool?>? streamTalking;
+  const IdolVrmCallView({super.key, this.streamTalking });
 
   @override
   State<IdolVrmCallView> createState() => _IdolVrmCallViewState();
@@ -19,6 +20,18 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
   @override
   void initState() {
     super.initState();
+    widget.streamTalking?.listen((event) {
+      print('data call $event');
+      if(event ?? false){
+        _controller?.evaluateJavascript(source: """
+                                  window.dispatchEvent(new CustomEvent("startTalking", {}));
+                              """);
+      } else {
+        _controller?.evaluateJavascript(source: """
+                                  window.dispatchEvent(new CustomEvent("endTalking", {}));
+                              """);
+      }
+    });
   }
 
   InAppWebViewController? _controller;

@@ -51,6 +51,7 @@ class CallView extends StatelessWidget {
                           _remoteVideo(
                         engine:
                             context.read<CustomerCallCubit>().callRepo.engine,
+                        streamTalking: context.read<CustomerCallCubit>().callRepo.isTalking,
                         channel: state.channelName,
                         remoteUid: snapshot.data ?? 0,
                         inCalling: inCalling,
@@ -117,7 +118,7 @@ class CallView extends StatelessWidget {
       required RtcEngine engine,
       required String channel,
       required VoidCallback touch,
-      required bool inCalling}) {
+      required bool inCalling, required Stream<bool?> streamTalking}) {
     if (remoteUid != 0) {
       return GestureDetector(
           onTap: () {
@@ -126,7 +127,9 @@ class CallView extends StatelessWidget {
           },
           child: BlocProvider(
             create: (context) => IdolCallViewCubit(),
-            child: const IdolVrmCallView(),
+            child: IdolVrmCallView(
+              streamTalking : streamTalking
+            ),
           )
           // AgoraVideoView(
           //   controller: VideoViewController.remote(
