@@ -27,4 +27,9 @@ class AssetPath {
   String get icMicDisable => withFileName(fileName: 'ic_mic_disable.svg');
   String get icEndCall => withFileName(fileName: 'ic_endcall.svg');
   String get idolHome => withFileName(fileName: 'ic_idol_home.png');
+  String get icOrderIdol => withFileName(fileName: 'ic_order_idol.svg');
+  String get logoLapaz => withFileName(fileName: 'logo_lapaz.png');
+  String get idolV1 => withFileName(fileName: 'idol_v1.png');
+  String get icChangeBgrIdol => withFileName(fileName: 'ic_change_bgr.svg');
+  String get icEmotion => withFileName(fileName: 'ic_emotion.svg');
 }

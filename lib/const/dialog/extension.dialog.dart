@@ -1,13 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
-import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
 
 extension ExtensionDialog on BuildContext {
+  Future showLoadingDialog(
+      {required Function(BuildContext context) callback}) async {
+    AlertDialog alert = AlertDialog(
+      content: Row(
+        children: [
+          const CircularProgressIndicator(),
+          Container(
+              margin: const EdgeInsets.only(left: 7),
+              child: const Text("Loading...")),
+        ],
+      ),
+    );
+    callback.call(this);
+    return await showDialog(
+      barrierDismissible: false,
+      context: this,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
+  }
+
   Future showDialogVertical({
     required String title,
     required String content,

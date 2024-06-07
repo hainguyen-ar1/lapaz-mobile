@@ -1,6 +1,7 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/my_error.dart';
+import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
@@ -134,6 +135,14 @@ class CallService extends BaseService {
   }
 
   Future<WrapResponse<JoinCallRes>> joinCall({required String tabletId}) async {
+    // await Future.delayed(const Duration(seconds: 1));
+    // return WrapResponse(
+    //   statusResponse: isSuccess(status: StatusRes.success.text)
+    //       ? StatusSucess()
+    //       : StatusError(content: MyError.joinCallFailure),
+    //   response: JoinCallRes(
+    //       data: DataJoinCall(agoraToken: 'token_agora', channelName: 5)),
+    // );
     var res = await postWithBody(
       api: '${buildType.name}/calls/$tabletId/join',
       body: {},
@@ -149,6 +158,13 @@ class CallService extends BaseService {
 
   Future<WrapResponse<SimpResponse>> endCall(
       {required String channelName}) async {
+    // await Future.delayed(const Duration(seconds: 1));
+    // return WrapResponse(
+    //   statusResponse: isSuccess(status: StatusRes.success.text)
+    //       ? StatusSucess()
+    //       : StatusError(content: MyError.endCallFailure),
+    //   response: SimpResponse(),
+    // );
     var res = await postWithBody(
       api: '${buildType.name}/calls/$channelName/end',
       body: {},

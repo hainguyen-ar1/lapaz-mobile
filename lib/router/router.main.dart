@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/data/const/share_alice.dart';
+import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
-import 'package:lapaz/presentation/call_page/idol_call_view/idol_view_cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
@@ -78,13 +78,12 @@ final router = GoRouter(
         ],
         child: MultiBlocProvider(
           providers: [
-            BlocProvider(
-              create: (context) => CallIdolCubit(
-                callRepo: context.read<CallRepo>(),
-                tabletId: '1',
-              ),
-              // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
-            ),
+            // BlocProvider(
+            //   create: (context) => CallIdolCubit(
+            //     callRepo: context.read<CallRepo>(),
+            //   ),
+            //   // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+            // ),
             BlocProvider(
               lazy: false,
               create: (context) =>
@@ -120,29 +119,33 @@ final router = GoRouter(
     //   builder: (context, state) => const IdolCallPage(),
     // )
     GoRoute(
-      path: MainRouterPath.routerIdolCallPage,
-      builder: (context, state) => MultiRepositoryProvider(
-        providers: [
-          RepositoryProvider(
-            lazy: false,
-            create: (context) => CallRepo(),
-          ),
-          RepositoryProvider(
-            lazy: false,
-            create: (context) => IdolRepo(),
-          ),
-        ],
-        child: BlocProvider(
-          lazy: false,
-          create: (context) => CallIdolCubit(
-            callRepo: context.read<CallRepo>(),
-            tabletId: '1',
-          ),
-          // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
-          child: const IdolCallPage(),
-        ),
-      ),
-    ),
+        path: MainRouterPath.routerIdolCallPage,
+        builder: (context, state) {
+          var extra = state.extra as IdolCallExtra;
+          return MultiRepositoryProvider(
+            providers: [
+              RepositoryProvider(
+                lazy: false,
+                create: (context) => CallRepo(),
+              ),
+              RepositoryProvider(
+                lazy: false,
+                create: (context) => IdolRepo(),
+              ),
+            ],
+            child: BlocProvider(
+              lazy: false,
+              create: (context) => CallIdolCubit(
+                callRepo: context.read<CallRepo>(),
+                extra: extra,
+              ),
+              // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+              child: IdolCallPage(
+                extra: extra,
+              ),
+            ),
+          );
+        }),
   ],
 );
 

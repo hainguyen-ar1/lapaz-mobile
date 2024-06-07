@@ -2,12 +2,14 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/idol/get_tablet.res.dart';
 import 'package:lapaz/data/model/idol/get_zone.res.dart';
+import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
 
 part 'switch_table_state.dart';
 
 class SwitchTableCubit extends Cubit<SwitchTableState> {
   final IdolRepo idolRepo;
+  final CallRepo callRepo = CallRepo();
   SwitchTableCubit({required this.idolRepo})
       : super(
           SwitchTableState(
@@ -37,5 +39,18 @@ class SwitchTableCubit extends Cubit<SwitchTableState> {
   void changeZoneSelectedIndex({required int index, required int zoneId}) {
     emit(state.copyWith(zoneSelectedIndex: index));
     getTableOfZone(zoneId: zoneId);
+  }
+
+  checkJoinCall(
+      {required Function(String, String) onSuccess,
+      required Function(String) onErr,
+      required String tabletId}) async {
+    var res = await callRepo.joinCallServer(tabletId: tabletId);
+    res.when(success: (response) {
+      onSuccess(
+          '${response.data?.channelName}', response.data?.agoraToken ?? '');
+    }, error: (error) {
+      onErr(error.content ?? '');
+    });
   }
 }

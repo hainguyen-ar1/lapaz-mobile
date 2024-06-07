@@ -39,7 +39,9 @@ class SimpleButton extends StatelessWidget {
               content,
               textAlign: TextAlign.center,
               style: textStyle ??
-                  MyTextStyle.weight700With(size: 16.0.toSizeHeight, lineHeight: 24.0.toSizeHeight)
+                  MyTextStyle.weight700With(
+                          size: 16.0.toSizeHeight,
+                          lineHeight: 24.0.toSizeHeight)
                       .copyWith(color: type.textColor),
             ),
           ),

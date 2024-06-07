@@ -7,7 +7,7 @@ extension SizeExtension on double {
     var widthData = WidgetsBinding
             .instance.platformDispatcher.views.first.physicalSize.width /
         WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
-    print('widthData: $widthData');
+    // print('widthData: $widthData');
     return widthData * this / (buildType == TypeUserLogin.tablet ? 1133 : 1920);
   }
 
@@ -17,7 +17,7 @@ extension SizeExtension on double {
             WidgetsBinding
                 .instance.platformDispatcher.views.first.devicePixelRatio) -
         24;
-    print('---heightData: $heightData');
+    // print('---heightData: $heightData');
 
     return heightData * this / (buildType == TypeUserLogin.tablet ? 744 : 1080);
   }

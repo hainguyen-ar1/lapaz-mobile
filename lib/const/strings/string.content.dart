@@ -57,4 +57,5 @@ class StringContent {
   static var listDevice = StringRegion(jp: '端末一覧');
   static var textButtonWaitingTable = StringRegion(jp: '待機中');
   static var textButtonSurvingTable = StringRegion(jp: '待機中');
+  static var switchTable = StringRegion(jp: '切り替え');
 }

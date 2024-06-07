@@ -41,6 +41,7 @@ class MyColor {
   static const neutral50 = Color(0xffF2F2F3);
   static const primary300 = Color(0xffF2C254);
   static const primary500 = Color(0xffEBA400);
+  static const primary50 = Color(0xffFDF6E6);
   static const error500 = Color(0xffC31B17);
   static const error300 = Color(0xffD76664);
   static const secondary500 = Color(0xff99540D);

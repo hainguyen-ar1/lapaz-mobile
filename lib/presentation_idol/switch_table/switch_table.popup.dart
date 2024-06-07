@@ -120,35 +120,25 @@ class SwitchTable extends StatelessWidget {
                                       crossAxisCount: 4),
                               itemCount: state.tablets.data?.length,
                               itemBuilder: (context, index) {
-                                return WrapDisableMultiClick(
-                                  onTap: () {
-                                    // context.pop();
-                                    print('join call');
-                                  },
-                                  child: StreamBuilder<UserFirebase>(
-                                      stream: context
-                                          .read<IdolRepo>()
-                                          .listenUserFirebase(
-                                              userId:
-                                                  '${state.tablets.data?[index].id}'),
-                                      builder: (context, snapshot) {
-                                        print(
-                                            '---new status: ${snapshot.data?.status}');
-                                        return TableItem(
-                                          status: snapshot.data?.status ??
-                                              StatusUserFirebase.none,
-                                          // status: state.tablets.data?[index]
-                                          //         .status ??
-                                          //     StatusUserFirebase.surving,
-                                          tableId:
-                                              state.tablets.data?[index].id ??
-                                                  0,
-                                          tableName: state.tablets.data?[index]
-                                                  .numberOfZone ??
-                                              'Table ${index + 1} Zone A',
-                                        );
-                                      }),
-                                );
+                                return StreamBuilder<UserFirebase>(
+                                    stream: context
+                                        .read<IdolRepo>()
+                                        .listenUserFirebase(
+                                            userId:
+                                                '${state.tablets.data?[index].id}'),
+                                    builder: (context, snapshot) {
+                                      print(
+                                          '---new status: ${snapshot.data?.status}');
+                                      return TableItem(
+                                        status: snapshot.data?.status ??
+                                            StatusUserFirebase.none,
+                                        tableId:
+                                            state.tablets.data?[index].id ?? 0,
+                                        tableName: state.tablets.data?[index]
+                                                .numberOfZone ??
+                                            'Table ${index + 1} ',
+                                      );
+                                    });
                               },
                             );
                           },

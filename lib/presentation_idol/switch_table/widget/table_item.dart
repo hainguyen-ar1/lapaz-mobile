@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/component/error/error.cubit.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/model/firebase/status_user.enum.dart';
-
-// enum TableItemStatus { notAvailable, waiting, disable }
-
-///notAvailable: in a room , waiting: available join room , disable: no active
+import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
+import 'package:lapaz/router/router.path.dart';
 
 class TableItem extends StatelessWidget {
   final StatusUserFirebase status;
@@ -40,24 +44,51 @@ class TableItem extends StatelessWidget {
             ),
             (status == StatusUserFirebase.waiting ||
                     status == StatusUserFirebase.surving)
-                ? Container(
-                    height: 34.0.toSizeHeight,
-                    width: 80.0.toSizeWidth,
-                    decoration: BoxDecoration(
-                      color: status == StatusUserFirebase.waiting
-                          ? MyColor.primary500
-                          : status == StatusUserFirebase.surving
-                              ? MyColor.neutral400
-                              : Colors.transparent,
-                      borderRadius: BorderRadius.circular(1000),
-                    ),
-                    child: Align(
-                      alignment: Alignment.center,
-                      child: Text(
-                        status.textButtonTable,
-                        style:
-                            MyTextStyle.weight400With(size: 14, lineHeight: 18)
-                                .copyWith(color: Colors.white),
+                // true
+                ? WrapDisableMultiClick(
+                    onTap: () {
+                      // if (true) {
+                      if (status == StatusUserFirebase.waiting) {
+                        context.showLoadingDialog(callback: (loading) async {
+                          context.read<SwitchTableCubit>().checkJoinCall(
+                              onSuccess: (channelName, agoraToken) {
+                                loading.pop();
+                                context.push(MainRouterPath.routerIdolCallPage,
+                                    extra: IdolCallExtra(
+                                        channelName: channelName,
+                                        agoraToken: agoraToken,
+                                        tabletId: '$tableId',
+                                        tabletName: tableName));
+                              },
+                              onErr: (errMessage) {
+                                loading.pop();
+                                context
+                                    .read<ErrorCubit>()
+                                    .showDialog(messageErr: errMessage);
+                              },
+                              tabletId: '$tableId');
+                        });
+                      }
+                    },
+                    child: Container(
+                      height: 34.0.toSizeHeight,
+                      width: 80.0.toSizeWidth,
+                      decoration: BoxDecoration(
+                        color: status == StatusUserFirebase.waiting
+                            ? MyColor.primary500
+                            : status == StatusUserFirebase.surving
+                                ? MyColor.neutral400
+                                : Colors.transparent,
+                        borderRadius: BorderRadius.circular(1000),
+                      ),
+                      child: Align(
+                        alignment: Alignment.center,
+                        child: Text(
+                          status.textButtonTable,
+                          style: MyTextStyle.weight400With(
+                                  size: 14, lineHeight: 18)
+                              .copyWith(color: Colors.white),
+                        ),
                       ),
                     ),
                   )

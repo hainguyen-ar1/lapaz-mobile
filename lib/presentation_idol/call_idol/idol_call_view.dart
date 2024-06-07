@@ -1,6 +1,7 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 
 class IdolCallView extends StatelessWidget {
@@ -60,33 +61,39 @@ class IdolCallView extends StatelessWidget {
                 );
               }),
         ),
-        StreamBuilder<int?>(
-            stream: context.read<CallIdolCubit>().callRepo.viewCurrent,
-            builder: (context, snapshot) {
-              print('---current view id: ${snapshot.data}  ');
-              return Align(
-                alignment: Alignment.topLeft,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 24, left: 24),
-                  child: SizedBox(
-                    width: 240,
-                    height: 150,
-                    child: Center(
-                        child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24),
-                      child: AgoraVideoView(
-                        controller: VideoViewController(
-                          rtcEngine:
-                              context.read<CallIdolCubit>().callRepo.engine,
-                          // canvas: VideoCanvas(uid: 0),
-                          canvas: const VideoCanvas(uid: 0),
-                        ),
-                      ), // your widget
-                    )),
-                  ),
-                ),
-              );
-            })
+        Align(
+          alignment: Alignment.topRight,
+          child: StreamBuilder<int?>(
+              stream: context.read<CallIdolCubit>().callRepo.viewCurrent,
+              builder: (context, snapshot) {
+                print('---current view id: ${snapshot.data}  ');
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 24, right: 24),
+                      child: SizedBox(
+                        width: 240,
+                        height: 150,
+                        child: Center(
+                            child: ClipRRect(
+                                borderRadius: BorderRadius.circular(24),
+                                child: Image.asset(AssetPath().idolV1)
+                                // AgoraVideoView(
+                                //   controller: VideoViewController(
+                                //     rtcEngine:
+                                //         context.read<CallIdolCubit>().callRepo.engine,
+                                //     // canvas: VideoCanvas(uid: 0),
+                                //     canvas: const VideoCanvas(uid: 0),
+                                //   ),
+                                // ), // your widget
+                                )),
+                      ),
+                    ),
+                  ],
+                );
+              }),
+        )
       ],
     );
   }
@@ -98,11 +105,8 @@ class IdolCallView extends StatelessWidget {
     required VoidCallback touch,
   }) {
     if (remoteUid != 0) {
-      return GestureDetector(
-        onTap: () {
-          print('----tap in remote video $channel $remoteUid');
-          touch();
-        },
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(24),
         child: AgoraVideoView(
           controller: VideoViewController.remote(
             rtcEngine: engine,
@@ -112,19 +116,7 @@ class IdolCallView extends StatelessWidget {
         ),
       );
     } else {
-      return GestureDetector(
-        onTap: () {
-          touch();
-        },
-        child: Container(
-          height: 200,
-          width: 200,
-          color: Colors.blue,
-        ),
-        // child: WaitingIdol(
-        //   showButtonBackToHome: !inCalling,
-        // ),
-      );
+      return const CircularProgressIndicator();
     }
   }
 }
