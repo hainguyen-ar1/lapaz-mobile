@@ -32,4 +32,10 @@ class AssetPath {
   String get idolV1 => withFileName(fileName: 'idol_v1.png');
   String get icChangeBgrIdol => withFileName(fileName: 'ic_change_bgr.svg');
   String get icEmotion => withFileName(fileName: 'ic_emotion.svg');
+  String get icRecord => withFileName(fileName: 'ic_record.svg');
+  String get icSendMess => withFileName(fileName: 'ic_send.svg');
+  String get avtAdmin => withFileName(fileName: 'avt_admin.svg');
+  String get avtIdol => withFileName(fileName: 'avt_idol.svg');
+  String get avtUser => withFileName(fileName: 'avt_user.svg');
+  String get avtIdol2 => withFileName(fileName: 'avt_idol.png');
 }

@@ -52,6 +52,7 @@ const _$StatusUserFirebaseEnumMap = {
   StatusUserFirebase.surving: 'surving',
   StatusUserFirebase.finished: 'finished',
   StatusUserFirebase.dontDistrub: 'dontDistrub',
+  StatusUserFirebase.none: 'none',
 };
 
 Zone _$ZoneFromJson(Map<String, dynamic> json) => Zone(

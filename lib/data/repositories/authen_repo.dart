@@ -67,6 +67,8 @@ class AuthenticationRepository {
   }
 
   Future<void> logInWithToken() async {
+    // userForAuthen.add(UserData());
+    // updateUer(UserData());
     print('---call logInWithToken');
     var res = await _serviceUser.getUserModel();
     if (res.statusResponse.status == StatusRes.success.text) {

@@ -8,4 +8,7 @@ class MyError {
   static const String endCallFailure = 'End call failure';
   static const String getTabletFailure = 'Get tablet for talent failure';
   static const String getZoneFailure = 'Get zone for talent failure';
+  static const String getConversationErr = 'Get conversation failure';
+  static const String sendTextMessageErr = 'Send message failure';
+  static const String getRoomWithTabletErr = 'Get room with tablet failure';
 }

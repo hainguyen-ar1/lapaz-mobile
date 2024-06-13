@@ -58,4 +58,5 @@ class StringContent {
   static var textButtonWaitingTable = StringRegion(jp: '待機中');
   static var textButtonSurvingTable = StringRegion(jp: '待機中');
   static var switchTable = StringRegion(jp: '切り替え');
+  static var messSendFailure = StringRegion(jp: 'メッセージが送信できません');
 }

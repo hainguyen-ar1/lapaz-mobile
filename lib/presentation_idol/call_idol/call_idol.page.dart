@@ -5,6 +5,7 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/idol_call_view.dart';
 import 'package:lapaz/presentation_idol/call_idol/widget/bottom_call_page_idol.dart';
@@ -101,7 +102,10 @@ class IdolCallPage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    ChatInIdolCallPage()
+                    ChatInIdolCallPage(
+                      currentUserId:
+                          context.read<UserRepository>().getUser()?.id ?? 0,
+                    )
                   ],
                 )
               ],

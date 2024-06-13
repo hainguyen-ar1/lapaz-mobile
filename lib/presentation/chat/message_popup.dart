@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
-import 'package:lapaz/const/style/size.const.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
+import 'package:lapaz/presentation/chat/widget_conversation/bottom_input.dart';
+import 'package:lapaz/presentation/chat/view_conversation_tablet.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 
 class MessagePopup extends StatelessWidget {
@@ -51,15 +54,40 @@ class MessagePopup extends StatelessWidget {
         ),
         Expanded(
           child: Container(
-            height: SizeConst.sizeHeight(context: context) - 205,
+            // height: SizeConst.sizeHeight(context: context) - 205,
             width: 444,
             decoration: BoxDecoration(
                 color: Colors.black.withOpacity(0.35),
                 borderRadius: const BorderRadiusDirectional.only(
                     bottomStart: Radius.circular(16),
                     bottomEnd: Radius.circular(16))),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 24.0.toSizeWidth,
+                        right: 24.0.toSizeWidth,
+                        top: 4.0.toSizeHeight,),
+                    child: ConversationTablet(
+                      currentUserId:
+                          context.read<UserRepository>().getUser()?.id ?? 0,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.only(
+                      left: 24.0.toSizeWidth,
+                      right: 24.0.toSizeWidth,
+                      top: 16.0.toSizeHeight,
+                      bottom: 24.0.toSizeHeight),
+                  child: BottomInputTablet(),
+                )
+              ],
+            ),
           ),
         ),
+
+        // const BottomInputTablet()
       ],
     );
   }

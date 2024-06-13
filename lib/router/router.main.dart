@@ -6,7 +6,9 @@ import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
+import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
@@ -17,6 +19,7 @@ import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/splash/splash.page.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol.page.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
+import 'package:lapaz/presentation_idol/chat/idol_conversation_cubit/idol_conversation_cubit.dart';
 import 'package:lapaz/presentation_idol/home_page_idol/home_page_idol.dart';
 import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
 import 'package:lapaz/router/router.path.dart';
@@ -57,6 +60,12 @@ final router = GoRouter(
                 callRepo: context.read<CallRepo>(),
               ),
               // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+            ),
+            BlocProvider(
+              lazy: false,
+              create: (context) => TabletConversationCubit(
+                  currentUserId:
+                      context.read<UserRepository>().getUser()?.id ?? 0),
             ),
           ],
           child: const HomePage(),
@@ -133,13 +142,23 @@ final router = GoRouter(
                 create: (context) => IdolRepo(),
               ),
             ],
-            child: BlocProvider(
-              lazy: false,
-              create: (context) => CallIdolCubit(
-                callRepo: context.read<CallRepo>(),
-                extra: extra,
-              ),
-              // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+            child: MultiBlocProvider(
+              providers: [
+                BlocProvider(
+                  lazy: false,
+                  create: (context) => CallIdolCubit(
+                    callRepo: context.read<CallRepo>(),
+                    extra: extra,
+                  ),
+                  // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+                ),
+                BlocProvider(
+                  create: (context) => IdolConversationCubit(
+                      tabletId: 1,
+                      currentUserId:
+                          context.read<UserRepository>().getUser()?.id ?? 0),
+                ),
+              ],
               child: IdolCallPage(
                 extra: extra,
               ),
