@@ -40,4 +40,14 @@ class AssetPath {
   String get avtIdol2 => withFileName(fileName: 'avt_idol.png');
   String get icPrivate => withFileName(fileName: 'ic_private.png');
   String get icCallIdol => withFileName(fileName: 'ic_call_idol.png');
+  String get icMenuBackground =>
+      withFileName(fileName: 'ic_menu_background.svg');
+  String get icMenuDevice => withFileName(fileName: 'ic_menu_device.svg');
+  String get icMenuOrder => withFileName(fileName: 'ic_menu_order.svg');
+  String get icMenuProduct => withFileName(fileName: 'ic_menu_product.svg');
+  String get icMenuSpeaker => withFileName(fileName: 'ic_menu_speaker.svg');
+  String get icMenuTablet => withFileName(fileName: 'ic_menu_tablet.svg');
+  String get icMenuVtuber => withFileName(fileName: 'ic_menu_vtuber.svg');
+  String get icMenuZone => withFileName(fileName: 'ic_menu_zone.svg');
+  String get icBack => withFileName(fileName: 'ic_back.svg');
 }

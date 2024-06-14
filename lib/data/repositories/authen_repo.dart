@@ -72,10 +72,10 @@ class AuthenticationRepository {
     print('---call logInWithToken');
     var res = await _serviceUser.getUserModel();
     if (res.statusResponse.status == StatusRes.success.text) {
-      userForAuthen.add(res.response.data);
-      updateUer(res.response.data!);
+    userForAuthen.add(res.response.data);
+    updateUer(res.response.data!);
     } else {
-      userForAuthen.add(null);
+    userForAuthen.add(null);
     }
   }
 

@@ -12,12 +12,16 @@ import 'package:lapaz/presentation/chat/record_cubit/record_cubit.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
+import 'package:lapaz/presentation/login/login_admin.page.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/login/login_web.page.dart';
 import 'package:lapaz/presentation/order/menu_cubit/menu_cubit.dart';
 import 'package:lapaz/presentation/order/order.page.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/splash/splash.page.dart';
+import 'package:lapaz/presentation_admin/home_page_admin/admin_home_page.dart';
+import 'package:lapaz/presentation_admin/home_page_admin/menu_admin_cubit/menu_admin_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol.page.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/chat/idol_conversation_cubit/idol_conversation_cubit.dart';
@@ -48,6 +52,15 @@ final router = GoRouter(
         child: const LoginIdolPage(),
       ),
     ),
+    GoRoute(
+      path: MainRouterPath.routerLoginAdmin,
+      builder: (context, state) => BlocProvider(
+        create: (context) => LoginCubit(
+            authenticationRepository: context.read<AuthenticationRepository>()),
+        child: const LoginAdminPage(),
+      ),
+    ),
+
     //HOME
     GoRoute(
       path: MainRouterPath.routerHomePage,
@@ -70,7 +83,7 @@ final router = GoRouter(
             ),
             BlocProvider(
               lazy: false,
-              create: (context) =>RecordCubit(),
+              create: (context) => RecordCubit(),
             ),
           ],
           child: const HomePage(),
@@ -108,10 +121,21 @@ final router = GoRouter(
         ),
       ),
     ),
-    // GoRoute(
-    //   path: MainRouterPath.routerHomePageIdol,
-    //   builder: (context, state) => const HomePageIdol(),
-    // ),
+    GoRoute(
+      path: MainRouterPath.routerHomePageAdmin,
+      builder: (context, state) => MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            lazy: false,
+            create: (context) => MenuAdminCubit(),
+          ),
+          BlocProvider(
+            create: (context) => TabletAdminCubit(),
+          ),
+        ],
+        child: const AdminHomePage(),
+      ),
+    ),
 
     GoRoute(
       path: MainRouterPath.routerOrderPage,

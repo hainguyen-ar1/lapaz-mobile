@@ -49,4 +49,8 @@ class MyColor {
   static const secondary700 = Color(0xff6D3C09);
   static const teriary300 = Color(0xffF1A670);
   static const teriary500 = Color(0xffEA7A2A);
+  static const bgrVtuberChat = Color(0xffFDEDF1);
+  static const bgrOrderChat = Color(0xffFDF6E6);
+  static const bgrOperationChat = Color(0xffF5EEE7);
+  static const bgrKitchenChat = Color(0xffE6F2FA);
 }

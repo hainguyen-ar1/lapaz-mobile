@@ -129,10 +129,12 @@ class CallView extends StatelessWidget {
             print('----tap in remote video $channel $remoteUid');
             touch();
           },
-          child: BlocProvider(
-            create: (context) => IdolCallViewCubit(),
-            child: IdolVrmCallView(streamTalking: streamTalking),
-          )
+          child: IdolVrmCallView(streamTalking: streamTalking)
+          // child: BlocProvider(
+          //   create: (context) => IdolCallViewCubit(),
+          //   child: IdolVrmCallView(streamTalking: streamTalking),
+          // )
+
           // AgoraVideoView(
           //   controller: VideoViewController.remote(
           //     rtcEngine: engine,

@@ -29,8 +29,11 @@ class CenterViewCall extends StatelessWidget {
           backgroundColor: Colors.transparent,
           body: Stack(
             children: [
-              CallView(
-                callStatus: state.callStatus,
+              BlocProvider(
+                create: (context) => IdolCallViewCubit(),
+                child: CallView(
+                  callStatus: state.callStatus,
+                ),
               ),
               state.callStatus == CallStatus.end
                   ? const SizedBox()

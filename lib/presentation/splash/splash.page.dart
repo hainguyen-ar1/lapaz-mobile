@@ -62,13 +62,13 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
               // var token = await MySharedPreferences.getToken();
               // context.push(MainRouterPath.routerHomePage);
               context.read<SplashBloc>().getAllData();
-              
+
               switch (buildType) {
                 case TypeUserLogin.tablet:
                   context.push(MainRouterPath.routerHomePage);
                   break;
                 case TypeUserLogin.admin:
-                  // TODO: Handle this case.
+                  context.push(MainRouterPath.routerHomePageAdmin);
                   break;
                 case TypeUserLogin.talent:
                   context.push(MainRouterPath.routerHomePageIdol);
@@ -85,7 +85,7 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
                   context.push(MainRouterPath.routerLogin);
                   break;
                 case TypeUserLogin.admin:
-                  // TODO: Handle this case.
+                  context.push(MainRouterPath.routerLoginAdmin);
                   break;
                 case TypeUserLogin.talent:
                   context.push(MainRouterPath.routerLoginIdol);

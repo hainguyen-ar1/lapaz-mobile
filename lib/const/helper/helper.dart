@@ -9,7 +9,11 @@ extension SizeExtension on double {
             .instance.platformDispatcher.views.first.physicalSize.width /
         WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
     // print('widthData: $widthData');
-    return widthData * this / (buildType == TypeUserLogin.tablet ? 1133 : 1920);
+    return widthData *
+        this /
+        ((buildType == TypeUserLogin.tablet || buildType == TypeUserLogin.admin)
+            ? 1133
+            : 1920);
   }
 
   double get toSizeHeight {
@@ -20,7 +24,11 @@ extension SizeExtension on double {
         24;
     // print('---heightData: $heightData');
 
-    return heightData * this / (buildType == TypeUserLogin.tablet ? 744 : 1080);
+    return heightData *
+        this /
+        ((buildType == TypeUserLogin.tablet || buildType == TypeUserLogin.admin)
+            ? 744
+            : 1080);
   }
 }
 
@@ -32,7 +40,9 @@ extension SizeScale on num {
     // print('widthData: $widthData');
     return widthData *
         toDouble() /
-        (buildType == TypeUserLogin.tablet ? 1133 : 1920);
+        ((buildType == TypeUserLogin.tablet || buildType == TypeUserLogin.admin)
+            ? 1133
+            : 1920);
   }
 
   double get height {
@@ -45,7 +55,9 @@ extension SizeScale on num {
 
     return heightData *
         toDouble() /
-        (buildType == TypeUserLogin.tablet ? 744 : 1080);
+        ((buildType == TypeUserLogin.tablet || buildType == TypeUserLogin.admin)
+            ? 744
+            : 1080);
   }
 }
 

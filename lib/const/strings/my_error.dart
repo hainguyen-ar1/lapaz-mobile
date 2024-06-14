@@ -11,4 +11,6 @@ class MyError {
   static const String getConversationErr = 'Get conversation failure';
   static const String sendTextMessageErr = 'Send message failure';
   static const String getRoomWithTabletErr = 'Get room with tablet failure';
+  static const String getRoomAdminFailure =
+      'Get room admin by tablet id failure';
 }

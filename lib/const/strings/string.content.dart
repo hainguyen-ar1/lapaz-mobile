@@ -28,7 +28,8 @@ class StringContent {
   static StringRegion navOrder = StringRegion(jp: '注文', us: 'ORDER', vn: '');
   static StringRegion privacyMode =
       StringRegion(jp: 'プライバシーモード', us: 'Privacy mode', vn: '');
-  static StringRegion callIdol = StringRegion(jp: 'タレントを呼び出す', us: 'Call performers', vn: '');
+  static StringRegion callIdol =
+      StringRegion(jp: 'タレントを呼び出す', us: 'Call performers', vn: '');
   static StringRegion privateHeader =
       StringRegion(jp: '邪魔しないでください', us: '', vn: '');
   static StringRegion dialogCallStaffTitle =
@@ -60,4 +61,23 @@ class StringContent {
   static var textButtonSurvingTable = StringRegion(jp: '待機中');
   static var switchTable = StringRegion(jp: '切り替え');
   static var messSendFailure = StringRegion(jp: 'メッセージが送信できません');
+//    IconLeftMenuAdminType {
+//   tablet,
+//   speaker,
+//   zone,
+//   device,
+//   product,
+//   order,
+//   vtuber,
+//   background
+// }
+  static var titleMenuTablet = StringRegion(jp: '端末管理');
+  static var titleMenuSpeaker = StringRegion(jp: '出演者一覧');
+  static var titleMenuZone = StringRegion(jp: 'ゾーン一覧');
+  static var titleMenuDevice = StringRegion(jp: 'タブレット端末一覧');
+  static var titleMenuProduct = StringRegion(jp: '販売商品設定');
+  static var titleMenuOrder = StringRegion(jp: '注文履歴');
+  static var titleMenuVtuber = StringRegion(jp: 'vtuberの設定');
+  static var titleMenuBackground = StringRegion(jp: '待機中画面の背景設定');
+  static var back = StringRegion(jp: '戻る');
 }

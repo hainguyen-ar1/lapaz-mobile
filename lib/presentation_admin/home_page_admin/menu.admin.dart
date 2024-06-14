@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/presentation_admin/home_page_admin/icon_menu_admin.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/talet.admin.dart';
+
+class MenuAdmin extends StatelessWidget {
+  final IconLeftMenuAdminType type;
+  const MenuAdmin({super.key, required this.type});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 672.height,
+      width: 1057.width,
+      child: buildMenuAdmin(type),
+    );
+  }
+}
+
+Widget buildMenuAdmin(IconLeftMenuAdminType type) {
+  switch (type) {
+    case IconLeftMenuAdminType.tablet:
+      return const TabletAdminMenu();
+    case IconLeftMenuAdminType.speaker:
+      return const SizedBox();
+    case IconLeftMenuAdminType.zone:
+      return const SizedBox();
+    case IconLeftMenuAdminType.device:
+      return const SizedBox();
+    case IconLeftMenuAdminType.product:
+      return const SizedBox();
+    case IconLeftMenuAdminType.order:
+      return const SizedBox();
+    case IconLeftMenuAdminType.vtuber:
+      return const SizedBox();
+    case IconLeftMenuAdminType.background:
+      return const SizedBox();
+  }
+}
