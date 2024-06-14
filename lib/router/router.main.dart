@@ -8,6 +8,7 @@ import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
+import 'package:lapaz/presentation/chat/record_cubit/record_cubit.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
@@ -66,6 +67,10 @@ final router = GoRouter(
               create: (context) => TabletConversationCubit(
                   currentUserId:
                       context.read<UserRepository>().getUser()?.id ?? 0),
+            ),
+            BlocProvider(
+              lazy: false,
+              create: (context) =>RecordCubit(),
             ),
           ],
           child: const HomePage(),

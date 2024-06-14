@@ -26,7 +26,7 @@ class IdolCallPage extends StatelessWidget {
     return Scaffold(
       body: BlocBuilder<CallIdolCubit, CallIdolState>(
         buildWhen: (previous, current) =>
-            previous != current && previous.callEnd != current.callEnd,
+            previous != current && previous.callStatus != current.callStatus,
         builder: (context, state) {
           return SizedBox(
             height: MediaQuery.of(context).size.height,

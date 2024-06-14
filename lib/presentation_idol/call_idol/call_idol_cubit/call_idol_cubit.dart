@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
+import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 
 part 'call_idol_state.dart';
 
@@ -12,7 +13,10 @@ class CallIdolCubit extends Cubit<CallIdolState> {
     required this.callRepo,
     required this.extra,
   }) : super(const CallIdolState(
-            micOn: true, callEnd: true, agoraToken: '', channelName: '')) {
+            micOn: true,
+            callStatus: CallStatus.connecting,
+            agoraToken: '',
+            channelName: '')) {
     callAgora(channelName: extra.channelName, agoraToken: extra.agoraToken);
   }
 
@@ -28,13 +32,22 @@ class CallIdolCubit extends Cubit<CallIdolState> {
   //   });
   // }
 
-  void callAgora({required String channelName, required String agoraToken}) {
+  void callAgora({
+    required String channelName,
+    required String agoraToken,
+  }) {
     emit(CallIdolState(
         micOn: true,
-        callEnd: false,
         agoraToken: agoraToken,
-        channelName: channelName));
-    callRepo.listenConnecting(token: agoraToken, channelName: channelName);
+        channelName: channelName,
+        callStatus: CallStatus.connecting));
+    callRepo.listenConnecting(
+        token: agoraToken,
+        channelName: channelName,
+        onSuccess: (connect) {
+          emit(state.copyWith(
+              callStatus: connect ? CallStatus.connected : CallStatus.end));
+        });
   }
 
   void endCall(
@@ -47,7 +60,7 @@ class CallIdolCubit extends Cubit<CallIdolState> {
     }, error: (error) {
       onError(error.content ?? '');
     });
-    emit(state.copyWith(callEnd: true));
+    emit(state.copyWith(callStatus: CallStatus.end));
   }
 
   changeMic() {

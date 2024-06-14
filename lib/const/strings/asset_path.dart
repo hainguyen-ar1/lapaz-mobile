@@ -38,4 +38,6 @@ class AssetPath {
   String get avtIdol => withFileName(fileName: 'avt_idol.svg');
   String get avtUser => withFileName(fileName: 'avt_user.svg');
   String get avtIdol2 => withFileName(fileName: 'avt_idol.png');
+  String get icPrivate => withFileName(fileName: 'ic_private.png');
+  String get icCallIdol => withFileName(fileName: 'ic_call_idol.png');
 }

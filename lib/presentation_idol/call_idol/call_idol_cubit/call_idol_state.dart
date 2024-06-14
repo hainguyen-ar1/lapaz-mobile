@@ -2,27 +2,27 @@ part of 'call_idol_cubit.dart';
 
 class CallIdolState extends Equatable {
   final bool micOn;
-  final bool callEnd;
+  final CallStatus callStatus;
   final String agoraToken;
   final String channelName;
   const CallIdolState(
       {required this.micOn,
-      required this.callEnd,
+      required this.callStatus,
       required this.agoraToken,
       required this.channelName});
 
   @override
-  List<Object> get props => [micOn, callEnd, agoraToken, channelName];
+  List<Object> get props => [micOn, callStatus, agoraToken, channelName];
 
   CallIdolState copyWith({
     bool? micOn,
-    bool? callEnd,
+    CallStatus? callStatus,
     String? agoraToken,
     String? channelName,
   }) {
     return CallIdolState(
       micOn: micOn ?? this.micOn,
-      callEnd: callEnd ?? this.callEnd,
+      callStatus: callStatus ?? this.callStatus,
       agoraToken: agoraToken ?? this.agoraToken,
       channelName: channelName ?? this.channelName,
     );

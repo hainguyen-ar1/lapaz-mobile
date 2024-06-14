@@ -5,12 +5,13 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
 
 class WaitingIdol extends StatelessWidget {
-  final bool showButtonBackToHome;
-  const WaitingIdol({super.key, required this.showButtonBackToHome});
+  final CallStatus callStatus;
+  const WaitingIdol({super.key, required this.callStatus});
 
   @override
   Widget build(BuildContext context) {
@@ -31,28 +32,35 @@ class WaitingIdol extends StatelessWidget {
               height: 16,
             ),
             Text(
-              StringContent.calling.text,
+              callStatus == CallStatus.end
+                  ? StringContent.callEnd.text
+                  : StringContent.calling.text,
               style: MyTextStyle.weight500With(size: 18, lineHeight: 24 / 18)
                   .copyWith(color: Colors.white),
             ),
             const SizedBox(
               height: 24,
             ),
-            Text(
-              StringContent.happyWaiting.text,
-              style: MyTextStyle.weight400With(size: 16, lineHeight: 20 / 16)
-                  .copyWith(color: MyColor.neutral300),
-            ),
+            callStatus == CallStatus.end
+                ? const SizedBox()
+                : Text(
+                    StringContent.happyWaiting.text,
+                    style:
+                        MyTextStyle.weight400With(size: 16, lineHeight: 20 / 16)
+                            .copyWith(color: MyColor.neutral300),
+                  ),
             const SizedBox(
               height: 32,
             ),
-            showButtonBackToHome
+            callStatus == CallStatus.end
                 ? SimpleButton(
                     // onTap: ,
                     onTap: () {
                       context
                           .read<NavbarCubit>()
                           .changePageView(type: PageViewType.home);
+                      context.read<CustomerCallCubit>().backHome();
+                      context.read<NavbarCubit>().resetShowNavBar();
                     },
                     type: TypeSimpButton.orange,
                     content: StringContent.endCall.text,

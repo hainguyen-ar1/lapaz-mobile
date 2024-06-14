@@ -11,10 +11,17 @@ class TabletConversationState extends Equatable {
       required this.sendMess});
 
   @override
-  List<Object> get props => [roomId, conversations, sendMess];
+  List<Object> get props => [
+        roomId,
+        conversations,
+        sendMess,
+      ];
 
-  TabletConversationState copyWith(
-      {int? roomId, List<ItemConversation>? conversations, int? sendMess}) {
+  TabletConversationState copyWith({
+    int? roomId,
+    List<ItemConversation>? conversations,
+    int? sendMess,
+  }) {
     return TabletConversationState(
         roomId: roomId ?? this.roomId,
         sendMess: sendMess ?? this.sendMess,

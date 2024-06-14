@@ -12,14 +12,14 @@ class InfoMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding:  EdgeInsets.symmetric(vertical: 12.height, horizontal: 16.width),
       constraints: BoxConstraints(maxWidth: 234.0.toSizeWidth),
       decoration: BoxDecoration(
           color: isAnother ? Colors.white : MyColor.primary500,
           borderRadius: BorderRadius.circular(24)),
       child: Text(
         item.content ?? '',
-        style: MyTextStyle.weight500With(size: 14, lineHeight: 18)
+        style: MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
             .copyWith(color: Colors.black),
       ),
     );

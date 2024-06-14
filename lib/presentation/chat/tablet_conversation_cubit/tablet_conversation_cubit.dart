@@ -5,7 +5,6 @@ import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
-
 part 'tablet_conversation_state.dart';
 
 class TabletConversationCubit extends Cubit<TabletConversationState> {

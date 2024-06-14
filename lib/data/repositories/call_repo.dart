@@ -16,11 +16,15 @@ class CallRepo {
   Stream<int?> get viewPartner =>
       _callService.userRemoteUid.asBroadcastStream();
   Stream<int?> get viewCurrent => _callService.userJoinRoom.asBroadcastStream();
-  Stream<bool?> get isTalking => _callService.userRemoteIsTalking.asBroadcastStream();
+  Stream<bool?> get isTalking =>
+      _callService.userRemoteIsTalking.asBroadcastStream();
 
   Future<void> listenConnecting(
-      {required String token, required String channelName}) async {
-    await _callService.connectToAgora(token: token, channelName: channelName);
+      {required String token,
+      required String channelName,
+      required Function(bool) onSuccess}) async {
+    await _callService.connectToAgora(
+        token: token, channelName: channelName, onSuccess: onSuccess);
   }
 
   endCallAgora() {

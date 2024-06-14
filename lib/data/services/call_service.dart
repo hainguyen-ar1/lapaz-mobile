@@ -21,7 +21,9 @@ class CallService extends BaseService {
 
   RtcEngine get engine => _engine;
   Future<void> connectToAgora(
-      {required String token, required String channelName}) async {
+      {required String token,
+      required String channelName,
+      required Function(bool) onSuccess}) async {
     await initAgora();
     ChannelMediaOptions options = const ChannelMediaOptions(
       clientRoleType: ClientRoleType.clientRoleBroadcaster,
@@ -39,8 +41,10 @@ class CallService extends BaseService {
         // uid: 3,
         options: const ChannelMediaOptions(),
       );
+      onSuccess(true);
     } catch (e) {
       print("Loi o day: $e");
+      onSuccess(false);
       _engine.leaveChannel();
     }
   }
@@ -81,18 +85,19 @@ class CallService extends BaseService {
           print('---leaveChannel');
         },
         onTokenPrivilegeWillExpire: (RtcConnection connection, String token) {},
-        onAudioVolumeIndication: (connection, speakers, speakerNumber, totalVolume) {
+        onAudioVolumeIndication:
+            (connection, speakers, speakerNumber, totalVolume) {
           var hasPartner = false;
-          for (var element in speakers) { 
-            if(element.uid == userRemoteUid.value){
+          for (var element in speakers) {
+            if (element.uid == userRemoteUid.value) {
               hasPartner = true;
-              if((element.volume ?? 0) > 10){
+              if ((element.volume ?? 0) > 10) {
                 userRemoteIsTalking.add(true);
                 return;
               }
-            } 
+            }
           }
-          if(hasPartner){
+          if (hasPartner) {
             userRemoteIsTalking.add(false);
           }
         },
@@ -100,7 +105,8 @@ class CallService extends BaseService {
     );
     await _engine.setClientRole(role: ClientRoleType.clientRoleBroadcaster);
     await _engine.enableVideo();
-    await _engine.enableAudioVolumeIndication(interval: 1000, smooth:  3, reportVad: true);
+    await _engine.enableAudioVolumeIndication(
+        interval: 1000, smooth: 3, reportVad: true);
     await _engine.startPreview();
   }
 

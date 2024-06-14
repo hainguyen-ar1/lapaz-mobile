@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lapaz/const/component/error/error.cubit.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/main.dart';
@@ -21,7 +22,7 @@ class CenterViewCall extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<CustomerCallCubit, CustomerCallState>(
       buildWhen: (previous, current) =>
-          previous != current && previous.callEnd != current.callEnd,
+          previous != current && previous.callStatus != current.callStatus,
       builder: (context, state) {
         return Scaffold(
           key: callPageKey,
@@ -29,9 +30,9 @@ class CenterViewCall extends StatelessWidget {
           body: Stack(
             children: [
               CallView(
-                inCalling: !state.callEnd,
+                callStatus: state.callStatus,
               ),
-              state.callEnd
+              state.callStatus == CallStatus.end
                   ? const SizedBox()
                   : BlocBuilder<NavbarCubit, NavbarState>(
                       buildWhen: (previous, current) =>
@@ -40,36 +41,36 @@ class CenterViewCall extends StatelessWidget {
                       builder: (context, state) {
                         return state.showNavBar
                             ? Padding(
-                                padding:
-                                    const EdgeInsets.only(top: 24, left: 24),
+                                padding: EdgeInsets.only(
+                                    top: 24.height, left: 24.width),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const SizedBox(
-                                      height: 283,
+                                    SizedBox(
+                                      height: 320.height,
                                     ),
-                                    WrapDisableMultiClick(
-                                        onTap: () {
-                                          context
-                                              .read<CustomerCallCubit>()
-                                              .changeCamera();
-                                        },
-                                        child: BlocBuilder<CustomerCallCubit,
-                                            CustomerCallState>(
-                                          buildWhen: (previous, current) =>
-                                              previous.cameraOn !=
-                                              current.cameraOn,
-                                          builder: (context, state) {
-                                            return state.cameraOn
-                                                ? SvgPicture.asset(
-                                                    AssetPath().icCamera)
-                                                : SvgPicture.asset(AssetPath()
-                                                    .icCameraDisable);
-                                          },
-                                        )),
-                                    const SizedBox(
-                                      height: 16,
-                                    ),
+                                    // WrapDisableMultiClick(
+                                    //     onTap: () {
+                                    //       context
+                                    //           .read<CustomerCallCubit>()
+                                    //           .changeCamera();
+                                    //     },
+                                    //     child: BlocBuilder<CustomerCallCubit,
+                                    //         CustomerCallState>(
+                                    //       buildWhen: (previous, current) =>
+                                    //           previous.cameraOn !=
+                                    //           current.cameraOn,
+                                    //       builder: (context, state) {
+                                    //         return state.cameraOn
+                                    //             ? SvgPicture.asset(
+                                    //                 AssetPath().icCamera)
+                                    //             : SvgPicture.asset(AssetPath()
+                                    //                 .icCameraDisable);
+                                    //       },
+                                    //     )),
+                                    // const SizedBox(
+                                    //   height: 16,
+                                    // ),
                                     WrapDisableMultiClick(
                                         onTap: () {
                                           context

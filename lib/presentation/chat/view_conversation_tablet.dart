@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/another_message.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/own_message.dart';
@@ -42,7 +43,7 @@ class ConversationTablet extends StatelessWidget {
                 : dataMess[index + 1];
             var nextIsAnother = mess.userId != messNext.userId;
             return SizedBox(
-              height: nextIsAnother ? 16 : 4,
+              height: nextIsAnother ? 16.height : 4.height,
             );
           },
         );

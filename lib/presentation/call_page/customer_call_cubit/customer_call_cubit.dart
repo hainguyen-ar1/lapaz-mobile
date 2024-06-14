@@ -11,7 +11,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
       : super(const CustomerCallState(
             micOn: true,
             cameraOn: true,
-            callEnd: false,
+            callStatus: CallStatus.connecting,
             agoraToken: '',
             channelName: ''));
 
@@ -34,10 +34,16 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     emit(CustomerCallState(
         micOn: true,
         cameraOn: true,
-        callEnd: false,
+        callStatus: CallStatus.connecting,
         agoraToken: agoraToken,
         channelName: channelName));
-    callRepo.listenConnecting(token: agoraToken, channelName: channelName);
+    callRepo.listenConnecting(
+        token: agoraToken,
+        channelName: channelName,
+        onSuccess: (connect) {
+          emit(state.copyWith(
+              callStatus: connect ? CallStatus.connected : CallStatus.end));
+        });
   }
 
   void endCall({required Function(String) onError}) async {
@@ -48,7 +54,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     }, error: (error) {
       onError(error.content ?? '');
     });
-    emit(state.copyWith(callEnd: true));
+    emit(state.copyWith(callStatus: CallStatus.end));
   }
 
   void changeMic() {
@@ -59,5 +65,8 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
   void changeCamera() {
     callRepo.changeCamera(cameraOn: !state.cameraOn);
     emit(state.copyWith(cameraOn: !state.cameraOn));
+  }
+  void backHome() {
+    emit(state.copyWith(callStatus: CallStatus.connecting));
   }
 }

@@ -1,15 +1,16 @@
 part of 'customer_call_cubit.dart';
 
+enum CallStatus { connecting, connected, end }
 class CustomerCallState extends Equatable {
   final bool micOn;
   final bool cameraOn;
-  final bool callEnd;
+  final CallStatus callStatus;
   final String agoraToken;
   final String channelName;
   const CustomerCallState(
       {required this.micOn,
       required this.cameraOn,
-      required this.callEnd,
+      required this.callStatus,
       required this.agoraToken,
       required this.channelName});
 
@@ -17,7 +18,7 @@ class CustomerCallState extends Equatable {
   List<Object> get props => [
         micOn,
         cameraOn,
-        callEnd,
+        callStatus,
         agoraToken,
         channelName,
       ];
@@ -25,14 +26,14 @@ class CustomerCallState extends Equatable {
   CustomerCallState copyWith({
     bool? micOn,
     bool? cameraOn,
-    bool? callEnd,
+    CallStatus? callStatus,
     String? agoraToken,
     String? channelName,
   }) {
     return CustomerCallState(
       micOn: micOn ?? this.micOn,
       cameraOn: cameraOn ?? this.cameraOn,
-      callEnd: callEnd ?? this.callEnd,
+      callStatus: callStatus ?? this.callStatus,
       agoraToken: agoraToken ?? this.agoraToken,
       channelName: channelName ?? this.channelName,
     );

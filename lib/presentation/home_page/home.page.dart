@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
-import 'package:lapaz/data/model/enum/page_view.enum.dart';
 import 'package:lapaz/presentation/call_page/center_view_call.dart';
 import 'package:lapaz/presentation/chat/wrap_stack_message.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/home_page/widget/center_view_home_page.dart';
 import 'package:lapaz/presentation/home_page/widget/navbar.dart';
 import 'package:lapaz/presentation/private_page/center_view_private.dart';
-import 'package:lapaz/presentation/share_widget/header_timer.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({
@@ -37,12 +35,6 @@ class HomePage extends StatelessWidget {
                   builder: (context, state) {
                     return Column(
                       children: [
-                        SizedBox(
-                          height:
-                              state.currentPageView == TypePageView.call.index
-                                  ? 0
-                                  : 60,
-                        ),
                         Expanded(
                           child: WrapStackMessage(
                             child: PageView(
@@ -57,28 +49,12 @@ class HomePage extends StatelessWidget {
                             ),
                           ),
                         ),
-                        SizedBox(
-                          height:
-                              state.currentPageView == TypePageView.call.index
-                                  ? 0
-                                  : 96,
-                        )
                       ],
                     );
                   },
                 ),
                 Column(
                   children: [
-                    BlocBuilder<NavbarCubit, NavbarState>(
-                      buildWhen: (previous, current) =>
-                          previous != current &&
-                          previous.showNavBar != current.showNavBar,
-                      builder: (context, state) {
-                        return state.showNavBar
-                            ? const HeaderAppbar()
-                            : const SizedBox();
-                      },
-                    ),
                     const Spacer(),
                     BlocBuilder<NavbarCubit, NavbarState>(
                       buildWhen: (previous, current) =>

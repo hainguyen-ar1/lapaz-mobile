@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/presentation/admin/time_holding_admin.dart';
 
 class LayerHolding extends StatelessWidget {
@@ -16,8 +17,8 @@ class LayerHolding extends StatelessWidget {
         TimerHoldingAdmin.stopTimer();
       },
       child: Container(
-        height: 100,
-        width: 100,
+        height: 72.height,
+        width: 100.width,
         // color: Colors.red,
         color: Colors.transparent,
       ),

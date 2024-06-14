@@ -9,10 +9,10 @@ import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'idol_call_view/idol_view_cubit.dart';
 
 class CallView extends StatelessWidget {
-  final bool inCalling;
+  final CallStatus callStatus;
   const CallView({
     super.key,
-    required this.inCalling,
+    required this.callStatus,
   });
 
   @override
@@ -51,10 +51,13 @@ class CallView extends StatelessWidget {
                           _remoteVideo(
                         engine:
                             context.read<CustomerCallCubit>().callRepo.engine,
-                        streamTalking: context.read<CustomerCallCubit>().callRepo.isTalking,
+                        streamTalking: context
+                            .read<CustomerCallCubit>()
+                            .callRepo
+                            .isTalking,
                         channel: state.channelName,
                         remoteUid: snapshot.data ?? 0,
-                        inCalling: inCalling,
+                        callStatus: callStatus,
                         touch: () {
                           context.read<NavbarCubit>().touchShowNavBar();
                         },
@@ -64,7 +67,7 @@ class CallView extends StatelessWidget {
                 );
               }),
         ),
-        inCalling
+        callStatus == CallStatus.connected
             ? BlocBuilder<NavbarCubit, NavbarState>(
                 buildWhen: (previous, current) =>
                     previous != current &&
@@ -118,7 +121,8 @@ class CallView extends StatelessWidget {
       required RtcEngine engine,
       required String channel,
       required VoidCallback touch,
-      required bool inCalling, required Stream<bool?> streamTalking}) {
+      required CallStatus callStatus,
+      required Stream<bool?> streamTalking}) {
     if (remoteUid != 0) {
       return GestureDetector(
           onTap: () {
@@ -127,9 +131,7 @@ class CallView extends StatelessWidget {
           },
           child: BlocProvider(
             create: (context) => IdolCallViewCubit(),
-            child: IdolVrmCallView(
-              streamTalking : streamTalking
-            ),
+            child: IdolVrmCallView(streamTalking: streamTalking),
           )
           // AgoraVideoView(
           //   controller: VideoViewController.remote(
@@ -145,7 +147,7 @@ class CallView extends StatelessWidget {
           touch();
         },
         child: WaitingIdol(
-          showButtonBackToHome: !inCalling,
+          callStatus: callStatus,
         ),
       );
     }

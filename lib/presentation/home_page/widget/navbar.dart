@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/data/model/enum/button_navbar.type.dart';
@@ -17,6 +18,7 @@ class NavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         BlocBuilder<NavbarCubit, NavbarState>(
           buildWhen: (previous, current) =>
@@ -24,17 +26,18 @@ class NavBar extends StatelessWidget {
           builder: (context, state) {
             return state.showNavBar
                 ? Container(
-                    height: 96,
-                    width: 658,
+                    height: 72.height,
+                    width: 587.width,
                     decoration: BoxDecoration(
+                      // color: Colors.white,
                       image: DecorationImage(
                           image: AssetImage(AssetPath().bgrNavBar),
-                          fit: BoxFit.cover),
+                          fit: BoxFit.fill),
                     ),
                     child: Row(
                       children: [
-                        const SizedBox(
-                          width: 24,
+                        SizedBox(
+                          width: 24.width,
                         ),
                         NavBarButton(
                           typeNavBar: TypeNavBar.staffCall,
@@ -50,7 +53,6 @@ class NavBar extends StatelessWidget {
                               buttonContent: StringContent.call.text,
                               canClickOutside: true,
                               onClick: () {
-                                print('---call stafff');
                                 context.read<NavbarCubit>().changeIndexSelected(
                                     indexSelected: TypeNavBar.none);
                                 context.pop();
@@ -62,8 +64,8 @@ class NavBar extends StatelessWidget {
                             );
                           },
                         ),
-                        const SizedBox(
-                          width: 16,
+                        SizedBox(
+                          width: 24.width,
                         ),
                         NavBarButton(
                           typeNavBar: TypeNavBar.message,
@@ -73,8 +75,8 @@ class NavBar extends StatelessWidget {
                                 indexSelected: TypeNavBar.message);
                           },
                         ),
-                        const SizedBox(
-                          width: 16,
+                        SizedBox(
+                          width: 24.width,
                         ),
                         NavBarButton(
                           typeNavBar: TypeNavBar.order,

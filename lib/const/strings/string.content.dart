@@ -27,8 +27,8 @@ class StringContent {
       StringRegion(jp: 'チャット', us: 'MESSAGE', vn: '');
   static StringRegion navOrder = StringRegion(jp: '注文', us: 'ORDER', vn: '');
   static StringRegion privacyMode =
-      StringRegion(jp: 'プライバシーモード', us: '', vn: '');
-  static StringRegion callIdol = StringRegion(jp: 'タレントを呼び出す', us: '', vn: '');
+      StringRegion(jp: 'プライバシーモード', us: 'Privacy mode', vn: '');
+  static StringRegion callIdol = StringRegion(jp: 'タレントを呼び出す', us: 'Call performers', vn: '');
   static StringRegion privateHeader =
       StringRegion(jp: '邪魔しないでください', us: '', vn: '');
   static StringRegion dialogCallStaffTitle =
@@ -38,6 +38,7 @@ class StringContent {
   static StringRegion cancel = StringRegion(jp: 'キャンセル');
   static StringRegion call = StringRegion(jp: '呼び出す');
   static StringRegion calling = StringRegion(jp: '呼び出し中...');
+  static StringRegion callEnd = StringRegion(jp: '通話終了');
   static StringRegion happyWaiting = StringRegion(jp: 'お待ちください...');
   static StringRegion chat = StringRegion(jp: 'チャット');
   static StringRegion endCall = StringRegion(jp: 'ホームに戻る');

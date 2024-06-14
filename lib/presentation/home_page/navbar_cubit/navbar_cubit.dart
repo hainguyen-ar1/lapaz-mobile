@@ -46,6 +46,10 @@ class NavbarCubit extends Cubit<NavbarState> {
   touchShowNavBar() {
     emit(state.copyWith(showNavBar: !state.showNavBar));
   }
+
+  resetShowNavBar() {
+    emit(state.copyWith(showNavBar: true));
+  }
 }
 
 enum PageViewType { home, call, private }
