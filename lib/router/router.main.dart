@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/data/const/share_alice.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
+import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
@@ -123,18 +124,21 @@ final router = GoRouter(
     ),
     GoRoute(
       path: MainRouterPath.routerHomePageAdmin,
-      builder: (context, state) => MultiBlocProvider(
-        providers: [
-          BlocProvider(
-            lazy: false,
-            create: (context) => MenuAdminCubit(),
-          ),
-          BlocProvider(
-            lazy: false,
-            create: (context) => TabletAdminCubit(),
-          ),
-        ],
-        child: const AdminHomePage(),
+      builder: (context, state) => RepositoryProvider(
+        create: (context) => AdminRepo(),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              lazy: false,
+              create: (context) => MenuAdminCubit(),
+            ),
+            BlocProvider(
+              lazy: false,
+              create: (context) => TabletAdminCubit(),
+            ),
+          ],
+          child: const AdminHomePage(),
+        ),
       ),
     ),
 

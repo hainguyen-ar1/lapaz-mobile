@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/component/error/error.cubit.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
@@ -8,7 +11,11 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/room_type.enum.dart';
 import 'package:lapaz/data/model/enum/type_button.admin.dart';
+import 'package:lapaz/data/model/firebase/status_user.enum.dart';
+import 'package:lapaz/data/model/firebase/users_firebase.dart';
+import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/presentation/share_widget/simple_button.admin.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_kitchen.page.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_operation.page.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_order.page.dart';
@@ -39,6 +46,7 @@ class _ManagerChatState extends State<ManagerChat>
 
   @override
   Widget build(BuildContext context) {
+    var tabletId = context.read<TabletAdminCubit>().state.tabletSelectedId;
     return SizedBox(
         width: 346.width,
         height: 672.height,
@@ -84,25 +92,58 @@ class _ManagerChatState extends State<ManagerChat>
               ),
               Row(
                 children: [
-                  SimpleButtonAdmin(
-                      type: TypeButtonAdmin.interrupt,
-                      content: StringContent.interrupt.text,
-                      width: 141.width,
-                      icon: SvgPicture.asset(AssetPath().icInterrupt),
-                      paddingIconText: 8.height,
-                      height: 76.height,
-                      onTap: () {
-                        context.read<TabletAdminCubit>().showCall();
+                  StreamBuilder<UserFirebase>(
+                      stream: context
+                          .read<AdminRepo>()
+                          .listenUserFirebase(userId: '$tabletId'),
+                      builder: (context, snapshot) {
+                        print('----stream builder> ${snapshot.data?.status}');
+                        return SimpleButtonAdmin(
+                          type: TypeButtonAdmin.interrupt,
+                          content: StringContent.interrupt.text,
+                          width: 141.width,
+                          icon: SvgPicture.asset(AssetPath().icInterrupt),
+                          paddingIconText: 8.height,
+                          height: 76.height,
+                          onTap: () {
+                            // var mic =
+                            //     context.read<CallAdminCubit>().state.micOn;
+                            // print('---micon $mic');
+                            context.showLoadingDialog(callback: (loading) {
+                              context.read<CallAdminCubit>().checkJoinCall(
+                                  onSuccess: (channel, agoraToken) {
+                                    loading.pop();
+                                    context.read<CallAdminCubit>().callAgora(
+                                        channelName: channel,
+                                        agoraToken: agoraToken);
+                                    context.read<TabletAdminCubit>().showCall();
+                                  },
+                                  onErr: (errMessage) {
+                                    loading.pop();
+                                    context
+                                        .read<ErrorCubit>()
+                                        .showDialog(messageErr: errMessage);
+                                  },
+                                  tabletId: '$tabletId');
+                            });
+                          },
+                          enable: (snapshot.data?.status ==
+                                  StatusUserFirebase.waiting ||
+                              snapshot.data?.status ==
+                                  StatusUserFirebase.surving),
+                        );
                       }),
                   const Spacer(),
                   SimpleButtonAdmin(
-                      type: TypeButtonAdmin.ringKitchen,
-                      content: StringContent.ringKitchen.text,
-                      width: 141.width,
-                      icon: SvgPicture.asset(AssetPath().icCheff),
-                      paddingIconText: 8.height,
-                      height: 76.height,
-                      onTap: () {}),
+                    type: TypeButtonAdmin.ringKitchen,
+                    content: StringContent.ringKitchen.text,
+                    width: 141.width,
+                    icon: SvgPicture.asset(AssetPath().icCheff),
+                    paddingIconText: 8.height,
+                    height: 76.height,
+                    onTap: () {},
+                    enable: true,
+                  ),
                 ],
               )
             ],

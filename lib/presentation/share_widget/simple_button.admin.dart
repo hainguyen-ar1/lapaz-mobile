@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_button.admin.dart';
 
@@ -13,6 +14,7 @@ class SimpleButtonAdmin extends StatelessWidget {
   final TextStyle? textStyle;
   final VoidCallback onTap;
   final Widget icon;
+  final bool enable;
   const SimpleButtonAdmin(
       {super.key,
       required this.type,
@@ -21,19 +23,28 @@ class SimpleButtonAdmin extends StatelessWidget {
       required this.icon,
       required this.paddingIconText,
       this.textStyle,
+      required this.enable,
       required this.height,
       required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return WrapDisableMultiClick(
-      onTap: onTap,
+      onTap:
+          // onTap,
+          () {
+        if (enable) {
+          onTap();
+        }
+      },
       child: Container(
         width: width,
         height: height,
         decoration: BoxDecoration(
-          color: type.color,
-          border: Border.all(color: type.borderColor, width: 3.0.toSizeWidth),
+          color: enable ? type.color : MyColor.neutral200,
+          border: Border.all(
+              color: enable ? type.borderColor : MyColor.neutral100,
+              width: 3.0.toSizeWidth),
           borderRadius: BorderRadius.circular(16.0.toSizeHeight),
         ),
         child: Center(

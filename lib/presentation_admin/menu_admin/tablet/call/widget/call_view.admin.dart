@@ -4,6 +4,7 @@ import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/call/widget/bottom_action_call.admin.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/call/widget/remote_video_call.admin.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
 
 class CallViewAdmin extends StatelessWidget {
@@ -29,7 +30,7 @@ class CallViewAdmin extends StatelessWidget {
           Container(
             width: 663.width,
             height: 483.height,
-            color: Colors.red,
+            child: const RemoteVideoCallAdmin(),
           ),
           const Spacer(),
           const BottomActionCallAdmin()

@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/data/repositories/admin_repos.dart';
+import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/icon_menu_admin.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/talet.admin.dart';
 
 class MenuAdmin extends StatelessWidget {
@@ -20,7 +24,15 @@ class MenuAdmin extends StatelessWidget {
 Widget buildMenuAdmin(IconLeftMenuAdminType type) {
   switch (type) {
     case IconLeftMenuAdminType.tablet:
-      return const TabletAdminMenu();
+      return RepositoryProvider(
+        create: (context) => CallRepo(),
+        child: BlocProvider(
+          create: (context) => CallAdminCubit(
+              adminRepo: context.read<AdminRepo>(),
+              callRepo: context.read<CallRepo>()),
+          child: const TabletAdminMenu(),
+        ),
+      );
     case IconLeftMenuAdminType.speaker:
       return const SizedBox();
     case IconLeftMenuAdminType.zone:
