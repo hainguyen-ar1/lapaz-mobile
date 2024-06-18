@@ -1,7 +1,6 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/my_error.dart';
-import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';

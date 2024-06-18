@@ -6,8 +6,6 @@ import 'package:lapaz/presentation/call_page/idol_call_view/idol_view.dart';
 import 'package:lapaz/presentation/call_page/waiting_idol_view.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 
-import 'idol_call_view/idol_view_cubit.dart';
-
 class CallView extends StatelessWidget {
   final CallStatus callStatus;
   const CallView({

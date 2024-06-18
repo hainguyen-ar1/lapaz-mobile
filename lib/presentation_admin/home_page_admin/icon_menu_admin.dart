@@ -33,8 +33,8 @@ class IconMenuAdmin extends StatelessWidget {
         context.read<MenuAdminCubit>().changeSelect(type: type);
       },
       child: Container(
-        height: 72.0.toSizeHeight,
-        width: 72.0.toSizeWidth,
+        height: 72.height,
+        width: 72.width,
         color: isSelect ? MyColor.primary50 : Colors.white,
         child: Row(
           children: [

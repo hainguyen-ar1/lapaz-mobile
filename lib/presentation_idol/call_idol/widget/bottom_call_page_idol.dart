@@ -9,6 +9,7 @@ import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/share_widget/simp_button_icon.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
@@ -71,10 +72,10 @@ class BottomCallPageIdol extends StatelessWidget {
           const SizedBox(
             width: 16,
           ),
-          Spacer(),
+          const Spacer(),
           SimpleButtonIcon(
             type: TypeSimpButton.orange,
-            content: '注文',
+            content: StringContent.order.text,
             width: 120.0.toSizeWidth,
             icon: SvgPicture.asset(
               AssetPath().icOrder,

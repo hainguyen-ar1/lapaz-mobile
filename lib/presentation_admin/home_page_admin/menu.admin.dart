@@ -9,7 +9,7 @@ class MenuAdmin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 672.height,
       width: 1057.width,
       child: buildMenuAdmin(type),

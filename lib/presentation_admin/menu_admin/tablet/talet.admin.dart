@@ -27,8 +27,11 @@ Widget buildTabletAdminMenu({required TabletAdminScreenShow screenShow}) {
   switch (screenShow) {
     case TabletAdminScreenShow.listTablet:
       return Padding(
-        padding:
-            EdgeInsets.only(left: 24.width, top: 24.height, right: 24.width),
+        padding: EdgeInsets.only(
+          left: 24.width,
+          top: 24.height,
+          right: 24.width,
+        ),
         child: const ListTabletAdmin(),
       );
     case TabletAdminScreenShow.chat:

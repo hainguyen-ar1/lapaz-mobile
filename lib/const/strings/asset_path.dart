@@ -37,6 +37,7 @@ class AssetPath {
   String get avtAdmin => withFileName(fileName: 'avt_admin.svg');
   String get avtIdol => withFileName(fileName: 'avt_idol.svg');
   String get avtUser => withFileName(fileName: 'avt_user.svg');
+  String get avtKitchen => withFileName(fileName: 'avt_kitchen.svg');
   String get avtIdol2 => withFileName(fileName: 'avt_idol.png');
   String get icPrivate => withFileName(fileName: 'ic_private.png');
   String get icCallIdol => withFileName(fileName: 'ic_call_idol.png');
@@ -50,4 +51,10 @@ class AssetPath {
   String get icMenuVtuber => withFileName(fileName: 'ic_menu_vtuber.svg');
   String get icMenuZone => withFileName(fileName: 'ic_menu_zone.svg');
   String get icBack => withFileName(fileName: 'ic_back.svg');
+  String get icOrderFood => withFileName(fileName: 'ic_order_food.svg');
+  String get icBellStaff => withFileName(fileName: 'ic_bell_staff.svg');
+  String get icReport => withFileName(fileName: 'ic_report.svg');
+  String get icRollTime => withFileName(fileName: 'ic_roll_time.svg');
+  String get icInterrupt => withFileName(fileName: 'ic_interrupt.svg');
+  String get icCheff => withFileName(fileName: 'ic_cheff.svg');
 }

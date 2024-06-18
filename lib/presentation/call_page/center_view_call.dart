@@ -8,7 +8,6 @@ import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/call_page/call_view.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
-import 'package:lapaz/presentation/call_page/idol_call_view/idol_view.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 
 import 'idol_call_view/idol_view_cubit.dart';
@@ -52,28 +51,28 @@ class CenterViewCall extends StatelessWidget {
                                     SizedBox(
                                       height: 320.height,
                                     ),
-                                    // WrapDisableMultiClick(
-                                    //     onTap: () {
-                                    //       context
-                                    //           .read<CustomerCallCubit>()
-                                    //           .changeCamera();
-                                    //     },
-                                    //     child: BlocBuilder<CustomerCallCubit,
-                                    //         CustomerCallState>(
-                                    //       buildWhen: (previous, current) =>
-                                    //           previous.cameraOn !=
-                                    //           current.cameraOn,
-                                    //       builder: (context, state) {
-                                    //         return state.cameraOn
-                                    //             ? SvgPicture.asset(
-                                    //                 AssetPath().icCamera)
-                                    //             : SvgPicture.asset(AssetPath()
-                                    //                 .icCameraDisable);
-                                    //       },
-                                    //     )),
-                                    // const SizedBox(
-                                    //   height: 16,
-                                    // ),
+                                    WrapDisableMultiClick(
+                                        onTap: () {
+                                          context
+                                              .read<CustomerCallCubit>()
+                                              .changeCamera();
+                                        },
+                                        child: BlocBuilder<CustomerCallCubit,
+                                            CustomerCallState>(
+                                          buildWhen: (previous, current) =>
+                                              previous.cameraOn !=
+                                              current.cameraOn,
+                                          builder: (context, state) {
+                                            return state.cameraOn
+                                                ? SvgPicture.asset(
+                                                    AssetPath().icCamera)
+                                                : SvgPicture.asset(AssetPath()
+                                                    .icCameraDisable);
+                                          },
+                                        )),
+                                    const SizedBox(
+                                      height: 16,
+                                    ),
                                     WrapDisableMultiClick(
                                         onTap: () {
                                           context

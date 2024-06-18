@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
+import 'package:lapaz/const/style/gradient/gradient.text.dart';
+import 'package:lapaz/const/style/gradient/my.gradient.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
@@ -186,6 +189,64 @@ extension ExtensionDialog on BuildContext {
                   ),
                 ],
               ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future showErrorDialog({
+    required String title,
+    required String content,
+    bool? canClickOutside,
+  }) async {
+    await showDialog(
+      context: this,
+      barrierDismissible: canClickOutside ?? false,
+      builder: (context) {
+        return Center(
+          child: Material(
+            textStyle: const TextStyle(fontFamily: 'NotoSansJP'),
+            color: Colors.transparent,
+            child: GestureDetector(
+              onTap: () {
+                context.pop();
+              },
+              child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: () {},
+                  child: Container(
+                      width: MediaQuery.of(context).size.width * 300 / 375,
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16)),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 10),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8.0),
+                          child: GradientText(
+                            title,
+                            style: MyTextStyle.heading4,
+                            gradient: MyGradient.gradientMain,
+                          ),
+                        ),
+                        Text(content,
+                            textAlign: TextAlign.center,
+                            style: MyTextStyle.body1),
+                        const SizedBox(
+                          height: 16,
+                        ),
+                        SimpleButton(
+                            type: TypeSimpButton.red,
+                            content: 'OK',
+                            width: 192.width,
+                            height: 52.height,
+                            onTap: () {
+                              context.pop();
+                            })
+                      ]))),
             ),
           ),
         );

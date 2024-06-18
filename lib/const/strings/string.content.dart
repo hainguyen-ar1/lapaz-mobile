@@ -80,4 +80,14 @@ class StringContent {
   static var titleMenuVtuber = StringRegion(jp: 'vtuberの設定');
   static var titleMenuBackground = StringRegion(jp: '待機中画面の背景設定');
   static var back = StringRegion(jp: '戻る');
+  static var interrupt = StringRegion(jp: '割り込み出演');
+  static var ringKitchen = StringRegion(jp: 'キッチン');
+  static var typeOrVoice = StringRegion(jp: '文字を入力またはボイスチャットする');
+  static var order = StringRegion(jp: '注文');
+  static var vtuber = StringRegion(jp: '', us: 'Vtuber');
+  static var orders = StringRegion(jp: '', us: 'Orders');
+  static var operation = StringRegion(jp: '', us: 'Operation');
+  static var kitchen = StringRegion(jp: '', us: 'Kitchen');
+  static var zoneWith = StringRegion(jp: 'ゾーン:', us: '');
+  static var numTable = StringRegion(jp: '端末', us: '');
 }

@@ -28,7 +28,10 @@ class HeaderTabletAction extends StatelessWidget {
       TabletAdminScreenShow.call => headerBackButton(
           context: context,
           onTap: () {
-            context.read<TabletAdminCubit>().showChat();
+            context.read<TabletAdminCubit>().showChat(
+                roomVtuberId: context.read<TabletAdminCubit>().state.roomVtuber,
+                roomSelectedId:
+                    context.read<TabletAdminCubit>().state.tabletSelectedId);
           }),
     };
   }

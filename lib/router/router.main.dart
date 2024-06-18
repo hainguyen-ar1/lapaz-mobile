@@ -130,6 +130,7 @@ final router = GoRouter(
             create: (context) => MenuAdminCubit(),
           ),
           BlocProvider(
+            lazy: false,
             create: (context) => TabletAdminCubit(),
           ),
         ],

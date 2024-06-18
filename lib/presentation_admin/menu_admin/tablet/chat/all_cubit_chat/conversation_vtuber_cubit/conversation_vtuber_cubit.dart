@@ -1,0 +1,101 @@
+import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/config.dart';
+import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/data/model/chat/get_conversation.res.dart';
+import 'package:lapaz/data/repositories/conversation_global.repo.dart';
+
+part 'conversation_vtuber_state.dart';
+
+class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
+  final int tabletId;
+  final int currentUserId;
+  final int roomVtuber;
+  final ConversationGlobalRepository _conversationGlobalRepository =
+      ConversationGlobalRepository();
+  final TextEditingController textController = TextEditingController();
+  ConversationVtuberCubit(
+      {required this.tabletId,
+      required this.currentUserId,
+      required this.roomVtuber})
+      : super(ConversationVtuberState(
+            conversations: const [], sendMess: 1, roomId: roomVtuber)) {
+    print('---create vtuber cubit $roomVtuber');
+    initListConversation();
+  }
+
+  initListConversation() async {
+    var res = await _conversationGlobalRepository.getConversation(
+        roomId: '$roomVtuber', page: 1);
+    res.when(
+      success: (response) {
+        print('---get conver suces: ${response.data?.length}');
+        emit(state.copyWith(conversations: response.data, roomId: roomVtuber));
+        if (roomVtuber != 0) {
+          _conversationGlobalRepository.initForNewMess(
+              roomId: '$roomVtuber',
+              onNewMess: (newMess) {
+                if (currentUserId != newMess.userId) {
+                  _addNewMess(newMess: newMess);
+                }
+              });
+        }
+      },
+      error: (error) {
+        print('---error get conversation: $error');
+      },
+    );
+  }
+
+  _addNewMess({required ItemConversation newMess}) {
+    var list = <ItemConversation>[];
+    list.add(newMess);
+    list.addAll(state.conversations);
+
+    emit(state.copyWith(conversations: list));
+  }
+
+  sendMessage() async {
+    if (textController.text.isNotEmpty) {
+      var mess = textController.text;
+      var idCompare = genUid(length: 5);
+      var itemMessLocal = ItemConversation(
+          id: 0,
+          userId: currentUserId,
+          content: mess,
+          messageType: MessageType.text,
+          idCompare: idCompare,
+          sendStatus: SendStatus.sending,
+          userSendType: buildType);
+
+      _addNewMess(newMess: itemMessLocal);
+
+      textController.clear();
+      var res = await _conversationGlobalRepository.sendTextMessage(
+          content: mess, roomId: state.roomId);
+
+      res.when(
+        success: (response) {
+          print('---send mess success');
+          updateStatusSend(idCompare: idCompare, status: SendStatus.sent);
+          // _addNewMess(newMess: response.data!);
+        },
+        error: (error) {
+          print('---error: $error');
+          updateStatusSend(idCompare: idCompare, status: SendStatus.error);
+        },
+      );
+    }
+  }
+
+  updateStatusSend({required String idCompare, required SendStatus status}) {
+    var index = state.conversations
+        .indexWhere((element) => element.idCompare == idCompare);
+    var listComplete = state.conversations;
+    listComplete[index] = listComplete[index].copyWith(sendStatus: status);
+
+    emit(state.copyWith(
+        conversations: listComplete, sendMess: state.sendMess + 1));
+  }
+}
