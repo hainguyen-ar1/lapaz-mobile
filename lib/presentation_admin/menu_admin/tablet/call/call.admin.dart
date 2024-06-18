@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/repositories/conversation_global.repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/call/widget/call_view.admin.dart';
@@ -21,7 +22,8 @@ class CallAdmin extends StatelessWidget {
           Container(
             width: 711.width,
             height: 672.height,
-            color: Colors.red[50],
+            decoration: const BoxDecoration(
+                border: Border(right: BorderSide(color: MyColor.neutral100))),
             child: const CallViewAdmin(),
           ),
           SizedBox(

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
@@ -60,5 +61,16 @@ class TabletChatRepo {
       {required String content, required int roomId}) async {
     return await _tabletChatService.sendTextMessage(
         content: content, roomId: roomId);
+  }
+
+  Future<WrapResponse<SimpResponse>> sendVoiceMessage(
+      {required File file, required int roomId}) async {
+    return await _tabletChatService.sendVoiceMessage(
+        file: file, roomId: roomId);
+  }
+
+  Future<String> dowloadAudio(
+      {required String url, required String filename}) async {
+    return await _tabletChatService.dowloadAudio(url: url, filename: filename);
   }
 }

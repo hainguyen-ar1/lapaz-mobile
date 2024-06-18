@@ -15,7 +15,9 @@ class RecordCubit extends Cubit<RecordState> {
   late Directory directory;
   late String? recordPath = "";
   String unique = genUid(length: 5);
-  RecordCubit() : super(const RecordState(recordStatus: RecordStatus.sended)) {
+  RecordCubit()
+      : super(const RecordState(
+            recordStatus: RecordStatus.sended, isPlaying: false)) {
     initRecorder();
   }
   void initRecorder() async {
@@ -35,7 +37,8 @@ class RecordCubit extends Cubit<RecordState> {
   }
 
   startRecord() async {
-    emit(state.copyWith(recordStatus: RecordStatus.recording));
+    emit(
+        state.copyWith(recordStatus: RecordStatus.recording, isPlaying: false));
     await recorderController.record(
         path:
             "${directory.path}/lapaz_${unique}_${DateTime.now().millisecondsSinceEpoch}.m4a");
@@ -48,34 +51,9 @@ class RecordCubit extends Cubit<RecordState> {
     recordPath = await recorderController.stop(false);
 
     if (recordPath != null && recordPath!.isNotEmpty) {
-      debugPrint(recordPath);
-      debugPrint("Recorded file size: ${File(recordPath!).lengthSync()}");
-      // playerController.dispose();
-      // playerController = PlayerController();
+      debugPrint('---path: $recordPath');
+      debugPrint("---Recorded file size: ${File(recordPath!).lengthSync()}");
       await playerController.extractWaveformData(path: recordPath!);
-    }
-  }
-
-  deleteRecord() async {
-    emit(state.copyWith(recordStatus: RecordStatus.sended));
-    recorderController.reset();
-  }
-
-  sendRecord() async {
-    emit(state.copyWith(recordStatus: RecordStatus.sended));
-    recorderController.reset();
-  }
-
-  recordAgain() async {
-    emit(state.copyWith(recordStatus: RecordStatus.recording));
-    recorderController.reset();
-    await recorderController.record(
-        path:
-            "${directory.path}/lapaz_${unique}_${DateTime.now().millisecondsSinceEpoch}.m4a");
-  }
-
-  playPreviewRecord() async {
-    if (recordPath != null && recordPath!.isNotEmpty) {
       playerController.dispose();
       playerController = PlayerController();
       await playerController.extractWaveformData(path: recordPath!);
@@ -85,8 +63,43 @@ class RecordCubit extends Cubit<RecordState> {
         noOfSamples: 100,
         volume: 1.0,
       );
+    }
+  }
+
+  deleteRecord() async {
+    emit(state.copyWith(isPlaying: false));
+    emit(state.copyWith(recordStatus: RecordStatus.sended));
+    recorderController.reset();
+  }
+
+  sendRecord({required Function(String) path}) async {
+    emit(state.copyWith(isPlaying: false));
+    emit(state.copyWith(recordStatus: RecordStatus.sended));
+    if (recordPath != null && recordPath!.isNotEmpty) {
+      path(recordPath!);
+    }
+
+    recorderController.reset();
+  }
+
+  recordAgain() async {
+    emit(state.copyWith(isPlaying: false));
+    emit(state.copyWith(recordStatus: RecordStatus.recording));
+    recorderController.reset();
+    await recorderController.record(
+        path:
+            "${directory.path}/lapaz_${unique}_${DateTime.now().millisecondsSinceEpoch}.m4a");
+  }
+
+  playPreviewRecord() async {
+    if (state.isPlaying) {
+      emit(state.copyWith(isPlaying: !state.isPlaying));
+      playerController.pausePlayer();
+    } else {
+      emit(state.copyWith(isPlaying: !state.isPlaying));
       playerController.startPlayer(
           finishMode: FinishMode.pause, forceRefresh: true);
     }
+    // }
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/base/get_status_res.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
@@ -6,6 +8,9 @@ import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/services/base_services.dart';
+import 'package:http/http.dart' as http;
+import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
 
 class TabletChatService extends BaseService {
   Future<WrapResponse<GetConversationRes>> getConversation(
@@ -29,6 +34,16 @@ class TabletChatService extends BaseService {
     }
   }
 
+  Future<String> dowloadAudio(
+      {required String url, required String filename}) async {
+    final response = await http.get(Uri.parse(url));
+    final dir = await getTemporaryDirectory();
+    final file = File(path.join(dir.path, filename));
+    await file.writeAsBytes(response.bodyBytes);
+    if (response.statusCode == 200) {}
+    return file.path;
+  }
+
   Future<WrapResponse<SimpResponse>> sendTextMessage(
       {required String content, required int roomId}) async {
     try {
@@ -47,6 +62,30 @@ class TabletChatService extends BaseService {
             ? StatusSucess()
             : StatusError(content: res?.message ?? MyError.sendTextMessageErr),
         response: res ?? SimpResponse(),
+      );
+    } catch (e) {
+      return WrapResponse(
+        statusResponse: StatusError(content: e.toString()),
+        response: SimpResponse(),
+      );
+    }
+  }
+
+  Future<WrapResponse<SimpResponse>> sendVoiceMessage(
+      {required File file, required int roomId}) async {
+    try {
+      var req = {
+        "chat_room_id": '$roomId',
+        "content": '',
+        "message_type": MessageType.voice.name
+      };
+      var res =
+          await sendFileToServer('tablet/messages/send_message', file, req);
+      return WrapResponse(
+        statusResponse: res
+            ? StatusSucess()
+            : StatusError(content: MyError.sendVoiceMessageErr),
+        response: SimpResponse(),
       );
     } catch (e) {
       return WrapResponse(

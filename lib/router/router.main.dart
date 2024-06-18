@@ -7,6 +7,7 @@ import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
+import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/chat/record_cubit/record_cubit.dart';
@@ -68,26 +69,30 @@ final router = GoRouter(
       builder: (context, state) => RepositoryProvider(
         lazy: false,
         create: (context) => CallRepo(),
-        child: MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              create: (context) => CustomerCallCubit(
-                callRepo: context.read<CallRepo>(),
+        child: RepositoryProvider(
+          create: (context) => TabletChatRepo(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => CustomerCallCubit(
+                  callRepo: context.read<CallRepo>(),
+                ),
+                // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
               ),
-              // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
-            ),
-            BlocProvider(
-              lazy: false,
-              create: (context) => TabletConversationCubit(
-                  currentUserId:
-                      context.read<UserRepository>().getUser()?.id ?? 0),
-            ),
-            BlocProvider(
-              lazy: false,
-              create: (context) => RecordCubit(),
-            ),
-          ],
-          child: const HomePage(),
+              BlocProvider(
+                lazy: false,
+                create: (context) => TabletConversationCubit(
+                    currentUserId:
+                        context.read<UserRepository>().getUser()?.id ?? 0,
+                    tabletChatRepo: context.read<TabletChatRepo>()),
+              ),
+              BlocProvider(
+                lazy: false,
+                create: (context) => RecordCubit(),
+              ),
+            ],
+            child: const HomePage(),
+          ),
         ),
       ),
     ),

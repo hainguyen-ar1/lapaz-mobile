@@ -32,7 +32,7 @@ class AnotherMessage extends StatelessWidget {
               : Container(
                   height: 42.0.toSizeHeight,
                   width: 42.0.toSizeHeight,
-                  color: showAvatar ? Colors.red : Colors.transparent,
+                  color: Colors.transparent,
                 ),
           SizedBox(
             width: 8.0.toSizeWidth,

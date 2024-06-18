@@ -7,6 +7,7 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/presentation/chat/record_cubit/record_cubit.dart';
+import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/chat/voice/record_play.dart';
 
 class RecordInput extends StatelessWidget {
@@ -31,16 +32,25 @@ class RecordInput extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   state.recordStatus == RecordStatus.complete
-                      ?  WrapDisableMultiClick(
-                        onTap: () { 
-                          context.read<RecordCubit>().playPreviewRecord();
-                         },
-                        child: Icon(
-                            Icons.play_arrow,
-                            color: Colors.white,
-                            size: 40.height,
+                      ? WrapDisableMultiClick(
+                          onTap: () {
+                            context.read<RecordCubit>().playPreviewRecord();
+                          },
+                          child: BlocBuilder<RecordCubit, RecordState>(
+                            buildWhen: (previous, current) =>
+                                previous.isPlaying != current.isPlaying,
+                            builder: (context, state) {
+                              return Icon(
+                                state.isPlaying
+                                    ? Icons.pause
+                                    : Icons.play_arrow,
+                                // Icons.play_arrow,
+                                color: Colors.white,
+                                size: 40.height,
+                              );
+                            },
                           ),
-                      )
+                        )
                       : const SizedBox(),
                   Expanded(
                     child: state.recordStatus == RecordStatus.recording
@@ -51,8 +61,10 @@ class RecordInput extends StatelessWidget {
                                 context.read<RecordCubit>().recorderController,
                             waveStyle: WaveStyle(
                               waveColor: Colors.white,
+                              waveThickness: 1,
                               extendWaveform: true,
                               durationLinesHeight: 40.height,
+                              spacing: 2,
                               showMiddleLine: false,
                             ),
                             decoration: BoxDecoration(
@@ -67,12 +79,18 @@ class RecordInput extends StatelessWidget {
                             : const SizedBox(),
                   ),
                   StreamBuilder<int>(
-                      stream: context.read<RecordCubit>().playerController.onCurrentDurationChanged,
+                      stream: context
+                          .read<RecordCubit>()
+                          .playerController
+                          .onCurrentDurationChanged,
                       builder: (context, snapshot) {
                         return Text(
                           Duration(
                                   milliseconds: snapshot.data ??
-                                      context.read<RecordCubit>().playerController.maxDuration)
+                                      context
+                                          .read<RecordCubit>()
+                                          .playerController
+                                          .maxDuration)
                               .display,
                           style:
                               MyTextStyle.body2.copyWith(color: Colors.white),
@@ -114,7 +132,12 @@ class RecordInput extends StatelessWidget {
                   state.recordStatus == RecordStatus.complete
                       ? WrapDisableMultiClick(
                           onTap: () {
-                            context.read<RecordCubit>().sendRecord();
+                            context.read<RecordCubit>().sendRecord(
+                                path: (path) {
+                              context
+                                  .read<TabletConversationCubit>()
+                                  .sendVoice(path: path);
+                            });
                           },
                           child: Align(
                               alignment: Alignment.center,

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,24 +10,25 @@ import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
 part 'tablet_conversation_state.dart';
 
 class TabletConversationCubit extends Cubit<TabletConversationState> {
-  final TabletChatRepo _tabletChatRepo = TabletChatRepo();
+  final TabletChatRepo tabletChatRepo;
   final TextEditingController textController = TextEditingController();
   final int currentUserId;
-  TabletConversationCubit({required this.currentUserId})
+  TabletConversationCubit(
+      {required this.currentUserId, required this.tabletChatRepo})
       : super(const TabletConversationState(
             roomId: 0, conversations: [], sendMess: 1)) {
     initListConversation();
   }
 
   initListConversation() async {
-    var res = await _tabletChatRepo.getConversation(page: 1);
+    var res = await tabletChatRepo.getConversation(page: 1);
     res.when(
       success: (response) {
         print('---get conver suces: ${response.data?.length}');
         emit(state.copyWith(
             conversations: response.data, roomId: response.chatRoom?.id ?? 0));
         if (response.chatRoom?.id != null) {
-          _tabletChatRepo.initForNewMess(
+          tabletChatRepo.initForNewMess(
               roomId: '${response.chatRoom?.id!}',
               onNewMess: (newMess) {
                 if (newMess.userId != currentUserId) {
@@ -63,7 +66,7 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
 
       _addNewMess(newMess: itemMessLocal);
       textController.clear();
-      var res = await _tabletChatRepo.sendTextMessage(
+      var res = await tabletChatRepo.sendTextMessage(
           content: mess, roomId: state.roomId);
       res.when(
         success: (response) {
@@ -77,6 +80,35 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
         },
       );
     }
+  }
+
+  sendVoice({required String path}) async {
+    File file = File(path);
+    var idCompare = genUid(length: 5);
+    var itemMessLocal = ItemConversation(
+        id: 0,
+        userId: currentUserId,
+        content: '',
+        messageType: MessageType.voice,
+        documentsVoice: [path],
+        idCompare: idCompare,
+        sendStatus: SendStatus.sending,
+        userSendType: buildType);
+
+    _addNewMess(newMess: itemMessLocal);
+    var res =
+        await tabletChatRepo.sendVoiceMessage(file: file, roomId: state.roomId);
+    res.when(
+      success: (response) {
+        print('---send voice success');
+        updateStatusSend(idCompare: idCompare, status: SendStatus.sent);
+        // _addNewMess(newMess: response.data!);
+      },
+      error: (error) {
+        updateStatusSend(idCompare: idCompare, status: SendStatus.error);
+        print('---error voice: $error');
+      },
+    );
   }
 
   updateStatusSend({required String idCompare, required SendStatus status}) {

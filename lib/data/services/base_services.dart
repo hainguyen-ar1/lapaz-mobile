@@ -361,11 +361,19 @@ class BaseService {
     } else {
       mediatype = MediaType('application', 'x-tar');
     }
+    var headerToken = {
+      "Token": (buildType == TypeUserLogin.tablet)
+          ? PrefUtil.getToken() ?? ''
+          : storage.getToken() ?? '',
+      "Content-Type": "application/json",
+      "Accept": "*/*",
+    };
 
     var request = http.MultipartRequest('POST', uri)
       ..fields.addAll(data)
-      ..files.add(await http.MultipartFile.fromPath('files', file.path,
+      ..files.add(await http.MultipartFile.fromPath('file[]', file.path,
           contentType: mediatype));
+    request.headers.addAll(headerToken);
     var response = await request.send();
     if (response.statusCode == 200) return true;
     return false;
