@@ -4,6 +4,7 @@ import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/info_message.dart';
 
@@ -15,13 +16,31 @@ class OwnMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 284.0.toSizeWidth,
+      width: 304.width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
+              Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    '既読',
+                    style: MyTextStyle.weight500With(
+                            size: 7.height, lineHeight: 9.height)
+                        .copyWith(color: Colors.white),
+                  ),
+                  Text(
+                    item.createdAt.toHHmm(),
+                    style: MyTextStyle.weight500With(
+                            size: 7.height, lineHeight: 9.height)
+                        .copyWith(color: Colors.white),
+                  ),
+                ],
+              ),
               item.sendStatus == SendStatus.sending
                   ? Container(
                       height: 16.height,

@@ -17,6 +17,43 @@ class InfoMessageGlobal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    switch (item.messageType) {
+      case MessageType.text:
+        return TextMessGlobal(
+            maxWidth: maxWidth,
+            item: item,
+            isAnother: isAnother,
+            conversationType: conversationType);
+      case MessageType.voice:
+        return TextMessGlobal(
+            maxWidth: maxWidth,
+            item: item,
+            isAnother: isAnother,
+            conversationType: conversationType);
+      default:
+        return TextMessGlobal(
+            maxWidth: maxWidth,
+            item: item,
+            isAnother: isAnother,
+            conversationType: conversationType);
+    }
+  }
+}
+
+class TextMessGlobal extends StatelessWidget {
+  final double maxWidth;
+  final ItemConversation item;
+  final bool isAnother;
+  final ConversationType conversationType;
+  const TextMessGlobal(
+      {super.key,
+      required this.maxWidth,
+      required this.item,
+      required this.isAnother,
+      required this.conversationType});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       constraints: BoxConstraints(maxWidth: maxWidth),

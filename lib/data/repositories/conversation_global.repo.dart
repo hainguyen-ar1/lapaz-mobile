@@ -67,4 +67,16 @@ class ConversationGlobalRepository {
       roomId: roomId,
     );
   }
+
+  // Future<WrapResponse<SimpResponse>> sendVoiceMessage(
+  //     {required File file, required int roomId}) async {
+  //   return await _conversationGlobalService.sendVoiceMessage(
+  //       file: file, roomId: roomId);
+  // }
+
+  // Future<String> dowloadAudio(
+  //     {required String url, required String filename}) async {
+  //   return await _conversationGlobalService.dowloadAudio(
+  //       url: url, filename: filename);
+  // }
 }

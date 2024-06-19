@@ -38,6 +38,7 @@ ItemConversation _$ItemConversationFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num?)?.toInt(),
       userId: (json['user_id'] as num?)?.toInt(),
       content: json['content'] as String?,
+      createdAt: json['created_at'] as String?,
       messageType:
           $enumDecodeNullable(_$MessageTypeEnumMap, json['message_type']),
       userSendType:
@@ -47,6 +48,7 @@ ItemConversation _$ItemConversationFromJson(Map<String, dynamic> json) =>
           $enumDecodeNullable(_$SendStatusEnumMap, json['sendStatus']) ??
               SendStatus.sent,
       isLocalMessage: json['isLocalMessage'] as bool? ?? false,
+      read: json['read'] as bool? ?? false,
       documentsVoice: (json['documents_voice'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
@@ -57,12 +59,14 @@ Map<String, dynamic> _$ItemConversationToJson(ItemConversation instance) =>
       'id': instance.id,
       'user_id': instance.userId,
       'content': instance.content,
+      'created_at': instance.createdAt,
       'message_type': _$MessageTypeEnumMap[instance.messageType],
       'documents_voice': instance.documentsVoice,
       'user_send_type': _$TypeUserLoginEnumMap[instance.userSendType],
       'id_compare': instance.idCompare,
       'sendStatus': _$SendStatusEnumMap[instance.sendStatus],
       'isLocalMessage': instance.isLocalMessage,
+      'read': instance.read,
     };
 
 const _$MessageTypeEnumMap = {

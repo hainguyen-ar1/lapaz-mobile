@@ -235,3 +235,16 @@ String getDayMonthYear(String? dateTime) {
   }
   return "";
 }
+
+extension StringNullAbleToTime on String? {
+  String toHHmm() {
+    try {
+      if (this == null) return '';
+      DateTime dateTime = DateTime.parse(this!);
+      String formattedTime = DateFormat('HH:mm').format(dateTime);
+      return formattedTime;
+    } catch (e) {
+      return '';
+    }
+  }
+}

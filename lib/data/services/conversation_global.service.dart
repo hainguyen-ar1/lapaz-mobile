@@ -52,4 +52,28 @@ class ConversationGlobalService extends BaseService {
       );
     }
   }
+
+  // Future<WrapResponse<SimpResponse>> sendVoiceMessage(
+  //     {required File file, required int roomId}) async {
+  //   try {
+  //     var req = {
+  //       "chat_room_id": '$roomId',
+  //       "content": '',
+  //       "message_type": MessageType.voice.name
+  //     };
+  //     var res =
+  //         await sendFileToServer('tablet/messages/send_message', file, req);
+  //     return WrapResponse(
+  //       statusResponse: res
+  //           ? StatusSucess()
+  //           : StatusError(content: MyError.sendVoiceMessageErr),
+  //       response: SimpResponse(),
+  //     );
+  //   } catch (e) {
+  //     return WrapResponse(
+  //       statusResponse: StatusError(content: e.toString()),
+  //       response: SimpResponse(),
+  //     );
+  //   }
+  // }
 }

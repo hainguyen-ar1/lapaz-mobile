@@ -38,93 +38,80 @@ class VoiceMess extends StatelessWidget {
                   ? const Center(
                       child: CircularProgressIndicator(),
                     )
-                  : Column(
+                  : Row(
                       children: [
-                        Row(
-                          children: [
-                            StreamBuilder<PlayerState>(
-                                stream: context
-                                    .read<MessageVoiceCubit>()
-                                    .playerController
-                                    .onPlayerStateChanged,
-                                builder: (context, snapshot) {
-                                  return Padding(
-                                    padding: EdgeInsets.only(left: 11.width),
-                                    child: IconPlayVoiceMessage(
-                                      isAnother: isAnother,
-                                      onTap: () async {
-                                        context
-                                            .read<MessageVoiceCubit>()
-                                            .playVideo();
-                                      },
-                                      isPlaying:
-                                          snapshot.data == PlayerState.playing,
-                                    ),
-                                  );
-                                }),
-                            SizedBox(
-                              width: 8.width,
-                            ),
-                            Expanded(
-                              child:
-                                  LayoutBuilder(builder: (context, constrain) {
-                                var width = constrain.constrainWidth();
-                                return AudioFileWaveforms(
-                                  size: Size(width, 16.0),
-                                  playerController: context
-                                      .read<MessageVoiceCubit>()
-                                      .playerController,
-                                  enableSeekGesture: true,
-                                  animationDuration:
-                                      const Duration(milliseconds: 10),
-                                  waveformType: WaveformType.fitWidth,
-                                  waveformData: const [],
-                                  playerWaveStyle: PlayerWaveStyle(
-                                      waveThickness: 1,
-                                      showSeekLine: false,
-                                      fixedWaveColor: isAnother
-                                          ? MyColor.primary500
-                                          : Colors.white,
-                                      spacing: 2,
-                                      liveWaveColor: MyColor.neutral300),
-                                );
-                              }),
-                            ),
-                            Text('${item.id}'),
-                            StreamBuilder<int>(
-                                stream: context
-                                    .read<MessageVoiceCubit>()
-                                    .playerController
-                                    .onCurrentDurationChanged,
-                                builder: (context, snapshot) {
-                                  return Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 12.width),
-                                    child: Text(
-                                      Duration(
-                                              milliseconds: snapshot.data ??
-                                                  context
-                                                      .read<MessageVoiceCubit>()
-                                                      .playerController
-                                                      .maxDuration)
-                                          .display,
-                                      style: MyTextStyle.body2.copyWith(
-                                          color: isAnother
-                                              ? MyColor.primary500
-                                              : Colors.white),
-                                    ),
-                                  );
-                                }),
-                          ],
+                        StreamBuilder<PlayerState>(
+                            stream: context
+                                .read<MessageVoiceCubit>()
+                                .playerController
+                                .onPlayerStateChanged,
+                            builder: (context, snapshot) {
+                              return Padding(
+                                padding: EdgeInsets.only(left: 11.width),
+                                child: IconPlayVoiceMessage(
+                                  isAnother: isAnother,
+                                  onTap: () async {
+                                    context
+                                        .read<MessageVoiceCubit>()
+                                        .playVideo();
+                                  },
+                                  isPlaying:
+                                      snapshot.data == PlayerState.playing,
+                                ),
+                              );
+                            }),
+                        SizedBox(
+                          width: 8.width,
                         ),
-                        Text(
-                          (item.documentsVoice != null &&
-                                  item.documentsVoice!.isNotEmpty)
-                              ? item.documentsVoice![0]
-                              : '',
-                          style: MyTextStyle.weight400With(
-                              size: 8.height, lineHeight: 10.height),
-                        )
+                        Expanded(
+                          child: LayoutBuilder(builder: (context, constrain) {
+                            var width = constrain.constrainWidth();
+                            return AudioFileWaveforms(
+                              size: Size(width, 16.0),
+                              playerController: context
+                                  .read<MessageVoiceCubit>()
+                                  .playerController,
+                              enableSeekGesture: true,
+                              animationDuration:
+                                  const Duration(milliseconds: 10),
+                              waveformType: WaveformType.fitWidth,
+                              waveformData: const [],
+                              playerWaveStyle: PlayerWaveStyle(
+                                  waveThickness: 1,
+                                  showSeekLine: false,
+                                  fixedWaveColor: isAnother
+                                      ? MyColor.primary500
+                                      : Colors.white,
+                                  spacing: 2,
+                                  liveWaveColor: MyColor.neutral300),
+                            );
+                          }),
+                        ),
+                        // Text('${item.id}'),
+                        StreamBuilder<int>(
+                            stream: context
+                                .read<MessageVoiceCubit>()
+                                .playerController
+                                .onCurrentDurationChanged,
+                            builder: (context, snapshot) {
+                              return Padding(
+                                padding:
+                                    EdgeInsets.symmetric(horizontal: 12.width),
+                                child: Text(
+                                  Duration(
+                                          milliseconds: snapshot.data ??
+                                              context
+                                                  .read<MessageVoiceCubit>()
+                                                  .playerController
+                                                  .maxDuration)
+                                      .display,
+                                  style: MyTextStyle.body2.copyWith(
+                                      color: isAnother
+                                          ? MyColor.primary500
+                                          : Colors.white),
+                                ),
+                              );
+                            }),
                       ],
                     );
             },

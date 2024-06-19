@@ -29,6 +29,8 @@ class ItemConversation {
   @JsonKey(name: 'user_id')
   final int? userId;
   final String? content;
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
   @JsonKey(name: 'message_type')
   final MessageType? messageType;
   @JsonKey(name: 'documents_voice')
@@ -41,6 +43,8 @@ class ItemConversation {
   final SendStatus? sendStatus;
   @JsonKey(defaultValue: false)
   final bool? isLocalMessage;
+  @JsonKey(defaultValue: false)
+  final bool? read;
   factory ItemConversation.fromJson(Map<String, dynamic> json) =>
       _$ItemConversationFromJson(json);
 
@@ -48,31 +52,37 @@ class ItemConversation {
       {this.id,
       this.userId,
       this.content,
+      this.createdAt,
       this.messageType,
       this.userSendType,
       this.idCompare,
       this.sendStatus,
       this.isLocalMessage,
+      this.read,
       this.documentsVoice});
   ItemConversation copyWith(
       {int? id,
       int? userId,
       String? content,
+      String? createdAt,
       MessageType? messageType,
       TypeUserLogin? userSendType,
       String? idCompare,
       SendStatus? sendStatus,
       bool? isLocalMessage,
+      bool? read,
       List<String>? documentsVoice}) {
     return ItemConversation(
       id: id ?? this.id,
       userId: userId ?? this.userId,
       content: content ?? this.content,
+      createdAt: createdAt ?? this.createdAt,
       messageType: messageType ?? this.messageType,
       userSendType: userSendType ?? this.userSendType,
       idCompare: idCompare ?? this.idCompare,
       sendStatus: sendStatus ?? this.sendStatus,
       isLocalMessage: isLocalMessage ?? this.isLocalMessage,
+      read: read ?? this.read,
       documentsVoice: documentsVoice ?? this.documentsVoice,
     );
   }
