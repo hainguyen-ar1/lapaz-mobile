@@ -46,6 +46,7 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
   _addNewMess({required ItemConversation newMess}) {
     var list = <ItemConversation>[];
     list.add(newMess);
+    print('---add new path : ${newMess.documentsVoice.toString()}');
     list.addAll(state.conversations);
 
     emit(state.copyWith(conversations: list));
@@ -86,13 +87,14 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
     File file = File(path);
     var idCompare = genUid(length: 5);
     var itemMessLocal = ItemConversation(
-        id: 0,
+        id: genIntId(length: 5),
         userId: currentUserId,
         content: '',
         messageType: MessageType.voice,
         documentsVoice: [path],
         idCompare: idCompare,
         sendStatus: SendStatus.sending,
+        isLocalMessage: true,
         userSendType: buildType);
 
     _addNewMess(newMess: itemMessLocal);

@@ -39,6 +39,8 @@ class ItemConversation {
   final String? idCompare;
   @JsonKey(defaultValue: SendStatus.sent)
   final SendStatus? sendStatus;
+  @JsonKey(defaultValue: false)
+  final bool? isLocalMessage;
   factory ItemConversation.fromJson(Map<String, dynamic> json) =>
       _$ItemConversationFromJson(json);
 
@@ -50,6 +52,7 @@ class ItemConversation {
       this.userSendType,
       this.idCompare,
       this.sendStatus,
+      this.isLocalMessage,
       this.documentsVoice});
   ItemConversation copyWith(
       {int? id,
@@ -59,6 +62,7 @@ class ItemConversation {
       TypeUserLogin? userSendType,
       String? idCompare,
       SendStatus? sendStatus,
+      bool? isLocalMessage,
       List<String>? documentsVoice}) {
     return ItemConversation(
       id: id ?? this.id,
@@ -68,6 +72,7 @@ class ItemConversation {
       userSendType: userSendType ?? this.userSendType,
       idCompare: idCompare ?? this.idCompare,
       sendStatus: sendStatus ?? this.sendStatus,
+      isLocalMessage: isLocalMessage ?? this.isLocalMessage,
       documentsVoice: documentsVoice ?? this.documentsVoice,
     );
   }

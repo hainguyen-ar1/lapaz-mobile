@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
-import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
-import 'package:lapaz/presentation/chat/voice/message_voice_cubit.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/voice_message.dart';
 
 class InfoMessage extends StatelessWidget {
@@ -33,13 +30,10 @@ class InfoMessage extends StatelessWidget {
         );
       // return TextMess(item: item, isAnother: isAnother);
       case MessageType.voice:
-        // return SizedBox();
-        return BlocProvider(
-          lazy: false,
-          create: (context) => MessageVoiceCubit(
-              tabletChatRepo: context.read<TabletChatRepo>(), item: item),
-          child: VoiceMess(item: item, isAnother: isAnother),
-        );
+        return VoiceMess(
+            key: ValueKey('conversation_key_${item.id}'),
+            item: item,
+            isAnother: isAnother);
       default:
         return TextMess(item: item, isAnother: isAnother);
     }

@@ -10,13 +10,14 @@ import 'package:path/path.dart' as pathuri;
 
 class MessageVoiceCubit extends Cubit<MessageVoiceState> {
   final TabletChatRepo tabletChatRepo;
-  final PlayerController playerController = PlayerController();
+  late PlayerController playerController;
   final ItemConversation item;
   MessageVoiceCubit({required this.tabletChatRepo, required this.item})
       : super(MessageVoiceState.initial) {
     loadFile();
   }
   void loadFile() async {
+    playerController = PlayerController();
     emit(MessageVoiceState.loading);
     //audio
     var uriAudio = "";
@@ -24,12 +25,14 @@ class MessageVoiceCubit extends Cubit<MessageVoiceState> {
       uriAudio = item.documentsVoice![0];
       var director = await getApplicationDocumentsDirectory();
       String fileName = pathuri.basename(uriAudio);
-      var path = "${director.path}/$fileName";
-      print('----path local if exits: $path');
+      var path = (item.isLocalMessage ?? false)
+          ? item.documentsVoice![0]
+          : "${director.path}/$fileName";
       File file = File(path);
 
       if (await file.exists()) {
-        print('---exits file: $path');
+        // print('---exits file: $path');
+        print('---build player exists: $path item ${item.id}');
         await playerController.preparePlayer(
           path: path,
           shouldExtractWaveform: true,
@@ -38,10 +41,12 @@ class MessageVoiceCubit extends Cubit<MessageVoiceState> {
         );
         emit(MessageVoiceState.success);
       } else {
-        print('---dowload audio: $uriAudio');
+        // print('---dowload audio: $uriAudio');
         var pathDownload = await tabletChatRepo.dowloadAudio(
             url: uriAudio, filename: fileName);
+        // print('---path download: $pathDownload');
         if (pathDownload.isNotEmpty) {
+          print('---build player download: $pathDownload item ${item.id}');
           await playerController.preparePlayer(
             path: pathDownload,
             shouldExtractWaveform: true,
@@ -56,6 +61,12 @@ class MessageVoiceCubit extends Cubit<MessageVoiceState> {
     } else {
       emit(MessageVoiceState.fail);
     }
+  }
+
+  @override
+  Future<void> close() {
+    playerController.dispose();
+    return super.close();
   }
 
   void playVideo() {

@@ -70,3 +70,14 @@ String genUid({required int length}) {
     (_) => characters.codeUnitAt(random.nextInt(characters.length)),
   ));
 }
+
+int genIntId({required int length}) {
+  Random random = Random();
+  int min = pow(10, length - 1)
+      as int; // Giá trị tối thiểu, ví dụ 1000 cho length = 4
+  int maxx =
+      pow(10, length) as int; // Giá trị tối đa, ví dụ 9999 cho length = 4
+
+  int max = maxx - 1;
+  return min + random.nextInt(max - min + 1);
+}
