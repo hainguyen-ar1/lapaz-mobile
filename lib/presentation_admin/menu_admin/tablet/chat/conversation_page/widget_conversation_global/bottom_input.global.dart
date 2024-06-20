@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
@@ -10,6 +10,7 @@ import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_vtuber_cubit/conversation_vtuber_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
 
 class BottomInputGlobal extends StatelessWidget {
   final ConversationType conversationType;
@@ -22,8 +23,9 @@ class BottomInputGlobal extends StatelessWidget {
           type: conversationType, context: context),
       decoration: InputDecoration(
         hintText: StringContent.typeOrVoice.text,
-        hintStyle: MyTextStyle.weight500With(size: 14, lineHeight: 18)
-            .copyWith(color: MyColor.neutral400),
+        hintStyle:
+            MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
+                .copyWith(color: MyColor.neutral400),
         filled: true,
         fillColor: Colors.white,
         focusedBorder: OutlineInputBorder(
@@ -48,11 +50,17 @@ class BottomInputGlobal extends StatelessWidget {
           ),
         ),
         prefixIcon: Padding(
-          padding: const EdgeInsets.all(16),
-          child: SvgPicture.asset(
-            AssetPath().icRecord,
-            width: 24,
-            height: 24,
+          padding: EdgeInsets.all(16.height),
+          child: WrapDisableMultiClick(
+            onTap: () {
+              context.read<RecordInputGlobalCubit>().start();
+              // context.read<RecordInputGlobalCubit>().startRecord();
+            },
+            child: SvgPicture.asset(
+              AssetPath().icRecord,
+              width: 24.height,
+              height: 24.height,
+            ),
           ),
         ),
         suffixIcon: WrapDisableMultiClick(
@@ -60,11 +68,11 @@ class BottomInputGlobal extends StatelessWidget {
             _sendMessage(context: context, type: conversationType);
           },
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(8.height),
             child: SvgPicture.asset(
               AssetPath().icSendMess,
-              width: 40,
-              height: 40,
+              width: 40.height,
+              height: 40.height,
             ),
           ),
         ),

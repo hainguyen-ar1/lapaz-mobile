@@ -6,7 +6,7 @@ import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/const/style/time.convert.dart';
-import 'package:lapaz/presentation/chat/record_cubit/record_cubit.dart';
+import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/chat/voice/record_play.dart';
 
@@ -24,7 +24,7 @@ class RecordInput extends StatelessWidget {
           border: Border.all(color: MyColor.neutral400, width: 1),
         ),
         child: Center(
-          child: BlocBuilder<RecordCubit, RecordState>(
+          child: BlocBuilder<RecordTabletCubit, RecordTabletState>(
             buildWhen: (previous, current) =>
                 previous.recordStatus != current.recordStatus,
             builder: (context, state) {
@@ -34,9 +34,12 @@ class RecordInput extends StatelessWidget {
                   state.recordStatus == RecordStatus.complete
                       ? WrapDisableMultiClick(
                           onTap: () {
-                            context.read<RecordCubit>().playPreviewRecord();
+                            context
+                                .read<RecordTabletCubit>()
+                                .playPreviewRecord();
                           },
-                          child: BlocBuilder<RecordCubit, RecordState>(
+                          child:
+                              BlocBuilder<RecordTabletCubit, RecordTabletState>(
                             buildWhen: (previous, current) =>
                                 previous.isPlaying != current.isPlaying,
                             builder: (context, state) {
@@ -57,8 +60,9 @@ class RecordInput extends StatelessWidget {
                         ? AudioWaveforms(
                             enableGesture: true,
                             size: Size(double.infinity, 50.height),
-                            recorderController:
-                                context.read<RecordCubit>().recorderController,
+                            recorderController: context
+                                .read<RecordTabletCubit>()
+                                .recorderController,
                             waveStyle: WaveStyle(
                               waveColor: Colors.white,
                               waveThickness: 1,
@@ -80,7 +84,7 @@ class RecordInput extends StatelessWidget {
                   ),
                   StreamBuilder<int>(
                       stream: context
-                          .read<RecordCubit>()
+                          .read<RecordTabletCubit>()
                           .playerController
                           .onCurrentDurationChanged,
                       builder: (context, snapshot) {
@@ -88,7 +92,7 @@ class RecordInput extends StatelessWidget {
                           Duration(
                                   milliseconds: snapshot.data ??
                                       context
-                                          .read<RecordCubit>()
+                                          .read<RecordTabletCubit>()
                                           .playerController
                                           .maxDuration)
                               .display,
@@ -99,7 +103,7 @@ class RecordInput extends StatelessWidget {
                   state.recordStatus == RecordStatus.recording
                       ? WrapDisableMultiClick(
                           onTap: () {
-                            context.read<RecordCubit>().stopRecord();
+                            context.read<RecordTabletCubit>().stopRecord();
                           },
                           child: Align(
                               alignment: Alignment.center,
@@ -110,7 +114,7 @@ class RecordInput extends StatelessWidget {
                   state.recordStatus == RecordStatus.complete
                       ? WrapDisableMultiClick(
                           onTap: () {
-                            context.read<RecordCubit>().deleteRecord();
+                            context.read<RecordTabletCubit>().deleteRecord();
                           },
                           child: Align(
                               alignment: Alignment.center,
@@ -121,7 +125,7 @@ class RecordInput extends StatelessWidget {
                   state.recordStatus == RecordStatus.complete
                       ? WrapDisableMultiClick(
                           onTap: () {
-                            context.read<RecordCubit>().recordAgain();
+                            context.read<RecordTabletCubit>().recordAgain();
                           },
                           child: Align(
                               alignment: Alignment.center,
@@ -132,7 +136,7 @@ class RecordInput extends StatelessWidget {
                   state.recordStatus == RecordStatus.complete
                       ? WrapDisableMultiClick(
                           onTap: () {
-                            context.read<RecordCubit>().sendRecord(
+                            context.read<RecordTabletCubit>().sendRecord(
                                 path: (path) {
                               context
                                   .read<TabletConversationCubit>()

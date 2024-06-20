@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
-import 'package:lapaz/presentation/chat/record_cubit/record_cubit.dart';
+import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 
 class RecordPlayer extends StatelessWidget {
   const RecordPlayer({super.key});
@@ -29,7 +29,8 @@ class RecordPlayer extends StatelessWidget {
           //             )
           child: AudioFileWaveforms(
             size: Size(double.infinity, 50.height),
-            playerController: context.read<RecordCubit>().playerController,
+            playerController:
+                context.read<RecordTabletCubit>().playerController,
             enableSeekGesture: true,
             animationDuration: const Duration(milliseconds: 10),
             waveformType: WaveformType.fitWidth,

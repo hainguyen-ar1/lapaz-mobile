@@ -7,7 +7,6 @@ import 'package:lapaz/const/component/connectivity/connectivity.wrapper.dart';
 import 'package:lapaz/const/component/error/error.wrapper.dart';
 import 'package:lapaz/const/component/loading/loading.wrapper.dart';
 import 'package:lapaz/const/config.dart';
-import 'package:lapaz/data/const/share_alice.dart';
 import 'package:lapaz/data/const/shared_storage.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
@@ -24,7 +23,6 @@ final GlobalKey<NavigatorState> callPageKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  ShareAlice.alice;
   if (buildType == TypeUserLogin.tablet) {
     await Firebase.initializeApp();
   } else {

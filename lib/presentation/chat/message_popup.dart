@@ -7,7 +7,7 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
-import 'package:lapaz/presentation/chat/record_cubit/record_cubit.dart';
+import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation/chat/voice/record_input.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/bottom_input.dart';
 import 'package:lapaz/presentation/chat/view_conversation_tablet.dart';
@@ -87,7 +87,7 @@ class MessagePopup extends StatelessWidget {
                       right: 24.0.toSizeWidth,
                       top: 16.0.toSizeHeight,
                       bottom: 24.0.toSizeHeight),
-                  child: BlocBuilder<RecordCubit, RecordState>(
+                  child: BlocBuilder<RecordTabletCubit, RecordTabletState>(
                     buildWhen: (previous, current) =>
                         previous != current &&
                         previous.recordStatus != current.recordStatus,

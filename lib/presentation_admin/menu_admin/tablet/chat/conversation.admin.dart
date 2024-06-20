@@ -6,6 +6,7 @@ import 'package:lapaz/data/repositories/conversation_global.repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_vtuber_cubit/conversation_vtuber_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/conversation_kitchen.page.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/conversation_operation.page.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/conversation_order.page.dart';
@@ -30,25 +31,41 @@ class ConversationAdmin extends StatelessWidget {
         children: [
           RepositoryProvider(
             create: (context) => ConversationGlobalRepository(),
-            child: BlocProvider(
-              lazy: false,
-              create: (context) => ConversationVtuberCubit(
-                  tabletId: stateAdmin.tabletSelectedId,
-                  currentUserId: currentUserId,
-                  roomVtuber: stateAdmin.roomVtuber),
+            child: MultiBlocProvider(
+              providers: [
+                BlocProvider(
+                  lazy: false,
+                  create: (context) => ConversationVtuberCubit(
+                      tabletId: stateAdmin.tabletSelectedId,
+                      currentUserId: currentUserId,
+                      roomVtuber: stateAdmin.roomVtuber),
+                ),
+                BlocProvider(
+                  create: (context) => RecordInputGlobalCubit(),
+                ),
+              ],
               child: ConversationVtuberPage(
+                maxWidth: 430.width,
                 roomVtuber: stateAdmin.roomVtuber,
               ),
             ),
           ),
           RepositoryProvider(
             create: (context) => ConversationGlobalRepository(),
-            child: BlocProvider(
-              lazy: false,
-              create: (context) => ConversationOrderCubit(
-                tabletId: stateAdmin.tabletSelectedId,
-                currentUserId: currentUserId,
-              ),
+            child: MultiBlocProvider(
+              providers: [
+                BlocProvider(
+                  lazy: false,
+                  create: (context) => ConversationOrderCubit(
+                    tabletId: stateAdmin.tabletSelectedId,
+                    currentUserId: currentUserId,
+                  ),
+                ),
+                BlocProvider(
+                  lazy: false,
+                  create: (context) => RecordInputGlobalCubit(),
+                ),
+              ],
               child: ConversationOrderPage(
                 roomOrder: stateAdmin.roomOrder,
                 maxWidth: 430.width,

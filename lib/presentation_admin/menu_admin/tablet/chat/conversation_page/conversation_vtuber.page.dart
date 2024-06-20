@@ -4,14 +4,19 @@ import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
+import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_vtuber_cubit/conversation_vtuber_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/bottom_input.global.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/conversation.global.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/record_input.global.dart';
 
 class ConversationVtuberPage extends StatelessWidget {
   final ConversationType conversationType = ConversationType.adminVtuber;
   final int roomVtuber;
-  const ConversationVtuberPage({super.key, required this.roomVtuber});
+  final double maxWidth;
+  const ConversationVtuberPage(
+      {super.key, required this.roomVtuber, required this.maxWidth});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +40,7 @@ class ConversationVtuberPage extends StatelessWidget {
                   currentUserId:
                       context.read<UserRepository>().getUser()?.id ?? 0,
                   conversationType: conversationType,
-                  maxWidth: 430.width,
+                  maxWidth: maxWidth,
                 );
               },
             ),
@@ -43,7 +48,20 @@ class ConversationVtuberPage extends StatelessWidget {
           Padding(
             padding:
                 EdgeInsets.symmetric(horizontal: 24.width, vertical: 24.height),
-            child: BottomInputGlobal(conversationType: conversationType),
+            child: BlocBuilder<RecordInputGlobalCubit, RecordInputGlobalState>(
+              buildWhen: (previous, current) =>
+                  previous.recordStatus != current.recordStatus,
+              builder: (context, state) {
+                return AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 1000),
+                  child: state.recordStatus == RecordStatus.sended
+                      ? BottomInputGlobal(
+                          conversationType: conversationType,
+                        )
+                      : const RecordInputGlobal(),
+                );
+              },
+            ),
           )
         ],
       ),

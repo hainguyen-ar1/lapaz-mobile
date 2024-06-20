@@ -7,16 +7,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:path_provider/path_provider.dart';
 
-part 'record_state.dart';
+part 'record_tablet_state.dart';
 
-class RecordCubit extends Cubit<RecordState> {
+class RecordTabletCubit extends Cubit<RecordTabletState> {
   late RecorderController recorderController;
   late PlayerController playerController;
   late Directory directory;
   late String? recordPath = "";
   String unique = genUid(length: 5);
-  RecordCubit()
-      : super(const RecordState(
+  RecordTabletCubit()
+      : super(const RecordTabletState(
             recordStatus: RecordStatus.sended, isPlaying: false)) {
     initRecorder();
   }

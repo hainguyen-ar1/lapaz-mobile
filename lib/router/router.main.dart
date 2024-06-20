@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lapaz/data/const/share_alice.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
@@ -10,7 +9,7 @@ import 'package:lapaz/data/repositories/idol_repo.dart';
 import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
-import 'package:lapaz/presentation/chat/record_cubit/record_cubit.dart';
+import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
@@ -34,7 +33,6 @@ import 'package:rxdart/rxdart.dart';
 
 final router = GoRouter(
   observers: [MyNavigatorObserver()],
-  navigatorKey: ShareAlice.alice.getNavigatorKey(),
   routes: [
     GoRoute(path: '/', builder: (context, state) => const SplashPage()),
     //LOGIN
@@ -88,7 +86,7 @@ final router = GoRouter(
               ),
               BlocProvider(
                 lazy: false,
-                create: (context) => RecordCubit(),
+                create: (context) => RecordTabletCubit(),
               ),
             ],
             child: const HomePage(),

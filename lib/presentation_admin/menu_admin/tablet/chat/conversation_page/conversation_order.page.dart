@@ -4,9 +4,13 @@ import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
+import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/bottom_input.global.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/conversation.global.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/record_input.global.dart';
+// import 'package:record/record.dart';
 
 class ConversationOrderPage extends StatelessWidget {
   final ConversationType conversationType = ConversationType.adminOrder;
@@ -51,7 +55,21 @@ class ConversationOrderPage extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(
                       horizontal: 24.width, vertical: 24.height),
-                  child: BottomInputGlobal(conversationType: conversationType),
+                  child: BlocBuilder<RecordInputGlobalCubit,
+                      RecordInputGlobalState>(
+                    buildWhen: (previous, current) =>
+                        previous.recordStatus != current.recordStatus,
+                    builder: (context, state) {
+                      return AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 1000),
+                        child: state.recordStatus == RecordStatus.sended
+                            ? BottomInputGlobal(
+                                conversationType: conversationType,
+                              )
+                            : const RecordInputGlobal(),
+                      );
+                    },
+                  ),
                 )
               ],
             ),

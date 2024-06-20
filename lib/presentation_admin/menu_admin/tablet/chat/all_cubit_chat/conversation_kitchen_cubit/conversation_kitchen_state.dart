@@ -1,6 +1,6 @@
 part of 'conversation_kitchen_cubit.dart';
 
-sealed class ConversationKitchenState extends Equatable {
+class ConversationKitchenState extends Equatable {
   const ConversationKitchenState();
 
   @override

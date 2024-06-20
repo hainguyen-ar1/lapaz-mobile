@@ -40,7 +40,7 @@ class TabletItemsAdmin extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          '${StringContent.numTable} ${tabletItemAdmin.id}',
+                          '${StringContent.numTable.text} ${tabletItemAdmin.id}',
                           style: MyTextStyle.weight500With(
                                   size: 18.height, lineHeight: 24.height)
                               .copyWith(color: MyColor.neutral900),

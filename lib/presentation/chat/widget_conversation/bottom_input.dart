@@ -6,7 +6,7 @@ import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
-import 'package:lapaz/presentation/chat/record_cubit/record_cubit.dart';
+import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 
 class BottomInputTablet extends StatelessWidget {
@@ -49,7 +49,7 @@ class BottomInputTablet extends StatelessWidget {
           ),
           prefixIcon: WrapDisableMultiClick(
             onTap: () {
-              context.read<RecordCubit>().startRecord();
+              context.read<RecordTabletCubit>().startRecord();
             },
             child: Container(
               width: 56.width,

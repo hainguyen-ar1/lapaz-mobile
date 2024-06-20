@@ -2,12 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:alice/core/alice_http_extensions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:lapaz/const/config.dart';
-import 'package:lapaz/data/const/share_alice.dart';
 import 'package:lapaz/data/const/shared_storage.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 // import 'package:lapaz/data/const/web_storage.dart';
@@ -15,8 +13,6 @@ import 'package:lapaz/data/model/error/error.exception.dart';
 import 'package:lapaz/data/const/storage.dart'
     if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
     if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
-
-var instance = ShareAlice.getAlice2();
 
 class BaseService {
   Future<T?> get<T>(
@@ -37,8 +33,7 @@ class BaseService {
     try {
       var response = await client
           .get(Uri.parse('$host/$route'), headers: headers ?? headerToken)
-          .timeout(const Duration(seconds: 5))
-          .interceptWithAlice(instance);
+          .timeout(const Duration(seconds: 5));
       if (onConvert == null) return response.statusCode as T;
       var decodedResponse =
           jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
@@ -72,8 +67,7 @@ class BaseService {
       var response = await client
           .post(Uri.parse('$host/$api'),
               body: body, headers: headers ?? headerToken)
-          .timeout(Duration(seconds: timeout ?? 5))
-          .interceptWithAlice(instance);
+          .timeout(Duration(seconds: timeout ?? 5));
       print("response: ${response.statusCode}");
       print("response: ${response.body}");
 
@@ -111,9 +105,7 @@ class BaseService {
       var response = await client
           .post(Uri.parse('$host/$api'),
               body: bodyConvert, headers: headers ?? headerToken)
-          .timeout(Duration(seconds: timeOut ?? 5))
-          .interceptWithAlice(instance);
-      // .interceptWithAlice(instance, body: body);
+          .timeout(Duration(seconds: timeOut ?? 5));
       print("response: ${response.statusCode}");
       print("response: ${response.body}");
       if (onConvert == null) {
@@ -145,11 +137,9 @@ class BaseService {
     print('$host/$api');
     try {
       print("reqBody: ${json.encode(body)}");
-      var response = await client
-          .post(Uri.parse('$host/$api'),
-              body: json.encode(body), headers: headers)
-          // .timeout(Duration(seconds: timeOut ?? 5))
-          .interceptWithAlice(instance);
+      var response = await client.post(Uri.parse('$host/$api'),
+          body: json.encode(body), headers: headers);
+      // .timeout(Duration(seconds: timeOut ?? 5))
       print("response: ${response.statusCode}");
       print("response: ${response.body}");
       if (response.statusCode >= 300) {
@@ -187,8 +177,7 @@ class BaseService {
       var response = await client
           .patch(Uri.parse('$host/$api'),
               body: json.encode(body), headers: headers ?? headerToken)
-          .timeout(Duration(seconds: 15))
-          .interceptWithAlice(instance);
+          .timeout(Duration(seconds: 15));
       print("response: ${response.statusCode}");
       print("response: ${response.body}");
 
@@ -256,8 +245,7 @@ class BaseService {
       print("response: $body");
       var response = await client
           .delete(Uri.parse('$host/$api'), body: body, headers: headers)
-          .timeout(Duration(seconds: 5))
-          .interceptWithAlice(instance);
+          .timeout(Duration(seconds: 5));
       print("response: ${response.body}");
 
       if (onConvert == null) {
