@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/base/get_status_res.dart';
+import 'package:lapaz/data/model/base/simp.res.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
@@ -49,6 +52,36 @@ class ConversationGlobalService extends BaseService {
       return WrapResponse(
         statusResponse: StatusError(content: e.toString()),
         response: SimpResponse(),
+      );
+    }
+  }
+
+  Future<WrapResponse<SimpRes>> sendVoiceMessage(
+      {required Uint8List recordData,
+      required String fileName,
+      required int roomId}) async {
+    try {
+      var req = {
+        "chat_room_id": '$roomId',
+        "message_type": MessageType.voice.name
+      };
+      var res = await sendAudioFile(
+        fileBytes: recordData,
+        fileName: fileName,
+        params: req,
+        path: '${buildType.name}/chat_rooms/2/messages/send_message',
+        onConvert: (p0) => SimpRes.fromJson(p0 ?? {}),
+      );
+      return WrapResponse(
+        statusResponse: isStatusSuccess(status: res?.status)
+            ? StatusSucess()
+            : StatusError(content: MyError.sendVoiceMessageErr),
+        response: res ?? SimpRes(),
+      );
+    } catch (e) {
+      return WrapResponse(
+        statusResponse: StatusError(content: e.toString()),
+        response: SimpRes(),
       );
     }
   }

@@ -7,29 +7,37 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
-import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
+import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/chat/voice/message_voice_cubit.dart';
 
-class VoiceMess extends StatelessWidget {
+class VoiceMess extends StatefulWidget {
   final ItemConversation item;
   final bool isAnother;
   const VoiceMess({super.key, required this.item, required this.isAnother});
 
   @override
+  State<VoiceMess> createState() => _VoiceMessState();
+}
+
+class _VoiceMessState extends State<VoiceMess>
+    with AutomaticKeepAliveClientMixin {
+  @override
   Widget build(BuildContext context) {
-    print('---build voice ${item.id}');
+    super.build(context);
+    print('---build voice ${widget.key.hashCode}');
 
     return BlocProvider(
-      lazy: true,
-      create: (context) => MessageVoiceCubit(
-          tabletChatRepo: context.read<TabletChatRepo>(), item: item),
+      key: ValueKey('conversation_bloc_key_${widget.item.id}'),
+      create: (context) => context
+          .read<TabletConversationCubit>()
+          .getMessageVoiceCubit(widget.item.id ?? -1),
       child: Builder(builder: (context) {
         return Container(
           // constraints: BoxConstraints(maxWidth: 284.width),
           height: 48.height,
           width: 284.width,
           decoration: BoxDecoration(
-              color: isAnother ? Colors.white : MyColor.primary500,
+              color: widget.isAnother ? Colors.white : MyColor.primary500,
               borderRadius: BorderRadius.circular(24)),
           child: BlocBuilder<MessageVoiceCubit, MessageVoiceState>(
             buildWhen: (previous, current) => previous != current,
@@ -49,7 +57,7 @@ class VoiceMess extends StatelessWidget {
                               return Padding(
                                 padding: EdgeInsets.only(left: 11.width),
                                 child: IconPlayVoiceMessage(
-                                  isAnother: isAnother,
+                                  isAnother: widget.isAnother,
                                   onTap: () async {
                                     context
                                         .read<MessageVoiceCubit>()
@@ -79,7 +87,7 @@ class VoiceMess extends StatelessWidget {
                               playerWaveStyle: PlayerWaveStyle(
                                   waveThickness: 1,
                                   showSeekLine: false,
-                                  fixedWaveColor: isAnother
+                                  fixedWaveColor: widget.isAnother
                                       ? MyColor.primary500
                                       : Colors.white,
                                   spacing: 2,
@@ -106,7 +114,7 @@ class VoiceMess extends StatelessWidget {
                                                   .maxDuration)
                                       .display,
                                   style: MyTextStyle.body2.copyWith(
-                                      color: isAnother
+                                      color: widget.isAnother
                                           ? MyColor.primary500
                                           : Colors.white),
                                 ),
@@ -120,6 +128,9 @@ class VoiceMess extends StatelessWidget {
       }),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
 
 class IconPlayVoiceMessage extends StatelessWidget {

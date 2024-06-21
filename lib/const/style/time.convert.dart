@@ -248,3 +248,21 @@ extension StringNullAbleToTime on String? {
     }
   }
 }
+
+Duration parseDuration(String time) {
+  List<String> parts = time.split(':');
+  int minutes = int.parse(parts[0]);
+  List<String> secParts = parts[1].split('.');
+  int seconds = int.parse(secParts[0]);
+
+  return Duration(minutes: minutes, seconds: seconds);
+}
+
+// Hàm định dạng Duration thành chuỗi thời gian
+String formatDuration(Duration duration) {
+  String twoDigits(int n) => n.toString().padLeft(2, '0');
+  String minutes = twoDigits(duration.inMinutes.remainder(60));
+  String seconds = twoDigits(duration.inSeconds.remainder(60));
+
+  return "$minutes:$seconds";
+}

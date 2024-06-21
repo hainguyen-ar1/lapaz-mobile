@@ -1,10 +1,14 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_player_global_cubit/record_player_global_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/record_player.global.dart';
 
 class RecordInputGlobal extends StatelessWidget {
   const RecordInputGlobal({super.key});
@@ -26,28 +30,6 @@ class RecordInputGlobal extends StatelessWidget {
           builder: (context, state) {
             return Row(
               children: [
-                state.recordStatus == RecordStatus.complete
-                    ? WrapDisableMultiClick(
-                        onTap: () {
-                          context
-                              .read<RecordInputGlobalCubit>()
-                              .playPreviewRecord();
-                        },
-                        child: BlocBuilder<RecordInputGlobalCubit,
-                            RecordInputGlobalState>(
-                          buildWhen: (previous, current) =>
-                              previous.isPlaying != current.isPlaying,
-                          builder: (context, state) {
-                            return Icon(
-                              state.isPlaying ? Icons.pause : Icons.play_arrow,
-                              // Icons.play_arrow,
-                              color: Colors.white,
-                              size: 40.height,
-                            );
-                          },
-                        ),
-                      )
-                    : const SizedBox(),
                 Expanded(
                   child: state.recordStatus == RecordStatus.recording
                       ? BlocBuilder<RecordInputGlobalCubit,
@@ -62,7 +44,28 @@ class RecordInputGlobal extends StatelessWidget {
                           },
                         )
                       : state.recordStatus == RecordStatus.complete
-                          ? const Text('player')
+                          ? Row(
+                              children: [
+                                SizedBox(
+                                    width: 500,
+                                    height: 56,
+                                    child: BlocProvider(
+                                      lazy: false,
+                                      create: (context) =>
+                                          RecordPlayerGlobalCubit(
+                                              source: context
+                                                  .read<
+                                                      RecordInputGlobalCubit>()
+                                                  .state
+                                                  .pathRecord),
+                                      // source:
+                                      //     'https://lapaz-bucket.s3.us-east-2.amazonaws.com/lapaz_rj4mo_1718880102043.m4a'),
+                                      child: const RecordPlayerGlobal(),
+                                    )),
+                                const Spacer()
+                              ],
+                            )
+                          // ? const Text('player')
                           : const SizedBox(),
                 ),
                 state.recordStatus == RecordStatus.recording

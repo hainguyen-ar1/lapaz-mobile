@@ -332,6 +332,57 @@ class BaseService {
     });
   }
 
+  Future<T?> sendAudioFile<T>(
+      {required Uint8List fileBytes,
+      required String fileName,
+      required Map<String, String> params,
+      T Function(Map<String, dynamic>?)? onConvert,
+      required String path}) async {
+    final request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$host/$path'),
+    );
+    var headerToken = {
+      "Token": (buildType == TypeUserLogin.tablet)
+          ? PrefUtil.getToken() ?? ''
+          : storage.getToken() ?? '',
+      "Accept": "*/*",
+    };
+    request.fields.addAll(params);
+    // request.fields["chat_room_id"] = '2';
+    // request.fields["message_type"] = 'voice';
+
+    request.headers.addAll(headerToken);
+    request.files.add(http.MultipartFile.fromBytes(
+      'file[]', // Tên của field trong API
+      fileBytes,
+      filename: fileName,
+      contentType: MediaType.parse('audio/m4a'),
+    ));
+    try {
+      final response = await request.send();
+      var res = await response.stream.bytesToString();
+      if (onConvert == null) {
+        return (response.statusCode >= 200 && response.statusCode < 300) as T;
+      }
+      var decodedResponse = jsonDecode(res) as Map<String, dynamic>;
+      return onConvert(decodedResponse);
+    } catch (e) {
+      print(e);
+    }
+    return null;
+
+    // if (response.statusCode == 200) {
+    //   print('File uploaded successfully');
+    //   var res = await response.stream.bytesToString();
+    //   print(res);
+    //   return true;
+    // } else {
+    //   print('Failed to upload file');
+    //   return false;
+    // }
+  }
+
   Future<bool> sendFileToServer(
       String path, File file, Map<String, String> data) async {
     var uri = Uri.parse('$host/$path');

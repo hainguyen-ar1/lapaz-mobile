@@ -12,30 +12,34 @@ mixin AudioRecorderMixin {
     await recorder.start(config, path: path);
   }
 
-  Future<void> recordStream(AudioRecorder recorder, RecordConfig config) async {
-    final path = await _getPath();
+  // Future<void> recordStream(AudioRecorder recorder, RecordConfig config) async {
+  //   final path = await _getPath();
 
-    final file = File(path);
+  //   final file = File(path);
 
-    final stream = await recorder.startStream(config);
+  //   final stream = await recorder.startStream(config);
 
-    stream.listen(
-      (data) {
-        // ignore: avoid_print
-        print(
-          recorder.convertBytesToInt16(Uint8List.fromList(data)),
-        );
-        file.writeAsBytesSync(data, mode: FileMode.append);
-      },
-      // ignore: avoid_print
-      onDone: () {
-        // ignore: avoid_print
-        print('End of stream. File written to $path.');
-      },
-    );
+  //   stream.listen(
+  //     (data) {
+  //       // ignore: avoid_print
+  //       print(
+  //         recorder.convertBytesToInt16(Uint8List.fromList(data)),
+  //       );
+  //       file.writeAsBytesSync(data, mode: FileMode.append);
+  //     },
+  //     // ignore: avoid_print
+  //     onDone: () {
+  //       // ignore: avoid_print
+  //       print('End of stream. File written to $path.');
+  //     },
+  //   );
+  // }
+
+  void downloadWebData(
+      {required String path, required Function(Uint8List, String) onSucess}) {
+    //mobile never go  here
+    onSucess(Uint8List(0), '');
   }
-
-  void downloadWebData(String path) {}
 
   Future<String> _getPath() async {
     final dir = await getApplicationDocumentsDirectory();

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -101,5 +103,33 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
         conversations: listComplete, sendMess: state.sendMess + 1));
   }
 
-  void sendMess() {}
+  sendVoiceMessage(
+      {required Uint8List recordData, required String fileName}) async {
+    var idCompare = genUid(length: 5);
+    var itemMessLocal = ItemConversation(
+        id: 0,
+        userId: currentUserId,
+        content: fileName,
+        messageType: MessageType.voice,
+        idCompare: idCompare,
+        sendStatus: SendStatus.sending,
+        userSendType: buildType);
+
+    _addNewMess(newMess: itemMessLocal);
+
+    var res = await _conversationGlobalRepository.sendVoiceMessage(
+        recordData: recordData, fileName: fileName, roomId: state.roomId);
+
+    res.when(
+      success: (response) {
+        print('---send voice success');
+        updateStatusSend(idCompare: idCompare, status: SendStatus.sent);
+        // _addNewMess(newMess: response.data!);
+      },
+      error: (error) {
+        print('---error: $error');
+        updateStatusSend(idCompare: idCompare, status: SendStatus.error);
+      },
+    );
+  }
 }

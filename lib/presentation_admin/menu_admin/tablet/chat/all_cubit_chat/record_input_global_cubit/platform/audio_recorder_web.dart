@@ -12,21 +12,23 @@ mixin AudioRecorderMixin {
     return recorder.start(config, path: '');
   }
 
-  Future<void> recordStream(AudioRecorder recorder, RecordConfig config) async {
-    final bytes = <int>[];
-    final stream = await recorder.startStream(config);
+  // Future<void> recordStream(AudioRecorder recorder, RecordConfig config) async {
+  //   final bytes = <int>[];
+  //   final stream = await recorder.startStream(config);
 
-    stream.listen(
-      (data) => bytes.addAll(data),
-      onDone: () => downloadWebData(
-        web.URL.createObjectURL(
-          web.Blob(<JSUint8Array>[Uint8List.fromList(bytes).toJS].toJS),
-        ),
-      ),
-    );
-  }
+  //   stream.listen(
+  //     (data) => bytes.addAll(data),
+  //     onDone: () => downloadWebData(
+  //       web.URL.createObjectURL(
+  //         web.Blob(<JSUint8Array>[Uint8List.fromList(bytes).toJS].toJS),
+  //       ),
+  //     ),
+  //   );
+  // }
 
-  void downloadWebData(String path) async {
+  void downloadWebData(
+      {required String path,
+      required Function(Uint8List, String) onSucess}) async {
     // Simple download code for web testing
     var data = await downloadFileAsUint8List(path);
     print(data);
@@ -34,6 +36,7 @@ mixin AudioRecorderMixin {
     var unique = genUid(length: 5);
     var fileName =
         'lapaz_${unique}_${DateTime.now().millisecondsSinceEpoch}.m4a';
+    onSucess(data, fileName);
     sendAudioFile(fileBytes: data, fileName: fileName);
     final anchor = web.document.createElement('a') as web.HTMLAnchorElement
       ..href = path
@@ -79,6 +82,8 @@ mixin AudioRecorderMixin {
     final response = await request.send();
     if (response.statusCode == 200) {
       print('File uploaded successfully');
+      var res = await response.stream.bytesToString();
+      print(res);
     } else {
       print('Failed to upload file');
     }

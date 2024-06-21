@@ -6,13 +6,18 @@ class RecordInputGlobalState extends Equatable {
   final RecordState recordState;
   final int recordDuration;
   final Amplitude amplitude;
-  const RecordInputGlobalState({
-    required this.recordStatus,
-    required this.isPlaying,
-    required this.recordState,
-    required this.recordDuration,
-    required this.amplitude,
-  });
+  final String pathRecord;
+  final Uint8List recordData;
+  final String fileName;
+  const RecordInputGlobalState(
+      {required this.recordStatus,
+      required this.isPlaying,
+      required this.recordState,
+      required this.recordDuration,
+      required this.amplitude,
+      required this.pathRecord,
+      required this.recordData,
+      required this.fileName});
 
   @override
   List<Object> get props => [
@@ -21,21 +26,28 @@ class RecordInputGlobalState extends Equatable {
         recordState,
         recordDuration,
         amplitude,
+        pathRecord,
+        recordData,
+        fileName
       ];
 
-  RecordInputGlobalState copyWith({
-    RecordStatus? recordStatus,
-    bool? isPlaying,
-    RecordState? recordState,
-    int? recordDuration,
-    Amplitude? amplitude,
-  }) {
+  RecordInputGlobalState copyWith(
+      {RecordStatus? recordStatus,
+      bool? isPlaying,
+      RecordState? recordState,
+      int? recordDuration,
+      Amplitude? amplitude,
+      String? pathRecord,
+      Uint8List? recordData,
+      String? fileName}) {
     return RecordInputGlobalState(
-      recordStatus: recordStatus ?? this.recordStatus,
-      isPlaying: isPlaying ?? this.isPlaying,
-      recordState: recordState ?? this.recordState,
-      recordDuration: recordDuration ?? this.recordDuration,
-      amplitude: amplitude ?? this.amplitude,
-    );
+        recordStatus: recordStatus ?? this.recordStatus,
+        isPlaying: isPlaying ?? this.isPlaying,
+        recordState: recordState ?? this.recordState,
+        recordDuration: recordDuration ?? this.recordDuration,
+        amplitude: amplitude ?? this.amplitude,
+        pathRecord: pathRecord ?? this.pathRecord,
+        recordData: recordData ?? this.recordData,
+        fileName: fileName ?? this.fileName);
   }
 }

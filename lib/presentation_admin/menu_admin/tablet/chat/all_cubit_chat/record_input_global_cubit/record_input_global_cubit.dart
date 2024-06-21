@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,8 +27,15 @@ class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
             recordState: RecordState.stop,
             recordDuration: 0,
             amplitude: Amplitude(current: 0.0, max: 0.0),
+            pathRecord: '',
+            recordData: Uint8List(0),
+            fileName: '',
           ),
         ) {
+    initRecord();
+  }
+
+  initRecord() async {
     timer = Timer(Duration.zero, () {
       print('---init timer');
     });
@@ -84,14 +92,18 @@ class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
   }
 
   Future<void> stop() async {
-    emit(state.copyWith(recordStatus: RecordStatus.complete));
     final path = await audioRecorder.stop();
-
+    emit(state.copyWith(pathRecord: path));
+    emit(state.copyWith(recordStatus: RecordStatus.complete));
     if (path != null) {
       // onStop(path);
       print('---on stop - path: $path');
 
-      downloadWebData(path);
+      downloadWebData(
+          path: path,
+          onSucess: (data, fileName) {
+            emit(state.copyWith(recordData: data, fileName: fileName));
+          });
     }
   }
 
@@ -158,10 +170,12 @@ class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
 
   deleteRecord() async {
     emit(state.copyWith(recordStatus: RecordStatus.sended));
+    // close();
   }
 
   sendRecord() async {
     emit(state.copyWith(recordStatus: RecordStatus.sended));
+    print('---send record : ${state.fileName}');
   }
 
   recordAgain() async {

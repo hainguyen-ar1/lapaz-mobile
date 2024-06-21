@@ -7,10 +7,12 @@ import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
+import 'package:lapaz/presentation/chat/voice/message_voice_cubit.dart';
 part 'tablet_conversation_state.dart';
 
 class TabletConversationCubit extends Cubit<TabletConversationState> {
   final TabletChatRepo tabletChatRepo;
+  final Map<int, MessageVoiceCubit> listCubit = {};
   final TextEditingController textController = TextEditingController();
   final int currentUserId;
   TabletConversationCubit(
@@ -121,5 +123,22 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
 
     emit(state.copyWith(
         conversations: listComplete, sendMess: state.sendMess + 1));
+  }
+
+  MessageVoiceCubit getMessageVoiceCubit(int id) {
+    if (listCubit[id] == null) {
+      listCubit[id] = MessageVoiceCubit(
+          tabletChatRepo: tabletChatRepo,
+          item: state.conversations.firstWhere((element) => element.id == id));
+    }
+    return listCubit[id]!;
+  }
+
+  @override
+  Future<void> close() {
+    listCubit.forEach((key, value) {
+      value.closeControler();
+    });
+    return super.close();
   }
 }

@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:lapaz/data/model/base/simp.res.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
@@ -68,15 +70,11 @@ class ConversationGlobalRepository {
     );
   }
 
-  // Future<WrapResponse<SimpResponse>> sendVoiceMessage(
-  //     {required File file, required int roomId}) async {
-  //   return await _conversationGlobalService.sendVoiceMessage(
-  //       file: file, roomId: roomId);
-  // }
-
-  // Future<String> dowloadAudio(
-  //     {required String url, required String filename}) async {
-  //   return await _conversationGlobalService.dowloadAudio(
-  //       url: url, filename: filename);
-  // }
+  Future<WrapResponse<SimpRes>> sendVoiceMessage(
+      {required int roomId,
+      required Uint8List recordData,
+      required String fileName}) async {
+    return await _conversationGlobalService.sendVoiceMessage(
+        recordData: recordData, fileName: fileName, roomId: roomId);
+  }
 }

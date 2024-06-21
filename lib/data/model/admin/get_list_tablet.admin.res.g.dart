@@ -38,7 +38,7 @@ TabletItemAdmin _$TabletItemAdminFromJson(Map<String, dynamic> json) =>
           ?.map((e) => NotificationTablet.fromJson(e as Map<String, dynamic>))
           .toList(),
       lastNotificationKind: $enumDecodeNullable(
-          _$KindNotificationEnumMap, json['last_notification_kind']),
+          _$NotificationKindEnumMap, json['last_notification_kind']),
       zone: json['zone'] == null
           ? null
           : ZoneTablet.fromJson(json['zone'] as Map<String, dynamic>),
@@ -51,7 +51,7 @@ Map<String, dynamic> _$TabletItemAdminToJson(TabletItemAdmin instance) =>
       'status': _$StatusUserFirebaseEnumMap[instance.status],
       'notifications': instance.notifications,
       'last_notification_kind':
-          _$KindNotificationEnumMap[instance.lastNotificationKind],
+          _$NotificationKindEnumMap[instance.lastNotificationKind],
       'zone': instance.zone,
     };
 
@@ -64,7 +64,7 @@ const _$StatusUserFirebaseEnumMap = {
   StatusUserFirebase.none: 'none',
 };
 
-const _$KindNotificationEnumMap = {
+const _$NotificationKindEnumMap = {
   NotificationKind.orderFood: 'orderFood',
   NotificationKind.staff: 'staff',
   NotificationKind.report: 'report',
@@ -85,7 +85,7 @@ NotificationTablet _$NotificationTabletFromJson(Map<String, dynamic> json) =>
     NotificationTablet(
       id: (json['id'] as num?)?.toInt(),
       content: json['content'] as String?,
-      kind: $enumDecodeNullable(_$KindNotificationEnumMap, json['kind']),
+      kind: $enumDecodeNullable(_$NotificationKindEnumMap, json['kind']),
       notifiedAt: json['notified_at'] as String?,
     );
 
@@ -93,6 +93,6 @@ Map<String, dynamic> _$NotificationTabletToJson(NotificationTablet instance) =>
     <String, dynamic>{
       'id': instance.id,
       'content': instance.content,
-      'kind': _$KindNotificationEnumMap[instance.kind],
+      'kind': _$NotificationKindEnumMap[instance.kind],
       'notified_at': instance.notifiedAt,
     };

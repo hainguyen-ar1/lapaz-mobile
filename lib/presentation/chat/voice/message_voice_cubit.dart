@@ -63,12 +63,6 @@ class MessageVoiceCubit extends Cubit<MessageVoiceState> {
     }
   }
 
-  @override
-  Future<void> close() {
-    playerController.dispose();
-    return super.close();
-  }
-
   void playVideo() {
     if (playerController.playerState == PlayerState.playing) {
       print('---pause');
@@ -77,6 +71,10 @@ class MessageVoiceCubit extends Cubit<MessageVoiceState> {
       playerController.startPlayer(finishMode: FinishMode.pause);
       print('---start');
     }
+  }
+
+  void closeControler() {
+    playerController.dispose();
   }
 }
 
