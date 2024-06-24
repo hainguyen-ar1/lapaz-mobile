@@ -1,17 +1,19 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
+import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_vtuber_cubit/conversation_vtuber_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_player_global_cubit/record_player_global_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/record_player.global.dart';
 
 class RecordInputGlobal extends StatelessWidget {
-  const RecordInputGlobal({super.key});
+  final ConversationType type;
+  const RecordInputGlobal({super.key, required this.type});
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +62,9 @@ class RecordInputGlobal extends StatelessWidget {
                                                   .pathRecord),
                                       // source:
                                       //     'https://lapaz-bucket.s3.us-east-2.amazonaws.com/lapaz_rj4mo_1718880102043.m4a'),
-                                      child: const RecordPlayerGlobal(),
+                                      child: RecordPlayerGlobal(
+                                        type: type,
+                                      ),
                                     )),
                                 const Spacer()
                               ],
@@ -106,7 +110,29 @@ class RecordInputGlobal extends StatelessWidget {
                 state.recordStatus == RecordStatus.complete
                     ? WrapDisableMultiClick(
                         onTap: () {
-                          context.read<RecordInputGlobalCubit>().sendRecord();
+                          context.read<RecordInputGlobalCubit>().sendRecord(
+                              sendRecord: (recordData, fileName) {
+                            switch (type) {
+                              case ConversationType.adminVtuber:
+                                context
+                                    .read<ConversationVtuberCubit>()
+                                    .sendVoiceMessage(
+                                        recordData: recordData,
+                                        fileName: fileName);
+                              case ConversationType.adminOrder:
+                                context
+                                    .read<ConversationOrderCubit>()
+                                    .sendVoiceMessage(
+                                        recordData: recordData,
+                                        fileName: fileName);
+                              case ConversationType.adminOperation:
+                              // NO CASE
+                              case ConversationType.adminKitchen:
+                              // NO CASE
+                              case ConversationType.vtuberAdmin:
+                              // NO CASE
+                            }
+                          });
                         },
                         child: Align(
                             alignment: Alignment.center,

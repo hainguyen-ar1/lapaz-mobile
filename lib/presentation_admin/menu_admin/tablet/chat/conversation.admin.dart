@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/data/repositories/conversation_global.repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
@@ -41,7 +42,8 @@ class ConversationAdmin extends StatelessWidget {
                       roomVtuber: stateAdmin.roomVtuber),
                 ),
                 BlocProvider(
-                  create: (context) => RecordInputGlobalCubit(),
+                  create: (context) => RecordInputGlobalCubit(
+                      type: ConversationType.adminVtuber),
                 ),
               ],
               child: ConversationVtuberPage(
@@ -63,7 +65,8 @@ class ConversationAdmin extends StatelessWidget {
                 ),
                 BlocProvider(
                   lazy: false,
-                  create: (context) => RecordInputGlobalCubit(),
+                  create: (context) =>
+                      RecordInputGlobalCubit(type: ConversationType.adminOrder),
                 ),
               ],
               child: ConversationOrderPage(

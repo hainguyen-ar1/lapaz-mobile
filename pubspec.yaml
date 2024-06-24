@@ -56,6 +56,8 @@ dependencies:
   audio_waveforms: ^1.0.5
   record: ^5.1.1
   audioplayers: ^6.0.0
+  just_audio: ^0.9.38
+  audio_session: ^0.1.19
   # record: ^5.1.1
   # audioplayers: ^6.0.0
   # web: ^0.5.1

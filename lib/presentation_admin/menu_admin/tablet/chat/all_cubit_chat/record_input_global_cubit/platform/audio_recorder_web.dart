@@ -37,14 +37,14 @@ mixin AudioRecorderMixin {
     var fileName =
         'lapaz_${unique}_${DateTime.now().millisecondsSinceEpoch}.m4a';
     onSucess(data, fileName);
-    sendAudioFile(fileBytes: data, fileName: fileName);
-    final anchor = web.document.createElement('a') as web.HTMLAnchorElement
-      ..href = path
-      ..style.display = 'none'
-      ..download = fileName;
-    web.document.body!.appendChild(anchor);
-    anchor.click();
-    web.document.body!.removeChild(anchor);
+    // sendAudioFile(fileBytes: data, fileName: fileName);
+    // final anchor = web.document.createElement('a') as web.HTMLAnchorElement
+    //   ..href = path
+    //   ..style.display = 'none'
+    //   ..download = fileName;
+    // web.document.body!.appendChild(anchor);
+    // anchor.click();
+    // web.document.body!.removeChild(anchor);
   }
 
   Future<Uint8List> downloadFileAsUint8List(String url) async {

@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_vtuber_cubit/conversation_vtuber_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/voice_message_cubit/voice_message_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/voice_mess.global.dart';
 
 class InfoMessageGlobal extends StatelessWidget {
   final double maxWidth;
@@ -20,23 +26,56 @@ class InfoMessageGlobal extends StatelessWidget {
     switch (item.messageType) {
       case MessageType.text:
         return TextMessGlobal(
+            key: ValueKey('conversation_key_${item.id}'),
             maxWidth: maxWidth,
             item: item,
             isAnother: isAnother,
             conversationType: conversationType);
       case MessageType.voice:
-        return TextMessGlobal(
-            maxWidth: maxWidth,
-            item: item,
-            isAnother: isAnother,
-            conversationType: conversationType);
+        return (item.documentsVoice != null && item.documentsVoice!.isNotEmpty)
+            ? BlocProvider(
+                lazy: false,
+                key: ValueKey('conversation_key_${item.id ?? -1}'),
+                create: (context) => getVoiceCubit(
+                    context: context, type: conversationType, item: item),
+                child: VoiceMessGlobal(
+                    maxWidth: maxWidth,
+                    item: item,
+                    isAnother: isAnother,
+                    conversationType: conversationType),
+              )
+            : const SizedBox();
       default:
         return TextMessGlobal(
+            key: ValueKey('conversation_key_${item.id}'),
             maxWidth: maxWidth,
             item: item,
             isAnother: isAnother,
             conversationType: conversationType);
     }
+  }
+}
+
+VoiceMessageCubit getVoiceCubit({
+  required BuildContext context,
+  required ConversationType type,
+  required ItemConversation item,
+}) {
+  switch (type) {
+    case ConversationType.adminOrder:
+      return context
+          .read<ConversationOrderCubit>()
+          .getVoiceMessageCubit(item.id ?? -1);
+    case ConversationType.adminVtuber:
+      return context
+          .read<ConversationVtuberCubit>()
+          .getVoiceMessageCubit(item.id ?? -1);
+    case ConversationType.adminOperation:
+      return VoiceMessageCubit(uriVoice: 'uriVoice', item: ItemConversation());
+    case ConversationType.adminKitchen:
+      return VoiceMessageCubit(uriVoice: 'uriVoice', item: ItemConversation());
+    case ConversationType.vtuberAdmin:
+      return VoiceMessageCubit(uriVoice: 'uriVoice', item: ItemConversation());
   }
 }
 

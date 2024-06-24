@@ -66,7 +66,9 @@ class ConversationOrderPage extends StatelessWidget {
                             ? BottomInputGlobal(
                                 conversationType: conversationType,
                               )
-                            : const RecordInputGlobal(),
+                            : const RecordInputGlobal(
+                                type: ConversationType.adminOrder,
+                              ),
                       );
                     },
                   ),

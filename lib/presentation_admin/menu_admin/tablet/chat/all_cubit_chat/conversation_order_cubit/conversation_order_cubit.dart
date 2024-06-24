@@ -7,12 +7,14 @@ import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/repositories/conversation_global.repo.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/voice_message_cubit/voice_message_cubit.dart';
 
 part 'conversation_order_state.dart';
 
 class ConversationOrderCubit extends Cubit<ConversationOrderState> {
   final int tabletId;
   final int currentUserId;
+  final Map<int, VoiceMessageCubit> listCubit = {};
   final ConversationGlobalRepository _conversationGlobalRepository =
       ConversationGlobalRepository();
   final TextEditingController textController = TextEditingController();
@@ -53,11 +55,12 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
   }
 
   _addNewMess({required ItemConversation newMess}) {
-    var list = <ItemConversation>[];
-    list.add(newMess);
-    list.addAll(state.conversations);
+    // var list = <ItemConversation>[];
+    // list.add(newMess);
+    // list.addAll(state.conversations);
 
-    emit(state.copyWith(conversations: list));
+    emit(state.copyWith(
+        conversations: List.from([newMess, ...state.conversations])));
   }
 
   sendMessage() async {
@@ -131,5 +134,29 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
         updateStatusSend(idCompare: idCompare, status: SendStatus.error);
       },
     );
+  }
+
+  VoiceMessageCubit getVoiceMessageCubit(int id) {
+    if (listCubit[id] == null) {
+      var item = state.conversations.firstWhere(
+        (element) => element.id == id,
+        orElse: () => ItemConversation(),
+      );
+      listCubit[id] = VoiceMessageCubit(
+          uriVoice:
+              (item.documentsVoice != null && item.documentsVoice!.isNotEmpty)
+                  ? item.documentsVoice!.first
+                  : '',
+          item: item);
+    }
+    return listCubit[id]!;
+  }
+
+  @override
+  Future<void> close() {
+    listCubit.forEach((key, value) {
+      value.closeControler();
+    });
+    return super.close();
   }
 }

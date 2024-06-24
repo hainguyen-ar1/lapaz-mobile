@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:lapaz/data/model/admin/send_voice.res.dart';
 import 'package:lapaz/data/model/base/simp.res.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
@@ -70,7 +71,7 @@ class ConversationGlobalRepository {
     );
   }
 
-  Future<WrapResponse<SimpRes>> sendVoiceMessage(
+  Future<WrapResponse<SendVoidRes>> sendVoiceMessage(
       {required int roomId,
       required Uint8List recordData,
       required String fileName}) async {

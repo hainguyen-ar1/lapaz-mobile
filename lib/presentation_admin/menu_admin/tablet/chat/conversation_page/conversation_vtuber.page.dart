@@ -58,7 +58,9 @@ class ConversationVtuberPage extends StatelessWidget {
                       ? BottomInputGlobal(
                           conversationType: conversationType,
                         )
-                      : const RecordInputGlobal(),
+                      : const RecordInputGlobal(
+                          type: ConversationType.adminVtuber,
+                        ),
                 );
               },
             ),

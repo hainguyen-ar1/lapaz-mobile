@@ -34,7 +34,7 @@ class OwnMessage extends StatelessWidget {
                         .copyWith(color: Colors.white),
                   ),
                   Text(
-                    item.createdAt.toHHmm(),
+                    (item.createdAt ?? '').revokeTimeZone().toHHmm(),
                     style: MyTextStyle.weight500With(
                             size: 7.height, lineHeight: 9.height)
                         .copyWith(color: Colors.white),

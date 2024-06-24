@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:record/record.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/platform/audio_recorder_io.dart'
@@ -14,12 +15,13 @@ part 'record_input_global_state.dart';
 
 class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
     with record_platform.AudioRecorderMixin {
+  final ConversationType type;
   late Timer? timer;
   late final AudioRecorder audioRecorder;
   StreamSubscription<RecordState>? recordSub;
   StreamSubscription<Amplitude>? amplitudeSub;
 
-  RecordInputGlobalCubit()
+  RecordInputGlobalCubit({required this.type})
       : super(
           RecordInputGlobalState(
             recordStatus: RecordStatus.sended,
@@ -173,7 +175,10 @@ class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
     // close();
   }
 
-  sendRecord() async {
+  sendRecord(
+      {required Function(Uint8List int8listData, String fileName)
+          sendRecord}) async {
+    sendRecord(state.recordData, state.fileName);
     emit(state.copyWith(recordStatus: RecordStatus.sended));
     print('---send record : ${state.fileName}');
   }
