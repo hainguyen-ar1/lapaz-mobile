@@ -2,9 +2,8 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:lapaz/data/model/admin/send_text.res.dart';
 import 'package:lapaz/data/model/admin/send_voice.res.dart';
-import 'package:lapaz/data/model/base/simp.res.dart';
-import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/services/conversation_global.service.dart';
@@ -63,7 +62,7 @@ class ConversationGlobalRepository {
     );
   }
 
-  Future<WrapResponse<SimpResponse>> sendTextMessage(
+  Future<WrapResponse<SendTextRes>> sendTextMessage(
       {required String content, required int roomId}) async {
     return await _conversationGlobalService.sendTextMessage(
       content: content,

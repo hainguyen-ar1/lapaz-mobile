@@ -1,11 +1,8 @@
-import 'dart:js_interop';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
-import 'package:http_parser/http_parser.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:record/record.dart';
-import 'package:web/web.dart' as web;
 
 mixin AudioRecorderMixin {
   Future<void> recordFile(AudioRecorder recorder, RecordConfig config) {
@@ -31,7 +28,7 @@ mixin AudioRecorderMixin {
       required Function(Uint8List, String) onSucess}) async {
     // Simple download code for web testing
     var data = await downloadFileAsUint8List(path);
-    print(data);
+    // print(data);
 
     var unique = genUid(length: 5);
     var fileName =
@@ -53,39 +50,6 @@ mixin AudioRecorderMixin {
       return response.bodyBytes;
     } else {
       throw Exception('Failed to load file');
-    }
-  }
-
-  sendAudioFile(
-      {required Uint8List fileBytes, required String fileName}) async {
-    final request = http.MultipartRequest(
-      'POST',
-      Uri.parse(
-          'http://192.168.181.98:3000/api/v1/admin/chat_rooms/2/messages/send_message'), // Thay đổi URL của API
-    );
-    var headerToken = {
-      "Token":
-          "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyLCJleHAiOjE3ODE5NTIxODZ9.71NDLi6nmBYD04yZxz6FsQqwAhjsd2Rhd7t3-vVTzJ4",
-      "Accept": "*/*",
-    };
-    request.fields["chat_room_id"] = '2';
-    request.fields["message_type"] = 'voice';
-
-    request.headers.addAll(headerToken);
-    request.files.add(http.MultipartFile.fromBytes(
-      'file[]', // Tên của field trong API
-      fileBytes,
-      filename: fileName,
-      contentType: MediaType.parse('audio/m4a'),
-    ));
-
-    final response = await request.send();
-    if (response.statusCode == 200) {
-      print('File uploaded successfully');
-      var res = await response.stream.bytesToString();
-      print(res);
-    } else {
-      print('Failed to upload file');
     }
   }
 }

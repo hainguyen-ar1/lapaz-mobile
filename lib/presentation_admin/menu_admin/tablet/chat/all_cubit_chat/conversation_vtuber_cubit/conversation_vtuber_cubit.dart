@@ -53,11 +53,8 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
   }
 
   _addNewMess({required ItemConversation newMess}) {
-    var list = <ItemConversation>[];
-    list.add(newMess);
-    list.addAll(state.conversations);
-
-    emit(state.copyWith(conversations: list));
+    emit(state.copyWith(
+        conversations: List.from([newMess, ...state.conversations])));
   }
 
   sendMessage() async {
@@ -81,23 +78,29 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
 
       res.when(
         success: (response) {
-          print('---send mess success');
-          updateStatusSend(idCompare: idCompare, status: SendStatus.sent);
-          // _addNewMess(newMess: response.data!);
+          updateStatusSend(
+              idCompare: idCompare,
+              status: SendStatus.sent,
+              sendAt: res.response.data?.createdAt ?? '');
         },
         error: (error) {
           print('---error: $error');
-          updateStatusSend(idCompare: idCompare, status: SendStatus.error);
+          updateStatusSend(
+              idCompare: idCompare, status: SendStatus.error, sendAt: '');
         },
       );
     }
   }
 
-  updateStatusSend({required String idCompare, required SendStatus status}) {
+  updateStatusSend(
+      {required String idCompare,
+      required SendStatus status,
+      required String sendAt}) {
     var index = state.conversations
         .indexWhere((element) => element.idCompare == idCompare);
     var listComplete = state.conversations;
-    listComplete[index] = listComplete[index].copyWith(sendStatus: status);
+    listComplete[index] =
+        listComplete[index].copyWith(sendStatus: status, createdAt: sendAt);
 
     emit(state.copyWith(
         conversations: listComplete, sendMess: state.sendMess + 1));
@@ -105,28 +108,11 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
 
   sendVoiceMessage(
       {required Uint8List recordData, required String fileName}) async {
-    var idCompare = genUid(length: 5);
-    // var itemMessLocal = ItemConversation(
-    //     id: 0,
-    //     userId: currentUserId,
-    //     content: fileName,
-    //     messageType: MessageType.voice,
-    //     documentsVoice: [
-    //       // "https://lapaz-bucket.s3.us-east-2.amazonaws.com/lapaz_nEX9E_1719218043236.m4a"
-    //     ],
-    //     idCompare: idCompare,
-    //     sendStatus: SendStatus.sending,
-    //     isLocalMessage: true,
-    //     userSendType: buildType);
-
-    // _addNewMess(newMess: itemMessLocal);
-
     var res = await _conversationGlobalRepository.sendVoiceMessage(
         recordData: recordData, fileName: fileName, roomId: state.roomId);
 
     res.when(
       success: (response) {
-        print('---send voice success');
         var itemMessLocal = ItemConversation(
             id: response.data!.id,
             userId: response.data!.userId,
@@ -138,9 +124,6 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
             isLocalMessage: true,
             userSendType: buildType);
         _addNewMess(newMess: itemMessLocal);
-
-        // updateStatusSend(idCompare: idCompare, status: SendStatus.sent);
-        // _addNewMess(newMess: response.data!);
       },
       error: (error) {
         print('---error: $error');
@@ -149,15 +132,12 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
             userId: currentUserId,
             content: '',
             messageType: MessageType.voice,
-            documentsVoice: [
-              // "https://lapaz-bucket.s3.us-east-2.amazonaws.com/lapaz_nEX9E_1719218043236.m4a"
-            ],
+            documentsVoice: [],
             idCompare: genUid(length: 5),
             sendStatus: SendStatus.error,
             isLocalMessage: true,
             userSendType: buildType);
         _addNewMess(newMess: itemMessLocal);
-        // updateStatusSend(idCompare: '', status: SendStatus.error);
       },
     );
   }

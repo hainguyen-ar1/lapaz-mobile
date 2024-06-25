@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
+import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
@@ -21,7 +22,7 @@ class RecordInputGlobal extends StatelessWidget {
       height: 56.height,
       // width: 396.width,
       decoration: BoxDecoration(
-        color: MyColor.primary500,
+        color: type.getColor().voiceBackground,
         borderRadius: BorderRadius.circular(1000),
         border: Border.all(color: MyColor.neutral400, width: 1),
       ),
@@ -32,6 +33,19 @@ class RecordInputGlobal extends StatelessWidget {
           builder: (context, state) {
             return Row(
               children: [
+                (state.recordStatus == RecordStatus.recording)
+                    ? BlocBuilder<RecordInputGlobalCubit,
+                        RecordInputGlobalState>(
+                        buildWhen: (previous, current) =>
+                            previous.recordDuration != current.recordDuration,
+                        builder: (context, state) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Text(state.recordDuration.toDuration()),
+                          );
+                        },
+                      )
+                    : const SizedBox(),
                 Expanded(
                   child: state.recordStatus == RecordStatus.recording
                       ? BlocBuilder<RecordInputGlobalCubit,
@@ -39,10 +53,13 @@ class RecordInputGlobal extends StatelessWidget {
                           buildWhen: (previous, current) =>
                               previous.recordDuration !=
                                   current.recordDuration ||
-                              previous.amplitude != current.amplitude,
+                              previous.amplitude != current.amplitude ||
+                              previous.amliWaveform != current.amliWaveform,
                           builder: (context, state) {
-                            return Text(
-                                'duration ${state.recordDuration} amli ${state.amplitude.current} amli max ${state.amplitude.max}');
+                            // return Text(
+                            //     'duration ${state.recordDuration} amli ${state.amplitude.current} amli max ${state.amplitude.max}');
+                            return WaveformWidget(
+                                amliWaveform: state.amliWaveform);
                           },
                         )
                       : state.recordStatus == RecordStatus.complete
@@ -147,5 +164,51 @@ class RecordInputGlobal extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class WaveformWidget extends StatelessWidget {
+  final List<double> amliWaveform;
+  final ScrollController _scrollController = ScrollController();
+  WaveformWidget({super.key, required this.amliWaveform});
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scrollToEnd();
+    });
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      controller: _scrollController,
+      child: Row(
+        children: amliWaveform.map((value) {
+          // Chuẩn hóa giá trị từ -100 đến 0 thành 0 đến 1
+          // double normalizedValue = (value + 100) / 100;
+          return Padding(
+            padding: const EdgeInsets.only(right: 4),
+            child: Container(
+              width: 2,
+              height: 50 * value,
+
+              decoration: BoxDecoration(
+                color: MyColor.neutral200,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              // Khoảng cách giữa các container
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  void _scrollToEnd() {
+    if (_scrollController.hasClients) {
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent,
+        duration: Duration(milliseconds: 100),
+        curve: Curves.easeOut,
+      );
+    }
   }
 }

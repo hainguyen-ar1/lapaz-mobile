@@ -58,7 +58,6 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
     // var list = <ItemConversation>[];
     // list.add(newMess);
     // list.addAll(state.conversations);
-
     emit(state.copyWith(
         conversations: List.from([newMess, ...state.conversations])));
   }
@@ -84,23 +83,30 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
 
       res.when(
         success: (response) {
-          print('---send mess success');
-          updateStatusSend(idCompare: idCompare, status: SendStatus.sent);
-          // _addNewMess(newMess: response.data!);
+          updateStatusSend(
+            idCompare: idCompare,
+            status: SendStatus.sent,
+            sendAt: res.response.data?.createdAt ?? '',
+          );
         },
         error: (error) {
           print('---error: $error');
-          updateStatusSend(idCompare: idCompare, status: SendStatus.error);
+          updateStatusSend(
+              idCompare: idCompare, status: SendStatus.error, sendAt: '');
         },
       );
     }
   }
 
-  updateStatusSend({required String idCompare, required SendStatus status}) {
+  updateStatusSend(
+      {required String idCompare,
+      required SendStatus status,
+      required String sendAt}) {
     var index = state.conversations
         .indexWhere((element) => element.idCompare == idCompare);
     var listComplete = state.conversations;
-    listComplete[index] = listComplete[index].copyWith(sendStatus: status);
+    listComplete[index] =
+        listComplete[index].copyWith(sendStatus: status, createdAt: sendAt);
 
     emit(state.copyWith(
         conversations: listComplete, sendMess: state.sendMess + 1));
@@ -108,30 +114,36 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
 
   sendVoiceMessage(
       {required Uint8List recordData, required String fileName}) async {
-    var idCompare = genUid(length: 5);
-    var itemMessLocal = ItemConversation(
-        id: 0,
-        userId: currentUserId,
-        content: fileName,
-        messageType: MessageType.voice,
-        idCompare: idCompare,
-        sendStatus: SendStatus.sending,
-        userSendType: buildType);
-
-    _addNewMess(newMess: itemMessLocal);
-
     var res = await _conversationGlobalRepository.sendVoiceMessage(
         recordData: recordData, fileName: fileName, roomId: state.roomId);
 
     res.when(
       success: (response) {
-        print('---send voice success');
-        updateStatusSend(idCompare: idCompare, status: SendStatus.sent);
-        // _addNewMess(newMess: response.data!);
+        var itemMessLocal = ItemConversation(
+            id: response.data!.id,
+            userId: response.data!.userId,
+            content: response.data!.content,
+            messageType: MessageType.voice,
+            createdAt: response.data!.createdAt,
+            documentsVoice: response.data!.documentsVoice,
+            sendStatus: SendStatus.sent,
+            isLocalMessage: true,
+            userSendType: buildType);
+        _addNewMess(newMess: itemMessLocal);
       },
       error: (error) {
         print('---error: $error');
-        updateStatusSend(idCompare: idCompare, status: SendStatus.error);
+        var itemMessLocal = ItemConversation(
+            id: 0,
+            userId: currentUserId,
+            content: '',
+            messageType: MessageType.voice,
+            documentsVoice: [],
+            idCompare: genUid(length: 5),
+            sendStatus: SendStatus.error,
+            isLocalMessage: true,
+            userSendType: buildType);
+        _addNewMess(newMess: itemMessLocal);
       },
     );
   }

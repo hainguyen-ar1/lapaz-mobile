@@ -44,7 +44,7 @@ class VoiceMessGlobal extends StatelessWidget {
               player: context.read<VoiceMessageCubit>().player,
             ),
           ),
-          Text(this.key.toString()),
+          // Text(this.key.toString()),
           StreamBuilder<PositionData>(
             stream: context.read<VoiceMessageCubit>().positionDataStream,
             builder: (context, snapshot) {

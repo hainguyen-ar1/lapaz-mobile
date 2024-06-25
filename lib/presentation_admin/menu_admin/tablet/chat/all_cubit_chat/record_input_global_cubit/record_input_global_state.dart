@@ -9,6 +9,7 @@ class RecordInputGlobalState extends Equatable {
   final String pathRecord;
   final Uint8List recordData;
   final String fileName;
+  final List<double> amliWaveform;
   const RecordInputGlobalState(
       {required this.recordStatus,
       required this.isPlaying,
@@ -17,6 +18,7 @@ class RecordInputGlobalState extends Equatable {
       required this.amplitude,
       required this.pathRecord,
       required this.recordData,
+      required this.amliWaveform,
       required this.fileName});
 
   @override
@@ -28,6 +30,7 @@ class RecordInputGlobalState extends Equatable {
         amplitude,
         pathRecord,
         recordData,
+        amliWaveform,
         fileName
       ];
 
@@ -39,6 +42,7 @@ class RecordInputGlobalState extends Equatable {
       Amplitude? amplitude,
       String? pathRecord,
       Uint8List? recordData,
+      List<double>? amliWaveform,
       String? fileName}) {
     return RecordInputGlobalState(
         recordStatus: recordStatus ?? this.recordStatus,
@@ -48,6 +52,7 @@ class RecordInputGlobalState extends Equatable {
         amplitude: amplitude ?? this.amplitude,
         pathRecord: pathRecord ?? this.pathRecord,
         recordData: recordData ?? this.recordData,
+        amliWaveform: amliWaveform ?? this.amliWaveform,
         fileName: fileName ?? this.fileName);
   }
 }

@@ -1,11 +1,9 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart' as ap;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'record_player_global_state.dart';
@@ -28,6 +26,13 @@ class RecordPlayerGlobalCubit extends Cubit<RecordPlayerGlobalState> {
     playerStateChangedSubscription =
         audioPlayer.onPlayerComplete.listen((state) async {
       await stop();
+    });
+
+    audioPlayer.onPlayerStateChanged.listen((statePlayer) {
+      print('---change state: $statePlayer');
+      emit(state.copyWith(
+        isPlaying: statePlayer == PlayerState.playing,
+      ));
     });
     durationChangedSubscription = audioPlayer.onDurationChanged.listen(
       (duration) {

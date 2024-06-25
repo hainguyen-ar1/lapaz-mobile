@@ -236,6 +236,15 @@ String getDayMonthYear(String? dateTime) {
   return "";
 }
 
+extension TimeDuration on int {
+  String toDuration() {
+    final duration = Duration(seconds: this);
+    final minutes = duration.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final secs = duration.inSeconds.remainder(60).toString().padLeft(2, '0');
+    return '$minutes:$secs';
+  }
+}
+
 extension StringNullAbleToTime on String? {
   String toHHmm() {
     try {

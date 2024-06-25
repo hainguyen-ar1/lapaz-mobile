@@ -24,17 +24,25 @@ class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
   RecordInputGlobalCubit({required this.type})
       : super(
           RecordInputGlobalState(
-            recordStatus: RecordStatus.sended,
-            isPlaying: false,
-            recordState: RecordState.stop,
-            recordDuration: 0,
-            amplitude: Amplitude(current: 0.0, max: 0.0),
-            pathRecord: '',
-            recordData: Uint8List(0),
-            fileName: '',
-          ),
+              recordStatus: RecordStatus.sended,
+              isPlaying: false,
+              recordState: RecordState.stop,
+              recordDuration: 0,
+              amplitude: Amplitude(current: 0.0, max: 0.0),
+              pathRecord: '',
+              recordData: Uint8List(0),
+              fileName: '',
+              amliWaveform: const []),
         ) {
     initRecord();
+  }
+
+  double normalizeValue(double value) {
+    const double minValue = -100.0;
+    const double maxValue = 0.0;
+
+    double normalized = (value - minValue) / (maxValue - minValue);
+    return double.parse(normalized.toStringAsFixed(3));
   }
 
   initRecord() async {
@@ -50,7 +58,10 @@ class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
     amplitudeSub = audioRecorder
         .onAmplitudeChanged(const Duration(milliseconds: 300))
         .listen((amp) {
-      emit(state.copyWith(amplitude: amp));
+      emit(state.copyWith(
+          amplitude: amp,
+          amliWaveform:
+              List.from([...state.amliWaveform, normalizeValue(amp.current)])));
     });
   }
 
