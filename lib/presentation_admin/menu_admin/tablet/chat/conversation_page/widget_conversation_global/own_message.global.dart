@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:lapaz/const/helper/helper.dart';
-import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/infor_message.global.dart';
 
 class OwnMessageGlobal extends StatelessWidget {
@@ -73,7 +73,8 @@ class OwnMessageGlobal extends StatelessWidget {
                   ? SizedBox(
                       height: 42.0.toSizeHeight,
                       width: 42.0.toSizeHeight,
-                      child: Image.asset(AssetPath().avtIdol2),
+                      child: item.userSendType?.avatarUserLogin,
+                      // child: Image.asset(AssetPath().avtIdol2),
                     )
                   : Container(
                       height: 42.0.toSizeHeight,

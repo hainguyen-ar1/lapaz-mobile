@@ -90,4 +90,5 @@ class StringContent {
   static var kitchen = StringRegion(jp: '', us: 'Kitchen');
   static var zoneWith = StringRegion(jp: 'ゾーン:', us: '');
   static var numTable = StringRegion(jp: '端末', us: '');
+  static var record = StringRegion(jp: '音声を録音する');
 }

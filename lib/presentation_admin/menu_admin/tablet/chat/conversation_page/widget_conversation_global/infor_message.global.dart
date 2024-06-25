@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_kitchen_cubit/conversation_kitchen_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_operation_cubit/conversation_operation_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_vtuber_cubit/conversation_vtuber_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/voice_message_cubit/voice_message_cubit.dart';
@@ -71,9 +73,13 @@ VoiceMessageCubit getVoiceCubit({
           .read<ConversationVtuberCubit>()
           .getVoiceMessageCubit(item.id ?? -1);
     case ConversationType.adminOperation:
-      return VoiceMessageCubit(uriVoice: 'uriVoice', item: ItemConversation());
+      return context
+          .read<ConversationOperationCubit>()
+          .getVoiceMessageCubit(item.id ?? -1);
     case ConversationType.adminKitchen:
-      return VoiceMessageCubit(uriVoice: 'uriVoice', item: ItemConversation());
+      return context
+          .read<ConversationKitchenCubit>()
+          .getVoiceMessageCubit(item.id ?? -1);
     case ConversationType.vtuberAdmin:
       return VoiceMessageCubit(uriVoice: 'uriVoice', item: ItemConversation());
   }

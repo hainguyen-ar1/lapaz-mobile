@@ -182,7 +182,7 @@ class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
   }
 
   deleteRecord() async {
-    emit(state.copyWith(recordStatus: RecordStatus.sended));
+    emit(state.copyWith(recordStatus: RecordStatus.sended, amliWaveform: []));
     // close();
   }
 
@@ -190,12 +190,14 @@ class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
       {required Function(Uint8List int8listData, String fileName)
           sendRecord}) async {
     sendRecord(state.recordData, state.fileName);
-    emit(state.copyWith(recordStatus: RecordStatus.sended));
+    emit(state.copyWith(recordStatus: RecordStatus.sended, amliWaveform: []));
     print('---send record : ${state.fileName}');
   }
 
   recordAgain() async {
-    emit(state.copyWith(recordStatus: RecordStatus.recording));
+    emit(
+        state.copyWith(recordStatus: RecordStatus.recording, amliWaveform: []));
+    start();
   }
 
   playPreviewRecord() async {

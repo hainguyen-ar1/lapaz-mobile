@@ -57,4 +57,5 @@ class AssetPath {
   String get icRollTime => withFileName(fileName: 'ic_roll_time.svg');
   String get icInterrupt => withFileName(fileName: 'ic_interrupt.svg');
   String get icCheff => withFileName(fileName: 'ic_cheff.svg');
+  String get icRecordMic => withFileName(fileName: 'ic_mic_record.svg');
 }

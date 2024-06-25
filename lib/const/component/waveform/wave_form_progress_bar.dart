@@ -25,7 +25,6 @@ class _WaveformProgressbarState extends State<WaveformProgressbar> {
   GlobalKey stickyKey = GlobalKey();
   @override
   Widget build(BuildContext context) {
-    print('---progres: ${widget.progress}');
     return Stack(
       children: [
         ShaderMask(
@@ -47,10 +46,6 @@ class _WaveformProgressbarState extends State<WaveformProgressbar> {
             colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
           ),
         ),
-        // SvgPicture.asset(
-        //   "assets/wave-form2.svg",
-        //   colorFilter: const ColorFilter.mode(Colors.red,BlendMode.srcIn),
-        // ),
       ],
     );
   }
