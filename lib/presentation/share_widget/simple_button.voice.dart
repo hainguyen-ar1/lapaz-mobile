@@ -38,8 +38,8 @@ class SimpleButtonVoice extends StatelessWidget {
           border: Border.all(
               // color: Colors.green,
               color: colorBorder,
-              width: 3.0.toSizeWidth),
-          borderRadius: BorderRadius.circular(16.0.toSizeHeight),
+              width: 3.width),
+          borderRadius: BorderRadius.circular(16.height),
         ),
         child: Center(
           child: Align(

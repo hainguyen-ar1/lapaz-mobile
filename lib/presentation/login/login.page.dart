@@ -44,68 +44,64 @@ class LoginPage extends StatelessWidget {
                   children: [
                     // const HeaderAppbar(),
                     SizedBox(
-                      height: 181.0.toSizeHeight,
+                      height: 181.height,
                     ),
                     Center(
                       child: Container(
-                        width: 400.0.toSizeWidth,
+                        width: 400.width,
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius:
-                              BorderRadius.circular(32.0.toSizeHeight),
+                          borderRadius: BorderRadius.circular(32.height),
                         ),
                         child: Column(
                           children: [
                             Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 32.0.toSizeHeight),
+                              padding:
+                                  EdgeInsets.symmetric(vertical: 32.height),
                               child: SvgPicture.asset(
                                 AssetPath().icLogin,
-                                height: 48.0.toSizeHeight,
+                                height: 48.height,
                               ),
                             ),
                             Text(
                               StringContent.login.text,
                               style: MyTextStyle.weight700With(
-                                      size: 28.0.toSizeHeight,
-                                      lineHeight: 34.0.toSizeHeight)
+                                      size: 28.height, lineHeight: 34.height)
                                   .copyWith(color: MyColor.neutral900),
                             ),
                             SizedBox(
-                              height: 8.0.toSizeHeight,
+                              height: 8.height,
                             ),
                             Text(
                               StringContent.hintLogin.text,
                               style: MyTextStyle.weight500With(
-                                      size: 14.0.toSizeHeight,
-                                      lineHeight: 18.0.toSizeHeight)
+                                      size: 14.height, lineHeight: 18.height)
                                   .copyWith(color: MyColor.neutral400),
                             ),
                             SizedBox(
-                              height: 32.0.toSizeHeight,
+                              height: 32.height,
                             ),
                             Padding(
                               padding: EdgeInsets.only(
-                                  left: 24.0.toSizeWidth,
-                                  right: 24.0.toSizeWidth,
-                                  bottom: 16.0.toSizeHeight),
+                                  left: 24.width,
+                                  right: 24.width,
+                                  bottom: 16.height),
                               child: LoginInput(
                                 hintText: StringContent.hintIdLogin.text,
                               ),
                             ),
                             Padding(
                               padding: EdgeInsets.only(
-                                  left: 24.0.toSizeWidth,
-                                  right: 24.0.toSizeWidth,
-                                  bottom: 32.0.toSizeHeight),
+                                  left: 24.width,
+                                  right: 24.width,
+                                  bottom: 32.height),
                               child: PasswordInput(
                                 hintText: StringContent.hintPassLogin.text,
                               ),
                             ),
                             Padding(
                               padding: EdgeInsets.only(
-                                  left: 24.0.toSizeWidth,
-                                  right: 24.0.toSizeWidth),
+                                  left: 24.width, right: 24.width),
                               child: BlocBuilder<LoginCubit, LoginState>(
                                 buildWhen: (previous, current) =>
                                     previous.validLogin != current.validLogin,
@@ -135,12 +131,12 @@ class LoginPage extends StatelessWidget {
                                         }
                                       },
                                       width: double.infinity,
-                                      height: 52.0.toSizeHeight);
+                                      height: 52.height);
                                 },
                               ),
                             ),
                             SizedBox(
-                              height: 32.0.toSizeHeight,
+                              height: 32.height,
                             ),
                           ],
                         ),

@@ -71,9 +71,9 @@ class MessagePopup extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.only(
-                      left: 24.0.toSizeWidth,
-                      right: 24.0.toSizeWidth,
-                      top: 4.0.toSizeHeight,
+                      left: 24.width,
+                      right: 24.width,
+                      top: 4.height,
                     ),
                     child: ConversationTablet(
                       currentUserId:
@@ -83,10 +83,10 @@ class MessagePopup extends StatelessWidget {
                 ),
                 Padding(
                   padding: EdgeInsets.only(
-                      left: 24.0.toSizeWidth,
-                      right: 24.0.toSizeWidth,
-                      top: 16.0.toSizeHeight,
-                      bottom: 24.0.toSizeHeight),
+                      left: 24.width,
+                      right: 24.width,
+                      top: 16.height,
+                      bottom: 24.height),
                   child: BlocBuilder<RecordTabletCubit, RecordTabletState>(
                     buildWhen: (previous, current) =>
                         previous != current &&

@@ -9,8 +9,8 @@ class LeftMenuIdolCall extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 76.0.toSizeWidth,
-      height: MediaQuery.of(context).size.height - 72.0.toSizeHeight,
+      width: 76.width,
+      height: MediaQuery.of(context).size.height - 72.height,
       decoration: const BoxDecoration(
         border: Border(
           right: BorderSide(color: MyColor.neutral100),

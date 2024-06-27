@@ -69,8 +69,8 @@ class HeaderHomePageAdmin extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 16, bottom: 16, right: 24),
             child: SizedBox(
-                height: 40.0.toSizeHeight,
-                width: 60.0.toSizeWidth,
+                height: 40.height,
+                width: 60.width,
                 child: Image.asset(
                   AssetPath().avatarCall,
                 )),

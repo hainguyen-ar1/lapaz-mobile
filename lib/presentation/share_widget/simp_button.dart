@@ -29,8 +29,8 @@ class SimpleButton extends StatelessWidget {
         height: height,
         decoration: BoxDecoration(
           color: type.color,
-          border: Border.all(color: type.borderColor, width: 3.0.toSizeWidth),
-          borderRadius: BorderRadius.circular(16.0.toSizeHeight),
+          border: Border.all(color: type.borderColor, width: 3.width),
+          borderRadius: BorderRadius.circular(16.height),
         ),
         child: Center(
           child: Align(
@@ -40,8 +40,7 @@ class SimpleButton extends StatelessWidget {
               textAlign: TextAlign.center,
               style: textStyle ??
                   MyTextStyle.weight700With(
-                          size: 16.0.toSizeHeight,
-                          lineHeight: 24.0.toSizeHeight)
+                          size: 16.height, lineHeight: 24.height)
                       .copyWith(color: type.textColor),
             ),
           ),

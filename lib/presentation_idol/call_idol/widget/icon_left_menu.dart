@@ -15,8 +15,8 @@ class IconLeftMenuIdol extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 72.0.toSizeHeight,
-      width: 72.0.toSizeWidth,
+      height: 72.height,
+      width: 72.width,
       color: isSelect ? MyColor.primary50 : Colors.white,
       child: Row(
         children: [
@@ -26,7 +26,7 @@ class IconLeftMenuIdol extends StatelessWidget {
             color: isSelect ? MyColor.primary500 : Colors.white,
           ),
           SizedBox(
-            width: 68.0.toSizeWidth,
+            width: 68.width,
             child: SvgPicture.asset(type.iconPath,
                 color: isSelect ? MyColor.primary500 : MyColor.neutral500),
             //  Icon(

@@ -10,7 +10,7 @@ class HeaderIdolCall extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 72.0.toSizeHeight,
+      height: 72.height,
       width: double.infinity,
       decoration: const BoxDecoration(
           border: Border(bottom: BorderSide(color: MyColor.neutral100))),
@@ -18,8 +18,8 @@ class HeaderIdolCall extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            height: 72.0.toSizeHeight,
-            width: 76.0.toSizeWidth,
+            height: 72.height,
+            width: 76.width,
             decoration: const BoxDecoration(
               border: Border(
                 right: BorderSide(
@@ -49,8 +49,8 @@ class HeaderIdolCall extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 16, bottom: 16, right: 24),
             child: Container(
-                height: 40.0.toSizeHeight,
-                width: 60.0.toSizeWidth,
+                height: 40.height,
+                width: 60.width,
                 child: Image.asset(
                   AssetPath().avatarCall,
                 )),

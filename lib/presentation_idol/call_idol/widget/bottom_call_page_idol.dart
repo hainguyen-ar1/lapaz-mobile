@@ -76,30 +76,30 @@ class BottomCallPageIdol extends StatelessWidget {
           SimpleButtonIcon(
             type: TypeSimpButton.orange,
             content: StringContent.order.text,
-            width: 120.0.toSizeWidth,
+            width: 120.width,
             icon: SvgPicture.asset(
               AssetPath().icOrder,
             ),
-            paddingIconText: 8.0.toSizeWidth,
-            paddingHorizontal: 24.0.toSizeWidth,
-            height: 52.0.toSizeHeight,
+            paddingIconText: 8.width,
+            paddingHorizontal: 24.width,
+            height: 52.height,
             onTap: () {
               print('---to order');
             },
           ),
           SizedBox(
-            width: 16.0.toSizeWidth,
+            width: 16.width,
           ),
           SimpleButtonIcon(
             type: TypeSimpButton.orange2,
             content: '業務連絡',
-            width: 147.0.toSizeWidth,
+            width: 147.width,
             icon: SvgPicture.asset(
               AssetPath().icMess,
             ),
-            paddingIconText: 8.0.toSizeWidth,
-            paddingHorizontal: 24.0.toSizeWidth,
-            height: 52.0.toSizeHeight,
+            paddingIconText: 8.width,
+            paddingHorizontal: 24.width,
+            height: 52.height,
             onTap: () {
               print('---to chat');
             },

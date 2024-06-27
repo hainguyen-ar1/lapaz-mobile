@@ -51,16 +51,16 @@ class IdolCallPage extends StatelessWidget {
                                   Text(
                                     extra.tabletName,
                                     style: MyTextStyle.weight500With(
-                                            size: 24.0.toSizeHeight,
-                                            lineHeight: 29.0.toSizeHeight)
+                                            size: 24.height,
+                                            lineHeight: 29.height)
                                         .copyWith(color: Colors.black),
                                   ),
                                   SizedBox(
-                                    width: 24.0.toSizeWidth,
+                                    width: 24.width,
                                   ),
                                   Container(
-                                    height: 40.0.toSizeHeight,
-                                    width: 88.0.toSizeWidth,
+                                    height: 40.height,
+                                    width: 88.width,
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
                                       color: Colors.white,
@@ -73,8 +73,8 @@ class IdolCallPage extends StatelessWidget {
                                     child: Text(
                                       StringContent.switchTable.text,
                                       style: MyTextStyle.weight700With(
-                                              size: 14.0.toSizeHeight,
-                                              lineHeight: 20.0.toSizeHeight)
+                                              size: 14.height,
+                                              lineHeight: 20.height)
                                           .copyWith(color: MyColor.primary500),
                                     ),
                                   )
@@ -82,15 +82,15 @@ class IdolCallPage extends StatelessWidget {
                               ),
                             ),
                             SizedBox(
-                              height: 24.0.toSizeHeight,
+                              height: 24.height,
                             ),
                             SizedBox(
-                              height: 808.0.toSizeHeight,
-                              width: 1396.0.toSizeWidth,
+                              height: 808.height,
+                              width: 1396.width,
                               child: IdolCallView(inCalling: inCalling),
                             ),
                             SizedBox(
-                              height: 24.0.toSizeHeight,
+                              height: 24.height,
                             ),
                             // Spacer(),
                             // Expanded(

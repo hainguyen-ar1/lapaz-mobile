@@ -44,8 +44,8 @@ class SimpleButtonAdmin extends StatelessWidget {
           color: enable ? type.color : MyColor.neutral200,
           border: Border.all(
               color: enable ? type.borderColor : MyColor.neutral100,
-              width: 3.0.toSizeWidth),
-          borderRadius: BorderRadius.circular(16.0.toSizeHeight),
+              width: 3.width),
+          borderRadius: BorderRadius.circular(16.height),
         ),
         child: Center(
           child: Align(

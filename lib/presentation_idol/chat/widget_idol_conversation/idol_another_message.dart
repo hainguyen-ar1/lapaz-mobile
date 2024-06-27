@@ -15,14 +15,14 @@ class IdolAnotherMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 284.0.toSizeWidth,
+      width: 284.width,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           showAvatar
               ? SizedBox(
-                  height: 42.0.toSizeHeight,
-                  width: 42.0.toSizeHeight,
+                  height: 42.height,
+                  width: 42.height,
                   child: item.userSendType == TypeUserLogin.tablet
                       ? SvgPicture.asset(AssetPath().avtUser)
                       : item.userSendType == TypeUserLogin.admin
@@ -30,12 +30,12 @@ class IdolAnotherMessage extends StatelessWidget {
                           : SvgPicture.asset(AssetPath().avtUser),
                 )
               : Container(
-                  height: 42.0.toSizeHeight,
-                  width: 42.0.toSizeHeight,
+                  height: 42.height,
+                  width: 42.height,
                   color: Colors.transparent,
                 ),
           SizedBox(
-            width: 8.0.toSizeWidth,
+            width: 8.width,
           ),
           IdolInfoMessage(item: item, isAnother: true)
         ],

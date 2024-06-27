@@ -16,7 +16,7 @@ class IdolOwnMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 284.0.toSizeWidth,
+      width: 284.width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -36,17 +36,17 @@ class IdolOwnMessage extends StatelessWidget {
                   : const SizedBox(),
               IdolInfoMessage(item: item, isAnother: false),
               SizedBox(
-                width: 8.0.toSizeWidth,
+                width: 8.width,
               ),
               showAvatar
                   ? SizedBox(
-                      height: 42.0.toSizeHeight,
-                      width: 42.0.toSizeHeight,
+                      height: 42.height,
+                      width: 42.height,
                       child: Image.asset(AssetPath().avtIdol2),
                     )
                   : Container(
-                      height: 42.0.toSizeHeight,
-                      width: 42.0.toSizeHeight,
+                      height: 42.height,
+                      width: 42.height,
                       color: Colors.transparent,
                     ),
             ],

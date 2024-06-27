@@ -14,7 +14,7 @@ class HeaderZone extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-            width: 245.0.toSizeWidth,
+            width: 245.width,
             height: 42,
             child: Align(
                 alignment: Alignment.center,
@@ -28,7 +28,7 @@ class HeaderZone extends StatelessWidget {
                 ))),
         Container(
           height: 2,
-          width: 245.0.toSizeWidth,
+          width: 245.width,
           color: isSelected ? MyColor.primary500 : MyColor.neutral300,
         )
       ],

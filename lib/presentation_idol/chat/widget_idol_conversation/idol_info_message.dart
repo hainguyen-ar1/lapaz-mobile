@@ -14,7 +14,7 @@ class IdolInfoMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      constraints: BoxConstraints(maxWidth: 234.0.toSizeWidth),
+      constraints: BoxConstraints(maxWidth: 234.width),
       decoration: BoxDecoration(
           // color: item.sendStatus == SendStatus.sending
           //     ? Colors.green

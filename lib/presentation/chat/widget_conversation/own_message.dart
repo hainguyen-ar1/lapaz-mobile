@@ -54,17 +54,17 @@ class OwnMessage extends StatelessWidget {
                   : const SizedBox(),
               InfoMessage(item: item, isAnother: false),
               SizedBox(
-                width: 8.0.toSizeWidth,
+                width: 8.width,
               ),
               showAvatar
                   ? SizedBox(
-                      height: 42.0.toSizeHeight,
-                      width: 42.0.toSizeHeight,
+                      height: 42.height,
+                      width: 42.height,
                       child: SvgPicture.asset(AssetPath().avtUser),
                     )
                   : Container(
-                      height: 42.0.toSizeHeight,
-                      width: 42.0.toSizeHeight,
+                      height: 42.height,
+                      width: 42.height,
                       color: Colors.transparent,
                     ),
             ],

@@ -15,8 +15,8 @@ class ChatInIdolCallPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 400.0.toSizeWidth,
-      height: MediaQuery.of(context).size.height - 72.0.toSizeHeight,
+      width: 400.width,
+      height: MediaQuery.of(context).size.height - 72.height,
       decoration: const BoxDecoration(
           color: Colors.white,
           border: Border(

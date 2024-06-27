@@ -31,8 +31,8 @@ class AnotherMessageGlobal extends StatelessWidget {
                   child: (item.userSendType != null)
                       ? item.userSendType?.avatarUserLogin
                       : Container(
-                          height: 42.0.toSizeHeight,
-                          width: 42.0.toSizeHeight,
+                          height: 42.height,
+                          width: 42.height,
                           color: Colors.transparent,
                         ),
                 )
@@ -42,7 +42,7 @@ class AnotherMessageGlobal extends StatelessWidget {
                   color: Colors.transparent,
                 ),
           SizedBox(
-            width: 8.0.toSizeWidth,
+            width: 8.width,
           ),
           InfoMessageGlobal(
             item: item,

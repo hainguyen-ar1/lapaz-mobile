@@ -22,8 +22,8 @@ class SwitchTable extends StatelessWidget {
       backgroundColor: Colors.transparent,
       body: Center(
         child: Container(
-          height: 720.0.toSizeHeight,
-          width: 800.0.toSizeWidth,
+          height: 720.height,
+          width: 800.width,
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(32),
@@ -104,9 +104,9 @@ class SwitchTable extends StatelessWidget {
                         height: 24,
                       ),
                       SizedBox(
-                        width: 736.0.toSizeWidth,
-                        // height: 497.0.toSizeHeight,
-                        height: 543.0.toSizeHeight,
+                        width: 736.width,
+                        // height: 497.height,
+                        height: 543.height,
                         child: BlocBuilder<SwitchTableCubit, SwitchTableState>(
                           buildWhen: (previous, current) =>
                               previous != current &&

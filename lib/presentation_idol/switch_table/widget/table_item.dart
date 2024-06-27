@@ -25,8 +25,8 @@ class TableItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 150.0.toSizeHeight,
-      width: 150.0.toSizeWidth,
+      height: 150.height,
+      width: 150.width,
       decoration: BoxDecoration(
         color: status.colorBgrTableItem,
         borderRadius: BorderRadius.circular(16),
@@ -40,7 +40,7 @@ class TableItem extends StatelessWidget {
               style: MyTextStyle.weight500With(size: 20, lineHeight: 24),
             ),
             SizedBox(
-              height: 16.0.toSizeHeight,
+              height: 16.height,
             ),
             (status == StatusUserFirebase.waiting ||
                     status == StatusUserFirebase.surving)
@@ -71,8 +71,8 @@ class TableItem extends StatelessWidget {
                       }
                     },
                     child: Container(
-                      height: 34.0.toSizeHeight,
-                      width: 80.0.toSizeWidth,
+                      height: 34.height,
+                      width: 80.width,
                       decoration: BoxDecoration(
                         color: status == StatusUserFirebase.waiting
                             ? MyColor.primary500

@@ -44,7 +44,7 @@ class IconMenuAdmin extends StatelessWidget {
               color: isSelect ? MyColor.primary500 : Colors.white,
             ),
             SizedBox(
-              width: 68.0.toSizeWidth,
+              width: 68.width,
               child: SvgPicture.asset(type.iconPath,
                   color: isSelect ? MyColor.primary500 : MyColor.neutral500),
               //  Icon(

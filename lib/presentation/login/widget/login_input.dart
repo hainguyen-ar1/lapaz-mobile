@@ -15,36 +15,35 @@ class LoginInput extends StatelessWidget {
         onChanged: (value) {
           context.read<LoginCubit>().changeUserName(value);
         },
-        style: MyTextStyle.weight400With(
-                size: 16.0.toSizeHeight, lineHeight: 20.0.toSizeHeight)
+        style: MyTextStyle.weight400With(size: 16.height, lineHeight: 20.height)
             // .copyWith(color: Colors.green),
             .copyWith(color: MyColor.neutral200),
         decoration: InputDecoration(
           hintText: hintText,
           isDense: true,
-          hintStyle: MyTextStyle.weight400With(
-                  size: 16.0.toSizeHeight, lineHeight: 20.0.toSizeHeight)
-              // .copyWith(color: Colors.red),
-              .copyWith(color: MyColor.neutral400),
+          hintStyle:
+              MyTextStyle.weight400With(size: 16.height, lineHeight: 20.height)
+                  // .copyWith(color: Colors.red),
+                  .copyWith(color: MyColor.neutral400),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.0.toSizeWidth),
+            borderRadius: BorderRadius.circular(16.width),
             borderSide: BorderSide(
-              color: MyColor.neutral400, width: 1.0.toSizeHeight,
-              // width: 1.0.toSizeWidth,
+              color: MyColor.neutral400, width: 1.height,
+              // width: 1.width,
             ),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.0.toSizeWidth),
+            borderRadius: BorderRadius.circular(16.width),
             borderSide: BorderSide(
-              color: MyColor.neutral400, width: 1.0.toSizeHeight,
-              // width: 1.0.toSizeWidth,
+              color: MyColor.neutral400, width: 1.height,
+              // width: 1.width,
             ),
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.0.toSizeWidth),
+            borderRadius: BorderRadius.circular(16.width),
             borderSide: BorderSide(
-              color: MyColor.neutral400, width: 1.0.toSizeHeight,
-              // width: 1.0.toSizeWidth,
+              color: MyColor.neutral400, width: 1.height,
+              // width: 1.width,
             ),
           ),
           // focusedBorder: OutlineInputBorder(
@@ -61,8 +60,8 @@ class LoginInput extends StatelessWidget {
           //   ),
           // ),
           isCollapsed: true,
-          contentPadding: EdgeInsets.symmetric(
-              vertical: 16.0.toSizeHeight, horizontal: 16.0.toSizeWidth),
+          contentPadding:
+              EdgeInsets.symmetric(vertical: 16.height, horizontal: 16.width),
         ));
   }
 }

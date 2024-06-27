@@ -9,7 +9,7 @@ class TagTableAvailable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 40.0.toSizeHeight,
+      height: 40.height,
       width: 80,
       alignment: Alignment.center,
       decoration: BoxDecoration(
@@ -19,8 +19,7 @@ class TagTableAvailable extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Text(
         '端末1-B',
-        style: MyTextStyle.weight500With(
-                size: 14.0.toSizeHeight, lineHeight: 18.0.toSizeHeight)
+        style: MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
             .copyWith(
           color: Colors.white,
         ),
