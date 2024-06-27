@@ -9,7 +9,6 @@ import 'package:lapaz/const/dialog/dialog_show_info.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
-import 'package:lapaz/presentation/splash/splash.bloc.dart';
 import 'package:lapaz/router/router.path.dart';
 import 'package:lapaz/router/router.main.dart';
 
@@ -74,7 +73,7 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
                   context.push(MainRouterPath.routerHomePageIdol);
                   break;
                 case TypeUserLogin.kitchen:
-                  // TODO: Handle this case.
+                  context.push(MainRouterPath.routerHomePageKitchen);
                   break;
               }
 
@@ -91,7 +90,7 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
                   context.push(MainRouterPath.routerLoginIdol);
                   break;
                 case TypeUserLogin.kitchen:
-                  // TODO: Handle this case.
+                  context.push(MainRouterPath.routerLoginKitchen);
                   break;
               }
 

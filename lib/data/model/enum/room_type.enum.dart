@@ -5,3 +5,5 @@
 //   #chat_kitchen : admin - kitchen
 
 enum RoomTypeEnum { chatTalent, chatCustomer, chatOperation, chatKitchen }
+
+enum RoomTypeKitchenEnum { chatOperation, chatKitchen }

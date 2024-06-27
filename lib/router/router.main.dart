@@ -15,6 +15,7 @@ import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
 import 'package:lapaz/presentation/login/login_admin.page.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
+import 'package:lapaz/presentation/login/login_kitchen.page.dart';
 import 'package:lapaz/presentation/login/login_web.page.dart';
 import 'package:lapaz/presentation/order/menu_cubit/menu_cubit.dart';
 import 'package:lapaz/presentation/order/order.page.dart';
@@ -28,6 +29,8 @@ import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubi
 import 'package:lapaz/presentation_idol/chat/idol_conversation_cubit/idol_conversation_cubit.dart';
 import 'package:lapaz/presentation_idol/home_page_idol/home_page_idol.dart';
 import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
+import 'package:lapaz/presentation_kitchen/home_page_kitchen/home_page.kitchen.dart';
+import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
 import 'package:lapaz/router/router.path.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -58,6 +61,14 @@ final router = GoRouter(
         create: (context) => LoginCubit(
             authenticationRepository: context.read<AuthenticationRepository>()),
         child: const LoginAdminPage(),
+      ),
+    ),
+    GoRoute(
+      path: MainRouterPath.routerLoginKitchen,
+      builder: (context, state) => BlocProvider(
+        create: (context) => LoginCubit(
+            authenticationRepository: context.read<AuthenticationRepository>()),
+        child: const LoginKitchenPage(),
       ),
     ),
 
@@ -144,6 +155,15 @@ final router = GoRouter(
         ),
       ),
     ),
+    GoRoute(
+        path: MainRouterPath.routerHomePageKitchen,
+        builder: (context, state) {
+          return BlocProvider(
+            lazy: false,
+            create: (context) => MenuKitchenCubit(),
+            child: const HomePageKitchen(),
+          );
+        }),
 
     GoRoute(
       path: MainRouterPath.routerOrderPage,

@@ -34,14 +34,14 @@ DataChatRoomAdmin _$DataChatRoomAdminFromJson(Map<String, dynamic> json) =>
     DataChatRoomAdmin(
       id: (json['id'] as num?)?.toInt(),
       roomType: $enumDecodeNullable(_$RoomTypeEnumEnumMap, json['room_type']),
-      userId: (json['user_id'] as num?)?.toInt(),
+      tableId: (json['user_id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$DataChatRoomAdminToJson(DataChatRoomAdmin instance) =>
     <String, dynamic>{
       'id': instance.id,
       'room_type': _$RoomTypeEnumEnumMap[instance.roomType],
-      'user_id': instance.userId,
+      'user_id': instance.tableId,
     };
 
 const _$RoomTypeEnumEnumMap = {

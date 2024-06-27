@@ -21,10 +21,10 @@ class DataChatRoomAdmin {
   @JsonKey(name: "room_type")
   final RoomTypeEnum? roomType;
   @JsonKey(name: "user_id")
-  final int? userId;
+  final int? tableId;
   factory DataChatRoomAdmin.fromJson(Map<String, dynamic> json) =>
       _$DataChatRoomAdminFromJson(json);
 
-  DataChatRoomAdmin({this.id, this.roomType, this.userId});
+  DataChatRoomAdmin({this.id, this.roomType, this.tableId});
   Map<String, dynamic> toJson() => _$DataChatRoomAdminToJson(this);
 }

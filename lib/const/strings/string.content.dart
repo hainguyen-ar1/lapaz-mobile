@@ -88,7 +88,9 @@ class StringContent {
   static var orders = StringRegion(jp: '', us: 'Orders');
   static var operation = StringRegion(jp: '', us: 'Operation');
   static var kitchen = StringRegion(jp: '', us: 'Kitchen');
+  static var manager = StringRegion(jp: 'マネージャー', us: 'Manager');
   static var zoneWith = StringRegion(jp: 'ゾーン:', us: '');
   static var numTable = StringRegion(jp: '端末', us: '');
   static var record = StringRegion(jp: '音声を録音する');
+  static var managerLastSend = StringRegion(jp: 'マネージャーがボイスチャットを送信しました');
 }

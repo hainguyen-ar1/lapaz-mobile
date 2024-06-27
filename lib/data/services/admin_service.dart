@@ -1,3 +1,4 @@
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/admin/get_chat_room.res.dart';
 import 'package:lapaz/data/model/admin/get_list_tablet.admin.res.dart';
@@ -5,14 +6,13 @@ import 'package:lapaz/data/model/base/get_status_res.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
-import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/model/enum/room_type.enum.dart';
 import 'package:lapaz/data/services/base_services.dart';
 
 class AdminService extends BaseService {
   Future<WrapResponse<ListTabletAdmin>> getListTabletAdmin() async {
     var res = await get(
-      route: 'admin/tablets',
+      route: '${buildType.name}/tablets',
       onConvert: (p0) => ListTabletAdmin.fromJson(p0 ?? {}),
     );
     return WrapResponse(
@@ -26,7 +26,8 @@ class AdminService extends BaseService {
   Future<WrapResponse<GetChatRoomAdminRes>> getChatRoomAdmin(
       {required int userId, required RoomTypeEnum roomType}) async {
     var res = await get(
-      route: 'admin/chat_rooms?room_type=${roomType.name}&user_id=$userId',
+      route:
+          '${buildType.name}/chat_rooms?room_type=${roomType.name}&user_id=$userId',
       onConvert: (p0) => GetChatRoomAdminRes.fromJson(p0 ?? {}),
     );
     return WrapResponse(
@@ -36,16 +37,16 @@ class AdminService extends BaseService {
         response: res ?? GetChatRoomAdminRes());
   }
 
-  Future<WrapResponse<GetConversationRes>> getConversationAdmin(
-      {required int chatRoom}) async {
+  Future<WrapResponse<GetChatRoomAdminRes>> getAllChatRoomAdmin(
+      {required RoomTypeEnum roomType}) async {
     var res = await get(
-      route: 'admin/chat_rooms/$chatRoom/messages',
-      onConvert: (p0) => GetConversationRes.fromJson(p0 ?? {}),
+      route: '${buildType.name}/chat_rooms?room_type=${roomType.name}',
+      onConvert: (p0) => GetChatRoomAdminRes.fromJson(p0 ?? {}),
     );
     return WrapResponse(
         statusResponse: isStatusSuccess(status: res?.status)
             ? StatusSucess()
-            : StatusError(content: res?.message ?? MyError.getConversationErr),
-        response: res ?? GetConversationRes());
+            : StatusError(content: res?.message ?? MyError.getRoomAdminFailure),
+        response: res ?? GetChatRoomAdminRes());
   }
 }

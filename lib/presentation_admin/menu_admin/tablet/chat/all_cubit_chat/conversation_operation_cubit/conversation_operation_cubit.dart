@@ -23,7 +23,13 @@ class ConversationOperationCubit extends Cubit<ConversationOperationState> {
           roomId: 0,
           conversations: [],
           sendMess: 1,
-        ));
+        )) {
+    print('---on create ConversationOperationCubit $tabletId');
+  }
+  getTabletId() {
+    print('---in ConversationOperationCubit $tabletId');
+  }
+
   emitRoomOperation({required int id}) {
     emit(state.copyWith(roomId: id));
     initListConversation();
@@ -92,7 +98,7 @@ class ConversationOperationCubit extends Cubit<ConversationOperationState> {
         _addNewMess(newMess: itemMessLocal);
       },
       error: (error) {
-        print('---error: $error');
+        print('---error: ${error.content}');
         var itemMessLocal = ItemConversation(
             id: 0,
             userId: currentUserId,
