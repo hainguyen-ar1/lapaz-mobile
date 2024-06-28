@@ -81,8 +81,9 @@ class ConversationKitchenPage extends StatelessWidget {
                                 },
                                 colorBorder: const Color(0xFF6BA2C3),
                               )
-                            : const RecordInputGlobal(
+                            : RecordInputGlobal(
                                 type: ConversationType.adminKitchen,
+                                widthRecordInput: 463.width,
                               ),
                       );
                     },

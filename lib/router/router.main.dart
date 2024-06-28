@@ -26,7 +26,7 @@ import 'package:lapaz/presentation_admin/home_page_admin/menu_admin_cubit/menu_a
 import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol.page.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
-import 'package:lapaz/presentation_idol/chat/idol_conversation_cubit/idol_conversation_cubit.dart';
+import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/home_page_idol/home_page_idol.dart';
 import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/home_page.kitchen.dart';
@@ -180,14 +180,17 @@ final router = GoRouter(
         child: const OrderPage(),
       ),
     ),
-    // GoRoute(
-    //   path: MainRouterPath.routerIdolCallPage,
-    //   builder: (context, state) => const IdolCallPage(),
-    // )
     GoRoute(
         path: MainRouterPath.routerIdolCallPage,
         builder: (context, state) {
-          var extra = state.extra as IdolCallExtra;
+          // var extra = state.extra as IdolCallExtra;
+          var extra = IdolCallExtra.fromJson('${state.queryParams['extra']}');
+          var encodedToken = state.queryParams['agoraToken'] as String;
+          print('---encoded Token: $encodedToken');
+          var decodeToken = Uri.decodeComponent(encodedToken);
+          print('---decode Token: $decodeToken');
+
+          extra = extra.copyWith(agoraToken: decodeToken);
           return MultiRepositoryProvider(
             providers: [
               RepositoryProvider(
@@ -210,11 +213,12 @@ final router = GoRouter(
                   // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
                 ),
                 BlocProvider(
-                  create: (context) => IdolConversationCubit(
-                      tabletId: 1,
-                      currentUserId:
-                          context.read<UserRepository>().getUser()?.id ?? 0),
-                ),
+                  lazy: false,
+                  create: (context) => ManagerIdolCubit(
+                    tabletId: extra.tabletId,
+                    idolRepo: context.read<IdolRepo>(),
+                  ),
+                )
               ],
               child: IdolCallPage(
                 extra: extra,

@@ -24,7 +24,7 @@ class TabletAdminCubit extends Cubit<TabletAdminState> {
             tabletSelectedId: 0,
             currentPageView: RoomTypeEnum.chatCustomer.index,
             listTablet: const [])) {
-    getListTabletAdmin(data: (data) {}, err: (err) {});
+    getListTabletAdmin();
   }
   String get nameTablet {
     var currentTablet = state.listTablet.firstWhere(
@@ -35,15 +35,12 @@ class TabletAdminCubit extends Cubit<TabletAdminState> {
     return nameTablet;
   }
 
-  getListTabletAdmin(
-      {required Function(List<TabletItemAdmin>) data,
-      required Function(String) err}) async {
+  getListTabletAdmin() async {
     var res = await _adminRepo.getListTabletAdmin();
     res.when(success: (success) {
       emit(state.copyWith(listTablet: success.data ?? []));
-      data(success.data ?? []);
     }, error: (error) {
-      err(error.content ?? MyError.getListTabletFailure);
+      print('---err getListTabletAdmin ${error.content}');
     });
   }
 

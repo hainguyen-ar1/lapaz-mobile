@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
@@ -27,8 +28,7 @@ class ConversationVtuberPage extends StatelessWidget {
       child: Column(
         children: [
           // Text('conversation vtuber page $roomVtuber'),
-          SizedBox(
-            height: 567.height,
+          Expanded(
             child:
                 BlocBuilder<ConversationVtuberCubit, ConversationVtuberState>(
               buildWhen: (previous, current) =>
@@ -58,8 +58,9 @@ class ConversationVtuberPage extends StatelessWidget {
                       ? BottomInputGlobal(
                           conversationType: conversationType,
                         )
-                      : const RecordInputGlobal(
+                      : RecordInputGlobal(
                           type: ConversationType.adminVtuber,
+                          widthRecordInput: 463.width,
                         ),
                 );
               },

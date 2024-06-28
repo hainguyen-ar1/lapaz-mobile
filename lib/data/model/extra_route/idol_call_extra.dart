@@ -4,7 +4,7 @@ import 'dart:convert';
 class IdolCallExtra {
   final String channelName;
   final String agoraToken;
-  final String tabletId;
+  final int tabletId;
   final String tabletName;
   IdolCallExtra({
     required this.channelName,
@@ -16,7 +16,7 @@ class IdolCallExtra {
   IdolCallExtra copyWith({
     String? channelName,
     String? agoraToken,
-    String? tabletId,
+    int? tabletId,
     String? tabletName,
   }) {
     return IdolCallExtra(
@@ -40,7 +40,7 @@ class IdolCallExtra {
     return IdolCallExtra(
       channelName: map['channelName'] as String,
       agoraToken: map['agoraToken'] as String,
-      tabletId: map['tabletId'] as String,
+      tabletId: map['tabletId'] as int,
       tabletName: map['tabletName'] as String,
     );
   }

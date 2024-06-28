@@ -47,6 +47,9 @@ class SimpleButtonIcon extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   icon,
+                  SizedBox(
+                    width: paddingIconText,
+                  ),
                   Text(
                     content,
                     textAlign: TextAlign.center,

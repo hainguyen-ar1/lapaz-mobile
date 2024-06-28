@@ -23,8 +23,7 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
     required this.currentUserId,
   }) : super(const ConversationOrderState(
             conversations: [], sendMess: 1, roomId: 0)) {
-    print('---create roomOrder cubit ${state.roomId}');
-    // initListConversation();
+    emitRoomOrder(id: state.roomId);
   }
   emitRoomOrder({required int id}) {
     emit(state.copyWith(roomId: id));

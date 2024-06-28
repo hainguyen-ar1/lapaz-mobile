@@ -16,8 +16,17 @@ class ConversationOrderPage extends StatelessWidget {
   final ConversationType conversationType = ConversationType.adminOrder;
   final int roomOrder;
   final double maxWidth;
-  const ConversationOrderPage(
-      {super.key, required this.roomOrder, required this.maxWidth});
+  final double? heightOutsideConversation;
+  final double? heightListMess;
+  final double? widthRecordInput;
+  const ConversationOrderPage({
+    super.key,
+    required this.roomOrder,
+    required this.maxWidth,
+    this.heightOutsideConversation,
+    this.heightListMess,
+    this.widthRecordInput,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +34,7 @@ class ConversationOrderPage extends StatelessWidget {
     context.read<ConversationOrderCubit>().emitRoomOrder(id: roomOrder);
     return Container(
       color: MyColor.bgrOrderChat,
-      height: 672.height,
+      height: heightOutsideConversation ?? 672.height,
       child: (roomOrder == 0)
           ? const CircularProgressIndicator()
           : Column(
@@ -34,7 +43,7 @@ class ConversationOrderPage extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.only(left: 24.width, right: 24.width),
                   child: SizedBox(
-                    height: 567.height,
+                    height: heightListMess ?? 567.height,
                     child: BlocBuilder<ConversationOrderCubit,
                         ConversationOrderState>(
                       buildWhen: (previous, current) =>
@@ -66,8 +75,9 @@ class ConversationOrderPage extends StatelessWidget {
                             ? BottomInputGlobal(
                                 conversationType: conversationType,
                               )
-                            : const RecordInputGlobal(
+                            : RecordInputGlobal(
                                 type: ConversationType.adminOrder,
+                                widthRecordInput: widthRecordInput ?? 463.width,
                               ),
                       );
                     },

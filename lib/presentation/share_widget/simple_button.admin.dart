@@ -3,10 +3,10 @@ import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
-import 'package:lapaz/data/model/enum/type_button.admin.dart';
+import 'package:lapaz/data/model/enum/type_button_chat.manager.dart';
 
 class SimpleButtonAdmin extends StatelessWidget {
-  final TypeButtonAdmin type;
+  final TypeButtonManagerChat type;
   final String content;
   final double width;
   final double height;

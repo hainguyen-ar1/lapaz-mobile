@@ -83,8 +83,9 @@ class ConversationOperationPage extends StatelessWidget {
                                 },
                                 colorBorder: MyColor.secondary300,
                               )
-                            : const RecordInputGlobal(
+                            : RecordInputGlobal(
                                 type: ConversationType.adminOperation,
+                                widthRecordInput: 463.width,
                               ),
                       );
                     },

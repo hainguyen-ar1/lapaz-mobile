@@ -17,25 +17,10 @@ class HeaderIdolCall extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
-            height: 72.height,
-            width: 76.width,
-            decoration: const BoxDecoration(
-              border: Border(
-                right: BorderSide(
-                  color: MyColor.neutral100,
-                ),
-              ),
-            ),
-            child: Image.asset(
-              AssetPath().logoLapaz,
-              height: 24,
-              width: 39,
-            ),
-          ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(left: 24, top: 16, bottom: 16),
+              padding: EdgeInsets.only(
+                  left: 24.width, top: 16.height, bottom: 16.height),
               child: ListView.builder(
                 itemCount: 20,
                 scrollDirection: Axis.horizontal,
@@ -47,8 +32,9 @@ class HeaderIdolCall extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 16, bottom: 16, right: 24),
-            child: Container(
+            padding: EdgeInsets.only(
+                top: 16.height, bottom: 16.height, right: 24.width),
+            child: SizedBox(
                 height: 40.height,
                 width: 60.width,
                 child: Image.asset(

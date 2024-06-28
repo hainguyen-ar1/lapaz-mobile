@@ -10,7 +10,7 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/room_type.enum.dart';
-import 'package:lapaz/data/model/enum/type_button.admin.dart';
+import 'package:lapaz/data/model/enum/type_button_chat.manager.dart';
 import 'package:lapaz/data/model/firebase/status_user.enum.dart';
 import 'package:lapaz/data/model/firebase/users_firebase.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
@@ -99,7 +99,7 @@ class _ManagerChatState extends State<ManagerChat>
                       builder: (context, snapshot) {
                         print('----stream builder> ${snapshot.data?.status}');
                         return SimpleButtonAdmin(
-                          type: TypeButtonAdmin.interrupt,
+                          type: TypeButtonManagerChat.interrupt,
                           content: StringContent.interrupt.text,
                           width: 141.width,
                           icon: SvgPicture.asset(AssetPath().icInterrupt),
@@ -135,7 +135,7 @@ class _ManagerChatState extends State<ManagerChat>
                       }),
                   const Spacer(),
                   SimpleButtonAdmin(
-                    type: TypeButtonAdmin.ringKitchen,
+                    type: TypeButtonManagerChat.ringKitchen,
                     content: StringContent.ringKitchen.text,
                     width: 141.width,
                     icon: SvgPicture.asset(AssetPath().icCheff),

@@ -4,14 +4,20 @@ import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
+import 'package:lapaz/data/repositories/conversation_global.repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/conversation_order.page.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/idol_call_view.dart';
+import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/widget/bottom_call_page_idol.dart';
 import 'package:lapaz/presentation_idol/call_idol/widget/header_idol_call.dart';
 import 'package:lapaz/presentation_idol/call_idol/widget/left_menu_idol_call.dart';
-import 'package:lapaz/presentation_idol/chat/chat_idol_call_page.dart';
+import 'package:lapaz/presentation_idol/chat_manager_operation/chat_manager_operation.dart';
 
 class IdolCallPage extends StatelessWidget {
   final bool inCalling = true;
@@ -23,99 +29,178 @@ class IdolCallPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('---agoraToken: ${extra.agoraToken}');
+    print('---extra call idol : ${extra.toString()}');
     return Scaffold(
-      body: BlocBuilder<CallIdolCubit, CallIdolState>(
+      body: BlocBuilder<ManagerIdolCubit, ManagerIdolState>(
         buildWhen: (previous, current) =>
-            previous != current && previous.callStatus != current.callStatus,
-        builder: (context, state) {
-          return SizedBox(
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: Column(
-              children: [
-                const HeaderIdolCall(),
-                Row(
-                  children: [
-                    const LeftMenuIdolCall(),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24.0),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              height: 40,
-                              child: Row(
+            previous.isShowChat != current.isShowChat ||
+            previous.isShowOrder != current.isShowOrder,
+        builder: (showContext, showState) {
+          return BlocBuilder<CallIdolCubit, CallIdolState>(
+            buildWhen: (previous, current) =>
+                previous != current &&
+                previous.callStatus != current.callStatus,
+            builder: (context, state) {
+              return Row(
+                children: [
+                  const LeftMenuIdolCall(),
+                  Expanded(
+                    child: Stack(
+                      children: [
+                        SizedBox(
+                          width: 1844.width,
+                          height: double.infinity,
+                          child: Column(
+                            children: [
+                              const HeaderIdolCall(),
+                              Expanded(
+                                  child: Row(
                                 children: [
-                                  Text(
-                                    extra.tabletName,
-                                    style: MyTextStyle.weight500With(
-                                            size: 24.height,
-                                            lineHeight: 29.height)
-                                        .copyWith(color: Colors.black),
-                                  ),
-                                  SizedBox(
-                                    width: 24.width,
-                                  ),
-                                  Container(
-                                    height: 40.height,
-                                    width: 88.width,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(
-                                        color: MyColor.primary500,
-                                        width: 2,
+                                  Expanded(
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 24.width,
+                                          vertical: 24.height),
+                                      child: Column(
+                                        children: [
+                                          SizedBox(
+                                            height: 40.height,
+                                            child: Row(
+                                              children: [
+                                                Text(
+                                                  extra.tabletName,
+                                                  style:
+                                                      MyTextStyle.weight500With(
+                                                              size: 24.height,
+                                                              lineHeight:
+                                                                  29.height)
+                                                          .copyWith(
+                                                              color:
+                                                                  Colors.black),
+                                                ),
+                                                SizedBox(
+                                                  width: 24.width,
+                                                ),
+                                                Container(
+                                                  height: 40.height,
+                                                  width: 88.width,
+                                                  alignment: Alignment.center,
+                                                  decoration: BoxDecoration(
+                                                    color: Colors.white,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            12),
+                                                    border: Border.all(
+                                                      color: MyColor.primary500,
+                                                      width: 2,
+                                                    ),
+                                                  ),
+                                                  child: Text(
+                                                    StringContent
+                                                        .switchTable.text,
+                                                    style: MyTextStyle
+                                                            .weight700With(
+                                                                size: 14.height,
+                                                                lineHeight:
+                                                                    20.height)
+                                                        .copyWith(
+                                                            color: MyColor
+                                                                .primary500),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            height: 24.height,
+                                          ),
+                                          SizedBox(
+                                            height: 808.height,
+                                            width: 1368.width,
+                                            child: IdolCallView(
+                                                inCalling: inCalling),
+                                          ),
+                                          SizedBox(
+                                            height: 24.height,
+                                          ),
+                                          const BottomCallPageIdol()
+                                        ],
                                       ),
                                     ),
-                                    child: Text(
-                                      StringContent.switchTable.text,
-                                      style: MyTextStyle.weight700With(
-                                              size: 14.height,
-                                              lineHeight: 20.height)
-                                          .copyWith(color: MyColor.primary500),
+                                  ),
+                                  Container(
+                                    width: 428.width,
+                                    height: double.infinity,
+                                    decoration: const BoxDecoration(
+                                        border: Border(
+                                            left: BorderSide(
+                                                color: MyColor.neutral100,
+                                                width: 1))),
+                                    child: RepositoryProvider(
+                                      create: (context) =>
+                                          ConversationGlobalRepository(),
+                                      child: MultiBlocProvider(
+                                        providers: [
+                                          BlocProvider(
+                                            lazy: false,
+                                            create: (context) =>
+                                                ConversationOrderCubit(
+                                              tabletId: context
+                                                  .read<ManagerIdolCubit>()
+                                                  .tabletId,
+                                              currentUserId: context
+                                                      .read<UserRepository>()
+                                                      .getUser()
+                                                      ?.id ??
+                                                  0,
+                                            ),
+                                          ),
+                                          BlocProvider(
+                                            lazy: false,
+                                            create: (context) =>
+                                                RecordInputGlobalCubit(
+                                                    type: ConversationType
+                                                        .adminOrder),
+                                          ),
+                                        ],
+                                        child: ConversationOrderPage(
+                                          roomOrder: 2,
+                                          maxWidth: 234.width,
+                                          heightOutsideConversation:
+                                              1080.height,
+                                          heightListMess: 904.height,
+                                          widthRecordInput: 200.width,
+                                        ),
+                                      ),
                                     ),
-                                  )
+                                  ),
                                 ],
-                              ),
-                            ),
-                            SizedBox(
-                              height: 24.height,
-                            ),
-                            SizedBox(
-                              height: 808.height,
-                              width: 1396.width,
-                              child: IdolCallView(inCalling: inCalling),
-                            ),
-                            SizedBox(
-                              height: 24.height,
-                            ),
-                            // Spacer(),
-                            // Expanded(
-                            //     child: Container(
-                            //   child: Text('data'),
-                            // )),
-                            const BottomCallPageIdol()
-                          ],
+                              ))
+                            ],
+                          ),
                         ),
-                      ),
+                        showState.isShowChat
+                            ? Container(
+                                height: double.infinity,
+                                width: 1844.width,
+                                color: Colors.white,
+                                child: const ChatManagerOperation())
+                            : const SizedBox(),
+                        showState.isShowOrder
+                            ? Container(
+                                color: Colors.green,
+                                height: double.infinity,
+                                width: 1844.width,
+                                child: const Text('order'))
+                            : const SizedBox(),
+                      ],
                     ),
-                    ChatInIdolCallPage(
-                      currentUserId:
-                          context.read<UserRepository>().getUser()?.id ?? 0,
-                    )
-                  ],
-                )
-              ],
-            ),
+                  ),
+                ],
+              );
+            },
           );
-
-          // return IdolCallView(inCalling: !state.callEnd);
-          // return Container(
-          //   child: Text('ido call page'),
-          // );
         },
       ),
     );

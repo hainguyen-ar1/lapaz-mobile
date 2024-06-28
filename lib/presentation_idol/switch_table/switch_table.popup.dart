@@ -26,51 +26,48 @@ class SwitchTable extends StatelessWidget {
           width: 800.width,
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(32),
+            borderRadius: BorderRadius.circular(32.height),
           ),
           child: Stack(
             children: [
-              Row(
-                children: [
-                  const Spacer(),
-                  WrapDisableMultiClick(
-                    onTap: () {
-                      context.pop();
-                    },
-                    child: const Padding(
-                      padding: EdgeInsets.only(top: 16, right: 16),
-                      child: Icon(
-                        Icons.close,
-                        color: MyColor.neutral400,
-                        size: 32,
-                      ),
-                    ),
-                  )
-                ],
+              Positioned(
+                top: 16.height,
+                right: 16.width,
+                child: WrapDisableMultiClick(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: Icon(
+                    Icons.close,
+                    color: MyColor.neutral400,
+                    size: 32.height,
+                  ),
+                ),
               ),
               Padding(
-                padding: const EdgeInsets.all(32),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 32.width,
+                  vertical: 32.height,
+                ),
                 child: Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Align(
-                        alignment: Alignment.topCenter,
-                        child: Text(
-                          StringContent.listDevice.text,
-                          style: MyTextStyle.weight500With(
-                                  size: 24, lineHeight: 29)
-                              .copyWith(color: MyColor.neutral900),
-                        ),
+                      Text(
+                        StringContent.listDevice.text,
+                        style: MyTextStyle.weight500With(
+                                size: 24.height, lineHeight: 29.height)
+                            .copyWith(color: MyColor.neutral900),
                       ),
-                      const SizedBox(
-                        height: 16,
+                      SizedBox(
+                        height: 16.height,
                       ),
                       BlocBuilder<SwitchTableCubit, SwitchTableState>(
                         buildWhen: (previous, current) => previous != current,
                         builder: (context, state) {
                           return Container(
-                            height: 44,
+                            height: 44.height,
                             width: double.infinity,
                             color: Colors.white,
                             child: Expanded(
@@ -100,8 +97,8 @@ class SwitchTable extends StatelessWidget {
                           );
                         },
                       ),
-                      const SizedBox(
-                        height: 24,
+                      SizedBox(
+                        height: 24.height,
                       ),
                       SizedBox(
                         width: 736.width,
@@ -114,9 +111,9 @@ class SwitchTable extends StatelessWidget {
                           builder: (context, state) {
                             return GridView.builder(
                               gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisSpacing: 45,
-                                      mainAxisSpacing: 45,
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisSpacing: 45.width,
+                                      mainAxisSpacing: 45.height,
                                       crossAxisCount: 4),
                               itemCount: state.tablets.data?.length,
                               itemBuilder: (context, index) {
@@ -132,6 +129,7 @@ class SwitchTable extends StatelessWidget {
                                       return TableItem(
                                         status: snapshot.data?.status ??
                                             StatusUserFirebase.none,
+                                        // status: StatusUserFirebase.waiting,
                                         tableId:
                                             state.tablets.data?[index].id ?? 0,
                                         tableName: state.tablets.data?[index]

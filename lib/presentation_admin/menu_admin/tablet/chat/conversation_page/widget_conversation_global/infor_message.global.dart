@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
@@ -100,7 +101,7 @@ class TextMessGlobal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16.height),
       constraints: BoxConstraints(maxWidth: maxWidth),
       decoration: BoxDecoration(
           color: isAnother
@@ -109,10 +110,11 @@ class TextMessGlobal extends StatelessWidget {
           borderRadius: BorderRadius.circular(24)),
       child: Text(
         item.content ?? '',
-        style: MyTextStyle.weight500With(size: 14, lineHeight: 18).copyWith(
-            color: isAnother
-                ? conversationType.getColor().otherText
-                : conversationType.getColor().ownerText),
+        style: MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
+            .copyWith(
+                color: isAnother
+                    ? conversationType.getColor().otherText
+                    : conversationType.getColor().ownerText),
       ),
     );
   }

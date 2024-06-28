@@ -15,4 +15,5 @@ class MyError {
   static const String getRoomAdminFailure = 'タブレットIDによる管理者の部屋の取得に失敗しました';
   static const String nullData = 'データがありません';
   static const String sendVoiceMessageErr = '音声送信エラー';
+  static const String getRoomFailure = '適切なチャットルームがありません';
 }

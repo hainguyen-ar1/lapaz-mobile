@@ -15,19 +15,20 @@ class HeaderZone extends StatelessWidget {
       children: [
         SizedBox(
             width: 245.width,
-            height: 42,
+            height: 42.height,
             child: Align(
                 alignment: Alignment.center,
                 child: Text(
                   zoneName,
-                  style: MyTextStyle.weight500With(size: 16, lineHeight: 20)
+                  style: MyTextStyle.weight500With(
+                          size: 16.height, lineHeight: 20.height)
                       .copyWith(
                           color: isSelected
                               ? MyColor.primary500
                               : MyColor.neutral300),
                 ))),
         Container(
-          height: 2,
+          height: 2.height,
           width: 245.width,
           color: isSelected ? MyColor.primary500 : MyColor.neutral300,
         )

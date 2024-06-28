@@ -7,3 +7,5 @@
 enum RoomTypeEnum { chatTalent, chatCustomer, chatOperation, chatKitchen }
 
 enum RoomTypeKitchenEnum { chatOperation, chatKitchen }
+
+enum RoomTypeIdolEnum { chatTalent, chatOperation }

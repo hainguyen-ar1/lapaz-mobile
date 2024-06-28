@@ -13,6 +13,7 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/share_widget/simp_button_icon.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
+import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
 
 class BottomCallPageIdol extends StatelessWidget {
   const BottomCallPageIdol({super.key});
@@ -20,7 +21,7 @@ class BottomCallPageIdol extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 64,
+      height: 64.height,
       child: Row(
         children: [
           BlocBuilder<CallIdolCubit, CallIdolState>(
@@ -37,20 +38,20 @@ class BottomCallPageIdol extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(
-            width: 16,
+          SizedBox(
+            width: 16.width,
           ),
           SvgPicture.asset(
             AssetPath().icEmotion,
           ),
-          const SizedBox(
-            width: 16,
+          SizedBox(
+            width: 16.width,
           ),
           SvgPicture.asset(
             AssetPath().icChangeBgrIdol,
           ),
-          const SizedBox(
-            width: 16,
+          SizedBox(
+            width: 16.width,
           ),
           GestureDetector(
             onTap: () {
@@ -69,8 +70,8 @@ class BottomCallPageIdol extends StatelessWidget {
               AssetPath().icEndCall,
             ),
           ),
-          const SizedBox(
-            width: 16,
+          SizedBox(
+            width: 16.width,
           ),
           const Spacer(),
           SimpleButtonIcon(
@@ -79,6 +80,8 @@ class BottomCallPageIdol extends StatelessWidget {
             width: 120.width,
             icon: SvgPicture.asset(
               AssetPath().icOrder,
+              width: 24.width,
+              height: 24.height,
             ),
             paddingIconText: 8.width,
             paddingHorizontal: 24.width,
@@ -92,16 +95,19 @@ class BottomCallPageIdol extends StatelessWidget {
           ),
           SimpleButtonIcon(
             type: TypeSimpButton.orange2,
-            content: '業務連絡',
+            content: StringContent.connectAdmin.text,
             width: 147.width,
             icon: SvgPicture.asset(
               AssetPath().icMess,
+              width: 24.width,
+              height: 24.height,
             ),
             paddingIconText: 8.width,
             paddingHorizontal: 24.width,
             height: 52.height,
             onTap: () {
               print('---to chat');
+              context.read<ManagerIdolCubit>().changeShowChat();
             },
           ),
         ],

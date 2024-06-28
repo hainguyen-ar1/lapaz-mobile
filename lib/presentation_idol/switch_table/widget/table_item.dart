@@ -37,7 +37,8 @@ class TableItem extends StatelessWidget {
           children: [
             Text(
               tableName,
-              style: MyTextStyle.weight500With(size: 20, lineHeight: 24),
+              style: MyTextStyle.weight500With(
+                  size: 20.height, lineHeight: 24.height),
             ),
             SizedBox(
               height: 16.height,
@@ -52,13 +53,17 @@ class TableItem extends StatelessWidget {
                         context.showLoadingDialog(callback: (loading) async {
                           context.read<SwitchTableCubit>().checkJoinCall(
                               onSuccess: (channelName, agoraToken) {
+                                var extra = IdolCallExtra(
+                                    channelName: channelName,
+                                    agoraToken: agoraToken,
+                                    tabletId: tableId,
+                                    tabletName: tableName);
+                                String encodedToken =
+                                    Uri.encodeComponent(agoraToken);
                                 loading.pop();
-                                context.push(MainRouterPath.routerIdolCallPage,
-                                    extra: IdolCallExtra(
-                                        channelName: channelName,
-                                        agoraToken: agoraToken,
-                                        tabletId: '$tableId',
-                                        tabletName: tableName));
+                                context.push(
+                                  '${MainRouterPath.routerIdolCallPage}?extra=${extra.toJson()}&agoraToken=$encodedToken',
+                                );
                               },
                               onErr: (errMessage) {
                                 loading.pop();
@@ -86,14 +91,14 @@ class TableItem extends StatelessWidget {
                         child: Text(
                           status.textButtonTable,
                           style: MyTextStyle.weight400With(
-                                  size: 14, lineHeight: 18)
+                                  size: 14.height, lineHeight: 18.height)
                               .copyWith(color: Colors.white),
                         ),
                       ),
                     ),
                   )
-                : const SizedBox(
-                    height: 34,
+                : SizedBox(
+                    height: 34.height,
                   )
           ],
         ),

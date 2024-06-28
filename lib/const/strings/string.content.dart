@@ -93,4 +93,6 @@ class StringContent {
   static var numTable = StringRegion(jp: '端末', us: '');
   static var record = StringRegion(jp: '音声を録音する');
   static var managerLastSend = StringRegion(jp: 'マネージャーがボイスチャットを送信しました');
+  static var connectAdmin = StringRegion(jp: '業務連絡');
+  static var report = StringRegion(jp: '管理者');
 }

@@ -16,7 +16,9 @@ import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_pag
 
 class RecordInputGlobal extends StatelessWidget {
   final ConversationType type;
-  const RecordInputGlobal({super.key, required this.type});
+  final double widthRecordInput;
+  const RecordInputGlobal(
+      {super.key, required this.type, required this.widthRecordInput});
 
   @override
   Widget build(BuildContext context) {
@@ -68,23 +70,23 @@ class RecordInputGlobal extends StatelessWidget {
                           ? Row(
                               children: [
                                 SizedBox(
-                                    width: 500,
-                                    height: 56,
-                                    child: BlocProvider(
-                                      lazy: false,
-                                      create: (context) =>
-                                          RecordPlayerGlobalCubit(
-                                              source: context
-                                                  .read<
-                                                      RecordInputGlobalCubit>()
-                                                  .state
-                                                  .pathRecord),
-                                      // source:
-                                      //     'https://lapaz-bucket.s3.us-east-2.amazonaws.com/lapaz_rj4mo_1718880102043.m4a'),
-                                      child: RecordPlayerGlobal(
-                                        type: type,
-                                      ),
-                                    )),
+                                  width: widthRecordInput,
+                                  height: 56.height,
+                                  child: BlocProvider(
+                                    lazy: false,
+                                    create: (context) =>
+                                        RecordPlayerGlobalCubit(
+                                            source: context
+                                                .read<RecordInputGlobalCubit>()
+                                                .state
+                                                .pathRecord),
+                                    // source:
+                                    //     'https://lapaz-bucket.s3.us-east-2.amazonaws.com/lapaz_rj4mo_1718880102043.m4a'),
+                                    child: RecordPlayerGlobal(
+                                      type: type,
+                                    ),
+                                  ),
+                                ),
                                 const Spacer()
                               ],
                             )
@@ -216,7 +218,7 @@ class WaveformWidget extends StatelessWidget {
     if (_scrollController.hasClients) {
       _scrollController.animateTo(
         _scrollController.position.maxScrollExtent,
-        duration: Duration(milliseconds: 100),
+        duration: const Duration(milliseconds: 100),
         curve: Curves.easeOut,
       );
     }
