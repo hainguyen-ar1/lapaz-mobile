@@ -18,10 +18,29 @@ class ManagerIdolCubit extends Cubit<ManagerIdolState> {
             isShowChat: false,
             currentPageView: 0,
             roomVtuber: 0,
-            roomOperation: 0)) {
+            roomOperation: 0,
+            roomOrder: 0)) {
     getRoomVtuber();
     getRoomOperation();
+    getRoomOrder();
   }
+
+  getRoomOrder() async {
+    var res = await idolRepo.getRoom(
+        tabletId: '$tabletId', roomType: RoomTypeEnum.chatCustomer);
+    res.when(
+      success: (success) async {
+        if (success.data != null && success.data!.isNotEmpty) {
+          await Future.delayed(const Duration(seconds: 1)); //hard
+          emit(state.copyWith(roomOrder: success.data!.first.id ?? 0));
+        }
+      },
+      error: (error) {
+        print('---err getRoomOrder: $error');
+      },
+    );
+  }
+
   getRoomVtuber() async {
     var res = await idolRepo.getRoom(
         tabletId: '$tabletId', roomType: RoomTypeEnum.chatTalent);

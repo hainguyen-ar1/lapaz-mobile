@@ -10,7 +10,7 @@ import 'idol_view_cubit.dart';
 
 class IdolVrmCallView extends StatefulWidget {
   final Stream<bool?>? streamTalking;
-  const IdolVrmCallView({super.key, this.streamTalking });
+  const IdolVrmCallView({super.key, this.streamTalking});
 
   @override
   State<IdolVrmCallView> createState() => _IdolVrmCallViewState();
@@ -22,7 +22,7 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
     super.initState();
     widget.streamTalking?.listen((event) {
       print('data call $event');
-      if(event ?? false){
+      if (event ?? false) {
         _controller?.evaluateJavascript(source: """
                                   window.dispatchEvent(new CustomEvent("startTalking", {}));
                               """);
@@ -118,7 +118,7 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
 
   String _getInAppWebViewPath(String state) {
     if (Platform.isAndroid) {
-      return 'https://my.custom.domain.com/test/$state/index.html';
+      return 'http://my.custom.domain.com/test$state/index.html';
     } else if (Platform.isIOS) {
       return 'file://${state}/index.html';
     }

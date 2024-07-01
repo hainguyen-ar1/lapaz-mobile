@@ -1,7 +1,7 @@
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 
-const TypeUserLogin buildType = TypeUserLogin.admin;
-// const TypeUserLogin buildType = TypeUserLogin.talent;
+// const TypeUserLogin buildType = TypeUserLogin.admin;
+const TypeUserLogin buildType = TypeUserLogin.talent;
 // const TypeUserLogin buildType = TypeUserLogin.tablet;
 // const TypeUserLogin buildType = TypeUserLogin.kitchen;
 final Uri homePageUrl =

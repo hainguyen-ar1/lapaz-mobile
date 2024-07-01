@@ -127,9 +127,9 @@ class SwitchTable extends StatelessWidget {
                                       print(
                                           '---new status: ${snapshot.data?.status}');
                                       return TableItem(
-                                        status: snapshot.data?.status ??
-                                            StatusUserFirebase.none,
-                                        // status: StatusUserFirebase.waiting,
+                                        // status: snapshot.data?.status ??
+                                        //     StatusUserFirebase.none,
+                                        status: StatusUserFirebase.waiting,
                                         tableId:
                                             state.tablets.data?[index].id ?? 0,
                                         tableName: state.tablets.data?[index]

@@ -7,12 +7,14 @@ class ManagerIdolState extends Equatable {
   final int currentPageView;
   final int roomVtuber;
   final int roomOperation;
+  final int roomOrder;
   const ManagerIdolState(
       {required this.menuSelected,
       required this.isShowOrder,
       required this.isShowChat,
       required this.roomVtuber,
       required this.roomOperation,
+      required this.roomOrder,
       required this.currentPageView});
 
   @override
@@ -22,7 +24,8 @@ class ManagerIdolState extends Equatable {
         isShowChat,
         currentPageView,
         roomVtuber,
-        roomOperation
+        roomOperation,
+        roomOrder,
       ];
 
   ManagerIdolState copyWith({
@@ -32,6 +35,7 @@ class ManagerIdolState extends Equatable {
     int? currentPageView,
     int? roomVtuber,
     int? roomOperation,
+    int? roomOrder,
   }) {
     return ManagerIdolState(
       menuSelected: menuSelected ?? this.menuSelected,
@@ -40,6 +44,7 @@ class ManagerIdolState extends Equatable {
       currentPageView: currentPageView ?? this.currentPageView,
       roomVtuber: roomVtuber ?? this.roomVtuber,
       roomOperation: roomOperation ?? this.roomOperation,
+      roomOrder: roomOrder ?? this.roomOrder,
     );
   }
 }

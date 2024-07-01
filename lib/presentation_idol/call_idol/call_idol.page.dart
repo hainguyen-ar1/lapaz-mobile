@@ -164,13 +164,28 @@ class IdolCallPage extends StatelessWidget {
                                                         .adminOrder),
                                           ),
                                         ],
-                                        child: ConversationOrderPage(
-                                          roomOrder: 2,
-                                          maxWidth: 234.width,
-                                          heightOutsideConversation:
-                                              1080.height,
-                                          heightListMess: 904.height,
-                                          widthRecordInput: 200.width,
+                                        child: BlocBuilder<ManagerIdolCubit,
+                                            ManagerIdolState>(
+                                          buildWhen: (previous, current) =>
+                                              previous.roomOrder !=
+                                              current.roomOrder,
+                                          builder: (context, state) {
+                                            return (state.roomOrder != 0)
+                                                ? ConversationOrderPage(
+                                                    roomOrder: state.roomOrder,
+                                                    maxWidth: 430.width,
+                                                    heightOutsideConversation:
+                                                        1080.height,
+                                                    heightListMess: 904.height,
+                                                    widthRecordInput: 200.width,
+                                                  )
+                                                : const SizedBox(
+                                                    height: 40,
+                                                    width: 40,
+                                                    child:
+                                                        CircularProgressIndicator(),
+                                                  );
+                                          },
                                         ),
                                       ),
                                     ),
