@@ -68,6 +68,7 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
           messageType: MessageType.text,
           idCompare: idCompare,
           sendStatus: SendStatus.sending,
+          read: false,
           userSendType: buildType);
 
       _addNewMess(newMess: itemMessLocal);
@@ -79,14 +80,21 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
       res.when(
         success: (response) {
           updateStatusSend(
-              idCompare: idCompare,
-              status: SendStatus.sent,
-              sendAt: res.response.data?.createdAt ?? '');
+            idCompare: idCompare,
+            status: SendStatus.sent,
+            sendAt: res.response.data?.createdAt ?? '',
+            read: res.response.data?.read ?? false,
+            id: res.response.data?.id ?? 0,
+          );
         },
         error: (error) {
           print('---error: $error');
           updateStatusSend(
-              idCompare: idCompare, status: SendStatus.error, sendAt: '');
+              idCompare: idCompare,
+              status: SendStatus.error,
+              sendAt: '',
+              read: false,
+              id: res.response.data?.id ?? 0);
         },
       );
     }
@@ -95,12 +103,14 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
   updateStatusSend(
       {required String idCompare,
       required SendStatus status,
+      required bool read,
+      required int id,
       required String sendAt}) {
     var index = state.conversations
         .indexWhere((element) => element.idCompare == idCompare);
     var listComplete = state.conversations;
-    listComplete[index] =
-        listComplete[index].copyWith(sendStatus: status, createdAt: sendAt);
+    listComplete[index] = listComplete[index]
+        .copyWith(sendStatus: status, createdAt: sendAt, read: read, id: id);
 
     emit(state.copyWith(
         conversations: listComplete, sendMess: state.sendMess + 1));

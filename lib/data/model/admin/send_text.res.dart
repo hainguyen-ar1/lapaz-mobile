@@ -19,8 +19,9 @@ class SendTextData {
   @JsonKey(name: "created_at")
   final String? createdAt;
   final bool? read;
+  final int? id;
   factory SendTextData.fromJson(Map<String, dynamic> json) =>
       _$SendTextDataFromJson(json);
-  SendTextData({this.createdAt, this.read});
+  SendTextData({this.createdAt, this.read, this.id});
   Map<String, dynamic> toJson() => _$SendTextDataToJson(this);
 }

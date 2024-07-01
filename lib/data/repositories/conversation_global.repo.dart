@@ -31,6 +31,10 @@ class ConversationGlobalRepository {
     _streamNewMess.cancel();
   }
 
+  readMessage({required int roomId}) async {
+    await _conversationGlobalService.readMessage(roomId: roomId);
+  }
+
   Stream<ItemConversation> listtenConversationHaveNewMess(
       {required String roomId}) {
     return _chatCollection

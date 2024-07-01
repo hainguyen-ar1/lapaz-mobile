@@ -44,12 +44,13 @@ class ConversationOperationPage extends StatelessWidget {
                           previous.sendMess != current.sendMess,
                       builder: (context, state) {
                         return ConversationGlobal(
-                            listConversation: state.conversations,
-                            currentUserId:
-                                context.read<UserRepository>().getUser()?.id ??
-                                    0,
-                            conversationType: conversationType,
-                            maxWidth: maxWidth);
+                          listConversation: state.conversations,
+                          currentUserId:
+                              context.read<UserRepository>().getUser()?.id ?? 0,
+                          conversationType: conversationType,
+                          maxWidth: maxWidth,
+                          roomId: state.roomId,
+                        );
                       },
                     ),
                   ),

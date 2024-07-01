@@ -56,6 +56,7 @@ class ConversationOrderPage extends StatelessWidget {
                               context.read<UserRepository>().getUser()?.id ?? 0,
                           conversationType: conversationType,
                           maxWidth: maxWidth,
+                          roomId: state.roomId,
                         );
                       },
                     ),

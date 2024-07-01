@@ -75,7 +75,8 @@ class TabletItemsAdmin extends StatelessWidget {
             ),
             Column(
                 mainAxisAlignment: MainAxisAlignment.start,
-                children: tabletItemAdmin.notifications!.isNotEmpty
+                children: (tabletItemAdmin.notifications != null &&
+                        tabletItemAdmin.notifications!.isNotEmpty)
                     ? tabletItemAdmin.notifications!
                         .map((e) => LineNoti(content: e.content ?? ''))
                         .toList()

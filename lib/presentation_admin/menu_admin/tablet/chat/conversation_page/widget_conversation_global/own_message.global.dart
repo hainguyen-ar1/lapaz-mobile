@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
@@ -7,6 +8,7 @@ import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
+import 'package:lapaz/data/repositories/message.repo.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/infor_message.global.dart';
 
 class OwnMessageGlobal extends StatelessWidget {
@@ -14,15 +16,19 @@ class OwnMessageGlobal extends StatelessWidget {
   final bool showAvatar;
   final ConversationType conversationType;
   final double maxWidth;
+  final int roomId;
+
   const OwnMessageGlobal(
       {super.key,
       required this.item,
       required this.showAvatar,
       required this.conversationType,
-      required this.maxWidth});
+      required this.maxWidth,
+      required this.roomId});
 
   @override
   Widget build(BuildContext context) {
+    var idListen = context.read<MessageRepo>().messId;
     return SizedBox(
       width: 450.width,
       child: Column(
@@ -35,12 +41,31 @@ class OwnMessageGlobal extends StatelessWidget {
               Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Text(
-                    '既読',
-                    style: MyTextStyle.weight500With(
-                            size: 7.height, lineHeight: 9.height)
-                        .copyWith(color: Colors.black),
-                  ),
+                  (item.read ?? true)
+                      ? Text(
+                          StringContent.read.text,
+                          // 'api ${StringContent.read.text} - ${item.id ?? 0} ',
+                          style: MyTextStyle.weight500With(
+                                  size: 7.height, lineHeight: 9.height)
+                              .copyWith(color: Colors.black),
+                        )
+                      : StreamBuilder<ItemConversation>(
+                          stream: context
+                              .read<MessageRepo>()
+                              .listenMessageFirebase(),
+                          builder: (context, snapshot) {
+                            return Text(
+                              (snapshot.data?.read ?? false)
+                                  ? StringContent.read.text
+                                  : StringContent.unread.text,
+                              // ? 'stream $idListen ${StringContent.read.text} - ${item.id ?? 0} '
+                              // : 'stream $idListen ${StringContent.unread.text} - ${item.id ?? 0}',
+
+                              style: MyTextStyle.weight500With(
+                                      size: 7.height, lineHeight: 9.height)
+                                  .copyWith(color: Colors.black),
+                            );
+                          }),
                   Text(
                     (item.createdAt ?? '').revokeTimeZone().toHHmm(),
                     style: MyTextStyle.weight500With(

@@ -5,6 +5,7 @@ import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/admin/send_text.res.dart';
 import 'package:lapaz/data/model/admin/send_voice.res.dart';
 import 'package:lapaz/data/model/base/get_status_res.dart';
+import 'package:lapaz/data/model/base/simp.res.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
@@ -82,6 +83,28 @@ class ConversationGlobalService extends BaseService {
       return WrapResponse(
         statusResponse: StatusError(content: e.toString()),
         response: SendVoidRes(),
+      );
+    }
+  }
+
+  Future<WrapResponse<SimpRes>> readMessage({required int roomId}) async {
+    try {
+      var res = await postWithBody(
+        api: '${buildType.name}/chat_rooms/$roomId/read_message',
+        body: {},
+        onConvert: (p0) => SimpRes.fromJson(p0 ?? {}),
+      );
+      print('---read messsge ${res?.status}');
+      return WrapResponse(
+        statusResponse: isStatusSuccess(status: res?.status)
+            ? StatusSucess()
+            : StatusError(content: res?.message ?? MyError.readMessageErr),
+        response: res ?? SimpRes(),
+      );
+    } catch (e) {
+      return WrapResponse(
+        statusResponse: StatusError(content: e.toString()),
+        response: SimpRes(),
       );
     }
   }

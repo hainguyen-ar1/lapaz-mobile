@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
+import 'package:lapaz/data/repositories/conversation_global.repo.dart';
+import 'package:lapaz/data/repositories/message.repo.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/another_message.global.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/own_message.global.dart';
 
@@ -10,12 +14,14 @@ class ConversationGlobal extends StatelessWidget {
   final int currentUserId;
   final ConversationType conversationType;
   final double maxWidth;
+  final int roomId;
   const ConversationGlobal({
     super.key,
     required this.listConversation,
     required this.currentUserId,
     required this.conversationType,
     required this.maxWidth,
+    required this.roomId,
   });
 
   @override
@@ -32,18 +38,29 @@ class ConversationGlobal extends StatelessWidget {
             ? ItemConversation()
             : listConversation[index + 1];
         if (_isOnwUser(mess, currentUserId)) {
-          return OwnMessageGlobal(
+          return RepositoryProvider.value(
+            value: MessageRepo(roomId: roomId, messId: mess.id ?? 0),
+            child: OwnMessageGlobal(
+              item: mess,
+              showAvatar: _isShowAvar(messNext, mess),
+              conversationType: conversationType,
+              maxWidth: maxWidth,
+              roomId: roomId,
+            ),
+          );
+        }
+        return WrapDisableMultiClick(
+          onTap: () {
+            context
+                .read<ConversationGlobalRepository>()
+                .readMessage(roomId: roomId);
+          },
+          child: AnotherMessageGlobal(
             item: mess,
             showAvatar: _isShowAvar(messNext, mess),
             conversationType: conversationType,
             maxWidth: maxWidth,
-          );
-        }
-        return AnotherMessageGlobal(
-          item: mess,
-          showAvatar: _isShowAvar(messNext, mess),
-          conversationType: conversationType,
-          maxWidth: maxWidth,
+          ),
         );
       }),
       separatorBuilder: (BuildContext context, int index) {

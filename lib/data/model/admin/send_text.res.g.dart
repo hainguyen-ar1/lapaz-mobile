@@ -33,10 +33,12 @@ const _$StatusResEnumMap = {
 SendTextData _$SendTextDataFromJson(Map<String, dynamic> json) => SendTextData(
       createdAt: json['created_at'] as String?,
       read: json['read'] as bool?,
+      id: (json['id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$SendTextDataToJson(SendTextData instance) =>
     <String, dynamic>{
       'created_at': instance.createdAt,
       'read': instance.read,
+      'id': instance.id,
     };
