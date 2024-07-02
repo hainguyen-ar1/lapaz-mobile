@@ -418,6 +418,57 @@ class BaseService {
     return false;
   }
 
+  Future<T?> sendFileToServerV2<T>({
+    required String path,
+    required File file,
+    required Map<String, String> data,
+    T Function(Map<String, dynamic>?)? onConvert,
+  }) async {
+    var uri = Uri.parse('$host/$path');
+    late MediaType mediatype;
+    if (file.path.contains('.m4a') || file.path.contains('.mp3')) {
+      mediatype = MediaType('audio', file.path.split('.').last);
+    } else if (file.path.contains('.jepg') ||
+        file.path.contains('.png') ||
+        file.path.contains('.jpg')) {
+      mediatype = MediaType('image', file.path.split('.').last);
+    } else if (file.path.contains('.mp4') ||
+        file.path.contains('.png') ||
+        file.path.contains('.jpg')) {
+      mediatype = MediaType('video', file.path.split('.').last);
+    } else {
+      mediatype = MediaType('application', 'x-tar');
+    }
+    var headerToken = {
+      "Token": (buildType == TypeUserLogin.tablet)
+          ? PrefUtil.getToken() ?? ''
+          : storage.getToken() ?? '',
+      "Content-Type": "application/json",
+      "Accept": "*/*",
+    };
+
+    var request = http.MultipartRequest('POST', uri)
+      ..fields.addAll(data)
+      ..files.add(await http.MultipartFile.fromPath('file[]', file.path,
+          contentType: mediatype));
+    request.headers.addAll(headerToken);
+    try {
+      final response = await request.send();
+      var res = await response.stream.bytesToString();
+      if (onConvert == null) {
+        return (response.statusCode >= 200 && response.statusCode < 300) as T;
+      }
+      var decodedResponse = jsonDecode(res) as Map<String, dynamic>;
+      return onConvert(decodedResponse);
+    } catch (e) {
+      print(e);
+    }
+    return null;
+    // var response = await request.send();
+    // if (response.statusCode == 200) return true;
+    // return false;
+  }
+
   Future<bool> sendMultiImageFileToServer(
       String path, List<String> file, Map<String, String> data) async {
     var uri = Uri.parse('$host/$path');

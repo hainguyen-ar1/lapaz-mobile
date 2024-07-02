@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:lapaz/data/model/admin/send_text.res.dart';
+import 'package:lapaz/data/model/admin/send_voice.res.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
@@ -57,13 +59,13 @@ class TabletChatRepo {
     return await _tabletChatService.getConversation(page: page);
   }
 
-  Future<WrapResponse<SimpResponse>> sendTextMessage(
+  Future<WrapResponse<SendTextRes>> sendTextMessage(
       {required String content, required int roomId}) async {
     return await _tabletChatService.sendTextMessage(
         content: content, roomId: roomId);
   }
 
-  Future<WrapResponse<SimpResponse>> sendVoiceMessage(
+  Future<WrapResponse<SendVoidRes>> sendVoiceMessage(
       {required File file, required int roomId}) async {
     return await _tabletChatService.sendVoiceMessage(
         file: file, roomId: roomId);

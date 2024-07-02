@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
+import 'package:lapaz/data/repositories/message.repo.dart';
 import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/another_message.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/own_message.dart';
@@ -18,6 +19,7 @@ class ConversationTablet extends StatelessWidget {
           previous.sendMess != current.sendMess ||
           previous.conversations != current.conversations,
       builder: (context, state) {
+        var roomId = context.read<TabletConversationCubit>().state.roomId;
         var dataMess = state.conversations;
         return ListView.separated(
           reverse: true,
@@ -32,8 +34,11 @@ class ConversationTablet extends StatelessWidget {
                 ? ItemConversation()
                 : dataMess[index + 1];
             if (_isOnwUser(mess, currentUserId)) {
-              return OwnMessage(
-                  item: mess, showAvatar: _isShowAvar(messNext, mess));
+              return RepositoryProvider.value(
+                value: MessageRepo(roomId: roomId, messId: mess.id ?? 0),
+                child: OwnMessage(
+                    item: mess, showAvatar: _isShowAvar(messNext, mess)),
+              );
             }
             return AnotherMessage(
                 item: mess, showAvatar: _isShowAvar(messNext, mess));

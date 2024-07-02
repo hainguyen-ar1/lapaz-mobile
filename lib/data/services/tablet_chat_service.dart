@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:lapaz/const/strings/my_error.dart';
+import 'package:lapaz/data/model/admin/send_text.res.dart';
+import 'package:lapaz/data/model/admin/send_voice.res.dart';
 import 'package:lapaz/data/model/base/get_status_res.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
@@ -44,7 +46,7 @@ class TabletChatService extends BaseService {
     return file.path;
   }
 
-  Future<WrapResponse<SimpResponse>> sendTextMessage(
+  Future<WrapResponse<SendTextRes>> sendTextMessage(
       {required String content, required int roomId}) async {
     try {
       var req = {
@@ -55,23 +57,23 @@ class TabletChatService extends BaseService {
       var res = await postWithBody(
         api: 'tablet/messages/send_message',
         body: req,
-        onConvert: (p0) => SimpResponse.fromMap(p0 ?? {}),
+        onConvert: (p0) => SendTextRes.fromJson(p0 ?? {}),
       );
       return WrapResponse(
-        statusResponse: isSuccess(status: res?.status)
+        statusResponse: isStatusSuccess(status: res?.status)
             ? StatusSucess()
             : StatusError(content: res?.message ?? MyError.sendTextMessageErr),
-        response: res ?? SimpResponse(),
+        response: res ?? SendTextRes(),
       );
     } catch (e) {
       return WrapResponse(
         statusResponse: StatusError(content: e.toString()),
-        response: SimpResponse(),
+        response: SendTextRes(),
       );
     }
   }
 
-  Future<WrapResponse<SimpResponse>> sendVoiceMessage(
+  Future<WrapResponse<SendVoidRes>> sendVoiceMessage(
       {required File file, required int roomId}) async {
     try {
       var req = {
@@ -79,18 +81,23 @@ class TabletChatService extends BaseService {
         "content": '',
         "message_type": MessageType.voice.name
       };
-      var res =
-          await sendFileToServer('tablet/messages/send_message', file, req);
+
+      var res = await sendFileToServerV2(
+        path: 'tablet/messages/send_message',
+        file: file,
+        data: req,
+        onConvert: (p0) => SendVoidRes.fromJson(p0 ?? {}),
+      );
       return WrapResponse(
-        statusResponse: res
+        statusResponse: isStatusSuccess(status: res?.status)
             ? StatusSucess()
             : StatusError(content: MyError.sendVoiceMessageErr),
-        response: SimpResponse(),
+        response: SendVoidRes(),
       );
     } catch (e) {
       return WrapResponse(
         statusResponse: StatusError(content: e.toString()),
-        response: SimpResponse(),
+        response: SendVoidRes(),
       );
     }
   }

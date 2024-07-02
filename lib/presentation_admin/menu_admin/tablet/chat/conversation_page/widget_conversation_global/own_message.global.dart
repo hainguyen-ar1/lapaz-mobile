@@ -41,7 +41,7 @@ class OwnMessageGlobal extends StatelessWidget {
               Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  (item.read ?? true)
+                  (item.read ?? false)
                       ? Text(
                           StringContent.read.text,
                           // 'api ${StringContent.read.text} - ${item.id ?? 0} ',

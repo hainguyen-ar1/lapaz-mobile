@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
@@ -6,6 +7,7 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
+import 'package:lapaz/data/repositories/message.repo.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/info_message.dart';
 
 class OwnMessage extends StatelessWidget {
@@ -27,12 +29,31 @@ class OwnMessage extends StatelessWidget {
               Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Text(
-                    '既読',
-                    style: MyTextStyle.weight500With(
-                            size: 7.height, lineHeight: 9.height)
-                        .copyWith(color: Colors.white),
-                  ),
+                  (item.read ?? false)
+                      ? Text(
+                          StringContent.read.text,
+                          // 'api ${StringContent.read.text} - ${item.id ?? 0} ',
+                          style: MyTextStyle.weight500With(
+                                  size: 7.height, lineHeight: 9.height)
+                              .copyWith(color: Colors.black),
+                        )
+                      : StreamBuilder<ItemConversation>(
+                          stream: context
+                              .read<MessageRepo>()
+                              .listenMessageFirebase(),
+                          builder: (context, snapshot) {
+                            return Text(
+                              (snapshot.data?.read ?? false)
+                                  ? StringContent.read.text
+                                  : StringContent.unread.text,
+                              // ? 'stream $idListen ${StringContent.read.text} - ${item.id ?? 0} '
+                              // : 'stream $idListen ${StringContent.unread.text} - ${item.id ?? 0}',
+
+                              style: MyTextStyle.weight500With(
+                                      size: 7.height, lineHeight: 9.height)
+                                  .copyWith(color: Colors.black),
+                            );
+                          }),
                   Text(
                     (item.createdAt ?? '').revokeTimeZone().toHHmm(),
                     style: MyTextStyle.weight500With(

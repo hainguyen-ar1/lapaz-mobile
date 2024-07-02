@@ -74,11 +74,22 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
       res.when(
         success: (response) {
           print('---send mess success');
-          updateStatusSend(idCompare: idCompare, status: SendStatus.sent);
+          updateStatusSend(
+            idCompare: idCompare,
+            status: SendStatus.sent,
+            sendAt: res.response.data?.createdAt ?? '',
+            id: res.response.data?.id ?? 0,
+            read: res.response.data?.read ?? false,
+          );
           // _addNewMess(newMess: response.data!);
         },
         error: (error) {
-          updateStatusSend(idCompare: idCompare, status: SendStatus.error);
+          updateStatusSend(
+              idCompare: idCompare,
+              status: SendStatus.error,
+              read: false,
+              sendAt: '',
+              id: 0);
           print('---error: $error');
         },
       );
@@ -105,21 +116,39 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
     res.when(
       success: (response) {
         print('---send voice success');
-        updateStatusSend(idCompare: idCompare, status: SendStatus.sent);
+        updateStatusSend(
+          idCompare: idCompare,
+          status: SendStatus.sent,
+          sendAt: res.response.data?.createdAt ?? '',
+          id: res.response.data?.id ?? 0,
+          read: res.response.data?.read ?? false,
+        );
         // _addNewMess(newMess: response.data!);
       },
       error: (error) {
-        updateStatusSend(idCompare: idCompare, status: SendStatus.error);
+        updateStatusSend(
+          idCompare: idCompare,
+          status: SendStatus.error,
+          sendAt: res.response.data?.createdAt ?? '',
+          id: res.response.data?.id ?? 0,
+          read: res.response.data?.read ?? false,
+        );
         print('---error voice: $error');
       },
     );
   }
 
-  updateStatusSend({required String idCompare, required SendStatus status}) {
+  updateStatusSend(
+      {required String idCompare,
+      required SendStatus status,
+      required bool read,
+      required int id,
+      required String sendAt}) {
     var index = state.conversations
         .indexWhere((element) => element.idCompare == idCompare);
     var listComplete = state.conversations;
-    listComplete[index] = listComplete[index].copyWith(sendStatus: status);
+    listComplete[index] = listComplete[index]
+        .copyWith(sendStatus: status, createdAt: sendAt, read: read, id: id);
 
     emit(state.copyWith(
         conversations: listComplete, sendMess: state.sendMess + 1));
