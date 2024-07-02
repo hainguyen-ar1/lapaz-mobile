@@ -23,6 +23,7 @@ class ConversationOperationPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('---roomOperation: $roomOperation');
     context
         .read<ConversationOperationCubit>()
         .emitRoomOperation(id: roomOperation);

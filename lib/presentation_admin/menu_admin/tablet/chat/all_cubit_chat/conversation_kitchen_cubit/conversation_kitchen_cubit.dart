@@ -16,6 +16,7 @@ class ConversationKitchenCubit extends Cubit<ConversationKitchenState> {
   final Map<int, VoiceMessageCubit> listCubit = {};
   final ConversationGlobalRepository _conversationGlobalRepository =
       ConversationGlobalRepository();
+  var initedListenConversation = false;
   ConversationKitchenCubit(
       {required this.tabletId, required this.currentUserId})
       : super(const ConversationKitchenState(
@@ -36,7 +37,9 @@ class ConversationKitchenCubit extends Cubit<ConversationKitchenState> {
         print('---get conver suces: ${response.data?.length}');
         emit(
             state.copyWith(conversations: response.data, roomId: state.roomId));
-        if (state.roomId != 0) {
+        if (state.roomId != 0 && !initedListenConversation) {
+          initedListenConversation = true;
+          print('---@-init listen conversation kitchen ');
           _conversationGlobalRepository.initForNewMess(
               roomId: '${state.roomId}',
               onNewMess: (newMess) {

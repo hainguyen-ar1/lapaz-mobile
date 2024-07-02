@@ -5,8 +5,10 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/data/repositories/conversation_global.repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_kitchen_cubit/conversation_kitchen_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_operation_cubit/conversation_operation_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/conversation_kitchen.page.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/conversation_operation.page.dart';
 import 'package:lapaz/presentation_kitchen/chat_kitchen/manager_chat.kitchen.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
@@ -95,14 +97,14 @@ class ChatKitchenPage extends StatelessWidget {
                           // .tableMapRoom[1];
                           .tableMapRoomKitchen[state.tableSelectedKitchen];
                       return BlocProvider(
-                        create: (context) => ConversationOperationCubit(
+                        create: (context) => ConversationKitchenCubit(
                             tabletId: state.tableSelectedKitchen,
                             currentUserId: currentUserId),
-                        child: Container(
+                        child: SizedBox(
                           width: 1444.width,
                           height: double.infinity,
-                          child: ConversationOperationPage(
-                              roomOperation: room ?? 0, maxWidth: 420.width),
+                          child: ConversationKitchenPage(
+                              roomKitchen: room ?? 0, maxWidth: 420.width),
                         ),
                       );
                     },

@@ -16,6 +16,7 @@ class ConversationOperationCubit extends Cubit<ConversationOperationState> {
   final Map<int, VoiceMessageCubit> listCubit = {};
   final ConversationGlobalRepository _conversationGlobalRepository =
       ConversationGlobalRepository();
+  var initedListenConversation = false;
   ConversationOperationCubit({
     required this.tabletId,
     required this.currentUserId,
@@ -25,9 +26,6 @@ class ConversationOperationCubit extends Cubit<ConversationOperationState> {
           sendMess: 1,
         )) {
     print('---on create ConversationOperationCubit $tabletId');
-  }
-  getTabletId() {
-    print('---in ConversationOperationCubit $tabletId');
   }
 
   emitRoomOperation({required int id}) {
@@ -43,7 +41,8 @@ class ConversationOperationCubit extends Cubit<ConversationOperationState> {
         print('---get conver suces: ${response.data?.length}');
         emit(
             state.copyWith(conversations: response.data, roomId: state.roomId));
-        if (state.roomId != 0) {
+        if (state.roomId != 0 && !initedListenConversation) {
+          initedListenConversation = true;
           _conversationGlobalRepository.initForNewMess(
               roomId: '${state.roomId}',
               onNewMess: (newMess) {

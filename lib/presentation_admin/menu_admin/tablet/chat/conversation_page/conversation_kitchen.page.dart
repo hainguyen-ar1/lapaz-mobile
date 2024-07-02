@@ -23,6 +23,7 @@ class ConversationKitchenPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('---@ build ConversationKitchenPage');
     context.read<ConversationKitchenCubit>().emitRoomOperation(id: roomKitchen);
     return Container(
       color: MyColor.bgrKitchenChat,

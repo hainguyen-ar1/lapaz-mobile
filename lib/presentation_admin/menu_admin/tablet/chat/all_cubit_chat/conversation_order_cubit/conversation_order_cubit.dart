@@ -18,6 +18,7 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
   final ConversationGlobalRepository _conversationGlobalRepository =
       ConversationGlobalRepository();
   final TextEditingController textController = TextEditingController();
+  var initedListenConversation = false;
   ConversationOrderCubit({
     required this.tabletId,
     required this.currentUserId,
@@ -37,7 +38,8 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
       success: (response) {
         print('---get conver suces: ${response.data?.length}');
         emit(state.copyWith(conversations: response.data));
-        if (state.roomId != 0) {
+        if (state.roomId != 0 && !initedListenConversation) {
+          initedListenConversation = true;
           _conversationGlobalRepository.initForNewMess(
               roomId: '${state.roomId}',
               onNewMess: (newMess) {
