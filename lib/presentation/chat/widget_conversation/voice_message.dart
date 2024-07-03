@@ -37,6 +37,7 @@ class _VoiceMessState extends State<VoiceMess>
           height: 48.height,
           width: 284.width,
           decoration: BoxDecoration(
+              // color: MyColor.primary500,
               color: widget.isAnother ? Colors.white : MyColor.primary500,
               borderRadius: BorderRadius.circular(24)),
           child: BlocBuilder<MessageVoiceCubit, MessageVoiceState>(
@@ -89,7 +90,12 @@ class _VoiceMessState extends State<VoiceMess>
                                   showSeekLine: false,
                                   fixedWaveColor: widget.isAnother
                                       ? MyColor.primary500
+                                      // ? MyColor.primary500
                                       : Colors.white,
+                                  // fixedWaveColor: widget.isAnother
+                                  // ? MyColor.primary500
+                                  // // ? MyColor.primary500
+                                  // : Colors.white,
                                   spacing: 2,
                                   liveWaveColor: MyColor.neutral300),
                             );

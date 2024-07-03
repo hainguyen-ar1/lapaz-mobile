@@ -8,7 +8,7 @@ import 'package:service_base/service_base.dart';
 class SettingService extends BaseService {
   Future<SettingFileResponse?> getAllData(
       Map<String, String> headerToken, bool isFirstTime) async {
-    var res = get<SettingFileResponse>(
+    var res = await get<SettingFileResponse>(
         route: 'tablet/vrms/download?is_first_time=${isFirstTime ? 1 : 0}',
         headers: headerToken,
         onConvert: (json) {

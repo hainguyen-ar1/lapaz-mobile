@@ -78,6 +78,14 @@ class PrefUtil {
     return preferences.getBool('first_camera');
   }
 
+  static setFirstDownLoad({required bool isFirst}) async {
+    await preferences.setBool('first_download', isFirst);
+  }
+
+  static bool? getIsFirstDownLoad() {
+    return preferences.getBool('first_download');
+  }
+
   static setTokenFirebase({required String token}) async {
     await preferences.setString('token_firebase', token);
   }

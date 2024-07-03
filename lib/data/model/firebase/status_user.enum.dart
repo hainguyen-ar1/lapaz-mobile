@@ -10,6 +10,7 @@ enum StatusUserFirebase {
   surving,
   finished,
   dontDistrub,
+  hadGuest,
   none
 }
 
@@ -28,6 +29,8 @@ extension ValueUserFirebase on StatusUserFirebase {
         return '';
       case StatusUserFirebase.none:
         return '';
+      case StatusUserFirebase.hadGuest:
+        return '';
     }
   }
 
@@ -44,6 +47,8 @@ extension ValueUserFirebase on StatusUserFirebase {
       case StatusUserFirebase.dontDistrub:
         return MyColor.neutral50;
       case StatusUserFirebase.none:
+        return MyColor.neutral50;
+      case StatusUserFirebase.hadGuest:
         return MyColor.neutral50;
     }
   }
@@ -62,6 +67,8 @@ extension ValueUserFirebase on StatusUserFirebase {
         return MyColor.neutral50;
       case StatusUserFirebase.none:
         return MyColor.neutral50;
+      case StatusUserFirebase.hadGuest:
+        return MyColor.neutral50;
     }
   }
 
@@ -78,6 +85,8 @@ extension ValueUserFirebase on StatusUserFirebase {
       case StatusUserFirebase.dontDistrub:
         return '';
       case StatusUserFirebase.none:
+        return '';
+      case StatusUserFirebase.hadGuest:
         return '';
     }
   }

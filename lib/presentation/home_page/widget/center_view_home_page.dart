@@ -37,9 +37,7 @@ class CenterViewHomePage extends StatelessWidget {
                         var userId =
                             context.read<UserRepository>().getUser()?.id;
                         print('---tablet ID: $userId');
-                        context
-                            .read<NavbarCubit>()
-                            .changePageView(type: PageViewType.call);
+
                         context.read<CustomerCallCubit>().startCall(
                             onError: (errMessage) {
                               print('----show dialog err on homepage');
@@ -54,7 +52,13 @@ class CenterViewHomePage extends StatelessWidget {
                                     .showDialog(messageErr: errMessage);
                               }
                             },
-                            onSuccess: (channel) {},
+                            onSuccess: (channel) {
+                              print(
+                                  '--- start call succes : channel - $channel');
+                              context
+                                  .read<NavbarCubit>()
+                                  .changePageView(type: PageViewType.call);
+                            },
                             tabletId: '$userId');
                         // context.read<CustomerCallCubit>().call();
                       },

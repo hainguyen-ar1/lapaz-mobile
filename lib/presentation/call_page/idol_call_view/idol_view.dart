@@ -5,6 +5,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:lapaz/data/repositories/room_repo.dart';
 
 import 'idol_view_cubit.dart';
 
@@ -20,6 +21,9 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
   @override
   void initState() {
     super.initState();
+    context.read<RoomRepo>().listenRoomFirebase().listen((event) {
+      print('---change: ${event.toJson()}');
+    });
     widget.streamTalking?.listen((event) {
       print('data call $event');
       if (event ?? false) {
@@ -102,6 +106,7 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
         transparentBackground: true,
         webViewAssetLoader: WebViewAssetLoader(
             domain: "my.custom.domain.com",
+            httpAllowed: true,
             pathHandlers: [MyCustomPathHandler(path: '/test/')]),
       );
     } else if (Platform.isIOS) {

@@ -7,5 +7,6 @@ const TypeUserLogin buildType = TypeUserLogin.tablet;
 final Uri homePageUrl =
     Uri.parse("https://policies.tinder.com/community-guidelines/intl/en/");
 // const String host = 'https://6364-222-252-21-148.ngrok-free.app/api/v1';
-const String host = 'http://192.168.181.98:3000/api/v1';
+const String host = 'http://3.139.77.118/api/v1';
+// const String host = 'http://192.168.181.98:3000/api/v1';
 const String appIdAgora = 'dde173f80f0e423b982456dbb05fcb9d';

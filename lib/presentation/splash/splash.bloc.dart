@@ -21,17 +21,28 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
         "Token": PrefUtil.getToken() ?? '',
         "Accept": "*/*",
       };
-      bool isFirstTime = PrefUtil.getValue('isFirstTime', true) as bool;
+      bool isFirstTime = PrefUtil.getIsFirstDownLoad() ?? true;
+      // bool isFirstTime = true;
+      // bool isFirstTime = true;
+      // bool isFirstTime = PrefUtil.getValue('isFirstTime', true) as bool;
       var settingData =
           await settingRepository.getAllData(headerToken, isFirstTime);
-      PrefUtil.setValue('isFirstTime', false);
-      settingData?.data?.forEach((element) async {
-        await settingRepository.downloadFile(element.path ?? '', ((data)async {
-          var file = File('$path/${element.name}');
-            await file.writeAsBytes(data, );
-        }));
-       
-      });
+      // PrefUtil.setFirstDownLoad(isFirst: false);
+      // PrefUtil.setValue('isFirstTime', false);
+      if (settingData?.data != null && settingData!.data!.isNotEmpty) {
+        settingData.data!.forEach((element) async {
+          await Future.delayed(const Duration(milliseconds: 100));
+          print('---@ each dowload file ${element.path}');
+          await settingRepository.downloadFile(element.path ?? '',
+              ((data) async {
+            var file = File('$path/${element.name}');
+            await file.writeAsBytes(
+              data,
+            );
+          }));
+          PrefUtil.setFirstDownLoad(isFirst: false);
+        });
+      }
     }
   }
 }

@@ -65,13 +65,19 @@ class CenterViewCall extends StatelessWidget {
                                           builder: (context, state) {
                                             return state.cameraOn
                                                 ? SvgPicture.asset(
-                                                    AssetPath().icCamera)
-                                                : SvgPicture.asset(AssetPath()
-                                                    .icCameraDisable);
+                                                    AssetPath().icCamera,
+                                                    width: 64.height,
+                                                    height: 64.height,
+                                                  )
+                                                : SvgPicture.asset(
+                                                    AssetPath().icCameraDisable,
+                                                    width: 64.height,
+                                                    height: 64.height,
+                                                  );
                                           },
                                         )),
-                                    const SizedBox(
-                                      height: 16,
+                                    SizedBox(
+                                      height: 16.height,
                                     ),
                                     WrapDisableMultiClick(
                                         onTap: () {
@@ -86,13 +92,19 @@ class CenterViewCall extends StatelessWidget {
                                           builder: (context, state) {
                                             return state.micOn
                                                 ? SvgPicture.asset(
-                                                    AssetPath().icMic)
+                                                    AssetPath().icMic,
+                                                    width: 64.height,
+                                                    height: 64.height,
+                                                  )
                                                 : SvgPicture.asset(
-                                                    AssetPath().icMicDisable);
+                                                    AssetPath().icMicDisable,
+                                                    width: 64.height,
+                                                    height: 64.height,
+                                                  );
                                           },
                                         )),
-                                    const SizedBox(
-                                      height: 16,
+                                    SizedBox(
+                                      height: 16.height,
                                     ),
                                     WrapDisableMultiClick(
                                       onTap: () {
@@ -104,7 +116,10 @@ class CenterViewCall extends StatelessWidget {
                                         });
                                       },
                                       child: SvgPicture.asset(
-                                          AssetPath().icEndCall),
+                                        AssetPath().icEndCall,
+                                        width: 64.height,
+                                        height: 64.height,
+                                      ),
                                     ),
                                   ],
                                 ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
@@ -49,7 +51,13 @@ class AnotherMessageGlobal extends StatelessWidget {
             isAnother: true,
             conversationType: conversationType,
             maxWidth: maxWidth,
-          )
+          ),
+          Text(
+            (item.createdAt ?? '').revokeTimeZone().toHHmm(),
+            style:
+                MyTextStyle.weight500With(size: 7.height, lineHeight: 9.height)
+                    .copyWith(color: Colors.white),
+          ),
         ],
       ),
     );

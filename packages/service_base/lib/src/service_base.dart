@@ -22,9 +22,9 @@ class BaseService {
     print("url get: $host/$route");
     print("headers get: $headers");
     try {
-      var response = await client
-          .get(Uri.parse('$host/$route'), headers: headers)
-          .timeout(Duration(seconds: timeout ?? 10));
+      var response =
+          await client.get(Uri.parse('$host/$route'), headers: headers);
+      // .timeout(Duration(seconds: timeout ?? 10));
       print("response: ${response.statusCode}");
       print("response: ${response.body}");
       if (onConvert == null) return response.statusCode as T;
@@ -211,7 +211,7 @@ class BaseService {
     var httpClient = http.Client();
     var request = http.Request('GET', Uri.parse(route));
     var response =
-        httpClient.send(request).timeout(Duration(seconds: timeout ?? 5));
+        httpClient.send(request).timeout(Duration(seconds: timeout ?? 30));
 
     List<List<int>> chunks = [];
     int downloaded = 0;
@@ -219,14 +219,15 @@ class BaseService {
     response.asStream().listen((http.StreamedResponse r) {
       r.stream.listen((List<int> chunk) {
         // Display percentage of completion
-        print(
-            'downloadPercentage ${route}: ${downloaded / (r.contentLength ?? -1) * 100}');
+        // print(
+        //     'downloadPercentage ${route}: ${downloaded / (r.contentLength ?? -1) * 100}');
 
         chunks.add(chunk);
         downloaded += chunk.length;
       }, onDone: () async {
         // Display percentage of completion
-        print('downloadPercentage: ${downloaded / r.contentLength! * 100}');
+        print(
+            'downloadPercentage: ${route} ${downloaded / r.contentLength! * 100}');
 
         // Save the file
         final Uint8List bytes = Uint8List(r.contentLength!);

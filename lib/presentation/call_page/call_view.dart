@@ -1,6 +1,8 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/data/repositories/room_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/call_page/idol_call_view/idol_view.dart';
 import 'package:lapaz/presentation/call_page/waiting_idol_view.dart';
@@ -84,8 +86,8 @@ class CallView extends StatelessWidget {
                                 padding:
                                     const EdgeInsets.only(top: 24, left: 24),
                                 child: SizedBox(
-                                  width: 240,
-                                  height: 150,
+                                  width: 240.width,
+                                  height: 150.height,
                                   child: Center(
                                       child: ClipRRect(
                                     borderRadius: BorderRadius.circular(24),
@@ -121,13 +123,22 @@ class CallView extends StatelessWidget {
       required VoidCallback touch,
       required CallStatus callStatus,
       required Stream<bool?> streamTalking}) {
-    if (remoteUid != 0) {
+    if (true) {
+      // if (remoteUid != 0) {
       return GestureDetector(
           onTap: () {
             print('----tap in remote video $channel $remoteUid');
             touch();
           },
-          child: IdolVrmCallView(streamTalking: streamTalking)
+          child: RepositoryProvider(
+            lazy: false,
+            create: (context) {
+              // var room = context.read<CustomerCallCubit>().state.channelName;
+              var roomInt = int.tryParse(channel);
+              return RoomRepo(roomId: roomInt ?? 0);
+            },
+            child: IdolVrmCallView(streamTalking: streamTalking),
+          )
           // child: BlocProvider(
           //   create: (context) => IdolCallViewCubit(),
           //   child: IdolVrmCallView(streamTalking: streamTalking),

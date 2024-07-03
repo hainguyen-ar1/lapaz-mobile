@@ -63,7 +63,7 @@ class OwnMessageGlobal extends StatelessWidget {
 
                               style: MyTextStyle.weight500With(
                                       size: 7.height, lineHeight: 9.height)
-                                  .copyWith(color: Colors.black),
+                                  .copyWith(color: Colors.white),
                             );
                           }),
                   Text(
