@@ -16,6 +16,7 @@ class CallRepo {
   Stream<int?> get viewPartner =>
       _callService.userRemoteUid.asBroadcastStream();
   Stream<int?> get viewCurrent => _callService.userJoinRoom.asBroadcastStream();
+  Stream<int?> get userLeave => _callService.userLeave.asBroadcastStream();
   Stream<bool?> get isTalking =>
       _callService.userRemoteIsTalking.asBroadcastStream();
 

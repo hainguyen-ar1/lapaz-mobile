@@ -83,6 +83,7 @@ final router = GoRouter(
           child: MultiBlocProvider(
             providers: [
               BlocProvider(
+                lazy: false,
                 create: (context) => CustomerCallCubit(
                   callRepo: context.read<CallRepo>(),
                 ),

@@ -16,6 +16,7 @@ class CallService extends BaseService {
   late RtcEngine _engine;
   BehaviorSubject<int?> userJoinRoom = BehaviorSubject<int?>();
   BehaviorSubject<int?> userRemoteUid = BehaviorSubject<int?>();
+  BehaviorSubject<int?> userLeave = BehaviorSubject<int?>();
   BehaviorSubject<bool?> userRemoteIsTalking = BehaviorSubject<bool?>();
 
   RtcEngine get engine => _engine;
@@ -76,23 +77,28 @@ class CallService extends BaseService {
         },
         onUserOffline: (RtcConnection connection, int remoteUid,
             UserOfflineReasonType reason) {
-          userRemoteUid.add(null);
+          userLeave.add(remoteUid);
+          // userRemoteUid.add(null);
           endCallAgora();
         },
         onLeaveChannel: (connection, stats) {
-          userJoinRoom.add(null);
-          print('---leaveChannel');
+          // userJoinRoom.add(null);
+
+          print('---local leaveChannel');
         },
         onTokenPrivilegeWillExpire: (RtcConnection connection, String token) {},
         onAudioVolumeIndication:
             (connection, speakers, speakerNumber, totalVolume) {
           var hasPartner = false;
           for (var element in speakers) {
-            if (element.uid == userRemoteUid.value) {
-              hasPartner = true;
-              if ((element.volume ?? 0) > 10) {
-                userRemoteIsTalking.add(true);
-                return;
+            print('---speaker: ${element.uid} - ${element.volume}');
+            if (userRemoteUid.hasValue) {
+              if (element.uid == userRemoteUid.value) {
+                hasPartner = true;
+                if ((element.volume ?? 0) > 10) {
+                  userRemoteIsTalking.add(true);
+                  return;
+                }
               }
             }
           }
@@ -112,8 +118,8 @@ class CallService extends BaseService {
   endCallAgora() async {
     await _engine.leaveChannel();
     await _engine.release();
-    userRemoteUid.add(null);
-    userJoinRoom.add(null);
+    // userRemoteUid.add(null);
+    // userJoinRoom.add(null);
   }
 
   Future<void> muteVoice() async {

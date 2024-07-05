@@ -1,17 +1,29 @@
 part of 'customer_call_cubit.dart';
 
 enum CallStatus { connecting, connected, end }
+
+enum UserShowVrm { admin, talent }
+
 class CustomerCallState extends Equatable {
   final bool micOn;
   final bool cameraOn;
   final CallStatus callStatus;
   final String agoraToken;
   final String channelName;
+  final UserShowVrm userShowVrm;
+  final String currentVrm;
+  final String currentVrma;
+  final List<int> listUserInRoom;
+
   const CustomerCallState(
       {required this.micOn,
       required this.cameraOn,
       required this.callStatus,
       required this.agoraToken,
+      required this.userShowVrm,
+      required this.currentVrm,
+      required this.currentVrma,
+      required this.listUserInRoom,
       required this.channelName});
 
   @override
@@ -21,6 +33,10 @@ class CustomerCallState extends Equatable {
         callStatus,
         agoraToken,
         channelName,
+        userShowVrm,
+        currentVrm,
+        listUserInRoom,
+        currentVrma
       ];
 
   CustomerCallState copyWith({
@@ -29,6 +45,10 @@ class CustomerCallState extends Equatable {
     CallStatus? callStatus,
     String? agoraToken,
     String? channelName,
+    UserShowVrm? userShowVrm,
+    String? currentVrm,
+    String? currentVrma,
+    List<int>? listUserInRoom,
   }) {
     return CustomerCallState(
       micOn: micOn ?? this.micOn,
@@ -36,6 +56,10 @@ class CustomerCallState extends Equatable {
       callStatus: callStatus ?? this.callStatus,
       agoraToken: agoraToken ?? this.agoraToken,
       channelName: channelName ?? this.channelName,
+      userShowVrm: userShowVrm ?? this.userShowVrm,
+      currentVrm: currentVrm ?? this.currentVrm,
+      currentVrma: currentVrma ?? this.currentVrma,
+      listUserInRoom: listUserInRoom ?? this.listUserInRoom,
     );
   }
 }

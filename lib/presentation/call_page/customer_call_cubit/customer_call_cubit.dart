@@ -1,19 +1,124 @@
+import 'dart:convert';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:lapaz/data/model/call/room_call.res.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 
 part 'customer_call_state.dart';
 
 class CustomerCallCubit extends Cubit<CustomerCallState> {
   final CallRepo callRepo;
+  final CollectionReference _collectionRoom =
+      FirebaseFirestore.instance.collection('calls');
+  InAppWebViewController? controller;
+  var firstLoadIdol = true;
+
   CustomerCallCubit({required this.callRepo})
       : super(const CustomerCallState(
             micOn: true,
             cameraOn: true,
             callStatus: CallStatus.connecting,
             agoraToken: '',
-            channelName: ''));
+            channelName: '',
+            userShowVrm: UserShowVrm.admin,
+            currentVrm: '',
+            currentVrma: '',
+            listUserInRoom: [])) {
+    callRepo.viewPartner.listen((event) {
+      print('---callRepo.viewCurrent.listen: $event');
+    });
+    callRepo.userLeave.listen((event) {
+      print('---callRepo.userLeave.listen: $event');
+    });
+  }
+  changeVrm({required RoomCallFirebase roomCallFirebase}) {
+    var userShowVrm = roomCallFirebase.userShowVrm ?? UserShowVrm.talent;
+    var vrmIdol = roomCallFirebase.idol ?? 'file.vrm';
+    var vrmAdmin = roomCallFirebase.idolAdmin ?? 'file.vrm';
+    var motionIdol = roomCallFirebase.motion ?? 'VRMA_04';
+    var motionAdmin = roomCallFirebase.motionAdmin ?? 'VRMA_04';
+    //first load idol
+    if (firstLoadIdol) {
+      changeIdol(
+          fileName: userShowVrm == UserShowVrm.talent ? vrmIdol : vrmAdmin);
+      emit(state.copyWith(
+          userShowVrm: userShowVrm == UserShowVrm.talent
+              ? UserShowVrm.talent
+              : UserShowVrm.admin,
+          currentVrm: userShowVrm == UserShowVrm.talent ? vrmIdol : vrmAdmin,
+          currentVrma:
+              userShowVrm == UserShowVrm.talent ? motionIdol : motionAdmin));
+      firstLoadIdol = false;
+    }
+
+    //check user show vrm
+    if (state.userShowVrm != userShowVrm) {
+      changeIdol(
+          fileName: userShowVrm == UserShowVrm.talent ? vrmIdol : vrmAdmin);
+    } else {
+      //check idol
+      if (state.currentVrm !=
+          (userShowVrm == UserShowVrm.talent ? vrmIdol : vrmAdmin)) {
+        changeIdol(
+            fileName: userShowVrm == UserShowVrm.talent ? vrmIdol : vrmAdmin);
+      }
+
+      //check motion
+      if (state.currentVrma !=
+          (userShowVrm == UserShowVrm.talent ? motionIdol : motionAdmin)) {
+        changeMotion(
+            motionName:
+                userShowVrm == UserShowVrm.talent ? motionIdol : motionAdmin);
+      }
+    }
+
+    emit(state.copyWith(
+        userShowVrm: userShowVrm,
+        currentVrm: userShowVrm == UserShowVrm.talent ? vrmIdol : vrmAdmin,
+        currentVrma:
+            userShowVrm == UserShowVrm.talent ? motionIdol : motionAdmin));
+  }
+
+  @override
+  Future<void> close() {
+    print('---close cubit');
+    return super.close();
+  }
+
+  changeIdol({required String fileName}) {
+    print('---change idol : $fileName');
+    controller?.evaluateJavascript(source: """
+                                  window.dispatchEvent(new CustomEvent("changeVrm", {detail: ${jsonEncode({
+          'idolName': '$fileName',
+        })}}));
+                              """);
+  }
+
+  changeMotion({required String motionName}) {
+    print('---change motion : $motionName ');
+    controller?.evaluateJavascript(source: """
+        window.dispatchEvent(new CustomEvent("changeBvh", {detail: ${jsonEncode({
+          'idolBvh': '$motionName',
+        })}}));
+    """);
+  }
+
+  Stream<RoomCallFirebase> listenRoomFirebase({required String roomId}) {
+    return _collectionRoom
+        .doc(roomId)
+        .withConverter(
+            fromFirestore: (snapshot, option) =>
+                RoomCallFirebase.fromJson(snapshot.data() ?? {}),
+            toFirestore: (value, option) => value.toJson())
+        .snapshots()
+        .map((event) {
+      return event.data() ?? RoomCallFirebase();
+    });
+  }
 
   startCall(
       {required Function(String) onError,
@@ -36,7 +141,11 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
         cameraOn: true,
         callStatus: CallStatus.connecting,
         agoraToken: agoraToken,
-        channelName: channelName));
+        channelName: channelName,
+        userShowVrm: UserShowVrm.admin,
+        currentVrm: '',
+        currentVrma: '',
+        listUserInRoom: const []));
     callRepo.listenConnecting(
         token: agoraToken,
         channelName: channelName,
@@ -66,6 +175,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     callRepo.changeCamera(cameraOn: !state.cameraOn);
     emit(state.copyWith(cameraOn: !state.cameraOn));
   }
+
   void backHome() {
     emit(state.copyWith(callStatus: CallStatus.connecting));
   }

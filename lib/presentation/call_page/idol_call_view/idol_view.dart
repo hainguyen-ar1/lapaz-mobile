@@ -1,11 +1,10 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:lapaz/data/repositories/room_repo.dart';
+import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 
 import 'idol_view_cubit.dart';
 
@@ -18,11 +17,20 @@ class IdolVrmCallView extends StatefulWidget {
 }
 
 class _IdolVrmCallViewState extends State<IdolVrmCallView> {
+  late InAppWebViewController? _controller;
   @override
   void initState() {
     super.initState();
-    context.read<RoomRepo>().listenRoomFirebase().listen((event) {
+    _controller = context.read<CustomerCallCubit>().controller;
+    var roomId = context.read<CustomerCallCubit>().state.channelName;
+    context
+        .read<CustomerCallCubit>()
+        .listenRoomFirebase(
+          roomId: roomId,
+        )
+        .listen((event) {
       print('---change: ${event.toJson()}');
+      context.read<CustomerCallCubit>().changeVrm(roomCallFirebase: event);
     });
     widget.streamTalking?.listen((event) {
       print('data call $event');
@@ -37,8 +45,6 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
       }
     });
   }
-
-  InAppWebViewController? _controller;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +62,7 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
           child: InAppWebView(
             initialSettings: initialSettings,
             initialUrlRequest: URLRequest(url: WebUri(path)),
+            // 'https://lapaz-bucket.s3.us-east-2.amazonaws.com/talent_3/index.html')),
             onLoadStart: (controller, url) {
               print('start webview');
 
@@ -63,6 +70,7 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
             },
             onWebViewCreated: (controller) {
               _controller = controller;
+              context.read<CustomerCallCubit>().controller = controller;
             },
             onReceivedError: (controller, request, error) {
               print('error webview');
@@ -76,20 +84,20 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
             onConsoleMessage: (controller, consoleMessage) {},
             onLoadStop: (controller, url) {
               print('onLoadStop webview');
-              Future.delayed(const Duration(seconds: 3), () {
-                _controller?.evaluateJavascript(source: """
-                                  window.dispatchEvent(new CustomEvent("changeVrm", {detail: ${jsonEncode({
-                      'idolName': 'Sena_Saotome_normal.vrm',
-                    })}}));
-                              """);
-              });
-              Future.delayed(const Duration(seconds: 10), () {
-                _controller?.evaluateJavascript(source: """
-                                  window.dispatchEvent(new CustomEvent("changeBvh", {detail: ${jsonEncode({
-                      'idolBvh': 'VRMA_04',
-                    })}}));
-                              """);
-              });
+              // Future.delayed(const Duration(seconds: 3), () {
+              //   _controller?.evaluateJavascript(source: """
+              //                     window.dispatchEvent(new CustomEvent("changeVrm", {detail: ${jsonEncode({
+              //         'idolName': 'Sena_Saotome_normal.vrm',
+              //       })}}));
+              //                 """);
+              // });
+              // Future.delayed(const Duration(seconds: 10), () {
+              //   _controller?.evaluateJavascript(source: """
+              //                     window.dispatchEvent(new CustomEvent("changeBvh", {detail: ${jsonEncode({
+              //         'idolBvh': 'VRMA_04',
+              //       })}}));
+              //                 """);
+              // });
               print(url);
             },
           ),
