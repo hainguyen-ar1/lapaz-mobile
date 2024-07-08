@@ -99,7 +99,7 @@ class CallService extends BaseService {
             if (userRemoteUid.hasValue) {
               if (element.uid == userRemoteUid.value) {
                 hasPartner = true;
-                if ((element.volume ?? 0) > 10) {
+                if ((element.volume ?? 0) > 1) {
                   userRemoteIsTalking.add(true);
                   return;
                 }

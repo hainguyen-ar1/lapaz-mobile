@@ -18,7 +18,9 @@ class WaitingIdol extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      color: Colors.transparent,
+      decoration: BoxDecoration(
+          image: DecorationImage(
+              image: AssetImage(AssetPath().bgrSplash), fit: BoxFit.cover)),
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

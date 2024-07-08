@@ -47,13 +47,14 @@ class BottomCallPageIdol extends StatelessWidget {
                 previous.showMotion != current.showMotion,
             builder: (context, state) {
               return WrapDisableMultiClick(
-                onTap: () { 
+                onTap: () {
                   context.read<CallIdolCubit>().showEmotion();
-                 },
+                },
                 child: SvgPicture.asset(
                   AssetPath().icEmotion,
-                  color:
-                      state.showMotion ? MyColor.primary300 : MyColor.neutral100,
+                  color: state.showMotion
+                      ? MyColor.primary300
+                      : Colors.transparent,
                 ),
               );
             },

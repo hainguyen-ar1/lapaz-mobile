@@ -124,9 +124,10 @@ class CallView extends StatelessWidget {
       required CallStatus callStatus,
       required Stream<bool?> streamTalking}) {
     var roomInt = int.tryParse(channel);
-    if (true) {
-      // if (remoteUid != 0) {
-      return GestureDetector(
+    // if (true) {
+
+    return Stack(children: [
+      GestureDetector(
         onTap: () {
           print('----tap in remote video $channel $remoteUid');
           touch();
@@ -136,6 +137,11 @@ class CallView extends StatelessWidget {
           create: (context) => VrmControlCubit(
               callRepo: context.read<CustomerCallCubit>().callRepo,
               roomId: roomInt ?? 0),
+          // child: Container(
+          //   width: double.infinity,
+          //   height: double.infinity,
+          //   color: Colors.blue,
+          // ),
           child: IdolVrmCallView(streamTalking: streamTalking),
         ),
 
@@ -151,16 +157,16 @@ class CallView extends StatelessWidget {
         //     connection: RtcConnection(channelId: channel),
         //   ),
         // ),
-      );
-    } else {
-      return GestureDetector(
-        onTap: () {
-          touch();
-        },
-        child: WaitingIdol(
-          callStatus: callStatus,
-        ),
-      );
-    }
+      ),
+      if (remoteUid == 0 || callStatus == CallStatus.end)
+        GestureDetector(
+          onTap: () {
+            touch();
+          },
+          child: WaitingIdol(
+            callStatus: callStatus,
+          ),
+        )
+    ]);
   }
 }

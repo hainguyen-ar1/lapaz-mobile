@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/data/model/admin/get_list_motion.res.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
@@ -10,11 +11,33 @@ class CallAdminCubit extends Cubit<CallAdminState> {
   final AdminRepo adminRepo;
   final CallRepo callRepo;
   CallAdminCubit({required this.adminRepo, required this.callRepo})
-      : super(const CallAdminState(
+      : super(CallAdminState(
             micOn: true,
             callStatus: CallStatus.connecting,
             agoraToken: '',
-            channelName: ''));
+            channelName: '',
+            listMotion: const [],
+            motionSelected: DataListMotion(),
+            showMotion: false)) {
+    getMotion();
+  }
+  getMotion() async {
+    var res = await callRepo.getListMotion();
+    res.when(success: (response) {
+      emit(state.copyWith(listMotion: response.data ?? []));
+      print('----get motion success ${response.data} ');
+    }, error: (error) {
+      print('----error get motion ${error.content} ');
+    });
+  }
+
+  changeMotion({required DataListMotion motion}) {
+    emit(state.copyWith(motionSelected: motion));
+    callRepo.changeMotion(
+        roomId: state.channelName,
+        motionName: state.motionSelected.nameMotion ?? '');
+  }
+
   checkJoinCall(
       {required Function(String, String) onSuccess,
       required Function(String) onErr,
@@ -35,7 +58,7 @@ class CallAdminCubit extends Cubit<CallAdminState> {
     required String channelName,
     required String agoraToken,
   }) {
-    emit(CallAdminState(
+    emit(state.copyWith(
         micOn: true,
         agoraToken: agoraToken,
         channelName: channelName,

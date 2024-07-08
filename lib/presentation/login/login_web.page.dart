@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lapaz/const/component/error/error.cubit.dart';
 import 'package:lapaz/const/config.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
@@ -47,6 +48,9 @@ class LoginIdolPage extends StatelessWidget {
                           AssetPath().idolHome,
                           // width: 764,
                           // height: 1024,
+                        ),
+                        SizedBox(
+                          width: 260.width,
                         ),
                         Container(
                           height: 654,

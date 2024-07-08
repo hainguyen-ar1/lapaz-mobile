@@ -20,94 +20,103 @@ class CenterViewHomePage extends StatelessWidget {
       key: homePageKey,
       backgroundColor: Colors.transparent,
       body: Center(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(
-              width: 61.width,
+        child: Stack(children: [
+          Padding(
+            padding: EdgeInsets.only(left: 140.width),
+            child: Image.asset(
+              AssetPath().idolHomeTablet,
+              fit: BoxFit.cover,
             ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Row(
-                  children: [
-                    SimpleButtonHome(
-                      onTap: () {
-                        var userId =
-                            context.read<UserRepository>().getUser()?.id;
-                        print('---tablet ID: $userId');
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: 29.width,
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Row(
+                    children: [
+                      SimpleButtonHome(
+                        onTap: () {
+                          var userId =
+                              context.read<UserRepository>().getUser()?.id;
+                          print('---tablet ID: $userId');
 
-                        context.read<CustomerCallCubit>().startCall(
-                            onError: (errMessage) {
-                              print('----show dialog err on homepage');
-                              if (context.mounted) {
+                          context.read<CustomerCallCubit>().startCall(
+                              onError: (errMessage) {
+                                print('----show dialog err on homepage');
+                                if (context.mounted) {
+                                  context
+                                      .read<ErrorCubit>()
+                                      .showDialog(messageErr: errMessage);
+                                } else {
+                                  print('---context homepage not mounted');
+                                  callPageKey.currentContext
+                                      ?.read<ErrorCubit>()
+                                      .showDialog(messageErr: errMessage);
+                                }
+                              },
+                              onSuccess: (channel) {
+                                print(
+                                    '--- start call succes : channel - $channel');
                                 context
-                                    .read<ErrorCubit>()
-                                    .showDialog(messageErr: errMessage);
-                              } else {
-                                print('---context homepage not mounted');
-                                callPageKey.currentContext
-                                    ?.read<ErrorCubit>()
-                                    .showDialog(messageErr: errMessage);
-                              }
-                            },
-                            onSuccess: (channel) {
-                              print(
-                                  '--- start call succes : channel - $channel');
-                              context
-                                  .read<NavbarCubit>()
-                                  .changePageView(type: PageViewType.call);
-                            },
-                            tabletId: '$userId');
-                        // context.read<CustomerCallCubit>().call();
-                      },
-                      type: TypeSimpButton.orange,
-                      content: StringContent.callIdol.jp,
-                      content2: StringContent.callIdol.us ?? '',
-                      width: 290.width,
-                      height: 72.height,
-                      icon: Image.asset(
-                        AssetPath().icCallIdol,
+                                    .read<NavbarCubit>()
+                                    .changePageView(type: PageViewType.call);
+                              },
+                              tabletId: '$userId');
+                          // context.read<CustomerCallCubit>().call();
+                        },
+                        type: TypeSimpButton.orange,
+                        content: StringContent.callIdol.jp,
+                        content2: StringContent.callIdol.us ?? '',
+                        width: 290.width,
+                        height: 72.height,
+                        icon: Image.asset(
+                          AssetPath().icCallIdol,
+                        ),
+                        paddingIconText: 8.width,
+                        paddingHorizontal: 24.width,
                       ),
-                      paddingIconText: 8.width,
-                      paddingHorizontal: 24.width,
-                    ),
-                    SizedBox(
-                      width: 16.width,
-                    ),
-                    SimpleButtonHome(
-                      onTap: () {
-                        context
-                            .read<NavbarCubit>()
-                            .changePageView(type: PageViewType.private);
-                      },
-                      type: TypeSimpButton.red,
-                      content: StringContent.privacyMode.text,
-                      width: 290.width,
-                      height: 72.height,
-                      content2: StringContent.privacyMode.us ?? '',
-                      icon: Image.asset(
-                        AssetPath().icPrivate,
+                      SizedBox(
+                        width: 16.width,
                       ),
-                      paddingIconText: 8.width,
-                      paddingHorizontal: 24.width,
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 136.height,
-                )
-              ],
-            ),
-            const Spacer(),
-            Image.asset(
-              AssetPath().banner,
-              height: 480.height,
-              width: 360.width,
-            ),
-          ],
-        ),
+                      SimpleButtonHome(
+                        onTap: () {
+                          context
+                              .read<NavbarCubit>()
+                              .changePageView(type: PageViewType.private);
+                        },
+                        type: TypeSimpButton.red,
+                        content: StringContent.privacyMode.text,
+                        width: 290.width,
+                        height: 72.height,
+                        content2: StringContent.privacyMode.us ?? '',
+                        icon: Image.asset(
+                          AssetPath().icPrivate,
+                        ),
+                        paddingIconText: 8.width,
+                        paddingHorizontal: 24.width,
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 136.height,
+                  )
+                ],
+              ),
+              const Spacer(),
+              Image.asset(
+                AssetPath().banner,
+                height: 480.height,
+                width: 360.width,
+              ),
+            ],
+          ),
+        ]),
       ),
     );
   }
