@@ -17,4 +17,5 @@ class MyError {
   static const String sendVoiceMessageErr = '音声送信エラー';
   static const String getRoomFailure = '適切なチャットルームがありません';
   static const String readMessageErr = 'read message error';
+  static const String getListMotionFailure = 'get list motion failure';
 }

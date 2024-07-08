@@ -10,6 +10,7 @@ import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
+import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/share_widget/simp_button_icon.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
@@ -41,8 +42,21 @@ class BottomCallPageIdol extends StatelessWidget {
           SizedBox(
             width: 16.width,
           ),
-          SvgPicture.asset(
-            AssetPath().icEmotion,
+          BlocBuilder<CallIdolCubit, CallIdolState>(
+            buildWhen: (previous, current) =>
+                previous.showMotion != current.showMotion,
+            builder: (context, state) {
+              return WrapDisableMultiClick(
+                onTap: () { 
+                  context.read<CallIdolCubit>().showEmotion();
+                 },
+                child: SvgPicture.asset(
+                  AssetPath().icEmotion,
+                  color:
+                      state.showMotion ? MyColor.primary300 : MyColor.neutral100,
+                ),
+              );
+            },
           ),
           SizedBox(
             width: 16.width,

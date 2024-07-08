@@ -1,3 +1,5 @@
+import 'package:lapaz/data/model/admin/get_list_motion.res.dart';
+import 'package:lapaz/data/model/base/simp.res.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/call/join_call.res.dart';
@@ -55,6 +57,18 @@ class CallRepo {
   Future<WrapResponse<SimpResponse>> endCall(
       {required String channelName}) async {
     final res = await _callService.endCall(channelName: channelName);
+    return res;
+  }
+
+  Future<WrapResponse<GetListMotionResponse>> getListMotion() async {
+    final res = await _callService.getListMotion();
+    return res;
+  }
+
+  Future<WrapResponse<SimpRes>> changeMotion(
+      {required String roomId, required String motionName}) async {
+    final res =
+        await _callService.changeMotion(roomId: roomId, motionName: motionName);
     return res;
   }
 }

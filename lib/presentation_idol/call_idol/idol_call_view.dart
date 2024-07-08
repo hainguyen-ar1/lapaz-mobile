@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
+import 'package:lapaz/presentation_idol/call_idol/widget/change_motion.dart';
 
 class IdolCallView extends StatelessWidget {
   final bool inCalling;
@@ -61,38 +62,58 @@ class IdolCallView extends StatelessWidget {
                 );
               }),
         ),
-        Align(
-          alignment: Alignment.topRight,
-          child: StreamBuilder<int?>(
-              stream: context.read<CallIdolCubit>().callRepo.viewCurrent,
-              builder: (context, snapshot) {
-                print('---current view id: ${snapshot.data}  ');
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 24, right: 24),
-                      child: SizedBox(
-                        width: 240,
-                        height: 150,
-                        child: Center(
-                            child: ClipRRect(
-                                borderRadius: BorderRadius.circular(24),
-                                child: Image.asset(AssetPath().idolV1)
-                                // AgoraVideoView(
-                                //   controller: VideoViewController(
-                                //     rtcEngine:
-                                //         context.read<CallIdolCubit>().callRepo.engine,
-                                //     // canvas: VideoCanvas(uid: 0),
-                                //     canvas: const VideoCanvas(uid: 0),
-                                //   ),
-                                // ), // your widget
-                                )),
-                      ),
-                    ),
-                  ],
-                );
-              }),
+        Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Align(
+              alignment: Alignment.topRight,
+              child: StreamBuilder<int?>(
+                  stream: context.read<CallIdolCubit>().callRepo.viewCurrent,
+                  builder: (context, snapshot) {
+                    print('---current view id: ${snapshot.data}  ');
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 24, right: 24),
+                          child: SizedBox(
+                            width: 240,
+                            height: 150,
+                            child: Center(
+                                child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(24),
+                                    child: Image.asset(AssetPath().idolV1)
+                                    // AgoraVideoView(
+                                    //   controller: VideoViewController(
+                                    //     rtcEngine:
+                                    //         context.read<CallIdolCubit>().callRepo.engine,
+                                    //     // canvas: VideoCanvas(uid: 0),
+                                    //     canvas: const VideoCanvas(uid: 0),
+                                    //   ),
+                                    // ), // your widget
+                                    )),
+                          ),
+                        ),
+                      ],
+                    );
+                  }),
+            ),
+            BlocBuilder<CallIdolCubit, CallIdolState>(
+              buildWhen: (previous, current) =>
+                  previous != current &&
+                      previous.listMotion != current.listMotion ||
+                  previous.motionSelected != current.motionSelected ||
+                  previous.showMotion != current.showMotion,
+              builder: (context, state) {
+                return (state.showMotion == true)
+                    ? ChangeMotionWidget(
+                        listMotion: state.listMotion,
+                      )
+                    : const SizedBox();
+              },
+            )
+          ],
         )
       ],
     );

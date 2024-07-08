@@ -1,6 +1,9 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/my_error.dart';
+import 'package:lapaz/data/model/admin/get_list_motion.res.dart';
+import 'package:lapaz/data/model/base/res.enum.dart';
+import 'package:lapaz/data/model/base/simp.res.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
@@ -89,6 +92,7 @@ class CallService extends BaseService {
         onTokenPrivilegeWillExpire: (RtcConnection connection, String token) {},
         onAudioVolumeIndication:
             (connection, speakers, speakerNumber, totalVolume) {
+          // print('---speaker number : $speakerNumber');
           var hasPartner = false;
           for (var element in speakers) {
             print('---speaker: ${element.uid} - ${element.volume}');
@@ -203,6 +207,48 @@ class CallService extends BaseService {
           ? StatusSucess()
           : StatusError(content: res?.message ?? MyError.endCallFailure),
       response: res ?? SimpResponse(),
+    );
+  }
+
+  Future<WrapResponse<GetListMotionResponse>> getListMotion() async {
+    var res = await get(
+      route: '${buildType.name}/vrms/motions',
+      onConvert: (p0) => GetListMotionResponse.fromJson(p0 ?? {}),
+    );
+    return WrapResponse(
+        statusResponse: StatusSucess(),
+        response: GetListMotionResponse(
+          status: StatusRes.success,
+          data: [
+            DataListMotion(id: 1, nameMotion: 'VRMA_01', nameView: 'クオロン'),
+            DataListMotion(id: 2, nameMotion: 'VRMA_02', nameView: 'ようこそ'),
+            DataListMotion(id: 3, nameMotion: 'VRMA_03', nameView: 'ヴォタイ'),
+            DataListMotion(id: 4, nameMotion: 'VRMA_04', nameView: 'いいね'),
+            DataListMotion(id: 5, nameMotion: 'VRMA_05', nameView: '質問の内容'),
+            DataListMotion(id: 6, nameMotion: 'VRMA_06', nameView: '学校に戻る'),
+            DataListMotion(id: 7, nameMotion: 'VRMA_07', nameView: '学校に戻る'),
+          ],
+        ));
+    // return WrapResponse(
+    //   statusResponse: isStatusSuccess(status: res?.status)
+    //       ? StatusSucess()
+    //       : StatusError(content: res?.message ?? MyError.getListMotionFailure),
+    //   response: res ?? GetListMotionResponse(),
+    // );
+  }
+
+  Future<WrapResponse<SimpRes>> changeMotion(
+      {required String roomId, required String motionName}) async {
+    var res = await postWithBody(
+      api: '${buildType.name}/calls/$roomId/change_motion',
+      body: {"motion_name": motionName},
+      onConvert: (p0) => SimpRes.fromJson(p0 ?? {}),
+    );
+    return WrapResponse(
+      statusResponse: isStatusSuccess(status: res?.status)
+          ? StatusSucess()
+          : StatusError(content: res?.message ?? MyError.getListMotionFailure),
+      response: res ?? SimpRes(),
     );
   }
 }

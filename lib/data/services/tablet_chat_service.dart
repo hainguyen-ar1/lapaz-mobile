@@ -4,7 +4,6 @@ import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/admin/send_text.res.dart';
 import 'package:lapaz/data/model/admin/send_voice.res.dart';
 import 'package:lapaz/data/model/base/get_status_res.dart';
-import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
