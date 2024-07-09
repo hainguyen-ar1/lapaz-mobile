@@ -27,7 +27,6 @@ class ServiceUser extends BaseService {
             "user_type": type.name
           }
         },
-        timeOut: 50,
         onConvert: (p0) => LoginResponse.fromJson(p0 ?? {}),
       );
       if (res?.token != null) {

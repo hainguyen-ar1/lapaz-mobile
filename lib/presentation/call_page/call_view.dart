@@ -1,4 +1,5 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
@@ -20,52 +21,45 @@ class CallView extends StatelessWidget {
     return Stack(
       children: [
         Center(
-          child: StreamBuilder<int?>(
-              stream: context.read<CustomerCallCubit>().callRepo.viewPartner,
-              // stream: callRepo.viewPartner,
-              builder: (context, snapshot) {
-                return GestureDetector(
-                  onTap: () {
-                    print('----tap callll');
+          child: GestureDetector(
+            onTap: () {
+              print('----tap callll');
+            },
+            child: BlocBuilder<CustomerCallCubit, CustomerCallState>(
+              buildWhen: (previous, current) =>
+                  previous.channelName != current.channelName ||
+                  previous.listUserInRoom != current.listUserInRoom ||
+                  previous.listChange != current.listChange,
+              builder: (context, state) {
+                return
+                    // BlocProvider(
+                    //   create: (context) => IdolCallViewCubit(),
+                    //   child: GestureDetector(
+                    //     onTap: () {
+                    //       context.read<NavbarCubit>().touchShowNavBar();
+                    //       print('----toucher idol');
+                    //     },
+                    //     child: Container(
+                    //         height: double.infinity,
+                    //         width: double.infinity,
+                    //         // color: Colors.red,
+                    //         child: const IdolVrmCallView()),
+                    //   ),
+                    // );
+                    _remoteVideo(
+                  engine: context.read<CustomerCallCubit>().callRepo.engine,
+                  streamTalking:
+                      context.read<CustomerCallCubit>().callRepo.isTalking,
+                  channel: state.channelName,
+                  hadPartnerInRoom: state.listUserInRoom.isNotEmpty,
+                  callStatus: callStatus,
+                  touch: () {
+                    context.read<NavbarCubit>().touchShowNavBar();
                   },
-                  child: BlocBuilder<CustomerCallCubit, CustomerCallState>(
-                    buildWhen: (previous, current) =>
-                        previous != current &&
-                        previous.channelName != current.channelName,
-                    builder: (context, state) {
-                      return
-                          // BlocProvider(
-                          //   create: (context) => IdolCallViewCubit(),
-                          //   child: GestureDetector(
-                          //     onTap: () {
-                          //       context.read<NavbarCubit>().touchShowNavBar();
-                          //       print('----toucher idol');
-                          //     },
-                          //     child: Container(
-                          //         height: double.infinity,
-                          //         width: double.infinity,
-                          //         // color: Colors.red,
-                          //         child: const IdolVrmCallView()),
-                          //   ),
-                          // );
-                          _remoteVideo(
-                        engine:
-                            context.read<CustomerCallCubit>().callRepo.engine,
-                        streamTalking: context
-                            .read<CustomerCallCubit>()
-                            .callRepo
-                            .isTalking,
-                        channel: state.channelName,
-                        remoteUid: snapshot.data ?? 0,
-                        callStatus: callStatus,
-                        touch: () {
-                          context.read<NavbarCubit>().touchShowNavBar();
-                        },
-                      );
-                    },
-                  ),
                 );
-              }),
+              },
+            ),
+          ),
         ),
         callStatus == CallStatus.connected
             ? BlocBuilder<NavbarCubit, NavbarState>(
@@ -78,7 +72,7 @@ class CallView extends StatelessWidget {
                           stream: context
                               .read<CustomerCallCubit>()
                               .callRepo
-                              .viewCurrent,
+                              .userLocalUid,
                           builder: (context, snapshot) {
                             return Align(
                               alignment: Alignment.topLeft,
@@ -90,7 +84,8 @@ class CallView extends StatelessWidget {
                                   height: 150.height,
                                   child: Center(
                                       child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(24),
+                                    borderRadius:
+                                        BorderRadius.circular(24.height),
                                     child: AgoraVideoView(
                                       controller: VideoViewController(
                                         rtcEngine: context
@@ -117,7 +112,7 @@ class CallView extends StatelessWidget {
 
   // Display remote user's video
   Widget _remoteVideo(
-      {required int remoteUid,
+      {required bool hadPartnerInRoom,
       required RtcEngine engine,
       required String channel,
       required VoidCallback touch,
@@ -129,7 +124,7 @@ class CallView extends StatelessWidget {
     return Stack(children: [
       GestureDetector(
         onTap: () {
-          print('----tap in remote video $channel $remoteUid');
+          print('----tap in remote video $channel $hadPartnerInRoom');
           touch();
         },
         child: BlocProvider(
@@ -158,7 +153,7 @@ class CallView extends StatelessWidget {
         //   ),
         // ),
       ),
-      if (remoteUid == 0 || callStatus == CallStatus.end)
+      if (!hadPartnerInRoom)
         GestureDetector(
           onTap: () {
             touch();

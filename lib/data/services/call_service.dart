@@ -17,7 +17,7 @@ import 'package:rxdart/rxdart.dart';
 
 class CallService extends BaseService {
   late RtcEngine _engine;
-  BehaviorSubject<int?> userJoinRoom = BehaviorSubject<int?>();
+  BehaviorSubject<int?> userLocalUid = BehaviorSubject<int?>();
   BehaviorSubject<int?> userRemoteUid = BehaviorSubject<int?>();
   BehaviorSubject<int?> userLeave = BehaviorSubject<int?>();
   BehaviorSubject<bool?> userRemoteIsTalking = BehaviorSubject<bool?>();
@@ -72,7 +72,7 @@ class CallService extends BaseService {
         },
         onJoinChannelSuccess: (RtcConnection connection, int elapsed) {
           print('----connection.localUid: ${connection.localUid}');
-          userJoinRoom.add(connection.localUid);
+          userLocalUid.add(connection.localUid);
         },
         onUserJoined: (RtcConnection connection, int remoteUid, int elapsed) {
           print('---userJoin $remoteUid');
@@ -80,14 +80,16 @@ class CallService extends BaseService {
         },
         onUserOffline: (RtcConnection connection, int remoteUid,
             UserOfflineReasonType reason) {
+          print('---onUserOffline: $remoteUid');
           userLeave.add(remoteUid);
           // userRemoteUid.add(null);
+
           endCallAgora();
         },
         onLeaveChannel: (connection, stats) {
           // userJoinRoom.add(null);
 
-          print('---local leaveChannel');
+          print('---onLeaveChannel: ${connection.localUid}');
         },
         onTokenPrivilegeWillExpire: (RtcConnection connection, String token) {},
         onAudioVolumeIndication:
@@ -248,6 +250,22 @@ class CallService extends BaseService {
       statusResponse: isStatusSuccess(status: res?.status)
           ? StatusSucess()
           : StatusError(content: res?.message ?? MyError.getListMotionFailure),
+      response: res ?? SimpRes(),
+    );
+  }
+
+  Future<WrapResponse<SimpRes>> updateUidFirebase(
+      {required int uid, required String channel}) async {
+    var res = await postWithBody(
+      api: '${buildType.name}/calls/$channel/agora_uid',
+      body: {"uid": '$uid'},
+      onConvert: (p0) => SimpRes.fromJson(p0 ?? {}),
+    );
+    return WrapResponse(
+      statusResponse: isStatusSuccess(status: res?.status)
+          ? StatusSucess()
+          : StatusError(
+              content: res?.message ?? MyError.updateUidToFirebaseFailure),
       response: res ?? SimpRes(),
     );
   }

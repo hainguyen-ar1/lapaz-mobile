@@ -1,6 +1,8 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/admin/get_list_motion.res.dart';
+import 'package:lapaz/data/model/call/room_call.res.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
@@ -10,18 +12,51 @@ part 'call_idol_state.dart';
 class CallIdolCubit extends Cubit<CallIdolState> {
   final CallRepo callRepo;
   final IdolCallExtra extra;
+  final CollectionReference _collectionRoom =
+      FirebaseFirestore.instance.collection('calls');
   CallIdolCubit({
     required this.callRepo,
     required this.extra,
-  }) : super(CallIdolState(
+  }) : super(
+          CallIdolState(
             micOn: true,
             showMotion: false,
             callStatus: CallStatus.connecting,
             agoraToken: '',
             channelName: '',
             listMotion: const [],
-            motionSelected: DataListMotion())) {
+            motionSelected: DataListMotion(),
+            listUserInRoom: const [],
+            listChange: 1,
+            tabletIdFirebase: '',
+            adminIdFirebase: '',
+          ),
+        ) {
     callAgora(channelName: extra.channelName, agoraToken: extra.agoraToken);
+    callRepo.userLocalUid.listen((event) {
+      callRepo.updateUidFirebase(uid: event ?? 0, channel: state.channelName);
+    });
+
+    callRepo.partnerRemoteUid.listen((event) {
+      List<int> newList = List.from(state.listUserInRoom);
+      newList.add(event ?? 0);
+      emit(state.copyWith(
+          listUserInRoom: newList, listChange: state.listChange + 1));
+    });
+
+    callRepo.userLeave.listen((event) {
+      var list = state.listUserInRoom;
+      list.remove(event);
+      emit(state.copyWith(
+          listUserInRoom: list, listChange: state.listChange + 1));
+    });
+
+    listenRoomFirebase(roomId: extra.channelName).listen((event) {
+      emit(state.copyWith(
+        tabletIdFirebase: event.agoraUidTablet,
+        adminIdFirebase: event.agoraUidAdmin,
+      ));
+    });
   }
 
   // joinCall({Function(String)? onErr, required String tabletId}) async {
@@ -45,6 +80,19 @@ class CallIdolCubit extends Cubit<CallIdolState> {
     });
   }
 
+  Stream<RoomCallFirebase> listenRoomFirebase({required String roomId}) {
+    return _collectionRoom
+        .doc(roomId)
+        .withConverter(
+            fromFirestore: (snapshot, option) =>
+                RoomCallFirebase.fromJson(snapshot.data() ?? {}),
+            toFirestore: (value, option) => value.toJson())
+        .snapshots()
+        .map((event) {
+      return event.data() ?? RoomCallFirebase();
+    });
+  }
+
   changeMotion({required DataListMotion motion}) {
     emit(state.copyWith(motionSelected: motion));
     callRepo.changeMotion(
@@ -57,13 +105,18 @@ class CallIdolCubit extends Cubit<CallIdolState> {
     required String agoraToken,
   }) {
     emit(CallIdolState(
-        micOn: true,
-        showMotion: false,
-        agoraToken: agoraToken,
-        channelName: channelName,
-        callStatus: CallStatus.connecting,
-        listMotion: const [],
-        motionSelected: DataListMotion()));
+      micOn: true,
+      showMotion: false,
+      agoraToken: agoraToken,
+      channelName: channelName,
+      callStatus: CallStatus.connecting,
+      listMotion: const [],
+      motionSelected: DataListMotion(),
+      listUserInRoom: const [],
+      listChange: 1,
+      tabletIdFirebase: '',
+      adminIdFirebase: '',
+    ));
     getMotion();
     callRepo.listenConnecting(
         token: agoraToken,
@@ -95,5 +148,4 @@ class CallIdolCubit extends Cubit<CallIdolState> {
   showEmotion() {
     emit(state.copyWith(showMotion: !state.showMotion));
   }
-
 }

@@ -16,53 +16,45 @@ class IdolCallView extends StatelessWidget {
     return Stack(
       children: [
         Center(
-          child: StreamBuilder<int?>(
-              stream: context.read<CallIdolCubit>().callRepo.viewPartner,
-              builder: (context, snapshot) {
-                print('----partner join: ${snapshot.data}');
-                return GestureDetector(
-                  onTap: () {
-                    print('----tap callll');
-                  },
-                  child: BlocBuilder<CallIdolCubit, CallIdolState>(
-                    buildWhen: (previous, current) =>
-                        previous != current &&
-                        previous.channelName != current.channelName,
-                    builder: (context, state) {
-                      print(
-                          '----build remote video ${state.channelName} ${snapshot.data}');
-                      return state.channelName.isNotEmpty
-                          ? _remoteVideoIdol(
-                              engine:
-                                  context.read<CallIdolCubit>().callRepo.engine,
-                              // channel: '12',
-                              channel: state.channelName,
-                              // remoteUid: buildType.index,
-                              remoteUid: snapshot.data ?? 0,
-                              touch: () {
-                                // context.read<NavbarCubit>().touchShowNavBar();
-                              },
-                            )
-                          : Container(
-                              height: 100,
-                              width: 200,
-                              color: Colors.red,
-                              child: Text('null channel & viewpartner'),
-                            );
-                      // return _remoteVideoIdol(
-                      //   engine: context.read<CallIdolCubit>().callRepo.engine,
-                      //   channel: '4',
-                      //   // channel: state.channelName,
-                      //   remoteUid: snapshot.data ?? 0,
-                      //   inCalling: inCalling,
-                      //   touch: () {
-                      //     // context.read<NavbarCubit>().touchShowNavBar();
-                      //   },
-                      // );
-                    },
-                  ),
-                );
-              }),
+          child: GestureDetector(
+            onTap: () {
+              print('----tap callll');
+            },
+            child: BlocBuilder<CallIdolCubit, CallIdolState>(
+              buildWhen: (previous, current) =>
+                  previous.channelName != current.channelName ||
+                  previous.tabletIdFirebase != current.tabletIdFirebase ||
+                  previous.listChange != current.listChange,
+              builder: (context, state) {
+                return state.channelName.isNotEmpty
+                    ? _remoteVideoIdol(
+                        engine: context.read<CallIdolCubit>().callRepo.engine,
+                        channel: state.channelName,
+                        remoteUid: int.tryParse(state.tabletIdFirebase) ?? 0,
+                        touch: () {
+                          // context.read<NavbarCubit>().touchShowNavBar();
+                        },
+                        listUidJoin: state.listUserInRoom,
+                      )
+                    : Container(
+                        height: 100,
+                        width: 200,
+                        color: Colors.red,
+                        child: Text('channel name is empty'),
+                      );
+                // return _remoteVideoIdol(
+                //   engine: context.read<CallIdolCubit>().callRepo.engine,
+                //   channel: '4',
+                //   // channel: state.channelName,
+                //   remoteUid: snapshot.data ?? 0,
+                //   inCalling: inCalling,
+                //   touch: () {
+                //     // context.read<NavbarCubit>().touchShowNavBar();
+                //   },
+                // );
+              },
+            ),
+          ),
         ),
         Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -71,7 +63,7 @@ class IdolCallView extends StatelessWidget {
             Align(
               alignment: Alignment.topRight,
               child: StreamBuilder<int?>(
-                  stream: context.read<CallIdolCubit>().callRepo.viewCurrent,
+                  stream: context.read<CallIdolCubit>().callRepo.userLocalUid,
                   builder: (context, snapshot) {
                     print('---current view id: ${snapshot.data}  ');
                     return Row(
@@ -142,13 +134,14 @@ class IdolCallView extends StatelessWidget {
 
   Widget _remoteVideoIdol({
     required int remoteUid,
+    required List<int> listUidJoin,
     required RtcEngine engine,
     required String channel,
     required VoidCallback touch,
   }) {
-    if (remoteUid != 0) {
+    if (remoteUid != 0 && listUidJoin.contains(remoteUid)) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(24.height),
         child: AgoraVideoView(
           controller: VideoViewController.remote(
             rtcEngine: engine,

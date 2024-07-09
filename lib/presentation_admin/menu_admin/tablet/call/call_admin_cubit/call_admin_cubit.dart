@@ -20,6 +20,10 @@ class CallAdminCubit extends Cubit<CallAdminState> {
             motionSelected: DataListMotion(),
             showMotion: false)) {
     getMotion();
+
+    callRepo.userLocalUid.listen((event) {
+      callRepo.updateUidFirebase(uid: event ?? 0, channel: state.channelName);
+    });
   }
   getMotion() async {
     var res = await callRepo.getListMotion();

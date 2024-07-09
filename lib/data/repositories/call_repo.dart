@@ -15,9 +15,10 @@ class CallRepo {
   }
 
   get engine => _callService.engine;
-  Stream<int?> get viewPartner =>
+  Stream<int?> get partnerRemoteUid =>
       _callService.userRemoteUid.asBroadcastStream();
-  Stream<int?> get viewCurrent => _callService.userJoinRoom.asBroadcastStream();
+  Stream<int?> get userLocalUid =>
+      _callService.userLocalUid.asBroadcastStream();
   Stream<int?> get userLeave => _callService.userLeave.asBroadcastStream();
   Stream<bool?> get isTalking =>
       _callService.userRemoteIsTalking.asBroadcastStream();
@@ -69,6 +70,12 @@ class CallRepo {
       {required String roomId, required String motionName}) async {
     final res =
         await _callService.changeMotion(roomId: roomId, motionName: motionName);
+    return res;
+  }
+
+  Future<WrapResponse<SimpRes>> updateUidFirebase(
+      {required int uid, required String channel}) async {
+    var res = await _callService.updateUidFirebase(uid: uid, channel: channel);
     return res;
   }
 }

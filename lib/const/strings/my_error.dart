@@ -18,4 +18,6 @@ class MyError {
   static const String getRoomFailure = '適切なチャットルームがありません';
   static const String readMessageErr = 'read message error';
   static const String getListMotionFailure = 'get list motion failure';
+  static const String updateUidToFirebaseFailure =
+      'update uid to firebase failure';
 }

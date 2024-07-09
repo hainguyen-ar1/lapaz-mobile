@@ -14,6 +14,7 @@ class CustomerCallState extends Equatable {
   final String currentVrm;
   final String currentVrma;
   final List<int> listUserInRoom;
+  final int listChange;
 
   const CustomerCallState(
       {required this.micOn,
@@ -24,6 +25,7 @@ class CustomerCallState extends Equatable {
       required this.currentVrm,
       required this.currentVrma,
       required this.listUserInRoom,
+      required this.listChange,
       required this.channelName});
 
   @override
@@ -36,7 +38,8 @@ class CustomerCallState extends Equatable {
         userShowVrm,
         currentVrm,
         listUserInRoom,
-        currentVrma
+        currentVrma,
+        listChange
       ];
 
   CustomerCallState copyWith({
@@ -49,6 +52,7 @@ class CustomerCallState extends Equatable {
     String? currentVrm,
     String? currentVrma,
     List<int>? listUserInRoom,
+    int? listChange,
   }) {
     return CustomerCallState(
       micOn: micOn ?? this.micOn,
@@ -60,6 +64,7 @@ class CustomerCallState extends Equatable {
       currentVrm: currentVrm ?? this.currentVrm,
       currentVrma: currentVrma ?? this.currentVrma,
       listUserInRoom: listUserInRoom ?? this.listUserInRoom,
+      listChange: listChange ?? this.listChange,
     );
   }
 }

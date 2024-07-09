@@ -16,6 +16,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
       FirebaseFirestore.instance.collection('calls');
   InAppWebViewController? controller;
   var firstLoadIdol = true;
+  var watingWhenListUserEmpty = true;
 
   CustomerCallCubit({required this.callRepo})
       : super(const CustomerCallState(
@@ -27,12 +28,33 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
             userShowVrm: UserShowVrm.admin,
             currentVrm: '',
             currentVrma: '',
+            listChange: 1,
             listUserInRoom: [])) {
-    callRepo.viewPartner.listen((event) {
+    callRepo.partnerRemoteUid.listen((event) {
       print('---callRepo.viewCurrent.listen: $event');
+      List<int> newList = List.from(state.listUserInRoom);
+      newList.add(event ?? 0);
+      print('---newList : $newList');
+      emit(state.copyWith(
+          listUserInRoom: newList, listChange: state.listChange + 1));
+
+      print('---new listUserInRoom: ${state.listUserInRoom}');
     });
     callRepo.userLeave.listen((event) {
       print('---callRepo.userLeave.listen: $event');
+      var list = state.listUserInRoom;
+      list.remove(event);
+      emit(state.copyWith(
+          listUserInRoom: list, listChange: state.listChange + 1));
+      print('---list after remove: ${state.listUserInRoom}');
+      if (state.listUserInRoom.isEmpty && !watingWhenListUserEmpty) {
+        endCall(onError: (onError) {});
+      }
+    });
+
+    callRepo.userLocalUid.listen((event) {
+      print('---callRepo.userLocalUid.listen: $event');
+      callRepo.updateUidFirebase(uid: event ?? 0, channel: state.channelName);
     });
   }
   changeVrm({required RoomCallFirebase roomCallFirebase}) {
@@ -145,11 +167,13 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
         userShowVrm: UserShowVrm.admin,
         currentVrm: '',
         currentVrma: '',
+        listChange: 1,
         listUserInRoom: const []));
     callRepo.listenConnecting(
         token: agoraToken,
         channelName: channelName,
         onSuccess: (connect) {
+          watingWhenListUserEmpty = false;
           emit(state.copyWith(
               callStatus: connect ? CallStatus.connected : CallStatus.end));
         });

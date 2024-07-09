@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
@@ -26,33 +27,34 @@ class WaitingIdol extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
-              height: 192,
-              width: 192,
+              height: 192.height,
+              width: 192.height,
               child: Image.asset(AssetPath().avatarCall),
             ),
-            const SizedBox(
-              height: 16,
+            SizedBox(
+              height: 16.height,
             ),
             Text(
               callStatus == CallStatus.end
                   ? StringContent.callEnd.text
                   : StringContent.calling.text,
-              style: MyTextStyle.weight500With(size: 18, lineHeight: 24 / 18)
+              style: MyTextStyle.weight500With(
+                      size: 18.height, lineHeight: 24.height)
                   .copyWith(color: Colors.white),
             ),
-            const SizedBox(
-              height: 24,
+            SizedBox(
+              height: 24.height,
             ),
             callStatus == CallStatus.end
                 ? const SizedBox()
                 : Text(
                     StringContent.happyWaiting.text,
-                    style:
-                        MyTextStyle.weight400With(size: 16, lineHeight: 20 / 16)
-                            .copyWith(color: MyColor.neutral300),
+                    style: MyTextStyle.weight400With(
+                            size: 16.height, lineHeight: 20.height)
+                        .copyWith(color: MyColor.neutral300),
                   ),
-            const SizedBox(
-              height: 32,
+            SizedBox(
+              height: 32.height,
             ),
             callStatus == CallStatus.end
                 ? SimpleButton(
@@ -66,8 +68,8 @@ class WaitingIdol extends StatelessWidget {
                     },
                     type: TypeSimpButton.orange,
                     content: StringContent.endCall.text,
-                    width: 148,
-                    height: 52,
+                    width: 148.width,
+                    height: 52.height,
                   )
                 : const SizedBox()
           ],

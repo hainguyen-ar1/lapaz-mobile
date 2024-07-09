@@ -1,11 +1,11 @@
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 
 // const TypeUserLogin buildType = TypeUserLogin.admin;
-const TypeUserLogin buildType = TypeUserLogin.talent;
-// const TypeUserLogin buildType = TypeUserLogin.tablet;
+// const TypeUserLogin buildType = TypeUserLogin.talent;
+const TypeUserLogin buildType = TypeUserLogin.tablet;
 // const TypeUserLogin buildType = TypeUserLogin.kitchen;
 final Uri homePageUrl =
-    Uri.parse("https://policies.tinder.com/community-guidelines/intl/en/");
+    Uri.parse("http://policies.tinder.com/community-guidelines/intl/en/");
 // const String host = 'https://6364-222-252-21-148.ngrok-free.app/api/v1';
 const String host = 'http://3.139.77.118/api/v1';
 // const String host = 'http://192.168.181.98:3000/api/v1';

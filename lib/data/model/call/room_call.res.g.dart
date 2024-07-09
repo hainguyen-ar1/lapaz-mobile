@@ -9,7 +9,7 @@ part of 'room_call.res.dart';
 RoomCallFirebase _$RoomCallFirebaseFromJson(Map<String, dynamic> json) =>
     RoomCallFirebase(
       agoraUidAdmin: json['agora_uid_admin'] as String?,
-      agoraUidIdol: json['agora_uid_idol'] as String?,
+      agoraUidIdol: json['agora_uid_talent'] as String?,
       agoraUidTablet: json['agora_uid_tablet'] as String?,
       id: (json['id'] as num?)?.toInt(),
       idol: json['idol'] as String?,
@@ -27,7 +27,7 @@ RoomCallFirebase _$RoomCallFirebaseFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$RoomCallFirebaseToJson(RoomCallFirebase instance) =>
     <String, dynamic>{
       'agora_uid_admin': instance.agoraUidAdmin,
-      'agora_uid_idol': instance.agoraUidIdol,
+      'agora_uid_talent': instance.agoraUidIdol,
       'agora_uid_tablet': instance.agoraUidTablet,
       'id': instance.id,
       'idol': instance.idol,

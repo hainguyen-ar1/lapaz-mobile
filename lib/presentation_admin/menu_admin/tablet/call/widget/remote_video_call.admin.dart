@@ -15,7 +15,7 @@ class RemoteVideoCallAdmin extends StatelessWidget {
     return Stack(children: [
       Center(
         child: StreamBuilder<int?>(
-            stream: context.read<CallAdminCubit>().callRepo.viewPartner,
+            stream: context.read<CallAdminCubit>().callRepo.partnerRemoteUid,
             builder: (context, snapshot) {
               print('----partner join: ${snapshot.data}');
               return GestureDetector(

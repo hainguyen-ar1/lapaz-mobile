@@ -27,7 +27,7 @@ class BaseService {
           ? PrefUtil.getToken() ?? ''
           : storage.getToken() ?? '',
       // "Token": ,
-      // "Content-Type": "application/json",
+      "Content-Type": "application/json",
       "Accept": "*/*",
     };
     try {
@@ -58,7 +58,7 @@ class BaseService {
           ? PrefUtil.getToken() ?? ''
           : storage.getToken() ?? '',
       // "Token": ,
-      // "Content-Type": "application/json",
+      "Content-Type": "application/json",
       "Accept": "*/*",
     };
     try {
@@ -96,7 +96,12 @@ class BaseService {
       "Token": (buildType == TypeUserLogin.tablet)
           ? PrefUtil.getToken() ?? ''
           : storage.getToken() ?? '',
-      "Content-Type": "application/json",
+      // "Content-Type": "application/json",
+      'Content-Type': 'application/json',
+      // "Host": "api.lapaz.vn",
+      // "Content-Length": "100",
+      // "Cookie":
+      //     '_lapaz_session=WBzCCnPA7u5hFP3FDTYDXt1LnPXz598bUggfDDeLbmwbWgD46WOZDGsU6U8CFNYvA5F3drzOZCiorAdMdUsjEQXQOb6hSeRDupY2EPS4ERUNXRqrMMD1edZhhvuKJDnFwkL%2Fko8vjVj6XNcAWE1pUfUunRWYZB2SRnvcdUy%2Fgby6fxwejmI%3D--aUuRjcKZ%2BFxTCMbj--%2B3RSMpFMnLdP4gmfE6MYTQ%3D%3D; _session_id=D6oFUlpE15wNkDw4VIZ0tx6mfGk9WZx1MOl%2FbkQgNQU1xytFIgpc6YgIdjIW65Q2GpgHyZ6Z3bNUQnx9rv1GnyfJZgw%2BNBFDEQ8Rbvn64J2D%2B8U1IryH3kG7di12FSnw228mfRCmrLXL96TVVDLqTQ70%2Bbp2W2gC8Yy7JMwyIGuT1fs%3D--hopFRSbYfIykv7Pa--qlRbBVfTUAfoX4j24OObdg%3D%3D',
       "Accept": "*/*",
     };
     try {
@@ -106,6 +111,7 @@ class BaseService {
           .post(Uri.parse('$host/$api'),
               body: bodyConvert, headers: headers ?? headerToken)
           .timeout(Duration(seconds: timeOut ?? 5));
+
       print("response: ${response.statusCode}");
       print("response: ${response.body}");
       if (onConvert == null) {
@@ -346,6 +352,7 @@ class BaseService {
       "Token": (buildType == TypeUserLogin.tablet)
           ? PrefUtil.getToken() ?? ''
           : storage.getToken() ?? '',
+      "Content-Type": "application/json",
       "Accept": "*/*",
     };
     request.fields.addAll(params);

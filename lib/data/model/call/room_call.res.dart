@@ -6,7 +6,7 @@ part 'room_call.res.g.dart';
 class RoomCallFirebase {
   @JsonKey(name: 'agora_uid_admin')
   final String? agoraUidAdmin;
-  @JsonKey(name: 'agora_uid_idol')
+  @JsonKey(name: 'agora_uid_talent')
   final String? agoraUidIdol;
   @JsonKey(name: 'agora_uid_tablet')
   final String? agoraUidTablet;
