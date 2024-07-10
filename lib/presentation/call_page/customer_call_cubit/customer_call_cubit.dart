@@ -48,6 +48,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
           listUserInRoom: list, listChange: state.listChange + 1));
       print('---list after remove: ${state.listUserInRoom}');
       if (state.listUserInRoom.isEmpty && !watingWhenListUserEmpty) {
+        // print('---end call when list user empty');
         endCall(onError: (onError) {});
       }
     });
@@ -187,7 +188,10 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     }, error: (error) {
       onError(error.content ?? '');
     });
-    emit(state.copyWith(callStatus: CallStatus.end));
+    emit(state.copyWith(
+        callStatus: CallStatus.end,
+        listUserInRoom: [],
+        listChange: state.listChange + 1));
   }
 
   void changeMic() {

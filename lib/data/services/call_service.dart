@@ -97,7 +97,7 @@ class CallService extends BaseService {
           // print('---speaker number : $speakerNumber');
           var hasPartner = false;
           for (var element in speakers) {
-            print('---speaker: ${element.uid} - ${element.volume}');
+            // print('---speaker: ${element.uid} - ${element.volume}');
             if (userRemoteUid.hasValue) {
               if (element.uid == userRemoteUid.value) {
                 hasPartner = true;
