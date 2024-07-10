@@ -14,53 +14,49 @@ class RemoteVideoCallAdmin extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(children: [
       Center(
-        child: StreamBuilder<int?>(
-            stream: context.read<CallAdminCubit>().callRepo.partnerRemoteUid,
-            builder: (context, snapshot) {
-              print('----partner join: ${snapshot.data}');
-              return GestureDetector(
-                onTap: () {
-                  print('----tap callll');
-                },
-                child: BlocBuilder<CallAdminCubit, CallAdminState>(
-                  buildWhen: (previous, current) =>
-                      previous != current &&
-                      previous.channelName != current.channelName,
-                  builder: (context, state) {
-                    print(
-                        '----build remote video ${state.channelName} ${snapshot.data}');
-                    return state.channelName.isNotEmpty
-                        ? _remoteVideoAdmin(
-                            engine:
-                                context.read<CallAdminCubit>().callRepo.engine,
-                            // channel: '12',
-                            channel: state.channelName,
-                            // remoteUid: buildType.index,
-                            remoteUid: snapshot.data ?? 0,
-                            touch: () {
-                              // context.read<NavbarCubit>().touchShowNavBar();
-                            },
-                          )
-                        : Container(
-                            height: 100,
-                            width: 200,
-                            color: Colors.red,
-                            child: Text('null channel & viewpartner'),
-                          );
-                    // return _remoteVideoIdol(
-                    //   engine: context.read<CallIdolCubit>().callRepo.engine,
-                    //   channel: '4',
-                    //   // channel: state.channelName,
-                    //   remoteUid: snapshot.data ?? 0,
-                    //   inCalling: inCalling,
-                    //   touch: () {
-                    //     // context.read<NavbarCubit>().touchShowNavBar();
-                    //   },
-                    // );
-                  },
-                ),
-              );
-            }),
+        child: GestureDetector(
+          onTap: () {
+            print('----tap callll');
+          },
+          child: BlocBuilder<CallAdminCubit, CallAdminState>(
+            buildWhen: (previous, current) =>
+                previous != current &&
+                    previous.channelName != current.channelName ||
+                previous.listUserInRoom != current.listUserInRoom ||
+                previous.tabletIdFirebase != current.tabletIdFirebase,
+            builder: (context, state) {
+              var remoteIdFirebase = int.tryParse(state.tabletIdFirebase) ?? 0;
+              print(
+                  '----build remote video ${state.channelName}  idFirebase:$remoteIdFirebase');
+              return state.channelName.isNotEmpty
+                  ? _remoteVideoAdmin(
+                      engine: context.read<CallAdminCubit>().callRepo.engine,
+                      channel: state.channelName,
+                      remoteUid: remoteIdFirebase,
+                      touch: () {
+                        // context.read<NavbarCubit>().touchShowNavBar();
+                      },
+                      listRemoteUid: state.listUserInRoom,
+                    )
+                  : Container(
+                      height: 100,
+                      width: 200,
+                      color: Colors.red,
+                      child: Text('null channel & viewpartner'),
+                    );
+              // return _remoteVideoIdol(
+              //   engine: context.read<CallIdolCubit>().callRepo.engine,
+              //   channel: '4',
+              //   // channel: state.channelName,
+              //   remoteUid: snapshot.data ?? 0,
+              //   inCalling: inCalling,
+              //   touch: () {
+              //     // context.read<NavbarCubit>().touchShowNavBar();
+              //   },
+              // );
+            },
+          ),
+        ),
       ),
       Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -129,13 +125,15 @@ class RemoteVideoCallAdmin extends StatelessWidget {
 
 Widget _remoteVideoAdmin({
   required int remoteUid,
+  required List<int> listRemoteUid,
   required RtcEngine engine,
   required String channel,
   required VoidCallback touch,
 }) {
-  if (remoteUid != 0) {
+  print('----remote video admin $remoteUid $channel');
+  if (remoteUid != 0 && listRemoteUid.contains(remoteUid)) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(24.height),
       child: AgoraVideoView(
         controller: VideoViewController.remote(
           rtcEngine: engine,

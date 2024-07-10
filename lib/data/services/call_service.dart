@@ -84,7 +84,7 @@ class CallService extends BaseService {
           userLeave.add(remoteUid);
           // userRemoteUid.add(null);
 
-          endCallAgora();
+          // endCallAgora();
         },
         onLeaveChannel: (connection, stats) {
           // userJoinRoom.add(null);

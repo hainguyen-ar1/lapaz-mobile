@@ -1,6 +1,8 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/admin/get_list_motion.res.dart';
+import 'package:lapaz/data/model/call/room_call.res.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
@@ -10,21 +12,65 @@ part 'call_admin_state.dart';
 class CallAdminCubit extends Cubit<CallAdminState> {
   final AdminRepo adminRepo;
   final CallRepo callRepo;
-  CallAdminCubit({required this.adminRepo, required this.callRepo})
-      : super(CallAdminState(
+  final Function onEndCall;
+  final CollectionReference _collectionRoom =
+      FirebaseFirestore.instance.collection('calls');
+  CallAdminCubit({
+    required this.adminRepo,
+    required this.callRepo,
+    required this.onEndCall,
+  }) : super(CallAdminState(
             micOn: true,
             callStatus: CallStatus.connecting,
             agoraToken: '',
             channelName: '',
             listMotion: const [],
             motionSelected: DataListMotion(),
-            showMotion: false)) {
+            showMotion: false,
+            tabletIdFirebase: '',
+            listUserInRoom: const [],
+            listChange: 1)) {
     getMotion();
 
     callRepo.userLocalUid.listen((event) {
       callRepo.updateUidFirebase(uid: event ?? 0, channel: state.channelName);
     });
+    callRepo.partnerRemoteUid.listen((event) {
+      List<int> newList = List.from(state.listUserInRoom);
+      newList.add(event ?? 0);
+      emit(state.copyWith(
+          listUserInRoom: newList, listChange: state.listChange + 1));
+    });
+
+    callRepo.userLeave.listen((event) {
+      var list = state.listUserInRoom;
+      list.remove(event);
+      emit(state.copyWith(
+          listUserInRoom: list, listChange: state.listChange + 1));
+
+      if ('$event' == state.tabletIdFirebase) {
+        print('----listen tablet leave and end call');
+        endCall(
+            onSuccess: () {
+              onEndCall();
+            },
+            onError: (error) {});
+      }
+    });
   }
+  Stream<RoomCallFirebase> listenRoomFirebase({required String roomId}) {
+    return _collectionRoom
+        .doc(roomId)
+        .withConverter(
+            fromFirestore: (snapshot, option) =>
+                RoomCallFirebase.fromJson(snapshot.data() ?? {}),
+            toFirestore: (value, option) => value.toJson())
+        .snapshots()
+        .map((event) {
+      return event.data() ?? RoomCallFirebase();
+    });
+  }
+
   getMotion() async {
     var res = await callRepo.getListMotion();
     res.when(success: (response) {
@@ -74,6 +120,11 @@ class CallAdminCubit extends Cubit<CallAdminState> {
           emit(state.copyWith(
               callStatus: connect ? CallStatus.connected : CallStatus.end));
         });
+    listenRoomFirebase(roomId: channelName).listen((event) {
+      emit(state.copyWith(
+        tabletIdFirebase: event.agoraUidTablet,
+      ));
+    });
   }
 
   void endCall(

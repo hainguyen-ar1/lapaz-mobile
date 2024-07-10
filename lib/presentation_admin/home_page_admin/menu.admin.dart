@@ -5,6 +5,7 @@ import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/icon_menu_admin.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/talet.admin.dart';
 
 class MenuAdmin extends StatelessWidget {
@@ -28,6 +29,15 @@ Widget buildMenuAdmin(IconLeftMenuAdminType type) {
         create: (context) => CallRepo(),
         child: BlocProvider(
           create: (context) => CallAdminCubit(
+              onEndCall: () {
+                context.read<TabletAdminCubit>().showChat(
+                    roomVtuberId:
+                        context.read<TabletAdminCubit>().state.roomVtuber,
+                    roomSelectedId: context
+                        .read<TabletAdminCubit>()
+                        .state
+                        .tabletSelectedId);
+              },
               adminRepo: context.read<AdminRepo>(),
               callRepo: context.read<CallRepo>()),
           child: const TabletAdminMenu(),

@@ -8,6 +8,9 @@ class CallAdminState extends Equatable {
   final List<DataListMotion> listMotion;
   final DataListMotion motionSelected;
   final bool showMotion;
+  final String tabletIdFirebase;
+  final List<int> listUserInRoom;
+  final int listChange;
   const CallAdminState(
       {required this.micOn,
       required this.callStatus,
@@ -15,6 +18,9 @@ class CallAdminState extends Equatable {
       required this.channelName,
       required this.listMotion,
       required this.showMotion,
+      required this.tabletIdFirebase,
+      required this.listUserInRoom,
+      required this.listChange,
       required this.motionSelected});
 
   @override
@@ -25,7 +31,10 @@ class CallAdminState extends Equatable {
         channelName,
         listMotion,
         motionSelected,
-        showMotion
+        showMotion,
+        tabletIdFirebase,
+        listUserInRoom,
+        listChange,
       ];
 
   CallAdminState copyWith({
@@ -36,6 +45,9 @@ class CallAdminState extends Equatable {
     List<DataListMotion>? listMotion,
     DataListMotion? motionSelected,
     bool? showMotion,
+    String? tabletIdFirebase,
+    List<int>? listUserInRoom,
+    int? listChange,
   }) {
     return CallAdminState(
       micOn: micOn ?? this.micOn,
@@ -45,6 +57,9 @@ class CallAdminState extends Equatable {
       listMotion: listMotion ?? this.listMotion,
       motionSelected: motionSelected ?? this.motionSelected,
       showMotion: showMotion ?? this.showMotion,
+      tabletIdFirebase: tabletIdFirebase ?? this.tabletIdFirebase,
+      listUserInRoom: listUserInRoom ?? this.listUserInRoom,
+      listChange: listChange ?? this.listChange,
     );
   }
 }
