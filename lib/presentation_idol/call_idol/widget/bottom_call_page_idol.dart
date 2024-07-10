@@ -27,11 +27,17 @@ class BottomCallPageIdol extends StatelessWidget {
         children: [
           BlocBuilder<CallIdolCubit, CallIdolState>(
             buildWhen: (previous, current) =>
-                previous != current && previous.micOn != current.micOn,
+                previous != current && previous.micOn != current.micOn ||
+                previous.adminIdFirebase != current.adminIdFirebase ||
+                previous.listUserInRoom != current.listUserInRoom ||
+                previous.listChange != current.listChange,
             builder: (context, state) {
               return WrapDisableMultiClick(
                 onTap: () {
-                  context.read<CallIdolCubit>().changeMic();
+                  if (!state.listUserInRoom
+                      .contains(int.tryParse(state.adminIdFirebase))) {
+                    context.read<CallIdolCubit>().changeMic();
+                  }
                 },
                 child: SvgPicture.asset(
                   state.micOn ? AssetPath().icMic : AssetPath().icMicDisable,

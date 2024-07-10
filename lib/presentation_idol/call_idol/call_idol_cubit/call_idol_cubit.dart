@@ -12,12 +12,12 @@ part 'call_idol_state.dart';
 class CallIdolCubit extends Cubit<CallIdolState> {
   final CallRepo callRepo;
   final IdolCallExtra extra;
+  final Function onEndCall;
   final CollectionReference _collectionRoom =
       FirebaseFirestore.instance.collection('calls');
-  CallIdolCubit({
-    required this.callRepo,
-    required this.extra,
-  }) : super(
+  CallIdolCubit(
+      {required this.callRepo, required this.extra, required this.onEndCall})
+      : super(
           CallIdolState(
             micOn: true,
             showMotion: false,
@@ -36,12 +36,26 @@ class CallIdolCubit extends Cubit<CallIdolState> {
     callRepo.userLocalUid.listen((event) {
       callRepo.updateUidFirebase(uid: event ?? 0, channel: state.channelName);
     });
+    listenRoomFirebase(roomId: extra.channelName).listen((event) {
+      emit(state.copyWith(
+        tabletIdFirebase: event.agoraUidTablet,
+        adminIdFirebase: event.agoraUidAdmin,
+      ));
+    });
 
     callRepo.partnerRemoteUid.listen((event) {
       List<int> newList = List.from(state.listUserInRoom);
       newList.add(event ?? 0);
       emit(state.copyWith(
           listUserInRoom: newList, listChange: state.listChange + 1));
+      if (state.listUserInRoom.contains(int.tryParse(state.adminIdFirebase))) {
+        disableMic();
+      }
+      print(
+          '---listUserInRoom ${state.listUserInRoom} in callRepo.partnerRemoteUid ');
+      if ('$event' == state.adminIdFirebase) {
+        print('---@ idol end call when admin join ');
+      }
     });
 
     callRepo.userLeave.listen((event) {
@@ -49,13 +63,18 @@ class CallIdolCubit extends Cubit<CallIdolState> {
       list.remove(event);
       emit(state.copyWith(
           listUserInRoom: list, listChange: state.listChange + 1));
-    });
+      print('---listUserInRoom ${state.listUserInRoom} in callRepo.userLeave ');
 
-    listenRoomFirebase(roomId: extra.channelName).listen((event) {
-      emit(state.copyWith(
-        tabletIdFirebase: event.agoraUidTablet,
-        adminIdFirebase: event.agoraUidAdmin,
-      ));
+      if ('$event' == state.tabletIdFirebase) {
+        endCall(
+            onSuccess: () {
+              onEndCall();
+            },
+            onError: (onError) {});
+      }
+      if ('$event' == state.adminIdFirebase) {
+        enableMic();
+      }
     });
   }
 
@@ -133,7 +152,6 @@ class CallIdolCubit extends Cubit<CallIdolState> {
     var res = await callRepo.endCall(channelName: state.channelName);
     res.when(success: (response) {
       onSuccess();
-      print('---IDOL call api end call success');
     }, error: (error) {
       onError(error.content ?? '');
     });
@@ -143,6 +161,16 @@ class CallIdolCubit extends Cubit<CallIdolState> {
   changeMic() {
     callRepo.changeMic(micOn: !state.micOn);
     emit(state.copyWith(micOn: !state.micOn));
+  }
+
+  disableMic() {
+    callRepo.changeMic(micOn: false);
+    emit(state.copyWith(micOn: false));
+  }
+
+  enableMic() {
+    callRepo.changeMic(micOn: true);
+    emit(state.copyWith(micOn: true));
   }
 
   showEmotion() {

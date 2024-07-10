@@ -208,6 +208,9 @@ final router = GoRouter(
                 BlocProvider(
                   lazy: false,
                   create: (context) => CallIdolCubit(
+                    onEndCall: () {
+                      context.pop();
+                    },
                     callRepo: context.read<CallRepo>(),
                     extra: extra,
                   ),
