@@ -15,6 +15,10 @@ class CustomerCallState extends Equatable {
   final String currentVrma;
   final List<int> listUserInRoom;
   final int listChange;
+  final bool showInteruptCounting;
+  final int timeInteruptCounting;
+  final String talentIdFirebase;
+  final String adminIdFirebase;
 
   const CustomerCallState(
       {required this.micOn,
@@ -26,6 +30,10 @@ class CustomerCallState extends Equatable {
       required this.currentVrma,
       required this.listUserInRoom,
       required this.listChange,
+      required this.showInteruptCounting,
+      required this.timeInteruptCounting,
+      required this.talentIdFirebase,
+      required this.adminIdFirebase,
       required this.channelName});
 
   @override
@@ -39,32 +47,43 @@ class CustomerCallState extends Equatable {
         currentVrm,
         listUserInRoom,
         currentVrma,
-        listChange
+        listChange,
+        showInteruptCounting,
+        talentIdFirebase,
+        adminIdFirebase,
+        timeInteruptCounting
       ];
 
-  CustomerCallState copyWith({
-    bool? micOn,
-    bool? cameraOn,
-    CallStatus? callStatus,
-    String? agoraToken,
-    String? channelName,
-    UserShowVrm? userShowVrm,
-    String? currentVrm,
-    String? currentVrma,
-    List<int>? listUserInRoom,
-    int? listChange,
-  }) {
+  CustomerCallState copyWith(
+      {bool? micOn,
+      bool? cameraOn,
+      CallStatus? callStatus,
+      String? agoraToken,
+      String? channelName,
+      UserShowVrm? userShowVrm,
+      String? currentVrm,
+      String? currentVrma,
+      List<int>? listUserInRoom,
+      int? listChange,
+      int? timeInteruptCounting,
+      String? talentIdFirebase,
+      String? adminIdFirebase,
+      bool? showInteruptCounting}) {
     return CustomerCallState(
-      micOn: micOn ?? this.micOn,
-      cameraOn: cameraOn ?? this.cameraOn,
-      callStatus: callStatus ?? this.callStatus,
-      agoraToken: agoraToken ?? this.agoraToken,
-      channelName: channelName ?? this.channelName,
-      userShowVrm: userShowVrm ?? this.userShowVrm,
-      currentVrm: currentVrm ?? this.currentVrm,
-      currentVrma: currentVrma ?? this.currentVrma,
-      listUserInRoom: listUserInRoom ?? this.listUserInRoom,
-      listChange: listChange ?? this.listChange,
-    );
+        micOn: micOn ?? this.micOn,
+        cameraOn: cameraOn ?? this.cameraOn,
+        callStatus: callStatus ?? this.callStatus,
+        agoraToken: agoraToken ?? this.agoraToken,
+        channelName: channelName ?? this.channelName,
+        userShowVrm: userShowVrm ?? this.userShowVrm,
+        currentVrm: currentVrm ?? this.currentVrm,
+        currentVrma: currentVrma ?? this.currentVrma,
+        listUserInRoom: listUserInRoom ?? this.listUserInRoom,
+        listChange: listChange ?? this.listChange,
+        timeInteruptCounting: timeInteruptCounting ?? this.timeInteruptCounting,
+        talentIdFirebase: talentIdFirebase ?? this.talentIdFirebase,
+        adminIdFirebase: adminIdFirebase ?? this.adminIdFirebase,
+        showInteruptCounting:
+            showInteruptCounting ?? this.showInteruptCounting);
   }
 }

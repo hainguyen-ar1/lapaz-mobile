@@ -30,6 +30,10 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
         )
         .listen((event) {
       print('---change: ${event.toJson()}');
+      context.read<CustomerCallCubit>().emitUidTalentAndAdminFromFirebaseChange(
+          uidTalent: event.agoraUidIdol ?? '',
+          uidAdmin: event.agoraUidAdmin ?? '');
+
       context.read<CustomerCallCubit>().changeVrm(roomCallFirebase: event);
     });
     widget.streamTalking?.listen((event) {

@@ -103,7 +103,7 @@ class SwitchTable extends StatelessWidget {
                       SizedBox(
                         width: 736.width,
                         // height: 497.height,
-                        height: 543.height,
+                        height: 540.height,
                         child: BlocBuilder<SwitchTableCubit, SwitchTableState>(
                           buildWhen: (previous, current) =>
                               previous != current &&

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -17,6 +18,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
   InAppWebViewController? controller;
   var firstLoadIdol = true;
   var watingWhenListUserEmpty = true;
+  late Timer timer;
 
   CustomerCallCubit({required this.callRepo})
       : super(const CustomerCallState(
@@ -29,16 +31,22 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
             currentVrm: '',
             currentVrma: '',
             listChange: 1,
+            showInteruptCounting: false,
+            timeInteruptCounting: 5,
+            talentIdFirebase: '',
+            adminIdFirebase: '',
             listUserInRoom: [])) {
     callRepo.partnerRemoteUid.listen((event) {
-      print('---callRepo.viewCurrent.listen: $event');
       List<int> newList = List.from(state.listUserInRoom);
       newList.add(event ?? 0);
-      print('---newList : $newList');
       emit(state.copyWith(
           listUserInRoom: newList, listChange: state.listChange + 1));
-
       print('---new listUserInRoom: ${state.listUserInRoom}');
+      if (state.listUserInRoom.length >= 2 &&
+          '$event' == state.adminIdFirebase) {
+        print('---show interupt coutting');
+        emit(state.copyWith(showInteruptCounting: true));
+      }
     });
     callRepo.userLeave.listen((event) {
       print('---callRepo.userLeave.listen: $event');
@@ -109,6 +117,9 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
   @override
   Future<void> close() {
     print('---close cubit');
+    timer.cancel();
+    callRepo.endCall(channelName: state.channelName);
+    callRepo.endCallAgora();
     return super.close();
   }
 
@@ -159,7 +170,8 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
   }
 
   void callAgora({required String channelName, required String agoraToken}) {
-    emit(CustomerCallState(
+    emit(
+      CustomerCallState(
         micOn: true,
         cameraOn: true,
         callStatus: CallStatus.connecting,
@@ -169,7 +181,13 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
         currentVrm: '',
         currentVrma: '',
         listChange: 1,
-        listUserInRoom: const []));
+        showInteruptCounting: false,
+        timeInteruptCounting: 5,
+        talentIdFirebase: '',
+        adminIdFirebase: '',
+        listUserInRoom: const [],
+      ),
+    );
     callRepo.listenConnecting(
         token: agoraToken,
         channelName: channelName,
@@ -206,5 +224,24 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
 
   void backHome() {
     emit(state.copyWith(callStatus: CallStatus.connecting));
+  }
+
+  void startInteruptCounting() {
+    timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (state.timeInteruptCounting > 1) {
+        emit(state.copyWith(
+            timeInteruptCounting: state.timeInteruptCounting - 1));
+      } else {
+        timer.cancel();
+        emit(state.copyWith(
+            showInteruptCounting: false, timeInteruptCounting: 5));
+      }
+    });
+  }
+
+  emitUidTalentAndAdminFromFirebaseChange(
+      {required String uidTalent, required String uidAdmin}) {
+    emit(
+        state.copyWith(talentIdFirebase: uidTalent, adminIdFirebase: uidAdmin));
   }
 }

@@ -5,6 +5,8 @@ import 'package:lapaz/const/component/error/error.cubit.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/const/strings/string.content.dart';
+import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/call_page/call_view.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
@@ -126,11 +128,94 @@ class CenterViewCall extends StatelessWidget {
                               )
                             : const SizedBox();
                       },
-                    )
+                    ),
+              BlocBuilder<CustomerCallCubit, CustomerCallState>(
+                buildWhen: (previous, current) =>
+                    previous.showInteruptCounting !=
+                    current.showInteruptCounting,
+                builder: (context, state) {
+                  if (state.showInteruptCounting) {
+                    context.read<CustomerCallCubit>().startInteruptCounting();
+                  }
+                  return (state.showInteruptCounting)
+                      ? const InteruptWaitingView()
+                      : const SizedBox();
+                },
+              )
             ],
           ),
         );
       },
     );
+  }
+}
+
+class InteruptWaitingView extends StatelessWidget {
+  const InteruptWaitingView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+            image: DecorationImage(
+          image: AssetImage(AssetPath().bgrSplash),
+          // image: NetworkImage(
+          //     'https://img.freepik.com/free-photo/sunset-silhouettes-trees-mountains-generative-ai_169016-29371.jpg'),
+          fit: BoxFit.cover,
+        )),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                height: 192.height,
+                width: 192.height,
+                alignment: Alignment.center,
+                child: Stack(
+                  children: [
+                    SvgPicture.asset(AssetPath().circleOutside),
+                    Center(
+                      child: BlocBuilder<CustomerCallCubit, CustomerCallState>(
+                        buildWhen: (previous, current) =>
+                            previous.timeInteruptCounting !=
+                            current.timeInteruptCounting,
+                        builder: (context, state) {
+                          return Text(
+                            state.timeInteruptCounting.toString(),
+                            style: MyTextStyle.weight500With(
+                                    size: 96.height, lineHeight: 115.height)
+                                .copyWith(color: Colors.white),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 16.height,
+              ),
+              Text(StringContent.waitingAdminJoin.text,
+                  style: MyTextStyle.weight500With(
+                          size: 18.height, lineHeight: 24.height)
+                      .copyWith(color: Colors.white)),
+              const SizedBox(
+                height: 8,
+              ),
+              Text(StringContent.waitAndSmile.text,
+                  style: MyTextStyle.weight500With(
+                          size: 16.height, lineHeight: 20.height)
+                      .copyWith(color: Colors.white)),
+            ],
+          ),
+        )
+
+        // child: Image.asset(
+        //   AssetPath().bgrSplash,
+        //   fit: BoxFit.cover,
+        // ),
+        );
   }
 }

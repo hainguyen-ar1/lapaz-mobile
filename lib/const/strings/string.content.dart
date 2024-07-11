@@ -98,5 +98,7 @@ class StringContent {
   static var read = StringRegion(jp: 'READ');
   // static var read = StringRegion(jp: '既読');
   static var unread = StringRegion(jp: 'UNREAD');
+  static var waitingAdminJoin = StringRegion(jp: 'マネージャーが入っております。しばらくお待ちください。');
+  static var waitAndSmile = StringRegion(jp: 'お待ちください...');
   // static var unread = StringRegion(jp: '未読');
 }
