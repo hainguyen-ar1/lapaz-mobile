@@ -42,8 +42,8 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
       emit(state.copyWith(
           listUserInRoom: newList, listChange: state.listChange + 1));
       print('---new listUserInRoom: ${state.listUserInRoom}');
-      if (state.listUserInRoom.length >= 2 &&
-          '$event' == state.adminIdFirebase) {
+      if (state.listUserInRoom.length >= 2) {
+        // '$event' == state.adminIdFirebase) { //adminIdFirebase update sau event - can dong bo
         print('---show interupt coutting');
         emit(state.copyWith(showInteruptCounting: true));
       }

@@ -2,6 +2,7 @@ import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/data/model/call/user_mute.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/call_page/idol_call_view/idol_view.dart';
 import 'package:lapaz/presentation/call_page/idol_call_view/vrm_control_cubit/vrm_control_cubit.dart';
@@ -49,6 +50,12 @@ class CallView extends StatelessWidget {
                   engine: context.read<CustomerCallCubit>().callRepo.engine,
                   streamTalking:
                       context.read<CustomerCallCubit>().callRepo.isTalking,
+                  volumePartnerTalking: context
+                      .read<CustomerCallCubit>()
+                      .callRepo
+                      .volumePartnerTalking,
+                  userRemoteMute:
+                      context.read<CustomerCallCubit>().callRepo.userRemoteMute,
                   channel: state.channelName,
                   hadPartnerInRoom: state.listUserInRoom.isNotEmpty,
                   callStatus: callStatus,
@@ -116,6 +123,8 @@ class CallView extends StatelessWidget {
       required String channel,
       required VoidCallback touch,
       required CallStatus callStatus,
+      required Stream<int?> volumePartnerTalking,
+      required Stream<MicUserUid?> userRemoteMute,
       required Stream<bool?> streamTalking}) {
     var roomInt = int.tryParse(channel);
     // if (true) {
@@ -136,7 +145,11 @@ class CallView extends StatelessWidget {
           //   height: double.infinity,
           //   color: Colors.blue,
           // ),
-          child: IdolVrmCallView(streamTalking: streamTalking),
+          child: IdolVrmCallView(
+            streamTalking: streamTalking,
+            volumePartnerTalking: volumePartnerTalking,
+            userRemoteMute: userRemoteMute,
+          ),
         ),
 
         // child: BlocProvider(

@@ -1,16 +1,25 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:lapaz/data/model/call/user_mute.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 
 import 'idol_view_cubit.dart';
 
 class IdolVrmCallView extends StatefulWidget {
   final Stream<bool?>? streamTalking;
-  const IdolVrmCallView({super.key, this.streamTalking});
+  final Stream<int?>? volumePartnerTalking;
+  final Stream<MicUserUid?>? userRemoteMute;
+  const IdolVrmCallView(
+      {super.key,
+      this.streamTalking,
+      this.volumePartnerTalking,
+      this.userRemoteMute});
 
   @override
   State<IdolVrmCallView> createState() => _IdolVrmCallViewState();
@@ -18,6 +27,7 @@ class IdolVrmCallView extends StatefulWidget {
 
 class _IdolVrmCallViewState extends State<IdolVrmCallView> {
   late InAppWebViewController? _controller;
+  bool isTalking = false;
   @override
   void initState() {
     super.initState();
@@ -36,18 +46,52 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
 
       context.read<CustomerCallCubit>().changeVrm(roomCallFirebase: event);
     });
-    widget.streamTalking?.listen((event) {
-      print('data call $event');
-      if (event ?? false) {
+    widget.volumePartnerTalking?.listen((event) {
+      print('voiceee listen volume $event');
+      if ((event ?? 0) > 10) {
+        var volume = normalizeValue(value: event ?? 0);
         _controller?.evaluateJavascript(source: """
-                                  window.dispatchEvent(new CustomEvent("startTalking", {}));
+                                  window.dispatchEvent(new CustomEvent("startTalking", {detail: ${jsonEncode({
+              'volumne': volume,
+            })}}));
                               """);
+        print('---@ start talking $volume');
       } else {
         _controller?.evaluateJavascript(source: """
                                   window.dispatchEvent(new CustomEvent("endTalking", {}));
                               """);
+        print('---end talking');
       }
     });
+
+    widget.userRemoteMute?.listen((event) {
+      var listUser = context.read<CustomerCallCubit>().state.listUserInRoom;
+      if (listUser.contains(event?.uid)) {
+        if (event?.isMute ?? false) {
+          _controller?.evaluateJavascript(source: """
+                                  window.dispatchEvent(new CustomEvent("endTalking", {}));
+                              """);
+        }
+      }
+    });
+    // widget.streamTalking?.listen((event) {
+    //   print('---data call $event');
+    //   // if (event == isTalking) return;
+    //   if (event ?? false) {
+    //     _controller?.evaluateJavascript(source: """
+    //                               window.dispatchEvent(new CustomEvent("startTalking", {detail: ${jsonEncode({
+    //           'volumne': 0.8,
+    //         })}}));
+    //                           """);
+    //     print('---data call start talking');
+    //   } else {
+    //     _controller?.evaluateJavascript(source: """
+    //                               window.dispatchEvent(new CustomEvent("endTalking", {}));
+    //                           """);
+    //     print('---data call end talking');
+    //   }
+    //   // isTalking = event ?? false;
+    // });
   }
 
   @override
@@ -159,4 +203,19 @@ class MyCustomPathHandler extends CustomPathHandler {
     }
     return WebResourceResponse(data: null);
   }
+}
+
+double normalizeValue({required int value}) {
+  double normalizedValue;
+
+  if (value <= 0) {
+    normalizedValue = 0;
+  } else if (value >= 150) {
+    normalizedValue = 1;
+  } else {
+    normalizedValue = value / 150;
+  }
+
+  // Làm tròn đến số thập phân đầu tiên
+  return double.parse(normalizedValue.toStringAsFixed(1));
 }

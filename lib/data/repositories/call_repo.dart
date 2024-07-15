@@ -4,6 +4,7 @@ import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/call/join_call.res.dart';
 import 'package:lapaz/data/model/call/start_call.res.dart';
+import 'package:lapaz/data/model/call/user_mute.dart';
 import 'package:lapaz/data/services/call_service.dart';
 
 class CallRepo {
@@ -20,8 +21,12 @@ class CallRepo {
   Stream<int?> get userLocalUid =>
       _callService.userLocalUid.asBroadcastStream();
   Stream<int?> get userLeave => _callService.userLeave.asBroadcastStream();
+  Stream<int?> get volumePartnerTalking =>
+      _callService.volumePartnerTalking.asBroadcastStream();
   Stream<bool?> get isTalking =>
       _callService.userRemoteIsTalking.asBroadcastStream();
+  Stream<MicUserUid?> get userRemoteMute =>
+      _callService.userRemoteMute.asBroadcastStream();
 
   Future<void> listenConnecting(
       {required String token,

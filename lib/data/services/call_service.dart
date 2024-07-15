@@ -11,6 +11,7 @@ import 'package:lapaz/data/model/base/get_status_res.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/call/join_call.res.dart';
 import 'package:lapaz/data/model/call/start_call.res.dart';
+import 'package:lapaz/data/model/call/user_mute.dart';
 import 'package:lapaz/data/services/base_services.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:rxdart/rxdart.dart';
@@ -20,7 +21,9 @@ class CallService extends BaseService {
   BehaviorSubject<int?> userLocalUid = BehaviorSubject<int?>();
   BehaviorSubject<int?> userRemoteUid = BehaviorSubject<int?>();
   BehaviorSubject<int?> userLeave = BehaviorSubject<int?>();
+  BehaviorSubject<int?> volumePartnerTalking = BehaviorSubject<int?>();
   BehaviorSubject<bool?> userRemoteIsTalking = BehaviorSubject<bool?>();
+  BehaviorSubject<MicUserUid?> userRemoteMute = BehaviorSubject<MicUserUid?>();
 
   RtcEngine get engine => _engine;
   Future<void> connectToAgora(
@@ -92,24 +95,17 @@ class CallService extends BaseService {
           print('---onLeaveChannel: ${connection.localUid}');
         },
         onTokenPrivilegeWillExpire: (RtcConnection connection, String token) {},
+        onUserMuteAudio: (connection, remoteUid, muted) {
+          print('---onUserMuteAudio: $remoteUid - $muted');
+          userRemoteMute.add(MicUserUid(uid: remoteUid, isMute: muted));
+        },
         onAudioVolumeIndication:
             (connection, speakers, speakerNumber, totalVolume) {
-          // print('---speaker number : $speakerNumber');
-          var hasPartner = false;
           for (var element in speakers) {
             // print('---speaker: ${element.uid} - ${element.volume}');
-            if (userRemoteUid.hasValue) {
-              if (element.uid == userRemoteUid.value) {
-                hasPartner = true;
-                if ((element.volume ?? 0) > 1) {
-                  userRemoteIsTalking.add(true);
-                  return;
-                }
-              }
+            if (element.uid != 0) {
+              volumePartnerTalking.add(element.volume);
             }
-          }
-          if (hasPartner) {
-            userRemoteIsTalking.add(false);
           }
         },
       ),
@@ -117,7 +113,7 @@ class CallService extends BaseService {
     await _engine.setClientRole(role: ClientRoleType.clientRoleBroadcaster);
     await _engine.enableVideo();
     await _engine.enableAudioVolumeIndication(
-        interval: 1000, smooth: 3, reportVad: true);
+        interval: 100, smooth: 3, reportVad: true);
     await _engine.startPreview();
   }
 
