@@ -1,0 +1,96 @@
+package com.example.lapaz;
+
+import android.os.Bundle;
+import android.app.Activity;
+import android.content.Intent;
+import io.flutter.embedding.android.FlutterActivity;
+import io.flutter.embedding.engine.FlutterEngine;
+import io.flutter.plugin.common.MethodChannel;
+
+import com.squareup.sdk.pos.ChargeRequest;
+import com.squareup.sdk.pos.CurrencyCode;
+import com.squareup.sdk.pos.PosClient;
+import com.squareup.sdk.pos.PosSdk;
+
+
+public class MainActivity extends FlutterActivity {
+    private static final String CHANNEL = "com.amco.square/channelSquare";
+    private static final String APPLICATION_ID = "sq0idp-yO-XXx05vwMnPHQ3AeoI-Q";
+    private PosClient posClient;
+    private static final int CHARGE_REQUEST_CODE = 1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        System.out.println("---@ on create");
+        posClient = PosSdk.createClient(this, "sq0idp-yO-XXx05vwMnPHQ3AeoI-Q");
+        
+    }
+    @Override
+    public void configureFlutterEngine(FlutterEngine flutterEngine) {
+        super.configureFlutterEngine(flutterEngine);
+        new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
+            .setMethodCallHandler(
+                (call, result) -> {
+                    if (call.method.equals("callSquareFunction")) {
+                        startTransaction();
+                        // String greeting = sayHello();
+                        // result.success(greeting);
+                    } else {
+                        result.notImplemented();
+                    }
+                }
+            );
+    }
+    
+    public void startTransaction() {
+        ChargeRequest request = new ChargeRequest.Builder(
+                1,
+                CurrencyCode.JPY)
+                .build();
+        try {
+            Intent intent = posClient.createChargeIntent(request);
+            startActivityForResult(intent, CHARGE_REQUEST_CODE);
+
+        } catch (Exception e) {
+            System.out.println(e);
+            posClient.openPointOfSalePlayStoreListing();
+        }
+    }
+
+    @Override 
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+
+        // Handle unexpected errors
+        super.onActivityResult(requestCode, resultCode, data);
+        if (data == null || requestCode != CHARGE_REQUEST_CODE) {
+            //Toast.makeText(MainActivity.this, "---Square Point of Sale was uninstalled or stopped working", Toast.LENGTH_SHORT).show();
+            System.out.println("---Square Point of Sale was uninstalled or stopped working");
+
+            return;
+        }
+
+        // Handle expected results
+        if (resultCode == Activity.RESULT_OK) {
+            // Handle success
+            ChargeRequest.Success success = posClient.parseChargeSuccess(data);
+           // Toast.makeText(MainActivity.this, "---Client transaction ID success: "
+             //       + success.clientTransactionId, Toast.LENGTH_SHORT).show();
+            System.out.println("---Client transaction ID success: "
+                    + success.clientTransactionId);
+        } else {
+            // Handle expected errors
+            ChargeRequest.Error error = posClient.parseChargeError(data);
+            // Toast.makeText(MainActivity.this, "---Client transaction ID err: "
+            //         + error.debugDescription, Toast.LENGTH_LONG).show();
+            System.out.println("---Client transaction ID: "
+                    + error.debugDescription);
+
+        }
+        return;
+    }
+
+    private String sayHello() {
+        return "Hello from Android";
+    }
+}

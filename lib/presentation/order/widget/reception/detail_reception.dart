@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/order/widget/reception/item_order.dart';
@@ -7,7 +7,6 @@ import 'package:lapaz/presentation/share_widget/simp_button.dart';
 
 class DetailReception extends StatelessWidget {
   const DetailReception({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -70,12 +69,22 @@ class BottomDetailReception extends StatelessWidget {
           ),
           SimpleButton(
               type: TypeSimpButton.orange,
-              onTap: () => {},
+              onTap: _callSwiftFunction,
               content: "注文確定 (Comfirm)",
               width: MediaQuery.of(context).size.width / 3 - 48,
               height: 52)
         ],
       ),
     );
+  }
+
+  Future<void> _callSwiftFunction() async {
+    const platform = MethodChannel('com.amco.square/channelSquare');
+    try {
+      final String result = await platform.invokeMethod('callSquareFunction');
+      print(result);
+    } on PlatformException catch (e) {
+      print("Failed to call Swift function: '${e.message}'.");
+    }
   }
 }
