@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 
@@ -11,6 +12,7 @@ class SimpleButton extends StatelessWidget {
   final double height;
   final TextStyle? textStyle;
   final VoidCallback onTap;
+  final bool? enable;
   const SimpleButton(
       {super.key,
       required this.type,
@@ -18,6 +20,7 @@ class SimpleButton extends StatelessWidget {
       required this.width,
       this.textStyle,
       required this.height,
+      this.enable,
       required this.onTap});
 
   @override
@@ -28,8 +31,10 @@ class SimpleButton extends StatelessWidget {
         width: width,
         height: height,
         decoration: BoxDecoration(
-          color: type.color,
-          border: Border.all(color: type.borderColor, width: 3.width),
+          color: (enable ?? true) ? type.color : Colors.grey,
+          border: Border.all(
+              color: (enable ?? true) ? type.borderColor : MyColor.neutral100,
+              width: 3.width),
           borderRadius: BorderRadius.circular(16.height),
         ),
         child: Center(

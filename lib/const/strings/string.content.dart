@@ -53,7 +53,7 @@ class StringContent {
   static StringRegion home = StringRegion(jp: 'ホームへ');
   static StringRegion detailRecept = StringRegion(jp: '注文詳細');
   static StringRegion historyRecept = StringRegion(jp: '注文履歴');
-  static StringRegion total = StringRegion(jp: '合計');
+  static StringRegion total = StringRegion(jp: '小計 (Sub total)');
   static var loginError = StringRegion(jp: 'ログインエラーが発生しました');
   static var goLandingPage = StringRegion(jp: '公式ウェブサイトへ');
   static var listDevice = StringRegion(jp: '端末一覧');
@@ -100,5 +100,9 @@ class StringContent {
   static var unread = StringRegion(jp: 'UNREAD');
   static var waitingAdminJoin = StringRegion(jp: 'マネージャーが入っております。しばらくお待ちください。');
   static var waitAndSmile = StringRegion(jp: 'お待ちください...');
+  static var unitCurrency = StringRegion(jp: '円', us: '', vn: 'VNĐ');
+  static var successDefault = StringRegion(jp: '成功', us: '', vn: '');
+  static var confirm = StringRegion(jp: '注文確定 (Comfirm)', us: '', vn: '');
+  static var payment = StringRegion(jp: 'お支払い (Payment)', us: '', vn: '');
   // static var unread = StringRegion(jp: '未読');
 }

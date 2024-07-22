@@ -13,6 +13,7 @@ class NavbarCubit extends Cubit<NavbarState> {
           indexSelected: TypeNavBar.none,
           showMessagePopup: false,
           currentPageView: TypePageView.home.index,
+          showOrderStack: false,
           showNavBar: true,
         ));
   changeIndexSelected({required TypeNavBar indexSelected}) {
@@ -49,6 +50,10 @@ class NavbarCubit extends Cubit<NavbarState> {
 
   resetShowNavBar() {
     emit(state.copyWith(showNavBar: true));
+  }
+
+  changeOrderStack({required bool showOrderStack}) {
+    emit(state.copyWith(showOrderStack: showOrderStack));
   }
 }
 

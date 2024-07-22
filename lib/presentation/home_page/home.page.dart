@@ -6,6 +6,7 @@ import 'package:lapaz/presentation/chat/wrap_stack_message.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/home_page/widget/center_view_home_page.dart';
 import 'package:lapaz/presentation/home_page/widget/navbar.dart';
+import 'package:lapaz/presentation/order/wrap_stack_order.dart';
 import 'package:lapaz/presentation/private_page/center_view_private.dart';
 
 class HomePage extends StatelessWidget {
@@ -26,49 +27,51 @@ class HomePage extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
-            child: Stack(
-              children: [
-                BlocBuilder<NavbarCubit, NavbarState>(
-                  buildWhen: (previous, current) =>
-                      previous != current &&
-                      previous.currentPageView != current.currentPageView,
-                  builder: (context, state) {
-                    return Column(
-                      children: [
-                        Expanded(
-                          child: WrapStackMessage(
-                            child: PageView(
-                              controller:
-                                  context.read<NavbarCubit>().pageController,
-                              physics: const NeverScrollableScrollPhysics(),
-                              children: const [
-                                CenterViewHomePage(),
-                                CenterViewCall(),
-                                CenterViewPrivate(),
-                              ],
+            child: WrapStackOrder(
+              child: Stack(
+                children: [
+                  BlocBuilder<NavbarCubit, NavbarState>(
+                    buildWhen: (previous, current) =>
+                        previous != current &&
+                        previous.currentPageView != current.currentPageView,
+                    builder: (context, state) {
+                      return Column(
+                        children: [
+                          Expanded(
+                            child: WrapStackMessage(
+                              child: PageView(
+                                controller:
+                                    context.read<NavbarCubit>().pageController,
+                                physics: const NeverScrollableScrollPhysics(),
+                                children: const [
+                                  CenterViewHomePage(),
+                                  CenterViewCall(),
+                                  CenterViewPrivate(),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                Column(
-                  children: [
-                    const Spacer(),
-                    BlocBuilder<NavbarCubit, NavbarState>(
-                      buildWhen: (previous, current) =>
-                          previous != current &&
-                          previous.indexSelected != current.indexSelected,
-                      builder: (context, state) {
-                        return NavBar(
-                          typeNavBar: state.indexSelected,
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ],
+                        ],
+                      );
+                    },
+                  ),
+                  Column(
+                    children: [
+                      const Spacer(),
+                      BlocBuilder<NavbarCubit, NavbarState>(
+                        buildWhen: (previous, current) =>
+                            previous != current &&
+                            previous.indexSelected != current.indexSelected,
+                        builder: (context, state) {
+                          return NavBar(
+                            typeNavBar: state.indexSelected,
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

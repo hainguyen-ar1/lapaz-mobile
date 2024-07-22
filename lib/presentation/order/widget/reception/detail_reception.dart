@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/strings/string.content.dart';
+import 'package:lapaz/const/style/color.asset.dart';
+import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/order/widget/reception/item_order.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
 
@@ -9,32 +13,43 @@ class DetailReception extends StatelessWidget {
   const DetailReception({super.key});
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        SizedBox(
-          height: MediaQuery.of(context).size.height -
-              264 -
-              24, //24 safe area header
-          child: Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 24, top: 24, right: 24),
-              child: ListView.builder(
-                itemCount: 10,
-                itemBuilder: (context, index) {
-                  return const ItemOrder();
-                },
+    return BlocBuilder<ReceptionCubit, ReceptionState>(
+      buildWhen: (previous, current) =>
+          previous.changeItemOrderCart != current.changeItemOrderCart,
+      builder: (context, state) {
+        return Column(
+          children: [
+            SizedBox(
+              height: MediaQuery.of(context).size.height -
+                  264 -
+                  24, //24 safe area header
+              child: Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 24, top: 24, right: 24),
+                  child: ListView.builder(
+                    itemCount: state.itemOrderCart.length,
+                    itemBuilder: (context, index) {
+                      return ItemOrder(
+                        data: state.itemOrderCart[index],
+                      );
+                    },
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
-        const BottomDetailReception(),
-      ],
+            BottomDetailReception(
+              totalItemOrderCart: context.read<ReceptionCubit>().totalPrice,
+            ),
+          ],
+        );
+      },
     );
   }
 }
 
 class BottomDetailReception extends StatelessWidget {
-  const BottomDetailReception({super.key});
+  final int totalItemOrderCart;
+  const BottomDetailReception({super.key, required this.totalItemOrderCart});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +61,7 @@ class BottomDetailReception extends StatelessWidget {
           BoxShadow(
             color: Colors.black.withOpacity(0.2),
             blurRadius: 4,
-            offset: Offset(4, -1), // Shadow position
+            offset: const Offset(4, -1), // Shadow position
           ),
         ],
       ),
@@ -60,31 +75,40 @@ class BottomDetailReception extends StatelessWidget {
           Row(
             children: [
               Text(StringContent.total.text),
-              Spacer(),
-              Text('550円'),
+              const Spacer(),
+              Text(
+                '$totalItemOrderCart ${StringContent.unitCurrency.text}',
+                style: MyTextStyle.weight500With(size: 20, lineHeight: 24)
+                    .copyWith(color: MyColor.neutral900),
+              ),
             ],
           ),
-          SizedBox(
+          const SizedBox(
             height: 16,
           ),
           SimpleButton(
               type: TypeSimpButton.orange,
-              onTap: _callSwiftFunction,
-              content: "注文確定 (Comfirm)",
+              onTap: () {
+                context.read<ReceptionCubit>().createOrder(onRes: (sucess) {
+                  sucess.when(
+                    success: (success) {
+                      context.showSnackBar(
+                          content: sucess.response.message ?? '');
+                    },
+                    error: (error) {
+                      context.showSnackBar(content: error.content ?? '');
+                    },
+                  );
+                });
+              },
+              content: StringContent.confirm.text,
+              enable: context.read<ReceptionCubit>().totalItemOrderCart > 0,
+              textStyle: MyTextStyle.weight700With(size: 20, lineHeight: 24)
+                  .copyWith(color: Colors.white),
               width: MediaQuery.of(context).size.width / 3 - 48,
               height: 52)
         ],
       ),
     );
-  }
-
-  Future<void> _callSwiftFunction() async {
-    const platform = MethodChannel('com.amco.square/channelSquare');
-    try {
-      final String result = await platform.invokeMethod('callSquareFunction');
-      print(result);
-    } on PlatformException catch (e) {
-      print("Failed to call Swift function: '${e.message}'.");
-    }
   }
 }

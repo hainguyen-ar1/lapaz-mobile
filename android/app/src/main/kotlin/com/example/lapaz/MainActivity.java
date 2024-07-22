@@ -33,7 +33,8 @@ public class MainActivity extends FlutterActivity {
             .setMethodCallHandler(
                 (call, result) -> {
                     if (call.method.equals("callSquareFunction")) {
-                        startTransaction();
+                        int totalPrice=call.arguments();
+                        startTransaction(totalPrice);
                         // String greeting = sayHello();
                         // result.success(greeting);
                     } else {
@@ -43,9 +44,9 @@ public class MainActivity extends FlutterActivity {
             );
     }
     
-    public void startTransaction() {
+    public void startTransaction(int totalPrice) {
         ChargeRequest request = new ChargeRequest.Builder(
-                1,
+                totalPrice,
                 CurrencyCode.JPY)
                 .build();
         try {

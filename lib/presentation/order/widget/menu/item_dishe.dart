@@ -1,50 +1,50 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/model/order/category_lv3.res.dart';
+import 'package:lapaz/presentation/order/reception_cubit/item_order_cart.model.dart';
+import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 
 class ItemDishe extends StatelessWidget {
-  final String imageUrl;
-  final String name;
-  final double price;
-  const ItemDishe(
-      {super.key,
-      required this.imageUrl,
-      required this.name,
-      required this.price});
+  final ItemCateLv3 dataItem;
+  const ItemDishe({
+    super.key,
+    required this.dataItem,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 208,
-      width: ((MediaQuery.of(context).size.width * 17 / 30) - 72) / 4,
       decoration: BoxDecoration(
-        color: MyColor.neutral100,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2),
             blurRadius: 2,
-            offset: Offset(0, 1), // Shadow position
+            offset: const Offset(0, 1), // Shadow position
           ),
         ],
       ),
       child: Column(
         children: [
           Image.network(
-            imageUrl,
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxRmYX4OqLGoOrbQXe2XFcDAbNphmu7dgkdQ&s",
             height: 108,
             fit: BoxFit.contain,
           ),
-          SizedBox(
+          const SizedBox(
             height: 16,
           ),
           SizedBox(
             height: 36,
             child: Text(
-              name,
+              dataItem.name ?? "",
               style: MyTextStyle.weight500With(size: 14, lineHeight: 18 / 14)
                   .copyWith(color: MyColor.neutral900),
               // maxLines: 2,
@@ -57,13 +57,21 @@ class ItemDishe extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  "$price円",
+                  "${dataItem.price ?? "*"} ${StringContent.unitCurrency.text}",
                   style:
                       MyTextStyle.weight400With(size: 14, lineHeight: 18 / 14)
                           .copyWith(color: MyColor.neutral700),
                 ),
                 const Spacer(),
-                SvgPicture.asset(AssetPath().icPlus)
+                WrapDisableMultiClick(
+                  onTap: () {
+                    context.read<ReceptionCubit>().addItemOrderCart(
+                        newItem: ItemOrderCart(item: dataItem, quantity: 1));
+                  },
+                  child: SvgPicture.asset(
+                    AssetPath().icPlus,
+                  ),
+                )
               ],
             ),
           )

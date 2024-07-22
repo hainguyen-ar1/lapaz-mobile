@@ -61,5 +61,7 @@ class AssetPath {
   String get icChat => withFileName(fileName: 'ic_chat.svg');
   String get icToken => withFileName(fileName: 'ic_token.svg');
   String get circleOutside => withFileName(fileName: 'circle_outside.svg');
+  String get icSearch => withFileName(fileName: 'ic_search.svg');
+  String get icQR => withFileName(fileName: 'ic_qr.svg');
   String get idolHomeTablet => withFileName(fileName: 'idol_home_tablet.png');
 }

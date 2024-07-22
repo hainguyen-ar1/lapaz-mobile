@@ -9,7 +9,6 @@ import 'package:lapaz/data/model/enum/button_navbar.type.dart';
 import 'package:lapaz/presentation/admin/layer_holding.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/home_page/widget/button_navbar.dart';
-import 'package:lapaz/router/router.path.dart';
 
 class NavBar extends StatelessWidget {
   final TypeNavBar typeNavBar;
@@ -82,9 +81,9 @@ class NavBar extends StatelessWidget {
                           typeNavBar: TypeNavBar.order,
                           isSelected: typeNavBar == TypeNavBar.order,
                           onTap: () {
-                            context.read<NavbarCubit>().changeIndexSelected(
-                                indexSelected: TypeNavBar.none);
-                            context.push(MainRouterPath.routerOrderPage);
+                            context
+                                .read<NavbarCubit>()
+                                .changeOrderStack(showOrderStack: true);
                           },
                         ),
                       ],

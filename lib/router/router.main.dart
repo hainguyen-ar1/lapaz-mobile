@@ -167,21 +167,6 @@ final router = GoRouter(
         }),
 
     GoRoute(
-      path: MainRouterPath.routerOrderPage,
-      builder: (context, state) => MultiBlocProvider(
-        providers: [
-          BlocProvider(
-            lazy: false,
-            create: (context) => MenuCubit(),
-          ),
-          BlocProvider(
-            create: (context) => ReceptionCubit(),
-          ),
-        ],
-        child: const OrderPage(),
-      ),
-    ),
-    GoRoute(
         path: MainRouterPath.routerIdolCallPage,
         builder: (context, state) {
           // var extra = state.extra as IdolCallExtra;

@@ -20,8 +20,8 @@ RoomCallFirebase _$RoomCallFirebaseFromJson(Map<String, dynamic> json) =>
       motion: json['motion'] as String?,
       motionAdmin: json['motion_admin'] as String?,
       status: json['status'] as String?,
-      userShowVrm: $enumDecodeNullable(
-          _$UserControlVrmEnumMap, json['user_control_vrm']),
+      userShowVrm:
+          $enumDecodeNullable(_$UserShowVrmEnumMap, json['user_control_vrm']),
     );
 
 Map<String, dynamic> _$RoomCallFirebaseToJson(RoomCallFirebase instance) =>
@@ -36,10 +36,10 @@ Map<String, dynamic> _$RoomCallFirebaseToJson(RoomCallFirebase instance) =>
       'motion': instance.motion,
       'motion_admin': instance.motionAdmin,
       'status': instance.status,
-      'user_control_vrm': _$UserControlVrmEnumMap[instance.userShowVrm],
+      'user_control_vrm': _$UserShowVrmEnumMap[instance.userShowVrm],
     };
 
-const _$UserControlVrmEnumMap = {
+const _$UserShowVrmEnumMap = {
   UserShowVrm.admin: 'admin',
   UserShowVrm.talent: 'talent',
 };

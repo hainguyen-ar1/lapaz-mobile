@@ -20,4 +20,9 @@ class MyError {
   static const String getListMotionFailure = 'get list motion failure';
   static const String updateUidToFirebaseFailure =
       'update uid to firebase failure';
+  static const String getCateLv1Failure = 'get category level 1 failure';
+  static const String getCateLv2Failure = 'get category level 2 failure';
+  static const String getCateLv3Failure = 'get category level 3 failure';
+  static const String createOrderFailure = 'create order failure';
+  static const String getHistoryOrderFailure = 'get history order failure';
 }

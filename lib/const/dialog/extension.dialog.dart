@@ -253,4 +253,20 @@ extension ExtensionDialog on BuildContext {
       },
     );
   }
+
+  void showSnackBar({required String content}) {
+    final snackBar = SnackBar(
+      content: Text(content),
+      duration: const Duration(seconds: 2),
+      action: SnackBarAction(
+        label: 'OK',
+        onPressed: () {
+          // Xử lý khi nhấn vào nút "Undo"
+        },
+      ),
+    );
+
+    // Hiển thị SnackBar
+    ScaffoldMessenger.of(this).showSnackBar(snackBar);
+  }
 }
