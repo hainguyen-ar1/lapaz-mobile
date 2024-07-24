@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
+import 'package:lapaz/presentation/qr/qr_scan.view.dart';
+import 'package:lapaz/presentation/qr/qr_scan_cubit/qr_scan_cubit.dart';
 
 class HeaderMenu extends StatelessWidget {
   const HeaderMenu({super.key});
@@ -87,17 +90,29 @@ class HeaderMenu extends StatelessWidget {
           const SizedBox(
             width: 15,
           ),
-          Container(
-            height: 40,
-            width: 64,
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: const Color(0xFFDDDDE3),
+          WrapDisableMultiClick(
+            onTap: () {
+              showDialog(
+                  context: context,
+                  builder: (context) => BlocProvider(
+                        create: (context) => QrScanCubit(),
+                        // child: const BarcodeScannerWithZoom(),
+                        child: const QrScanView(),
+                      ));
+              // builder: (context) => const BarcodeScannerWithZoom());
+            },
+            child: Container(
+              height: 40,
+              width: 64,
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: const Color(0xFFDDDDE3),
+                ),
+                borderRadius: BorderRadius.circular(16),
               ),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Center(
-              child: SvgPicture.asset(AssetPath().icQR),
+              child: Center(
+                child: SvgPicture.asset(AssetPath().icQR),
+              ),
             ),
           ),
           const SizedBox(

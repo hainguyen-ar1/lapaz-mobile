@@ -104,5 +104,12 @@ class StringContent {
   static var successDefault = StringRegion(jp: '成功', us: '', vn: '');
   static var confirm = StringRegion(jp: '注文確定 (Comfirm)', us: '', vn: '');
   static var payment = StringRegion(jp: 'お支払い (Payment)', us: '', vn: '');
+  static var scanQr = StringRegion(jp: 'QRコードのスキャン', us: '', vn: '');
+  static var scanJan = StringRegion(jp: 'JANコードのスキャン', us: '', vn: '');
+  static var scanQrDescript =
+      StringRegion(jp: '注文したいもののQRコードをスキャンしてください', us: '', vn: '');
+  static var scanJanDescript =
+      StringRegion(jp: '注文したいもののJANコードをスキャンしてください', us: '', vn: '');
+
   // static var unread = StringRegion(jp: '未読');
 }
