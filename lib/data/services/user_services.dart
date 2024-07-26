@@ -1,5 +1,7 @@
 // ignore_for_file: empty_catches, deprecated_member_use
 
+import 'dart:convert';
+
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
@@ -17,6 +19,7 @@ class ServiceUser extends BaseService {
       {required String email,
       required String password,
       required TypeUserLogin type}) async {
+    // login2();
     try {
       var res = await postWithBody(
         api: 'auth/login',

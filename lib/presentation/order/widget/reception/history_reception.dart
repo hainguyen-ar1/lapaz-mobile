@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
@@ -17,25 +18,22 @@ class HistoryReception extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SizedBox(
-          height: MediaQuery.of(context).size.height - 264 - 24,
-          child: Expanded(
-            child: BlocBuilder<ReceptionCubit, ReceptionState>(
-              buildWhen: (previous, current) =>
-                  previous.orderChange != current.orderChange ||
-                  previous.total != current.total,
-              builder: (context, state) {
-                var data = state.orders;
-                return ListView.builder(
-                  itemCount: data.length,
-                  itemBuilder: (context, index) {
-                    return ItemOrderHistory(
-                      data: data[index],
-                    );
-                  },
-                );
-              },
-            ),
+        Expanded(
+          child: BlocBuilder<ReceptionCubit, ReceptionState>(
+            buildWhen: (previous, current) =>
+                previous.orderChange != current.orderChange ||
+                previous.total != current.total,
+            builder: (context, state) {
+              var data = state.orders;
+              return ListView.builder(
+                itemCount: data.length,
+                itemBuilder: (context, index) {
+                  return ItemOrderHistory(
+                    data: data[index],
+                  );
+                },
+              );
+            },
           ),
         ),
         const BottomHistoryReception()
@@ -56,30 +54,33 @@ class ItemOrderHistory extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 24, top: 24, right: 24),
+          padding:
+              EdgeInsets.only(left: 24.width, top: 24.height, right: 24.width),
           child: Column(
             children: [
               Row(
                 children: [
                   Text(
                     '#${data.id.toString()}',
-                    style: MyTextStyle.weight500With(size: 16, lineHeight: 20)
+                    style: MyTextStyle.weight500With(
+                            size: 16.height, lineHeight: 20.height)
                         .copyWith(color: MyColor.neutral900),
                   ),
                   const Spacer(),
                   Text(
                     timemShow,
-                    style: MyTextStyle.weight400With(size: 14, lineHeight: 18)
+                    style: MyTextStyle.weight400With(
+                            size: 14.height, lineHeight: 18.height)
                         .copyWith(color: MyColor.neutral900),
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 16,
+              SizedBox(
+                height: 16.height,
               ),
               if (data.orderProducts != null && data.orderProducts!.isNotEmpty)
                 SizedBox(
-                  height: 80.0 * itemCount,
+                  height: 80.height * itemCount,
                   child: ListView.builder(
                     itemCount: itemCount,
                     physics: const NeverScrollableScrollPhysics(),
@@ -89,20 +90,22 @@ class ItemOrderHistory extends StatelessWidget {
                   ),
                 ),
               const Divider(),
-              const SizedBox(
-                height: 16,
+              SizedBox(
+                height: 16.height,
               ),
               Row(
                 children: [
                   Text(
                     '${StringContent.total.text}:',
-                    style: MyTextStyle.weight400With(size: 14, lineHeight: 18)
+                    style: MyTextStyle.weight400With(
+                            size: 14.height, lineHeight: 18.height)
                         .copyWith(color: MyColor.neutral700),
                   ),
                   const Spacer(),
                   Text(
                     '${data.total.toString()} ${StringContent.unitCurrency.text}',
-                    style: MyTextStyle.weight500With(size: 16, lineHeight: 20)
+                    style: MyTextStyle.weight500With(
+                            size: 16.height, lineHeight: 20.height)
                         .copyWith(color: MyColor.neutral900),
                   ),
                 ],
@@ -114,7 +117,7 @@ class ItemOrderHistory extends StatelessWidget {
           height: 24,
         ),
         Container(
-          height: 4,
+          height: 4.height,
           width: double.infinity,
           color: MyColor.neutral50,
         )
@@ -131,46 +134,61 @@ class ItemProductInOrderHistory extends StatelessWidget {
   Widget build(BuildContext context) {
     var totalPrice = (data.quantity ?? 1) * (data.price ?? 0);
     return Container(
-        height: 80,
+        height: 80.height,
         alignment: Alignment.topLeft,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-                height: 64,
-                width: 64,
+                height: 64.height,
+                width: 64.width,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(16.height),
                   image: const DecorationImage(
                     image: NetworkImage(
                         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxRmYX4OqLGoOrbQXe2XFcDAbNphmu7dgkdQ&s"),
                     fit: BoxFit.cover,
                   ),
                 )),
-            const SizedBox(
-              width: 16,
+            SizedBox(
+              width: 16.width,
             ),
             Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(
-                  height: 6,
+                SizedBox(
+                  height: 6.height,
                 ),
-                Text(data.product?.name ?? ''),
-                const SizedBox(
-                  height: 16,
+                Text(
+                  data.product?.name ?? '',
+                  style: MyTextStyle.weight500With(
+                          size: 14.height, lineHeight: 18.height)
+                      .copyWith(color: MyColor.neutral500),
                 ),
                 SizedBox(
-                  width: MediaQuery.of(context).size.width / 3 - 129,
+                  height: 16.height,
+                ),
+                SizedBox(
+                  width: 242.width,
+                  // width: MediaQuery.of(context).size.width / 3 - 129.width,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('x${(data.quantity ?? 1).toString()}'),
+                      Text(
+                        'x${(data.quantity ?? 1).toString()}',
+                        style: MyTextStyle.weight400With(
+                                size: 14.height, lineHeight: 18.height)
+                            .copyWith(color: MyColor.neutral700),
+                      ),
                       const Spacer(),
                       Text(
-                          '${totalPrice.toString()} ${StringContent.unitCurrency.text}'),
+                        '${totalPrice.toString()} ${StringContent.unitCurrency.text}',
+                        style: MyTextStyle.weight400With(
+                                size: 14.height, lineHeight: 18.height)
+                            .copyWith(color: MyColor.neutral700),
+                      ),
                     ],
                   ),
                 )
@@ -188,37 +206,43 @@ class BottomHistoryReception extends StatelessWidget {
   Widget build(BuildContext context) {
     var totalPaid = context.read<ReceptionCubit>().totalPaid;
     return Container(
-      height: 132,
+      height: 132.height,
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2),
-            blurRadius: 4,
+            blurRadius: 4.height,
             offset: const Offset(4, -1), // Shadow position
           ),
         ],
       ),
-      padding: const EdgeInsets.only(
-        left: 24,
-        top: 16,
-        right: 24,
+      padding: EdgeInsets.only(
+        left: 24.width,
+        top: 16.height,
+        right: 24.width,
       ),
       child: Column(
         children: [
           Row(
             children: [
-              Text(StringContent.total.text),
+              Text(
+                StringContent.amount.text,
+                style: MyTextStyle.weight500With(
+                        size: 14.height, lineHeight: 18.height)
+                    .copyWith(color: MyColor.neutral500),
+              ),
               const Spacer(),
               Text(
                 '$totalPaid ${StringContent.unitCurrency.text}',
-                style: MyTextStyle.weight500With(size: 20, lineHeight: 24)
+                style: MyTextStyle.weight500With(
+                        size: 20.height, lineHeight: 24.height)
                     .copyWith(color: MyColor.neutral900),
               ),
             ],
           ),
-          const SizedBox(
-            height: 16,
+          SizedBox(
+            height: 16.height,
           ),
           SimpleButton(
               type: TypeSimpButton.orange,
@@ -228,10 +252,11 @@ class BottomHistoryReception extends StatelessWidget {
               },
               content: StringContent.payment.text,
               enable: context.read<ReceptionCubit>().totalPaid > 0,
-              textStyle: MyTextStyle.weight700With(size: 20, lineHeight: 24)
+              textStyle: MyTextStyle.weight700With(
+                      size: 20.height, lineHeight: 24.height)
                   .copyWith(color: Colors.white),
-              width: MediaQuery.of(context).size.width / 3 - 48,
-              height: 52)
+              width: MediaQuery.of(context).size.width / 3 - 48.width,
+              height: 52.height)
         ],
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/base/simp.res.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
@@ -12,6 +13,8 @@ part 'reception_state.dart';
 
 class ReceptionCubit extends Cubit<ReceptionState> {
   final OrderReposisotry _orderReposisotry = OrderReposisotry();
+  final TextEditingController textController = TextEditingController();
+  final FocusNode focusNode = FocusNode();
   ReceptionCubit()
       : super(const ReceptionState(
           showHistory: false,
@@ -20,8 +23,23 @@ class ReceptionCubit extends Cubit<ReceptionState> {
           orders: [],
           orderChange: 1,
           total: 0,
+          showBoxSearch: false,
         )) {
     getHistoryOrder();
+    textController.addListener(() {
+      var value = textController.value.text;
+      print('---change text: $value');
+    });
+    focusNode.addListener(() {
+      emit(state.copyWith(showBoxSearch: focusNode.hasFocus));
+    });
+  }
+
+  @override
+  Future<void> close() {
+    textController.dispose();
+    focusNode.dispose();
+    return super.close();
   }
 
   int get totalItemOrderCart {

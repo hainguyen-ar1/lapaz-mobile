@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
@@ -11,9 +12,9 @@ class CategoryLv2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 24, top: 24, right: 24),
+      padding: EdgeInsets.only(left: 24.width, top: 24.height, right: 24.width),
       child: SizedBox(
-        height: 40,
+        height: 40.height,
         width: double.infinity,
         child: Row(
           children: [
@@ -41,8 +42,8 @@ class CategoryLv2 extends StatelessWidget {
                                   state.idCate2selected,
                               name: state.categoryLv2[index].name ?? ''),
                         ),
-                        const SizedBox(
-                          width: 8,
+                        SizedBox(
+                          width: 8.width,
                         )
                       ],
                     );
@@ -66,9 +67,9 @@ class ItemCategory2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 40,
+      height: 40.height,
       alignment: Alignment.center,
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+      padding: EdgeInsets.fromLTRB(16.width, 0, 16.width, 0),
       decoration: BoxDecoration(
         color: isSelected ? MyColor.secondary700 : Colors.white,
         borderRadius: BorderRadius.circular(12),
@@ -78,7 +79,7 @@ class ItemCategory2 extends StatelessWidget {
       ),
       child: Text(
         name,
-        style: MyTextStyle.weight500With(size: 14, lineHeight: 18)
+        style: MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
             .copyWith(color: isSelected ? Colors.white : MyColor.neutral500),
       ),
     );

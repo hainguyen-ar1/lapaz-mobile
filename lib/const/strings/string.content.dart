@@ -54,6 +54,7 @@ class StringContent {
   static StringRegion detailRecept = StringRegion(jp: '注文詳細');
   static StringRegion historyRecept = StringRegion(jp: '注文履歴');
   static StringRegion total = StringRegion(jp: '小計 (Sub total)');
+  static StringRegion amount = StringRegion(jp: '合計 (Amount)');
   static var loginError = StringRegion(jp: 'ログインエラーが発生しました');
   static var goLandingPage = StringRegion(jp: '公式ウェブサイトへ');
   static var listDevice = StringRegion(jp: '端末一覧');

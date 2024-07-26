@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -12,6 +13,7 @@ import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
+import 'package:lapaz/data/services/override_handshake.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
 import 'package:lapaz/presentation/splash/splash.bloc.dart';
@@ -42,6 +44,7 @@ void main() async {
   final authenticationRepository =
       AuthenticationRepository(userRepository: userRepository);
   final firebaseRepo = FirebaseRepo();
+  HttpOverrides.global = MyHttpOverrides();
   runApp(MyApp(
     authenticationRepository: authenticationRepository,
     firebaseRepo: firebaseRepo,

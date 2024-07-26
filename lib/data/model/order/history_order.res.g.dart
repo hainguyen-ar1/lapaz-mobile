@@ -9,7 +9,7 @@ part of 'history_order.res.dart';
 HistoryOrderRes _$HistoryOrderResFromJson(Map<String, dynamic> json) =>
     HistoryOrderRes(
       status: $enumDecodeNullable(_$StatusResEnumMap, json['status']),
-      message: json['messsage'] as String?,
+      message: json['message'] as String?,
       data: json['data'] == null
           ? null
           : DataHistoryOrderRes.fromJson(json['data'] as Map<String, dynamic>),

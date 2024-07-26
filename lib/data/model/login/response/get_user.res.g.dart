@@ -25,7 +25,8 @@ Map<String, dynamic> _$GetUserResponseToJson(GetUserResponse instance) =>
 UserData _$UserDataFromJson(Map<String, dynamic> json) => UserData(
       id: (json['id'] as num?)?.toInt(),
       loginId: json['login_id'] as String?,
-      userType: json['user_type'] as String?,
+      userType: $enumDecodeNullable(_$TypeUserLoginEnumMap, json['user_type'],
+          unknownValue: TypeUserLogin.talent),
       numberOfZone: json['number_of_zone'] as String?,
       tableNumber: json['table_number'] as String?,
       uuid: json['uuid'] as String?,
@@ -40,7 +41,7 @@ UserData _$UserDataFromJson(Map<String, dynamic> json) => UserData(
 Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
       'id': instance.id,
       'login_id': instance.loginId,
-      'user_type': instance.userType,
+      'user_type': _$TypeUserLoginEnumMap[instance.userType],
       'number_of_zone': instance.numberOfZone,
       'table_number': instance.tableNumber,
       'uuid': instance.uuid,
@@ -51,3 +52,10 @@ Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
       'store_id': instance.storeId,
       'zone_id': instance.zoneId,
     };
+
+const _$TypeUserLoginEnumMap = {
+  TypeUserLogin.tablet: 'tablet',
+  TypeUserLogin.admin: 'admin',
+  TypeUserLogin.talent: 'talent',
+  TypeUserLogin.kitchen: 'kitchen',
+};

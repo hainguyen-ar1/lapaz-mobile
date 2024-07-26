@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
@@ -26,13 +27,13 @@ class QrScanView extends StatelessWidget {
               onTap: () => Navigator.pop(context),
               child: Container(
                 height: double.infinity,
-                width: (MediaQuery.of(context).size.width - 384) / 2,
+                width: (MediaQuery.of(context).size.width - 384.width) / 2,
                 color: Colors.transparent,
               ),
             ),
             Container(
-              height: MediaQuery.of(context).size.height - 48,
-              width: 384,
+              height: MediaQuery.of(context).size.height - 48.height,
+              width: 384.width,
               color: Colors.white,
               child: Column(
                 children: [
@@ -50,8 +51,8 @@ class QrScanView extends StatelessWidget {
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, child) {
                         return Container(
-                          height: 200,
-                          width: 200,
+                          height: 200.height,
+                          width: 200.width,
                           color: Colors.red,
                           child: const Text('error builder'),
                         );
@@ -60,7 +61,7 @@ class QrScanView extends StatelessWidget {
                     ),
                   )),
                   Container(
-                    height: 170,
+                    height: 170.height,
                     width: double.infinity,
                     color: const Color(0xFFEBA400).withOpacity(0.2),
                     child: Column(
@@ -100,9 +101,9 @@ class QrScanView extends StatelessWidget {
                               const Spacer(),
                               SimpButtonWithChild(
                                 type: TypeSimpButton.grey,
-                                height: 52,
+                                height: 52.height,
                                 onTap: () => Navigator.pop(context),
-                                width: 150,
+                                width: 150.width,
                                 child: Text(
                                   StringContent.cancel.text,
                                   style: MyTextStyle.weight700With(
@@ -122,8 +123,8 @@ class QrScanView extends StatelessWidget {
                                           .read<QrScanCubit>()
                                           .changeModeScan();
                                     },
-                                    height: 52,
-                                    width: 150,
+                                    height: 52.height,
+                                    width: 150.width,
                                     child: state.isQrMode
                                         ? SvgPicture.asset(AssetPath().icJan)
                                         : SvgPicture.asset(
@@ -149,7 +150,7 @@ class QrScanView extends StatelessWidget {
               },
               child: Container(
                 height: double.infinity,
-                width: (MediaQuery.of(context).size.width - 384) / 2,
+                width: (MediaQuery.of(context).size.width - 384.width) / 2,
                 color: Colors.transparent,
               ),
             ),
@@ -170,34 +171,36 @@ class HeaderScan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 144,
+      height: 144.height,
       width: double.infinity,
       color: const Color(0xFFEBA400).withOpacity(0.2),
       child: Column(
         children: [
-          const SizedBox(
-            height: 25,
+          SizedBox(
+            height: 25.height,
           ),
           SvgPicture.asset(
             isQrMode ? AssetPath().icQR : AssetPath().icJan,
             color: MyColor.primary500,
           ),
-          const SizedBox(
-            height: 15,
+          SizedBox(
+            height: 15.height,
           ),
           Text(
             isQrMode ? StringContent.scanQr.text : StringContent.scanJan.text,
-            style: MyTextStyle.weight500With(size: 20, lineHeight: 24)
+            style: MyTextStyle.weight500With(
+                    size: 20.height, lineHeight: 24.height)
                 .copyWith(color: Colors.black),
           ),
-          const SizedBox(
-            height: 17,
+          SizedBox(
+            height: 17.height,
           ),
           Text(
             isQrMode
                 ? StringContent.scanQrDescript.text
                 : StringContent.scanJanDescript.text,
-            style: MyTextStyle.weight500With(size: 14, lineHeight: 18)
+            style: MyTextStyle.weight500With(
+                    size: 14.height, lineHeight: 18.height)
                 .copyWith(color: MyColor.neutral500),
           )
         ],

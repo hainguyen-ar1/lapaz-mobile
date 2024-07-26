@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
@@ -15,54 +16,59 @@ class ItemOrder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: EdgeInsets.only(bottom: 16.height),
       child: SizedBox(
-        height: 64,
-        width: MediaQuery.of(context).size.width / 3 - 48,
+        height: 64.height,
+        width: MediaQuery.of(context).size.width / 3 - 48.width,
         child: Row(
           children: [
             Container(
-                height: 64,
-                width: 64,
+                height: 64.height,
+                width: 64.height,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(16.height),
                   image: const DecorationImage(
                     image: NetworkImage(
                         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxRmYX4OqLGoOrbQXe2XFcDAbNphmu7dgkdQ&s"),
                     fit: BoxFit.cover,
                   ),
                 )),
-            const SizedBox(
-              width: 16,
+            SizedBox(
+              width: 16.width,
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(
-                  height: 3,
+                SizedBox(
+                  height: 3.height,
                 ),
                 Text(
                   data.item.name ?? "",
-                  style:
-                      MyTextStyle.w5_1418.copyWith(color: MyColor.neutral900),
+                  style: MyTextStyle.weight500With(
+                          size: 14.height, lineHeight: 18.height)
+                      .copyWith(color: MyColor.neutral900),
                 ),
                 const Spacer(),
                 Row(
                   children: [
                     Container(
-                      width: (MediaQuery.of(context).size.width / 3 - 129) / 3,
-                      height: 24,
+                      width:
+                          (MediaQuery.of(context).size.width / 3 - 129.width) /
+                              3,
+                      height: 24.height,
                       alignment: Alignment.centerLeft,
                       child: Text(
                         '${data.item.price ?? 0}${StringContent.unitCurrency.text}',
                         style: MyTextStyle.weight400With(
-                                size: 14, lineHeight: 18 / 14)
+                                size: 14.height, lineHeight: 18.height)
                             .copyWith(color: MyColor.neutral700),
                       ),
                     ),
                     Container(
-                      width: (MediaQuery.of(context).size.width / 3 - 129) / 3,
-                      height: 24,
+                      width:
+                          (MediaQuery.of(context).size.width / 3 - 129.width) /
+                              3,
+                      height: 24.height,
                       color: Colors.white,
                       child: Row(
                         children: [
@@ -74,7 +80,12 @@ class ItemOrder extends StatelessWidget {
                               },
                               child: SvgPicture.asset(AssetPath().icReduce)),
                           const Spacer(),
-                          Text(data.quantity.toString()),
+                          Text(
+                            data.quantity.toString(),
+                            style: MyTextStyle.weight500With(
+                                    size: 16.height, lineHeight: 20.height)
+                                .copyWith(color: MyColor.neutral900),
+                          ),
                           const Spacer(),
                           GestureDetector(
                             onTap: () {
@@ -88,20 +99,22 @@ class ItemOrder extends StatelessWidget {
                       ),
                     ),
                     Container(
-                      width: (MediaQuery.of(context).size.width / 3 - 129) / 3,
-                      height: 24,
+                      width:
+                          (MediaQuery.of(context).size.width / 3 - 129.width) /
+                              3,
+                      height: 24.height,
                       alignment: Alignment.centerRight,
                       child: Text(
                         '${(data.item.price ?? 1) * data.quantity}${StringContent.unitCurrency.text}',
                         style: MyTextStyle.weight400With(
-                                size: 14, lineHeight: 18 / 14)
+                                size: 14.height, lineHeight: 18.height)
                             .copyWith(color: MyColor.neutral700),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 3,
+                SizedBox(
+                  height: 3.height,
                 )
               ],
             )

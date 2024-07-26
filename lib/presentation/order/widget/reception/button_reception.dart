@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 
@@ -18,8 +19,8 @@ class ButtonReception extends StatelessWidget {
     return GestureDetector(
       onTap: () => onPressed?.call(),
       child: Container(
-        height: 40,
-        width: 40,
+        height: 40.height,
+        width: 40.width,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           color: isSelected ? MyColor.primary500 : MyColor.neutral50,
@@ -29,8 +30,8 @@ class ButtonReception extends StatelessWidget {
             typeButtonReception == TypeButtonReception.cart
                 ? AssetPath().icCart
                 : AssetPath().icClock,
-            width: 24,
-            height: 24,
+            width: 24.width,
+            height: 24.height,
             color: isSelected ? Colors.white : MyColor.neutral400,
           ),
         ),

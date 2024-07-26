@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
@@ -20,47 +21,63 @@ class ItemDishe extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: 208.height,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(16.height),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2),
-            blurRadius: 2,
+            blurRadius: 2.height,
             offset: const Offset(0, 1), // Shadow position
           ),
         ],
       ),
       child: Column(
         children: [
-          Image.network(
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxRmYX4OqLGoOrbQXe2XFcDAbNphmu7dgkdQ&s",
-            height: 108,
-            fit: BoxFit.contain,
-          ),
-          const SizedBox(
-            height: 16,
-          ),
-          SizedBox(
-            height: 36,
-            child: Text(
-              dataItem.name ?? "",
-              style: MyTextStyle.weight500With(size: 14, lineHeight: 18 / 14)
-                  .copyWith(color: MyColor.neutral900),
-              // maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+          ClipRRect(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16.height), // Bo góc trên bên trái
+              topRight: Radius.circular(16.height), // Bo góc trên bên phải
+            ), // Đặt bán kính bo góc
+            child: Image.network(
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxRmYX4OqLGoOrbQXe2XFcDAbNphmu7dgkdQ&s",
+              height: 108.height,
+              width: double.infinity,
+              fit: BoxFit.cover,
             ),
           ),
-          const Spacer(),
+          SizedBox(
+            height: 16.height,
+          ),
           Padding(
-            padding: const EdgeInsets.only(left: 8, right: 8, bottom: 16),
+            padding: EdgeInsets.symmetric(horizontal: 8.height),
+            child: SizedBox(
+              height: 36.height,
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: Text(
+                  dataItem.name ?? "",
+                  style: MyTextStyle.weight500With(
+                          size: 14.height, lineHeight: 18.height)
+                      .copyWith(color: MyColor.neutral900),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ),
+          // const Spacer(),
+          Padding(
+            padding: EdgeInsets.only(
+                left: 8.width, right: 8.height, bottom: 8.width),
             child: Row(
               children: [
                 Text(
                   "${dataItem.price ?? "*"} ${StringContent.unitCurrency.text}",
-                  style:
-                      MyTextStyle.weight400With(size: 14, lineHeight: 18 / 14)
-                          .copyWith(color: MyColor.neutral700),
+                  style: MyTextStyle.weight400With(
+                          size: 14.height, lineHeight: 18.height)
+                      .copyWith(color: MyColor.neutral700),
                 ),
                 const Spacer(),
                 WrapDisableMultiClick(

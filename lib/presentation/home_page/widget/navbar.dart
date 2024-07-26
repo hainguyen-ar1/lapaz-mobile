@@ -17,7 +17,7 @@ class NavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         BlocBuilder<NavbarCubit, NavbarState>(
           buildWhen: (previous, current) =>
@@ -26,14 +26,14 @@ class NavBar extends StatelessWidget {
             return state.showNavBar
                 ? Container(
                     height: 72.height,
-                    width: 587.width,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       // color: Colors.white,
                       image: DecorationImage(
                           image: AssetImage(AssetPath().bgrNavBar),
                           fit: BoxFit.fill),
                     ),
-                    child: Row(
+                    child: Wrap(
                       children: [
                         SizedBox(
                           width: 24.width,
@@ -86,6 +86,9 @@ class NavBar extends StatelessWidget {
                                 .changeOrderStack(showOrderStack: true);
                           },
                         ),
+                        SizedBox(
+                          width: 39.width,
+                        )
                       ],
                     ),
                   )

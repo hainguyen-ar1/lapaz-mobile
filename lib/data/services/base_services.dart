@@ -96,7 +96,6 @@ class BaseService {
       "Token": (buildType == TypeUserLogin.tablet)
           ? PrefUtil.getToken() ?? ''
           : storage.getToken() ?? '',
-      // "Content-Type": "application/json",
       'Content-Type': 'application/json',
       // "Host": "api.lapaz.vn",
       // "Content-Length": "100",
@@ -107,10 +106,9 @@ class BaseService {
     try {
       var bodyConvert = json.encode(body);
       print("bodyConvert: $bodyConvert");
-      var response = await client
-          .post(Uri.parse('$host/$api'),
-              body: bodyConvert, headers: headers ?? headerToken)
-          .timeout(Duration(seconds: timeOut ?? 5));
+      var response = await client.post(Uri.parse('$host/$api'),
+          body: bodyConvert, headers: headers ?? headerToken);
+      // .timeout(Duration(seconds: timeOut ?? 5));
 
       print("response: ${response.statusCode}");
       print("response: ${response.body}");

@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/config.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/model/login/response/get_user.res.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 
@@ -24,7 +26,7 @@ class AuthenticationBloc
 
   void _onTokenUserChanged(_AuthenticationTokenUserChanged event,
       Emitter<AuthenticationState> emit) {
-    state;
+    buildType = event.user?.userType ?? TypeUserLogin.talent;
     emit(
       event.user != null
           ? AuthenticationState.authenticated(event.user!)

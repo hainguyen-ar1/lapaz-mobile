@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/order/widget/reception/button_reception.dart';
 
@@ -15,7 +17,7 @@ class HeaderReception extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-        height: 132,
+        height: 132.height,
         width: double.infinity,
         decoration: const BoxDecoration(
           color: Colors.white,
@@ -26,7 +28,7 @@ class HeaderReception extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              height: 60,
+              height: 60.height,
               width: double.infinity,
               decoration: const BoxDecoration(
                 color: Colors.white,
@@ -36,21 +38,21 @@ class HeaderReception extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const SizedBox(
-                    width: 24,
+                  SizedBox(
+                    width: 24.width,
                   ),
                   SvgPicture.asset(
                     AssetPath().icBell,
                     color: Colors.black,
                   ),
-                  const SizedBox(
-                    width: 8,
+                  SizedBox(
+                    width: 8.width,
                   ),
                   Text(
-                    '端末1-A',
-                    style:
-                        MyTextStyle.weight500With(size: 20, lineHeight: 24 / 20)
-                            .copyWith(color: MyColor.neutral900),
+                    '端末${(context.read<UserRepository>().getUser()?.id ?? '').toString()}-${(context.read<UserRepository>().getUser()?.id ?? '').toString()}',
+                    style: MyTextStyle.weight500With(
+                            size: 20.height, lineHeight: 24.height)
+                        .copyWith(color: MyColor.neutral900),
                   ),
                   const Spacer(),
                   ButtonReception(
@@ -59,25 +61,25 @@ class HeaderReception extends StatelessWidget {
                       },
                       typeButtonReception: TypeButtonReception.cart,
                       isSelected: !showHistory),
-                  const SizedBox(
-                    width: 8,
+                  SizedBox(
+                    width: 8.width,
                   ),
                   ButtonReception(
                       onPressed: () =>
                           context.read<ReceptionCubit>().showHistory(),
                       typeButtonReception: TypeButtonReception.history,
                       isSelected: showHistory),
-                  const SizedBox(
-                    width: 24,
+                  SizedBox(
+                    width: 24.width,
                   )
                 ],
               ),
             ),
             Container(
-              height: 72,
+              height: 72.height,
               width: double.infinity,
               alignment: Alignment.centerLeft,
-              padding: const EdgeInsets.only(left: 24),
+              padding: EdgeInsets.only(left: 24.width),
               decoration: const BoxDecoration(
                 color: Colors.white,
                 border: Border(
@@ -88,7 +90,8 @@ class HeaderReception extends StatelessWidget {
                 showHistory
                     ? StringContent.historyRecept.text
                     : StringContent.detailRecept.text,
-                style: MyTextStyle.weight500With(size: 18, lineHeight: 24 / 18)
+                style: MyTextStyle.weight500With(
+                        size: 18.height, lineHeight: 24.height)
                     .copyWith(color: MyColor.neutral900),
               ),
             )

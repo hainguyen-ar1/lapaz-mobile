@@ -7,6 +7,7 @@ class ReceptionState extends Equatable {
   final List<OrderHistory> orders;
   final int orderChange;
   final int total;
+  final bool showBoxSearch;
 
   const ReceptionState(
       {required this.showHistory,
@@ -14,7 +15,8 @@ class ReceptionState extends Equatable {
       required this.changeItemOrderCart,
       required this.orders,
       required this.orderChange,
-      required this.total});
+      required this.total,
+      required this.showBoxSearch});
 
   @override
   List<Object> get props => [
@@ -23,7 +25,8 @@ class ReceptionState extends Equatable {
         changeItemOrderCart,
         orders,
         total,
-        orderChange
+        orderChange,
+        showBoxSearch
       ];
 
   ReceptionState copyWith(
@@ -32,14 +35,15 @@ class ReceptionState extends Equatable {
       int? changeItemOrderCart,
       List<OrderHistory>? orders,
       int? orderChange,
-      int? total}) {
+      int? total,
+      bool? showBoxSearch}) {
     return ReceptionState(
-      showHistory: showHistory ?? this.showHistory,
-      itemOrderCart: itemOrderCart ?? this.itemOrderCart,
-      changeItemOrderCart: changeItemOrderCart ?? this.changeItemOrderCart,
-      orders: orders ?? this.orders,
-      orderChange: orderChange ?? this.orderChange,
-      total: total ?? this.total,
-    );
+        showHistory: showHistory ?? this.showHistory,
+        itemOrderCart: itemOrderCart ?? this.itemOrderCart,
+        changeItemOrderCart: changeItemOrderCart ?? this.changeItemOrderCart,
+        orders: orders ?? this.orders,
+        orderChange: orderChange ?? this.orderChange,
+        total: total ?? this.total,
+        showBoxSearch: showBoxSearch ?? this.showBoxSearch);
   }
 }

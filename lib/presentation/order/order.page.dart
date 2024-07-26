@@ -12,17 +12,15 @@ class OrderPage extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            height: double.infinity,
+            height: MediaQuery.of(context).size.height,
             width: MediaQuery.of(context).size.width * 2 / 3,
             color: Colors.white,
             child: const MenuOrder(),
           ),
-          Container(
-            height: double.infinity,
-            width: MediaQuery.of(context).size.width / 3,
-            color: Colors.white,
-            child: const ReceptionOrder(),
-          ),
+          SizedBox(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width * 1 / 3,
+              child: const ReceptionOrder()),
         ],
       ),
     ));

@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../enum/type_user.login.dart';
+
 part 'get_user.res.g.dart';
 
 @JsonSerializable()
@@ -34,8 +36,8 @@ class UserData {
   final int? id;
   @JsonKey(name: 'login_id')
   final String? loginId;
-  @JsonKey(name: 'user_type')
-  final String? userType;
+  @JsonKey(name: 'user_type', unknownEnumValue: TypeUserLogin.talent)
+  final TypeUserLogin? userType;
   @JsonKey(name: 'number_of_zone')
   final String? numberOfZone;
   @JsonKey(name: 'table_number')
