@@ -72,6 +72,7 @@ class NavBar extends StatelessWidget {
                           onTap: () {
                             context.read<NavbarCubit>().changeIndexSelected(
                                 indexSelected: TypeNavBar.message);
+                            context.read<NavbarCubit>().resetTimer();
                           },
                         ),
                         SizedBox(

@@ -42,6 +42,7 @@ class CenterViewHomePage extends StatelessWidget {
                     children: [
                       SimpleButtonHome(
                         onTap: () {
+                          context.read<NavbarCubit>().resetTimer();
                           var userId =
                               context.read<UserRepository>().getUser()?.id;
                           print('---tablet ID: $userId');
@@ -87,6 +88,7 @@ class CenterViewHomePage extends StatelessWidget {
                       ),
                       SimpleButtonHome(
                         onTap: () {
+                          context.read<NavbarCubit>().closeMessage();
                           context
                               .read<NavbarCubit>()
                               .changePageView(type: PageViewType.private);

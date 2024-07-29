@@ -92,6 +92,10 @@ class MyApp extends StatelessWidget {
         child: ConnectivityWrapper(
           child: ErrorWrapper(
             child: LoadingWrapper(
+              child: GestureDetector(
+                onTap: (){
+                   FocusScope.of(context).requestFocus(FocusNode());
+                },
               child: MaterialApp.router(
                 debugShowCheckedModeBanner: false,
                 scrollBehavior: const MaterialScrollBehavior().copyWith(
@@ -108,6 +112,7 @@ class MyApp extends StatelessWidget {
                     navigationBarTheme: const NavigationBarThemeData(
                         backgroundColor: Colors.white)),
                 routerConfig: router,
+                ),
               ),
             ),
           ),
