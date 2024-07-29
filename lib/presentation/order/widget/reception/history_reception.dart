@@ -266,7 +266,8 @@ class BottomHistoryReception extends StatelessWidget {
     const platform = MethodChannel('com.amco.square/channelSquare');
     try {
       final String result =
-          await platform.invokeMethod('callSquareFunction', total);
+          await platform.invokeMethod('callSquareFunction', 1);
+      // await platform.invokeMethod('callSquareFunction', total);
       print('---invokeMethod: $result');
     } on PlatformException catch (e) {
       print("Failed to call Square function: '${e.message}'.");

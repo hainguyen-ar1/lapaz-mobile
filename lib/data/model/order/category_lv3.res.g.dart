@@ -40,7 +40,7 @@ ItemCateLv3 _$ItemCateLv3FromJson(Map<String, dynamic> json) => ItemCateLv3(
       serial: json['serial'] as String?,
       janCode: json['jan_code'] as String?,
       genreId: (json['genre_id'] as num?)?.toInt(),
-      imageUrl: json['imageUrl'] as String?,
+      imageUrl: json['image'] as String?,
     );
 
 Map<String, dynamic> _$ItemCateLv3ToJson(ItemCateLv3 instance) =>
@@ -53,5 +53,5 @@ Map<String, dynamic> _$ItemCateLv3ToJson(ItemCateLv3 instance) =>
       'serial': instance.serial,
       'jan_code': instance.janCode,
       'genre_id': instance.genreId,
-      'imageUrl': instance.imageUrl,
+      'image': instance.imageUrl,
     };

@@ -27,6 +27,7 @@ class ItemCateLv3 {
   final String? janCode;
   @JsonKey(name: 'genre_id')
   final int? genreId;
+  @JsonKey(name: 'image')
   final String? imageUrl;
   factory ItemCateLv3.fromJson(Map<String, dynamic> json) =>
       _$ItemCateLv3FromJson(json);

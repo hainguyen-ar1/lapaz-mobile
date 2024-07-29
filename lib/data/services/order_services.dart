@@ -15,6 +15,7 @@ import 'package:lapaz/data/model/order/category_lv2.res.dart';
 import 'package:lapaz/data/model/order/category_lv3.res.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
 import 'package:lapaz/data/model/order/list_order.create.dart';
+import 'package:lapaz/data/model/order/search_product.res.dart';
 import 'package:lapaz/data/services/base_services.dart';
 
 class OrderServices extends BaseService {
@@ -118,6 +119,21 @@ class OrderServices extends BaseService {
           : StatusError(
               content: res?.message ?? MyError.getHistoryOrderFailure),
       response: res ?? HistoryOrderRes(),
+    );
+  }
+
+  Future<WrapResponse<SearchProductRes>> searchProduct(
+      {required String keyword}) async {
+    var res = await get(
+      route: 'tablet/products/search?keyword=$keyword',
+      onConvert: (p0) => SearchProductRes.fromJson(p0 ?? {}),
+    );
+
+    return WrapResponse(
+      statusResponse: isStatusSuccess(status: res?.status)
+          ? StatusSucess(content: res?.message ?? '')
+          : StatusError(content: res?.message ?? MyError.searchProductFailure),
+      response: res ?? SearchProductRes(),
     );
   }
 }

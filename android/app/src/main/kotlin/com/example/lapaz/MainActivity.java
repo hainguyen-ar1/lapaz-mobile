@@ -84,7 +84,7 @@ public class MainActivity extends FlutterActivity {
             ChargeRequest.Error error = posClient.parseChargeError(data);
             // Toast.makeText(MainActivity.this, "---Client transaction ID err: "
             //         + error.debugDescription, Toast.LENGTH_LONG).show();
-            System.out.println("---Client transaction ID: "
+            System.out.println("---Client transaction ID Failure: "
                     + error.debugDescription);
 
         }

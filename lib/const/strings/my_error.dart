@@ -25,4 +25,5 @@ class MyError {
   static const String getCateLv3Failure = 'get category level 3 failure';
   static const String createOrderFailure = 'create order failure';
   static const String getHistoryOrderFailure = 'get history order failure';
+  static const String searchProductFailure = 'search product failure';
 }

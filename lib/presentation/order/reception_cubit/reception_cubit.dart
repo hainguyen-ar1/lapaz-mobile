@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,6 +8,7 @@ import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/order/category_lv3.res.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
 import 'package:lapaz/data/model/order/list_order.create.dart';
+import 'package:lapaz/data/model/order/search_product.res.dart';
 import 'package:lapaz/data/repositories/order_repo.dart';
 import 'package:lapaz/presentation/order/reception_cubit/item_order_cart.model.dart';
 
@@ -15,6 +18,7 @@ class ReceptionCubit extends Cubit<ReceptionState> {
   final OrderReposisotry _orderReposisotry = OrderReposisotry();
   final TextEditingController textController = TextEditingController();
   final FocusNode focusNode = FocusNode();
+  Timer? debounce;
   ReceptionCubit()
       : super(const ReceptionState(
           showHistory: false,
@@ -24,11 +28,14 @@ class ReceptionCubit extends Cubit<ReceptionState> {
           orderChange: 1,
           total: 0,
           showBoxSearch: false,
+          listSearch: [],
+          listSearchChange: 1,
         )) {
     getHistoryOrder();
     textController.addListener(() {
-      var value = textController.value.text;
-      print('---change text: $value');
+      // var value = textController.value.text;
+      // print('---change text: $value');
+      onSearchChanged();
     });
     focusNode.addListener(() {
       emit(state.copyWith(showBoxSearch: focusNode.hasFocus));
@@ -39,7 +46,30 @@ class ReceptionCubit extends Cubit<ReceptionState> {
   Future<void> close() {
     textController.dispose();
     focusNode.dispose();
+    debounce?.cancel();
     return super.close();
+  }
+
+  onSearchChanged() {
+    if (debounce?.isActive ?? false) debounce!.cancel();
+    debounce = Timer(const Duration(milliseconds: 500), () {
+      // Call your search function here
+      // performSearch(_searchController.text);
+      print('---search with ${textController.text}');
+      search(keyword: textController.text);
+    });
+  }
+
+  search({required String keyword}) async {
+    var res = await _orderReposisotry.searchProduct(keyword: keyword);
+    res.when(
+      success: (success) {
+        emit(state.copyWith(
+            listSearch: success.data ?? [],
+            listSearchChange: state.listSearchChange + 1));
+      },
+      error: (error) {},
+    );
   }
 
   int get totalItemOrderCart {

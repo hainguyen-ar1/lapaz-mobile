@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:lapaz/data/model/base/res.enum.dart';
+import 'package:lapaz/data/model/order/category_lv3.res.dart';
 part 'search_product.res.g.dart';
 
 @JsonSerializable()
@@ -27,6 +28,19 @@ class DataSearchPrduct {
   final String? janCode;
   @JsonKey(name: 'genre_id')
   final int? genreId;
+  final String? image;
+
+  ItemCateLv3 get toItemCateLv3 => ItemCateLv3(
+        id: id,
+        name: name,
+        price: price,
+        quantity: quantity,
+        storeId: storeId,
+        serial: serial,
+        janCode: janCode,
+        genreId: genreId,
+        imageUrl: image,
+      );
 
   factory DataSearchPrduct.fromJson(Map<String, dynamic> json) =>
       _$DataSearchPrductFromJson(json);
@@ -39,7 +53,8 @@ class DataSearchPrduct {
       this.storeId,
       this.serial,
       this.janCode,
-      this.genreId});
+      this.genreId,
+      this.image});
 
   Map<String, dynamic> toJson() => _$DataSearchPrductToJson(this);
 }

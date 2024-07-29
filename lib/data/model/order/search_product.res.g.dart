@@ -41,6 +41,7 @@ DataSearchPrduct _$DataSearchPrductFromJson(Map<String, dynamic> json) =>
       serial: json['serial'] as String?,
       janCode: json['jan_code'] as String?,
       genreId: (json['genre_id'] as num?)?.toInt(),
+      image: json['image'] as String?,
     );
 
 Map<String, dynamic> _$DataSearchPrductToJson(DataSearchPrduct instance) =>
@@ -53,4 +54,5 @@ Map<String, dynamic> _$DataSearchPrductToJson(DataSearchPrduct instance) =>
       'serial': instance.serial,
       'jan_code': instance.janCode,
       'genre_id': instance.genreId,
+      'image': instance.image,
     };

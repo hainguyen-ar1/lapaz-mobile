@@ -8,15 +8,20 @@ class ReceptionState extends Equatable {
   final int orderChange;
   final int total;
   final bool showBoxSearch;
+  final List<DataSearchPrduct> listSearch;
+  final int listSearchChange;
 
-  const ReceptionState(
-      {required this.showHistory,
-      required this.itemOrderCart,
-      required this.changeItemOrderCart,
-      required this.orders,
-      required this.orderChange,
-      required this.total,
-      required this.showBoxSearch});
+  const ReceptionState({
+    required this.showHistory,
+    required this.itemOrderCart,
+    required this.changeItemOrderCart,
+    required this.orders,
+    required this.orderChange,
+    required this.total,
+    required this.showBoxSearch,
+    required this.listSearch,
+    required this.listSearchChange,
+  });
 
   @override
   List<Object> get props => [
@@ -26,24 +31,32 @@ class ReceptionState extends Equatable {
         orders,
         total,
         orderChange,
-        showBoxSearch
+        showBoxSearch,
+        listSearch,
+        listSearchChange,
       ];
 
-  ReceptionState copyWith(
-      {bool? showHistory,
-      List<ItemOrderCart>? itemOrderCart,
-      int? changeItemOrderCart,
-      List<OrderHistory>? orders,
-      int? orderChange,
-      int? total,
-      bool? showBoxSearch}) {
+  ReceptionState copyWith({
+    bool? showHistory,
+    List<ItemOrderCart>? itemOrderCart,
+    int? changeItemOrderCart,
+    List<OrderHistory>? orders,
+    int? orderChange,
+    int? total,
+    bool? showBoxSearch,
+    List<DataSearchPrduct>? listSearch,
+    int? listSearchChange,
+  }) {
     return ReceptionState(
-        showHistory: showHistory ?? this.showHistory,
-        itemOrderCart: itemOrderCart ?? this.itemOrderCart,
-        changeItemOrderCart: changeItemOrderCart ?? this.changeItemOrderCart,
-        orders: orders ?? this.orders,
-        orderChange: orderChange ?? this.orderChange,
-        total: total ?? this.total,
-        showBoxSearch: showBoxSearch ?? this.showBoxSearch);
+      showHistory: showHistory ?? this.showHistory,
+      itemOrderCart: itemOrderCart ?? this.itemOrderCart,
+      changeItemOrderCart: changeItemOrderCart ?? this.changeItemOrderCart,
+      orders: orders ?? this.orders,
+      orderChange: orderChange ?? this.orderChange,
+      total: total ?? this.total,
+      showBoxSearch: showBoxSearch ?? this.showBoxSearch,
+      listSearch: listSearch ?? this.listSearch,
+      listSearchChange: listSearchChange ?? this.listSearchChange,
+    );
   }
 }
