@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/presentation/call_page/center_view_call.dart';
+import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/chat/wrap_stack_message.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/home_page/widget/center_view_home_page.dart';
@@ -38,25 +39,40 @@ class HomePage extends StatelessWidget {
                         BlocBuilder<NavbarCubit, NavbarState>(
                           buildWhen: (previous, current) =>
                               previous != current &&
-                              previous.currentPageView != current.currentPageView,
+                              previous.currentPageView !=
+                                  current.currentPageView,
                           builder: (context, state) {
-                            return Column(
-                              children: [
-                                Expanded(
-                                  child: WrapStackMessage(
-                                    child: PageView(
-                                      controller:
-                                          context.read<NavbarCubit>().pageController,
-                                      physics: const NeverScrollableScrollPhysics(),
-                                      children: const [
-                                        CenterViewHomePage(),
-                                        CenterViewCall(),
-                                        CenterViewPrivate(),
-                                      ],
+                            return BlocListener<TabletConversationCubit,
+                                TabletConversationState>(
+                              listenWhen: (previous, current) =>
+                                  previous.conversations !=
+                                  current.conversations,
+                              listener: (context, stateConversation) {
+                                if(state.currentPageView != 2) {
+                                  context.read<NavbarCubit>().openMessage();
+                                  context.read<NavbarCubit>().resetTimer();
+                                }
+                              },
+                              child: Column(
+                                children: [
+                                  Expanded(
+                                    child: WrapStackMessage(
+                                      child: PageView(
+                                        controller: context
+                                            .read<NavbarCubit>()
+                                            .pageController,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        children: const [
+                                          CenterViewHomePage(),
+                                          CenterViewCall(),
+                                          CenterViewPrivate(),
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             );
                           },
                         ),

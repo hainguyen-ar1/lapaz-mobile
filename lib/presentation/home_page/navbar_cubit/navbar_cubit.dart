@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,6 +10,10 @@ part 'navbar_state.dart';
 
 class NavbarCubit extends Cubit<NavbarState> {
   final PageController pageController = PageController();
+  late Timer _timer;
+  int timeShowPopupMessage = 60;
+  int timeCounter = 0;
+  bool isFirst = true;
   NavbarCubit()
       : super(NavbarState(
           indexSelected: TypeNavBar.none,
@@ -15,7 +21,9 @@ class NavbarCubit extends Cubit<NavbarState> {
           currentPageView: TypePageView.home.index,
           showOrderStack: false,
           showNavBar: true,
-        ));
+        )) {
+    startTimer();
+  }
   changeIndexSelected({required TypeNavBar indexSelected}) {
     emit(
       state.copyWith(
@@ -30,6 +38,36 @@ class NavbarCubit extends Cubit<NavbarState> {
       showMessagePopup: false,
       indexSelected: TypeNavBar.none,
     ));
+  }
+
+  openMessage() {
+    if (isFirst) {
+      isFirst = false;
+      return;
+    }
+    isFirst = false;
+    emit(state.copyWith(
+      showMessagePopup: true,
+      indexSelected: TypeNavBar.message,
+    ));
+  }
+
+  startTimer() {
+    timeCounter = timeShowPopupMessage;
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (timeCounter > 0) {
+        timeCounter--;
+      } else {
+        closeMessage();
+        timeCounter = timeShowPopupMessage;
+        _timer.cancel();
+        timer.cancel();
+      }
+    });
+  }
+
+  resetTimer() {
+    timeCounter = timeShowPopupMessage;
   }
 
   changePageView({required PageViewType type}) {
@@ -54,6 +92,12 @@ class NavbarCubit extends Cubit<NavbarState> {
 
   changeOrderStack({required bool showOrderStack}) {
     emit(state.copyWith(showOrderStack: showOrderStack));
+  }
+
+  @override
+  Future<void> close() {
+    _timer.cancel();
+    return super.close();
   }
 }
 
