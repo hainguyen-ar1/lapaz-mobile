@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
@@ -40,6 +42,7 @@ class SimpleButtonHome extends StatelessWidget {
           border: Border.all(color: type.borderColor, width: 3.width),
           borderRadius: BorderRadius.circular(16.height),
         ),
+        padding: EdgeInsets.symmetric(horizontal: paddingHorizontal),
         child: Center(
           child: Align(
             alignment: Alignment.center,
@@ -50,26 +53,30 @@ class SimpleButtonHome extends StatelessWidget {
                 SizedBox(
                   width: paddingIconText,
                 ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      content,
-                      textAlign: TextAlign.center,
-                      style: textStyle ??
-                          MyTextStyle.weight700With(
-                                  size: 20.height, lineHeight: 29.height)
-                              .copyWith(color: type.textColor),
-                    ),
-                    Text(
-                      content2,
-                      textAlign: TextAlign.center,
-                      style: textStyle ??
-                          MyTextStyle.weight700With(
-                                  size: 14.height, lineHeight: 20.height)
-                              .copyWith(color: type.textColor),
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      FittedBox(
+                        child: Text(
+                          content,
+                          textAlign: TextAlign.center,
+                          style: textStyle ??
+                              MyTextStyle.weight700With(
+                                      size: 20.height, lineHeight: 29.height)
+                                  .copyWith(color: type.textColor),
+                        ),
+                      ),
+                      Text(
+                        content2,
+                        textAlign: TextAlign.center,
+                        style: textStyle ??
+                            MyTextStyle.weight700With(
+                                    size: 14.height, lineHeight: 20.height)
+                                .copyWith(color: type.textColor),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

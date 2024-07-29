@@ -77,6 +77,7 @@ class CenterViewHomePage extends StatelessWidget {
                         height: 72.height,
                         icon: Image.asset(
                           AssetPath().icCallIdol,
+                           width: 48.width,
                         ),
                         paddingIconText: 8.width,
                         paddingHorizontal: 24.width,
@@ -97,6 +98,7 @@ class CenterViewHomePage extends StatelessWidget {
                         content2: StringContent.privacyMode.us ?? '',
                         icon: Image.asset(
                           AssetPath().icPrivate,
+                          width: 48.width,
                         ),
                         paddingIconText: 8.width,
                         paddingHorizontal: 24.width,

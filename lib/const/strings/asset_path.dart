@@ -65,4 +65,6 @@ class AssetPath {
   String get icQR => withFileName(fileName: 'ic_qr.svg');
   String get idolHomeTablet => withFileName(fileName: 'idol_home_tablet.png');
   String get icJan => withFileName(fileName: 'ic_jan.svg');
+  String get imageQR => withFileName(fileName: 'ic_qr.png');
+  String get imageDonotDisturb => withFileName(fileName: 'donot_disturb.png');  
 }
