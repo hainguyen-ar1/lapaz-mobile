@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
+import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
-import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
-import 'package:lapaz/presentation/share_widget/big_clock.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
 
 class CenterViewPrivate extends StatelessWidget {
@@ -14,33 +13,41 @@ class CenterViewPrivate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var date = DateTime.now();
-    var dateShow =
-        '${DateFormat('yyyy/MM/dd').format(date)} (${DateFormat('EEEE').format(date).getDayOfWeek()}), ';
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const BigClock(),
-          const SizedBox(
-            height: 83,
+          Text(
+            StringContent.onPrivacyMode.text,
+            style: MyTextStyle.title1.copyWith(
+                fontSize: 42.0.height,
+                fontWeight: FontWeight.w700,
+                color: Colors.white),
           ),
           Text(
-            dateShow,
-            style: MyTextStyle.weight700With(size: 28, lineHeight: 34 / 28)
-                .copyWith(color: Colors.white),
+            StringContent.onPrivacyMode.us ?? "",
+            style: MyTextStyle.title1.copyWith(
+                fontSize: 24.0.height,
+                fontWeight: FontWeight.w500,
+                color: Colors.white),
           ),
-          const SizedBox(
-            height: 34,
+          Padding(
+            padding: EdgeInsets.only(top: 32.0.height, bottom: 32.0.height),
+            child: Image.asset(
+              AssetPath().imageDonotDisturb,
+              width: 206.0.width,
+            ),
           ),
           SimpleButton(
-              onTap: () => context
-                  .read<NavbarCubit>()
-                  .changePageView(type: PageViewType.call),
+              onTap: () {
+                context
+                    .read<NavbarCubit>()
+                    .changePageView(type: PageViewType.home);
+              },
               type: TypeSimpButton.orange,
-              content: StringContent.callIdol.text,
-              width: 228,
-              height: 72),
+              content: StringContent.openLock.text,
+              width: 128.0.width,
+              height: 72.0.height),
         ],
       ),
     );

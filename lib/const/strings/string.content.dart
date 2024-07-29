@@ -28,6 +28,10 @@ class StringContent {
   static StringRegion navOrder = StringRegion(jp: '注文', us: 'ORDER', vn: '');
   static StringRegion privacyMode =
       StringRegion(jp: 'プライバシーモード', us: 'Privacy mode', vn: '');
+  static StringRegion onPrivacyMode =
+      StringRegion(jp: 'プライバシーモード中', us: '(Privacy Mode Enabled)', vn: '');
+  static StringRegion openLock =
+      StringRegion(jp: '解除する', us: '', vn: '');
   static StringRegion callIdol =
       StringRegion(jp: 'タレントを呼び出す', us: 'Call performers', vn: '');
   static StringRegion privateHeader =

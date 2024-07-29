@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/component/connectivity/connectivity.wrapper.dart';
 import 'package:lapaz/const/component/error/error.wrapper.dart';
@@ -45,12 +46,18 @@ void main() async {
       AuthenticationRepository(userRepository: userRepository);
   final firebaseRepo = FirebaseRepo();
   HttpOverrides.global = MyHttpOverrides();
-  runApp(MyApp(
-    authenticationRepository: authenticationRepository,
-    firebaseRepo: firebaseRepo,
-    userRepository: userRepository,
-  ));
-  authenticationRepository.logInWithToken();
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.landscapeLeft,
+    DeviceOrientation.landscapeRight,
+  ]).then((_) {
+    runApp(MyApp(
+      authenticationRepository: authenticationRepository,
+      firebaseRepo: firebaseRepo,
+      userRepository: userRepository,
+    ));
+    authenticationRepository.logInWithToken();
+  });
+  
 }
 
 class MyApp extends StatelessWidget {

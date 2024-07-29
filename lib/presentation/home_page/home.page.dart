@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/presentation/call_page/center_view_call.dart';
 import 'package:lapaz/presentation/chat/wrap_stack_message.dart';
@@ -27,51 +29,68 @@ class HomePage extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
-            child: WrapStackOrder(
-              child: Stack(
-                children: [
-                  BlocBuilder<NavbarCubit, NavbarState>(
-                    buildWhen: (previous, current) =>
-                        previous != current &&
-                        previous.currentPageView != current.currentPageView,
-                    builder: (context, state) {
-                      return Column(
-                        children: [
-                          Expanded(
-                            child: WrapStackMessage(
-                              child: PageView(
-                                controller:
-                                    context.read<NavbarCubit>().pageController,
-                                physics: const NeverScrollableScrollPhysics(),
-                                children: const [
-                                  CenterViewHomePage(),
-                                  CenterViewCall(),
-                                  CenterViewPrivate(),
-                                ],
-                              ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: WrapStackOrder(
+                    child: Stack(
+                      children: [
+                        BlocBuilder<NavbarCubit, NavbarState>(
+                          buildWhen: (previous, current) =>
+                              previous != current &&
+                              previous.currentPageView != current.currentPageView,
+                          builder: (context, state) {
+                            return Column(
+                              children: [
+                                Expanded(
+                                  child: WrapStackMessage(
+                                    child: PageView(
+                                      controller:
+                                          context.read<NavbarCubit>().pageController,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      children: const [
+                                        CenterViewHomePage(),
+                                        CenterViewCall(),
+                                        CenterViewPrivate(),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                        Column(
+                          children: [
+                            const Spacer(),
+                            BlocBuilder<NavbarCubit, NavbarState>(
+                              buildWhen: (previous, current) =>
+                                  previous != current &&
+                                  previous.indexSelected != current.indexSelected,
+                              builder: (context, state) {
+                                return NavBar(
+                                  typeNavBar: state.indexSelected,
+                                );
+                              },
                             ),
-                          ),
-                        ],
-                      );
-                    },
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                  Column(
-                    children: [
-                      const Spacer(),
-                      BlocBuilder<NavbarCubit, NavbarState>(
-                        buildWhen: (previous, current) =>
-                            previous != current &&
-                            previous.indexSelected != current.indexSelected,
-                        builder: (context, state) {
-                          return NavBar(
-                            typeNavBar: state.indexSelected,
-                          );
-                        },
+                ),
+                 Positioned(
+                    right: 30,
+                    top: 25,
+                    child: GestureDetector(
+                      onTap: () {},
+                      child: Image.asset(
+                        AssetPath().imageQR,
+                        width: 45.0.width,
                       ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  )
+              ],
             ),
           ),
         ),
