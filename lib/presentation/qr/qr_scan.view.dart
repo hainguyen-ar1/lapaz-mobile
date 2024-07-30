@@ -19,7 +19,8 @@ import 'package:lapaz/presentation/share_widget/simp_button.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class QrScanView extends StatelessWidget {
-  const QrScanView({super.key});
+  final bool outsideOrder;
+  const QrScanView({super.key, required this.outsideOrder});
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +98,7 @@ class QrScanView extends StatelessWidget {
                           ],
                         ),
                         QrCodeLabel(
+                          outsideOrder: outsideOrder,
                           barcodes:
                               context.read<QrScanCubit>().controller.barcodes,
                           scanFailure: () {

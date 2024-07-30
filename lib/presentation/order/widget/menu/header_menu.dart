@@ -109,7 +109,9 @@ class HeaderMenu extends StatelessWidget {
                           BlocProvider.value(value: receptionCubit),
                         ],
                         // child: const BarcodeScannerWithZoom(),
-                        child: const QrScanView(),
+                        child: const QrScanView(
+                          outsideOrder: false,
+                        ),
                       ));
               // builder: (context) => const BarcodeScannerWithZoom());
             },
