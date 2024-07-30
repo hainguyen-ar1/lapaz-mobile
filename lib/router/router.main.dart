@@ -5,12 +5,14 @@ import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
+import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
 import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
+import 'package:lapaz/presentation/cubit/listen.status.user.firebase.cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
 import 'package:lapaz/presentation/login/login_admin.page.dart';
@@ -99,6 +101,14 @@ final router = GoRouter(
               BlocProvider(
                 lazy: false,
                 create: (context) => RecordTabletCubit(),
+              ),
+              BlocProvider(
+                lazy: false,
+                create: (context) => ListenStatusUserFirebaseCubit(
+                    currentUserId:
+                        context.read<UserRepository>().getUser()?.id ?? 0,
+                    firebaseRepo: context.read<FirebaseRepo>(),
+                    authenticationRepository: context.read<AuthenticationRepository>()),
               ),
             ],
             child: const HomePage(),

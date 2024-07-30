@@ -8,6 +8,7 @@ import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
+import 'package:lapaz/presentation/cubit/listen.status.user.firebase.cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simple_button_home.dart';
 
@@ -42,6 +43,7 @@ class CenterViewHomePage extends StatelessWidget {
                     children: [
                       SimpleButtonHome(
                         onTap: () {
+                          context.read<ListenStatusUserFirebaseCubit>().callHadGuest();
                           context.read<NavbarCubit>().resetTimer();
                           var userId =
                               context.read<UserRepository>().getUser()?.id;
@@ -88,6 +90,7 @@ class CenterViewHomePage extends StatelessWidget {
                       ),
                       SimpleButtonHome(
                         onTap: () {
+                          context.read<ListenStatusUserFirebaseCubit>().callHadGuest();
                           context.read<NavbarCubit>().closeMessage();
                           context
                               .read<NavbarCubit>()

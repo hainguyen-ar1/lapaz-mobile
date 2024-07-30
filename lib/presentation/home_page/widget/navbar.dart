@@ -7,6 +7,7 @@ import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/data/model/enum/button_navbar.type.dart';
 import 'package:lapaz/presentation/admin/layer_holding.dart';
+import 'package:lapaz/presentation/cubit/listen.status.user.firebase.cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/home_page/widget/button_navbar.dart';
 
@@ -42,6 +43,7 @@ class NavBar extends StatelessWidget {
                           typeNavBar: TypeNavBar.staffCall,
                           isSelected: typeNavBar == TypeNavBar.staffCall,
                           onTap: () {
+                            context.read<ListenStatusUserFirebaseCubit>().callHadGuest();
                             context.read<NavbarCubit>().changeIndexSelected(
                                 indexSelected: TypeNavBar.staffCall);
                             context.showDialogAcceptOrNot(
@@ -70,6 +72,7 @@ class NavBar extends StatelessWidget {
                           typeNavBar: TypeNavBar.message,
                           isSelected: typeNavBar == TypeNavBar.message,
                           onTap: () {
+                            context.read<ListenStatusUserFirebaseCubit>().callHadGuest();
                             context.read<NavbarCubit>().changeIndexSelected(
                                 indexSelected: TypeNavBar.message);
                             context.read<NavbarCubit>().resetTimer();
@@ -82,6 +85,7 @@ class NavBar extends StatelessWidget {
                           typeNavBar: TypeNavBar.order,
                           isSelected: typeNavBar == TypeNavBar.order,
                           onTap: () {
+                            context.read<ListenStatusUserFirebaseCubit>().callHadGuest();
                             context
                                 .read<NavbarCubit>()
                                 .changeOrderStack(showOrderStack: true);
