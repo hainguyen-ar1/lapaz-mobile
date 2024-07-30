@@ -69,7 +69,8 @@ import SquarePointOfSaleSDK
 
     // Your client ID is the same as your Square Application ID.
     // Note: You only need to set your client ID once, before creating your first request.
-    SCCAPIRequest.setApplicationID("sq0idp-yO-XXx05vwMnPHQ3AeoI-Q")
+    SCCAPIRequest.setApplicationID("sq0idp-W1wmJRGmCwGbIdVdL_ABzg")
+    // SCCAPIRequest.setApplicationID("sq0idp-yO-XXx05vwMnPHQ3AeoI-Q")
 
     var request: SCCAPIRequest?
     do {
@@ -77,7 +78,8 @@ import SquarePointOfSaleSDK
             callbackURL: yourCallbackURL,
             amount: amount!,
             userInfoString: nil,
-            locationID: "LHFV8R4XK13QZ",
+            locationID: "L33VZ329GSQJK",
+            // locationID: "LHFV8R4XK13QZ",
             notes: nil,
             customerID: nil,
             supportedTenderTypes: SCCAPIRequestTenderTypes.all,

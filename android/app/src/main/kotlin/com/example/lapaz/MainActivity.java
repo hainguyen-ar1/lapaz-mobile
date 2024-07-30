@@ -15,7 +15,7 @@ import com.squareup.sdk.pos.PosSdk;
 
 public class MainActivity extends FlutterActivity {
     private static final String CHANNEL = "com.amco.square/channelSquare";
-    private static final String APPLICATION_ID = "sq0idp-yO-XXx05vwMnPHQ3AeoI-Q";
+    private static final String APPLICATION_ID = "sq0idp-W1wmJRGmCwGbIdVdL_ABzg";
     private PosClient posClient;
     private static final int CHARGE_REQUEST_CODE = 1;
 
@@ -78,16 +78,17 @@ public class MainActivity extends FlutterActivity {
            // Toast.makeText(MainActivity.this, "---Client transaction ID success: "
              //       + success.clientTransactionId, Toast.LENGTH_SHORT).show();
             System.out.println("---Client transaction ID success: "
-                    + success.clientTransactionId +success.serverTransactionId +success.requestMetadata);
+                    + success.clientTransactionId + success.serverTransactionId + success.requestMetadata);
             new MethodChannel(getFlutterEngine().getDartExecutor().getBinaryMessenger(), CHANNEL)
-            .invokeMethod("onSuccess", success.clientTransactionId);
+            //.invokeMethod("onSuccess", success.clientTransactionId);
+            .invokeMethod("onSuccess", success.clientTransactionId + success.serverTransactionId + success.requestMetadata);
         } else {
             // Handle expected errors
             ChargeRequest.Error error = posClient.parseChargeError(data);
             // Toast.makeText(MainActivity.this, "---Client transaction ID err: "
             //         + error.debugDescription, Toast.LENGTH_LONG).show();
             System.out.println("---Client transaction ID Failure: "
-                    + error.debugDescription);
+                    + error.debugDescription+ error.code);
             new MethodChannel(getFlutterEngine().getDartExecutor().getBinaryMessenger(), CHANNEL)
             .invokeMethod("onError", error.debugDescription);
 

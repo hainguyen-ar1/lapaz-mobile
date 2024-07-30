@@ -63,7 +63,7 @@ class ReceptionCubit extends Cubit<ReceptionState> {
         String data = call.arguments;
         print('---data in flutter : $data');
         paymentResultStream.add(
-            PaymentResult(isSuccess: true, message: '', transactionId: data));
+            PaymentResult(isSuccess: true, message: data, transactionId: data));
         break;
       case "onError":
         String data = call.arguments;

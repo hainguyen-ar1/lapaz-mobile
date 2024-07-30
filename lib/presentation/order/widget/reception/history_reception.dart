@@ -218,14 +218,18 @@ class BottomHistoryReception extends StatelessWidget {
             print(
                 '----stream payment success: Transaction : ${snapshot.data!.transactionId}');
             WidgetsBinding.instance.addPostFrameCallback((_) {
-              showPaymentResultSuccess(context: context);
+              showPaymentResultSuccess(
+                  context: context,
+                  strInvokedChannel: snapshot.data!.message ?? '');
             });
             // showPaymentResultSuccess(context: context);
           } else if (snapshot.data != null && !snapshot.data!.isSuccess) {
             print(
                 '----stream payment error : Error : ${snapshot.data!.message}');
             WidgetsBinding.instance.addPostFrameCallback((_) {
-              showPaymentResultFailure(context: context);
+              showPaymentResultFailure(
+                  context: context,
+                  strInvokedChannel: snapshot.data!.message ?? '');
             });
           }
           return Container(
@@ -302,11 +306,13 @@ class BottomHistoryReception extends StatelessWidget {
     }
   }
 
-  void showPaymentResultSuccess({required BuildContext context}) {
+  void showPaymentResultSuccess(
+      {required BuildContext context, required String strInvokedChannel}) {
     context.showDialogVertical(
         title:
             '${StringContent.paymentSuccess.text}\n${StringContent.paymentSuccess.us}',
-        content: StringContent.paymentSuccessDes.text,
+        content: strInvokedChannel,
+        // content: StringContent.paymentSuccessDes.text,
         iconTop: Image.asset(
           AssetPath().icSuccess,
           width: 80.width,
@@ -324,11 +330,13 @@ class BottomHistoryReception extends StatelessWidget {
             }));
   }
 
-  void showPaymentResultFailure({required BuildContext context}) {
+  void showPaymentResultFailure(
+      {required BuildContext context, required String strInvokedChannel}) {
     context.showDialogVertical(
       title:
           '${StringContent.paymentFailure.text}\n${StringContent.paymentFailure.us}',
-      content: StringContent.paymentFailureDes.text,
+      content: strInvokedChannel,
+      // content: StringContent.paymentFailureDes.text,
       iconTop: Image.asset(
         AssetPath().icFailure,
         width: 80.width,
