@@ -62,4 +62,14 @@ class ServiceUser extends BaseService {
           response: GetUserResponse());
     }
   }
+
+  callHadGuest() async {
+    await postWithBody(
+      api: 'tablet/had_guest',
+      body: {},
+      onConvert: (p0) {
+        print("had_guest: ${p0}");
+      },
+    );
+  }
 }

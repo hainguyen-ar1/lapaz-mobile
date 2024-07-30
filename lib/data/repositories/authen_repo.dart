@@ -93,4 +93,8 @@ class AuthenticationRepository {
   void updateTokenFirebase(String? token) {
     tokenFirebase = token;
   }
+
+  callHadGuest() {
+    _serviceUser.callHadGuest();
+  }
 }
