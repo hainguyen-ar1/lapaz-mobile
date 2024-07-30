@@ -43,7 +43,9 @@ class NavBar extends StatelessWidget {
                           typeNavBar: TypeNavBar.staffCall,
                           isSelected: typeNavBar == TypeNavBar.staffCall,
                           onTap: () {
-                            context.read<ListenStatusUserFirebaseCubit>().callHadGuest();
+                            context
+                                .read<ListenStatusUserFirebaseCubit>()
+                                .callHadGuest();
                             context.read<NavbarCubit>().changeIndexSelected(
                                 indexSelected: TypeNavBar.staffCall);
                             context.showDialogAcceptOrNot(
@@ -72,7 +74,9 @@ class NavBar extends StatelessWidget {
                           typeNavBar: TypeNavBar.message,
                           isSelected: typeNavBar == TypeNavBar.message,
                           onTap: () {
-                            context.read<ListenStatusUserFirebaseCubit>().callHadGuest();
+                            context
+                                .read<ListenStatusUserFirebaseCubit>()
+                                .callHadGuest();
                             context.read<NavbarCubit>().changeIndexSelected(
                                 indexSelected: TypeNavBar.message);
                             context.read<NavbarCubit>().resetTimer();
@@ -85,7 +89,9 @@ class NavBar extends StatelessWidget {
                           typeNavBar: TypeNavBar.order,
                           isSelected: typeNavBar == TypeNavBar.order,
                           onTap: () {
-                            context.read<ListenStatusUserFirebaseCubit>().callHadGuest();
+                            context
+                                .read<ListenStatusUserFirebaseCubit>()
+                                .callHadGuest();
                             context
                                 .read<NavbarCubit>()
                                 .changeOrderStack(showOrderStack: true);

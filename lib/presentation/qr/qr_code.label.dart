@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 // ignore: must_be_immutable
 class QrCodeLabel extends StatelessWidget {
   final Function scanFailure;
+  final bool outsideOrder;
   QrCodeLabel({
     super.key,
     required this.barcodes,
     required this.scanFailure,
+    required this.outsideOrder,
   });
 
   final Stream<BarcodeCapture> barcodes;
@@ -37,6 +40,11 @@ class QrCodeLabel extends StatelessWidget {
                 jancode: scannedBarcodes.first.displayValue ?? '',
                 onSuccess: () {
                   context.pop();
+                  if (outsideOrder) {
+                    context
+                        .read<NavbarCubit>()
+                        .changeOrderStack(showOrderStack: true);
+                  }
                 },
                 onFailure: () {
                   scanFailure();
