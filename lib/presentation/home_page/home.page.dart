@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/presentation/call_page/center_view_call.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/chat/wrap_stack_message.dart';
+import 'package:lapaz/presentation/cubit/listen.background.image.cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/home_page/widget/center_view_home_page.dart';
 import 'package:lapaz/presentation/home_page/widget/navbar.dart';
@@ -27,17 +29,32 @@ class HomePage extends StatelessWidget {
       child: SafeArea(
         child: Scaffold(
           body: Container(
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(AssetPath().bgrSplash),
-                fit: BoxFit.cover,
-              ),
-            ),
             child: BlocProvider(
               lazy: false,
               create: (context) => ReceptionCubit(),
               child: Stack(
                 children: [
+                  Positioned.fill(child:
+                      BlocBuilder<ListenBlackgroundImageCubit, String?>(
+                          builder: (context, state) {
+                    return (state != null && state != "")
+                        ? CachedNetworkImage(
+                            imageUrl: state,
+                            fit: BoxFit.cover,
+                            placeholder: (context, url) => Image.asset(
+                                  AssetPath().bgrSplash,
+                                  fit: BoxFit.cover,
+                                ),
+                            errorWidget: (context, error, stackTrace) =>
+                                Image.asset(
+                                  AssetPath().bgrSplash,
+                                  fit: BoxFit.cover,
+                                ))
+                        : Image.asset(
+                            AssetPath().bgrSplash,
+                            fit: BoxFit.cover,
+                          );
+                  })),
                   Positioned.fill(
                     child: WrapStackOrder(
                       child: Stack(

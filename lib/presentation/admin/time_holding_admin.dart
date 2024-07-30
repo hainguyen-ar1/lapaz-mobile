@@ -1,13 +1,19 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/component/loading/loading.cubit.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
+import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
+import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
 
@@ -22,13 +28,24 @@ class TimerHoldingAdmin {
         title: StringContent.staffOnly.text,
         content: StringContent.nextStep.text,
         buttonLv1: SimpleButton(
-            onTap: () => print('---buttonLv1'),
+            onTap: () async {
+              context.read<LoadingCubit>().makeLoading(seconds: 10);
+              await context.read<TabletChatRepo>().cleanTable();
+              context.read<LoadingCubit>().makeNoneLoading();
+              context.pop();
+            },
             type: TypeSimpButton.orange,
             content: StringContent.completeTable.text,
             width: 312,
             height: 52),
         buttonLv2: SimpleButton(
-            onTap: () => print('---buttonLv2'),
+            onTap: () async {
+              context.read<LoadingCubit>().makeLoading(seconds: 10);
+              await context.read<TabletConversationCubit>().cleanMessage();
+              context.read<LoadingCubit>().makeNoneLoading();
+              context.pop();
+              context.read<NavbarCubit>().closeMessage();
+            },
             type: TypeSimpButton.orange2,
             content: StringContent.delChat.text,
             width: 312,

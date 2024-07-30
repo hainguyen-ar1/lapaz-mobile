@@ -72,4 +72,14 @@ class ServiceUser extends BaseService {
       },
     );
   }
+
+ callStaff() async{
+    await postWithBody(
+      api: 'tablet/call_staff',
+      body: {},
+      onConvert: (p0) {
+        print("call_staff: ${p0}");
+      },
+    );
+  }
 }

@@ -7,11 +7,13 @@ import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/call_page/call_view.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 
+import '../cubit/listen.background.call.cubit.dart';
 import 'idol_call_view/idol_view_cubit.dart';
 
 class CenterViewCall extends StatelessWidget {
@@ -30,8 +32,17 @@ class CenterViewCall extends StatelessWidget {
           backgroundColor: Colors.transparent,
           body: Stack(
             children: [
-              BlocProvider(
-                create: (context) => IdolCallViewCubit(),
+              MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) => IdolCallViewCubit(),
+                  ),
+                  BlocProvider(
+                    lazy: false,
+                    create: (context) => ListenBlackgroundCallCubit(
+                        firebaseRepo: context.read<FirebaseRepo>(), callId: state.channelName),
+                  ),
+                ],
                 child: CallView(
                   callStatus: state.callStatus,
                 ),

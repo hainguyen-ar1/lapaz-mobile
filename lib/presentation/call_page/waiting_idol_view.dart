@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
@@ -10,70 +11,98 @@ import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_c
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
 
+import '../cubit/listen.background.call.cubit.dart';
+
 class WaitingIdol extends StatelessWidget {
   final CallStatus callStatus;
   const WaitingIdol({super.key, required this.callStatus});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: double.infinity,
       width: double.infinity,
-      decoration: BoxDecoration(
-          image: DecorationImage(
-              image: AssetImage(AssetPath().bgrSplash), fit: BoxFit.cover)),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: 192.height,
-              width: 192.height,
-              child: Image.asset(AssetPath().avatarCall),
-            ),
-            SizedBox(
-              height: 16.height,
-            ),
-            Text(
-              callStatus == CallStatus.end
-                  ? StringContent.callEnd.text
-                  : StringContent.calling.text,
-              style: MyTextStyle.weight500With(
-                      size: 18.height, lineHeight: 24.height)
-                  .copyWith(color: Colors.white),
-            ),
-            SizedBox(
-              height: 24.height,
-            ),
-            callStatus == CallStatus.end
-                ? const SizedBox()
-                : Text(
-                    StringContent.happyWaiting.text,
-                    style: MyTextStyle.weight400With(
-                            size: 16.height, lineHeight: 20.height)
-                        .copyWith(color: MyColor.neutral300),
-                  ),
-            SizedBox(
-              height: 32.height,
-            ),
-            callStatus == CallStatus.end
-                ? SimpleButton(
-                    // onTap: ,
-                    onTap: () {
-                      context
-                          .read<NavbarCubit>()
-                          .changePageView(type: PageViewType.home);
-                      context.read<CustomerCallCubit>().backHome();
-                      context.read<NavbarCubit>().resetShowNavBar();
-                    },
-                    type: TypeSimpButton.orange,
-                    content: StringContent.endCall.text,
-                    width: 148.width,
-                    height: 52.height,
+      // decoration: BoxDecoration(
+      //     image: DecorationImage(
+      //         image: AssetImage(AssetPath().bgrSplash), fit: BoxFit.cover)),
+      child: Stack(
+        children: [
+          Positioned.fill(
+              child: BlocBuilder<ListenBlackgroundCallCubit, String?>(
+            builder: (context, state) => state != null && state != ""
+                ? CachedNetworkImage(
+                    imageUrl: state,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) => Image.asset(
+                      AssetPath().bgrSplash,
+                      fit: BoxFit.cover,
+                    ),
+                    errorWidget: (context, url, error) => Image.asset(
+                      AssetPath().bgrSplash,
+                      fit: BoxFit.cover,
+                    ),
                   )
-                : const SizedBox()
-          ],
-        ),
+                : Image.asset(
+                    AssetPath().bgrSplash,
+                    fit: BoxFit.cover,
+                  ),
+          )),
+          Positioned.fill(
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    height: 192.height,
+                    width: 192.height,
+                    child: Image.asset(AssetPath().avatarCall),
+                  ),
+                  SizedBox(
+                    height: 16.height,
+                  ),
+                  Text(
+                    callStatus == CallStatus.end
+                        ? StringContent.callEnd.text
+                        : StringContent.calling.text,
+                    style: MyTextStyle.weight500With(
+                            size: 18.height, lineHeight: 24.height)
+                        .copyWith(color: Colors.white),
+                  ),
+                  SizedBox(
+                    height: 24.height,
+                  ),
+                  callStatus == CallStatus.end
+                      ? const SizedBox()
+                      : Text(
+                          StringContent.happyWaiting.text,
+                          style: MyTextStyle.weight400With(
+                                  size: 16.height, lineHeight: 20.height)
+                              .copyWith(color: MyColor.neutral300),
+                        ),
+                  SizedBox(
+                    height: 32.height,
+                  ),
+                  callStatus == CallStatus.end
+                      ? SimpleButton(
+                          // onTap: ,
+                          onTap: () {
+                            context
+                                .read<NavbarCubit>()
+                                .changePageView(type: PageViewType.home);
+                            context.read<CustomerCallCubit>().backHome();
+                            context.read<NavbarCubit>().resetShowNavBar();
+                          },
+                          type: TypeSimpButton.orange,
+                          content: StringContent.endCall.text,
+                          width: 148.width,
+                          height: 52.height,
+                        )
+                      : const SizedBox()
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
