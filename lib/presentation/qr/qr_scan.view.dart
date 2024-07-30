@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
@@ -13,6 +15,7 @@ import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/qr/qr_code.label.dart';
 import 'package:lapaz/presentation/qr/qr_scan_cubit/qr_scan_cubit.dart';
 import 'package:lapaz/presentation/qr/simple_button.with_child.dart';
+import 'package:lapaz/presentation/share_widget/simp_button.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class QrScanView extends StatelessWidget {
@@ -48,7 +51,7 @@ class QrScanView extends StatelessWidget {
                   ),
                   Expanded(
                       child: Transform.rotate(
-                    angle: pi,
+                    angle: -pi / 2,
                     child: MobileScanner(
                       controller: context.read<QrScanCubit>().controller,
                       fit: BoxFit.cover,
@@ -94,10 +97,35 @@ class QrScanView extends StatelessWidget {
                           ],
                         ),
                         QrCodeLabel(
-                            barcodes: context
-                                .read<QrScanCubit>()
-                                .controller
-                                .barcodes),
+                          barcodes:
+                              context.read<QrScanCubit>().controller.barcodes,
+                          scanFailure: () {
+                            context.showDialogVertical(
+                                title: StringContent.error.text,
+                                content: StringContent.scanFailureDes.text,
+                                iconTop: Image.asset(
+                                  AssetPath().icFailure,
+                                  width: 80.height,
+                                  height: 80.height,
+                                ),
+                                buttonLv1: SimpleButton(
+                                    type: TypeSimpButton.orange,
+                                    content:
+                                        '${StringContent.callStaff.text} ${StringContent.callStaff.us}',
+                                    width: 312.width,
+                                    height: 52.height,
+                                    onTap: () {}),
+                                buttonLv2: SimpleButton(
+                                    type: TypeSimpButton.grey,
+                                    content: StringContent.cancel.text,
+                                    width: 312.width,
+                                    height: 52.height,
+                                    onTap: () {
+                                      context.pop();
+                                    }),
+                                canClickOutside: true);
+                          },
+                        ),
                         Center(
                           child: Row(
                             children: [

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/base/simp.res.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
@@ -11,6 +12,7 @@ import 'package:lapaz/data/model/order/list_order.create.dart';
 import 'package:lapaz/data/model/order/search_product.res.dart';
 import 'package:lapaz/data/repositories/order_repo.dart';
 import 'package:lapaz/presentation/order/reception_cubit/item_order_cart.model.dart';
+import 'package:rxdart/rxdart.dart';
 
 part 'reception_state.dart';
 
@@ -19,17 +21,21 @@ class ReceptionCubit extends Cubit<ReceptionState> {
   final TextEditingController textController = TextEditingController();
   final FocusNode focusNode = FocusNode();
   Timer? debounce;
+  final platform = const MethodChannel('com.amco.square/channelSquare');
+  BehaviorSubject<PaymentResult?> paymentResultStream =
+      BehaviorSubject<PaymentResult?>();
   ReceptionCubit()
-      : super(const ReceptionState(
+      : super(ReceptionState(
           showHistory: false,
-          itemOrderCart: [],
+          itemOrderCart: const [],
           changeItemOrderCart: 1,
-          orders: [],
+          orders: const [],
           orderChange: 1,
           total: 0,
           showBoxSearch: false,
-          listSearch: [],
+          listSearch: const [],
           listSearchChange: 1,
+          paymentResult: PaymentResult(isSuccess: false),
         )) {
     getHistoryOrder();
     textController.addListener(() {
@@ -40,6 +46,7 @@ class ReceptionCubit extends Cubit<ReceptionState> {
     focusNode.addListener(() {
       emit(state.copyWith(showBoxSearch: focusNode.hasFocus));
     });
+    platform.setMethodCallHandler(_receiveFromMainActivity);
   }
 
   @override
@@ -48,6 +55,21 @@ class ReceptionCubit extends Cubit<ReceptionState> {
     focusNode.dispose();
     debounce?.cancel();
     return super.close();
+  }
+
+  Future<void> _receiveFromMainActivity(MethodCall call) async {
+    switch (call.method) {
+      case "onSuccess":
+        String data = call.arguments;
+        print('---data in flutter : $data');
+        paymentResultStream.add(
+            PaymentResult(isSuccess: true, message: '', transactionId: data));
+        break;
+      case "onError":
+        String data = call.arguments;
+        print('---error in flutter : $data');
+        paymentResultStream.add(PaymentResult(isSuccess: false, message: data));
+    }
   }
 
   onSearchChanged() {
@@ -158,6 +180,30 @@ class ReceptionCubit extends Cubit<ReceptionState> {
             total: success.data?.total ?? 0));
       },
       error: (error) {},
+    );
+  }
+
+  searchByJan({
+    required String jancode,
+    required Function onSuccess,
+    required Function onFailure,
+  }) async {
+    var res = await _orderReposisotry.searchByJan(janCode: jancode);
+    res.when(
+      success: (success) {
+        if (success.data != null) {
+          addItemOrderCart(
+              newItem: ItemOrderCart(
+                  item: success.data?.toItemCateLv3 ?? ItemCateLv3(),
+                  quantity: 1));
+          onSuccess();
+        } else {
+          onFailure();
+        }
+      },
+      error: (error) {
+        onFailure();
+      },
     );
   }
 }

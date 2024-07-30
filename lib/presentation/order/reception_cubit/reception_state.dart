@@ -10,6 +10,7 @@ class ReceptionState extends Equatable {
   final bool showBoxSearch;
   final List<DataSearchPrduct> listSearch;
   final int listSearchChange;
+  final PaymentResult paymentResult;
 
   const ReceptionState({
     required this.showHistory,
@@ -21,6 +22,7 @@ class ReceptionState extends Equatable {
     required this.showBoxSearch,
     required this.listSearch,
     required this.listSearchChange,
+    required this.paymentResult,
   });
 
   @override
@@ -34,6 +36,7 @@ class ReceptionState extends Equatable {
         showBoxSearch,
         listSearch,
         listSearchChange,
+        paymentResult,
       ];
 
   ReceptionState copyWith({
@@ -46,6 +49,7 @@ class ReceptionState extends Equatable {
     bool? showBoxSearch,
     List<DataSearchPrduct>? listSearch,
     int? listSearchChange,
+    PaymentResult? paymentResult,
   }) {
     return ReceptionState(
       showHistory: showHistory ?? this.showHistory,
@@ -57,6 +61,15 @@ class ReceptionState extends Equatable {
       showBoxSearch: showBoxSearch ?? this.showBoxSearch,
       listSearch: listSearch ?? this.listSearch,
       listSearchChange: listSearchChange ?? this.listSearchChange,
+      paymentResult: paymentResult ?? this.paymentResult,
     );
   }
+}
+
+class PaymentResult {
+  final bool isSuccess;
+  final String? message;
+  final String? transactionId;
+
+  PaymentResult({required this.isSuccess, this.message, this.transactionId});
 }

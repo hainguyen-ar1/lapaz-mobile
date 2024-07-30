@@ -15,6 +15,7 @@ import 'package:lapaz/data/model/order/category_lv2.res.dart';
 import 'package:lapaz/data/model/order/category_lv3.res.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
 import 'package:lapaz/data/model/order/list_order.create.dart';
+import 'package:lapaz/data/model/order/search_by_jan.res.dart';
 import 'package:lapaz/data/model/order/search_product.res.dart';
 import 'package:lapaz/data/services/base_services.dart';
 
@@ -134,6 +135,21 @@ class OrderServices extends BaseService {
           ? StatusSucess(content: res?.message ?? '')
           : StatusError(content: res?.message ?? MyError.searchProductFailure),
       response: res ?? SearchProductRes(),
+    );
+  }
+
+  Future<WrapResponse<SearchByJanRes>> searchByJan(
+      {required String janCode}) async {
+    var res = await get(
+      route: 'tablet/products/find_by_jan_code?jan_code=$janCode',
+      onConvert: (p0) => SearchByJanRes.fromJson(p0 ?? {}),
+    );
+
+    return WrapResponse(
+      statusResponse: isStatusSuccess(status: res?.status)
+          ? StatusSucess(content: res?.message ?? '')
+          : StatusError(content: res?.message ?? MyError.searchProductFailure),
+      response: res ?? SearchByJanRes(),
     );
   }
 }

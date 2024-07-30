@@ -50,39 +50,43 @@ extension ExtensionDialog on BuildContext {
       builder: (context) {
         return Center(
           child: Container(
-            width: 360,
+            width: 360.width,
             // height: 206,
             decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(32)),
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(32.height)),
+            padding:
+                EdgeInsets.symmetric(horizontal: 24.width, vertical: 32.height),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Padding(
-                  padding: EdgeInsets.only(bottom: (iconTop != null) ? 32 : 0),
+                  padding: EdgeInsets.only(
+                      bottom: (iconTop != null) ? 32.height : 0),
                   child: iconTop ?? const SizedBox(),
                 ),
                 Text(
                   title,
                   textAlign: TextAlign.center,
-                  style:
-                      MyTextStyle.weight500With(size: 20, lineHeight: 24 / 20)
-                          .copyWith(color: MyColor.neutral900),
+                  maxLines: 2,
+                  style: MyTextStyle.weight500With(
+                          size: 20.height, lineHeight: 24.height)
+                      .copyWith(color: MyColor.neutral900),
                 ),
-                const SizedBox(
-                  height: 32,
+                SizedBox(
+                  height: 32.height,
                 ),
                 Text(content,
                     textAlign: TextAlign.center,
-                    style:
-                        MyTextStyle.weight400With(size: 14, lineHeight: 18 / 14)
-                            .copyWith(color: MyColor.neutral500)),
-                const SizedBox(
-                  height: 32,
+                    style: MyTextStyle.weight400With(
+                            size: 14.height, lineHeight: 18.height)
+                        .copyWith(color: MyColor.neutral500)),
+                SizedBox(
+                  height: 32.height,
                 ),
                 Padding(
-                  padding:
-                      EdgeInsets.only(bottom: (buttonLv1 != null) ? 16 : 0),
+                  padding: EdgeInsets.only(
+                      bottom: (buttonLv1 != null) ? 16.height : 0),
                   child: GestureDetector(
                     onTap: () {
                       onTapLv1?.call();
@@ -91,8 +95,8 @@ extension ExtensionDialog on BuildContext {
                   ),
                 ),
                 Padding(
-                  padding:
-                      EdgeInsets.only(bottom: (buttonLv2 != null) ? 16 : 0),
+                  padding: EdgeInsets.only(
+                      bottom: (buttonLv2 != null) ? 16.height : 0),
                   child: GestureDetector(
                     onTap: () {
                       onTapLv2?.call();

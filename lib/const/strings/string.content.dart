@@ -115,6 +115,21 @@ class StringContent {
       StringRegion(jp: '注文したいもののQRコードをスキャンしてください', us: '', vn: '');
   static var scanJanDescript =
       StringRegion(jp: '注文したいもののJANコードをスキャンしてください', us: '', vn: '');
+  static var paymentSuccess =
+      StringRegion(jp: '決済完了', us: '(Payment successful)', vn: '');
+  static var paymentSuccessDes =
+      StringRegion(jp: 'お支払いは正常に完了しました', us: '', vn: '');
+
+  static var paymentFailure =
+      StringRegion(jp: '決済完了決済に失敗しました', us: '(Payment failed)', vn: '');
+  static var paymentFailureDes =
+      StringRegion(jp: '再度決済をお試しいただくか、\nスタッフをお呼び出しください', us: '', vn: '');
+  static var backButton = StringRegion(jp: 'ホーム', us: '(Back)', vn: '');
+  static var retry = StringRegion(jp: 'リトライ', us: '(Retry)', vn: '');
+  static var callStaff = StringRegion(jp: 'スタッフ呼出', us: '(Call Staff)', vn: '');
+  static var error = StringRegion(jp: 'エラー', us: '', vn: '');
+  static var scanFailureDes =
+      StringRegion(jp: 'スキャンされたコードは無効です\nスタッフをお呼び出しください', us: '', vn: '');
 
   // static var unread = StringRegion(jp: '未読');
 }
