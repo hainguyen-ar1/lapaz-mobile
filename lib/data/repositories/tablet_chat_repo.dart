@@ -75,4 +75,12 @@ class TabletChatRepo {
       {required String url, required String filename}) async {
     return await _tabletChatService.dowloadAudio(url: url, filename: filename);
   }
+
+  Future<bool> cleanMessage() async{
+     return await _tabletChatService.cleanMessage();
+  }
+
+  cleanTable() async {
+    await _tabletChatService.cleanTable();
+  }
 }

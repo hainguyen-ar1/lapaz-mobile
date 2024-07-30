@@ -163,6 +163,13 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
     return listCubit[id]!;
   }
 
+  cleanMessage() async {
+    var check = await tabletChatRepo.cleanMessage();
+    if(check){
+      emit(state.copyWith(conversations: []));
+    }
+  }
+
   @override
   Future<void> close() {
     listCubit.forEach((key, value) {

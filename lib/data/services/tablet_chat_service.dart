@@ -4,6 +4,7 @@ import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/admin/send_text.res.dart';
 import 'package:lapaz/data/model/admin/send_voice.res.dart';
 import 'package:lapaz/data/model/base/get_status_res.dart';
+import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
@@ -12,6 +13,8 @@ import 'package:lapaz/data/services/base_services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
+
+import '../model/base/simp.res.dart';
 
 class TabletChatService extends BaseService {
   Future<WrapResponse<GetConversationRes>> getConversation(
@@ -98,6 +101,38 @@ class TabletChatService extends BaseService {
         statusResponse: StatusError(content: e.toString()),
         response: SendVoidRes(),
       );
+    }
+  }
+
+  Future<bool> cleanMessage() async {
+    try {
+      var res = await postWithBody(
+        api: 'tablet/messages/clear_message',
+        body: {},
+        onConvert: (p0) => SimpRes.fromJson(p0 ?? {}),
+      );
+      if (res?.status == StatusRes.success) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      print("Error: $e");
+      return false;
+    }
+  }
+
+  cleanTable() async {
+    try {
+      await postWithBody(
+        api: 'tablet/ready_new_customer',
+        body: {},
+        onConvert: (p0) {
+          print("Data: $p0");
+        },
+      );
+    } catch (e) {
+      print("Error: $e");
     }
   }
 }

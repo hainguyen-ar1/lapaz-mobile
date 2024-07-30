@@ -5,6 +5,9 @@ import 'package:lapaz/data/model/firebase/users_firebase.dart';
 class FirebaseRepo {
   final CollectionReference<Map<String, dynamic>> _userCollecotion;
 
+  final CollectionReference<Map<String, dynamic>> _settingCollecotion = FirebaseFirestore.instance.collection('settings');
+  final CollectionReference<Map<String, dynamic>> _callCollecotion = FirebaseFirestore.instance.collection('calls');
+
   FirebaseRepo({CollectionReference<Map<String, dynamic>>? userCollecotion})
       : _userCollecotion =
             userCollecotion ?? FirebaseFirestore.instance.collection('users');
@@ -29,5 +32,37 @@ class FirebaseRepo {
             toFirestore: (value, option) => value.toJson())
         .snapshots()
         .map((event) => event.data()?.status ?? StatusUserFirebase.available);
+  }
+
+  Stream<String?> listenImageBackground() {
+    return _settingCollecotion
+        .doc("background")
+        .withConverter<String?>(
+          fromFirestore: (snapshot, options) {
+            if (snapshot.data()?.containsKey('image') ?? false) {
+              return snapshot.data()?['image'];
+            }
+            return null;
+          },
+          toFirestore: (value, options) => {"image": value},
+        )
+        .snapshots()
+        .map((event) => event.data());
+  }
+
+  Stream<String?> listenImageBackgroundCall(String callId) {
+    return _callCollecotion
+        .doc(callId)
+        .withConverter<String?>(
+          fromFirestore: (snapshot, options) {
+            if (snapshot.data()?.containsKey('background_image') ?? false) {
+              return snapshot.data()?['background_image'];
+            }
+            return null;
+          },
+          toFirestore: (value, options) => {"background_image": value},
+        )
+        .snapshots()
+        .map((event) => event.data());
   }
 }

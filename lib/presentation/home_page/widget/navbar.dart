@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/component/loading/loading.cubit.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/data/model/enum/button_navbar.type.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation/admin/layer_holding.dart';
 import 'package:lapaz/presentation/cubit/listen.status.user.firebase.cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
@@ -55,7 +57,10 @@ class NavBar extends StatelessWidget {
                               buttonCancel: StringContent.cancel.text,
                               buttonContent: StringContent.call.text,
                               canClickOutside: true,
-                              onClick: () {
+                              onClick: () async{
+                                context.read<LoadingCubit>().makeLoading(seconds: 10);
+                                await context.read<AuthenticationRepository>().callStaff();
+                                context.read<LoadingCubit>().makeNoneLoading();
                                 context.read<NavbarCubit>().changeIndexSelected(
                                     indexSelected: TypeNavBar.none);
                                 context.pop();

@@ -12,6 +12,7 @@ import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
+import 'package:lapaz/presentation/cubit/listen.background.image.cubit.dart';
 import 'package:lapaz/presentation/cubit/listen.status.user.firebase.cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
@@ -109,6 +110,10 @@ final router = GoRouter(
                         context.read<UserRepository>().getUser()?.id ?? 0,
                     firebaseRepo: context.read<FirebaseRepo>(),
                     authenticationRepository: context.read<AuthenticationRepository>()),
+              ),
+              BlocProvider(
+                lazy: false,
+                create: (context) => ListenBlackgroundImageCubit(firebaseRepo: context.read<FirebaseRepo>()),
               ),
             ],
             child: const HomePage(),
