@@ -39,7 +39,10 @@ void main() async {
             appId: "1:238590770514:web:14ac71b07c58749f4c4e8b",
             measurementId: "G-Y07306W7CB"));
   }
-
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.landscapeLeft,
+    DeviceOrientation.landscapeRight,
+  ]);
   await PrefUtil.init();
   final userRepository = UserRepository();
   final authenticationRepository =

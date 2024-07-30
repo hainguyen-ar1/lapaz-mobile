@@ -23,7 +23,7 @@ public class MainActivity extends FlutterActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         System.out.println("---@ on create");
-        posClient = PosSdk.createClient(this, "sq0idp-yO-XXx05vwMnPHQ3AeoI-Q");
+        posClient = PosSdk.createClient(this, APPLICATION_ID);
         
     }
     @Override
@@ -78,7 +78,9 @@ public class MainActivity extends FlutterActivity {
            // Toast.makeText(MainActivity.this, "---Client transaction ID success: "
              //       + success.clientTransactionId, Toast.LENGTH_SHORT).show();
             System.out.println("---Client transaction ID success: "
-                    + success.clientTransactionId);
+                    + success.clientTransactionId +success.serverTransactionId +success.requestMetadata);
+            new MethodChannel(getFlutterEngine().getDartExecutor().getBinaryMessenger(), CHANNEL)
+            .invokeMethod("onSuccess", success.clientTransactionId);
         } else {
             // Handle expected errors
             ChargeRequest.Error error = posClient.parseChargeError(data);
@@ -86,6 +88,8 @@ public class MainActivity extends FlutterActivity {
             //         + error.debugDescription, Toast.LENGTH_LONG).show();
             System.out.println("---Client transaction ID Failure: "
                     + error.debugDescription);
+            new MethodChannel(getFlutterEngine().getDartExecutor().getBinaryMessenger(), CHANNEL)
+            .invokeMethod("onError", error.debugDescription);
 
         }
         return;

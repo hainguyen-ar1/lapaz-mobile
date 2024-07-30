@@ -98,10 +98,16 @@ class HeaderMenu extends StatelessWidget {
           ),
           WrapDisableMultiClick(
             onTap: () {
+              var receptionCubit = context.read<ReceptionCubit>();
               showDialog(
                   context: context,
-                  builder: (context) => BlocProvider(
-                        create: (context) => QrScanCubit(),
+                  builder: (context) => MultiBlocProvider(
+                        providers: [
+                          BlocProvider(
+                            create: (context) => QrScanCubit(),
+                          ),
+                          BlocProvider.value(value: receptionCubit),
+                        ],
                         // child: const BarcodeScannerWithZoom(),
                         child: const QrScanView(),
                       ));
