@@ -12,10 +12,16 @@ import com.squareup.sdk.pos.CurrencyCode;
 import com.squareup.sdk.pos.PosClient;
 import com.squareup.sdk.pos.PosSdk;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
 
 public class MainActivity extends FlutterActivity {
     private static final String CHANNEL = "com.amco.square/channelSquare";
-    private static final String APPLICATION_ID = "sq0idp-yO-XXx05vwMnPHQ3AeoI-Q";
+    private static final String APPLICATION_ID = "sq0idp-W1wmJRGmCwGbIdVdL_ABzg";
     private PosClient posClient;
     private static final int CHARGE_REQUEST_CODE = 1;
 
@@ -78,18 +84,33 @@ public class MainActivity extends FlutterActivity {
            // Toast.makeText(MainActivity.this, "---Client transaction ID success: "
              //       + success.clientTransactionId, Toast.LENGTH_SHORT).show();
             System.out.println("---Client transaction ID success: "
-                    + success.clientTransactionId +success.serverTransactionId +success.requestMetadata);
-            new MethodChannel(getFlutterEngine().getDartExecutor().getBinaryMessenger(), CHANNEL)
-            .invokeMethod("onSuccess", success.clientTransactionId);
+                    + success.clientTransactionId + success.serverTransactionId + success.requestMetadata);
+            List<Map<String, Object>> transactions = new ArrayList<>();
+
+            // Giả sử bạn có một danh sách các giao dịch cần truyền
+            Map<String, Object> transaction = new HashMap<>();
+            transaction.put("clientTransactionId", success.clientTransactionId);
+            transaction.put("serverTransactionId", success.serverTransactionId); // Ví dụ, sử dụng phương thức thanh toán Credit Card
+            transaction.put("requestMetadata", success.requestMetadata); // Giả sử số tiền là 1000
+
+            transactions.add(transaction);
+            new MethodChannel(Objects.requireNonNull(getFlutterEngine()).getDartExecutor().getBinaryMessenger(), CHANNEL)
+            //.invokeMethod("onSuccess", success.clientTransactionId);
+            .invokeMethod("onSuccess", transaction);
         } else {
             // Handle expected errors
             ChargeRequest.Error error = posClient.parseChargeError(data);
             // Toast.makeText(MainActivity.this, "---Client transaction ID err: "
             //         + error.debugDescription, Toast.LENGTH_LONG).show();
             System.out.println("---Client transaction ID Failure: "
-                    + error.debugDescription);
-            new MethodChannel(getFlutterEngine().getDartExecutor().getBinaryMessenger(), CHANNEL)
-            .invokeMethod("onError", error.debugDescription);
+                    + error.debugDescription+ error.code);
+
+            Map<String, Object> transaction = new HashMap<>();
+            transaction.put("debugDescription", error.debugDescription);
+            transaction.put("requestMetadata", error.requestMetadata);
+            transaction.put("errorCode", error.code.name());
+            new MethodChannel(Objects.requireNonNull(getFlutterEngine()).getDartExecutor().getBinaryMessenger(), CHANNEL)
+            .invokeMethod("onError", transaction);
 
         }
         return;

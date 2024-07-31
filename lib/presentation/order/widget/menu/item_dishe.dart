@@ -41,10 +41,17 @@ class ItemDishe extends StatelessWidget {
               topRight: Radius.circular(16.height), // Bo góc trên bên phải
             ), // Đặt bán kính bo góc
             child: Image.network(
-              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxRmYX4OqLGoOrbQXe2XFcDAbNphmu7dgkdQ&s",
+              dataItem.imageUrl ?? "",
               height: 108.height,
               width: double.infinity,
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Image.asset(
+                  AssetPath().icNoImage,
+                  fit: BoxFit.cover,
+                  height: 108.height,
+                );
+              },
             ),
           ),
           SizedBox(

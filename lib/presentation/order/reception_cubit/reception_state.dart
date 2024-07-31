@@ -11,6 +11,7 @@ class ReceptionState extends Equatable {
   final List<DataSearchPrduct> listSearch;
   final int listSearchChange;
   final PaymentResult paymentResult;
+  final bool ableShowPaymentDialog;
 
   const ReceptionState({
     required this.showHistory,
@@ -23,6 +24,7 @@ class ReceptionState extends Equatable {
     required this.listSearch,
     required this.listSearchChange,
     required this.paymentResult,
+    required this.ableShowPaymentDialog,
   });
 
   @override
@@ -37,6 +39,7 @@ class ReceptionState extends Equatable {
         listSearch,
         listSearchChange,
         paymentResult,
+        ableShowPaymentDialog,
       ];
 
   ReceptionState copyWith({
@@ -50,6 +53,7 @@ class ReceptionState extends Equatable {
     List<DataSearchPrduct>? listSearch,
     int? listSearchChange,
     PaymentResult? paymentResult,
+    bool? ableShowPaymentDialog,
   }) {
     return ReceptionState(
       showHistory: showHistory ?? this.showHistory,
@@ -62,6 +66,8 @@ class ReceptionState extends Equatable {
       listSearch: listSearch ?? this.listSearch,
       listSearchChange: listSearchChange ?? this.listSearchChange,
       paymentResult: paymentResult ?? this.paymentResult,
+      ableShowPaymentDialog:
+          ableShowPaymentDialog ?? this.ableShowPaymentDialog,
     );
   }
 }

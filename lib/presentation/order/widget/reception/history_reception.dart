@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
@@ -148,9 +149,8 @@ class ItemProductInOrderHistory extends StatelessWidget {
                 width: 64.width,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16.height),
-                  image: const DecorationImage(
-                    image: NetworkImage(
-                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxRmYX4OqLGoOrbQXe2XFcDAbNphmu7dgkdQ&s"),
+                  image: DecorationImage(
+                    image: NetworkImage(data.product?.image ?? ''),
                     fit: BoxFit.cover,
                   ),
                 )),
@@ -173,9 +173,10 @@ class ItemProductInOrderHistory extends StatelessWidget {
                 SizedBox(
                   height: 16.height,
                 ),
-                SizedBox(
-                  width: 242.width,
-                  // width: MediaQuery.of(context).size.width / 3 - 129.width,
+                Container(
+                  // width: 242.width,
+                  width: MediaQuery.of(context).size.width / 3 - 131.width,
+                  // color: Colors.red,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -208,83 +209,100 @@ class BottomHistoryReception extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var totalPaid = context.read<ReceptionCubit>().totalPaid;
-    return StreamBuilder<PaymentResult?>(
-        stream: context
-            .read<ReceptionCubit>()
-            .paymentResultStream
-            .asBroadcastStream(),
-        builder: (context, snapshot) {
-          if (snapshot.data != null && snapshot.data!.isSuccess) {
-            print(
-                '----stream payment success: Transaction : ${snapshot.data!.transactionId}');
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              showPaymentResultSuccess(context: context);
-            });
-            // showPaymentResultSuccess(context: context);
-          } else if (snapshot.data != null && !snapshot.data!.isSuccess) {
-            print(
-                '----stream payment error : Error : ${snapshot.data!.message}');
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              showPaymentResultFailure(context: context);
-            });
-          }
-          return Container(
-            height: 132.height,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
-                  blurRadius: 4.height,
-                  offset: const Offset(4, -1), // Shadow position
-                ),
-              ],
-            ),
-            padding: EdgeInsets.only(
-              left: 24.width,
-              top: 16.height,
-              right: 24.width,
-            ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      StringContent.amount.text,
-                      style: MyTextStyle.weight500With(
-                              size: 14.height, lineHeight: 18.height)
-                          .copyWith(color: MyColor.neutral500),
-                    ),
-                    const Spacer(),
-                    Text(
-                      '$totalPaid ${StringContent.unitCurrency.text}',
-                      style: MyTextStyle.weight500With(
-                              size: 20.height, lineHeight: 24.height)
-                          .copyWith(color: MyColor.neutral900),
+    return BlocBuilder<ReceptionCubit, ReceptionState>(
+      buildWhen: (previous, current) =>
+          previous.ableShowPaymentDialog != current.ableShowPaymentDialog,
+      builder: (context, state) {
+        return StreamBuilder<PaymentResult?>(
+            stream: context
+                .read<ReceptionCubit>()
+                .paymentResultStream
+                .asBroadcastStream(),
+            builder: (context, snapshot) {
+              if (snapshot.data != null &&
+                  snapshot.data!.isSuccess &&
+                  state.ableShowPaymentDialog) {
+                print(
+                    '----stream payment success: Transaction : ${snapshot.data!.transactionId}');
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  context.read<ReceptionCubit>().disableDialogPayment();
+                  showPaymentResultSuccess(
+                      context: context,
+                      strInvokedChannel: snapshot.data!.message ?? '');
+                });
+                // showPaymentResultSuccess(context: context);
+              } else if (snapshot.data != null &&
+                  !snapshot.data!.isSuccess &&
+                  state.ableShowPaymentDialog) {
+                print(
+                    '----stream payment error : Error : ${snapshot.data!.message}');
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  context.read<ReceptionCubit>().disableDialogPayment();
+                  showPaymentResultFailure(
+                      context: context,
+                      strInvokedChannel: snapshot.data!.message ?? '');
+                });
+              }
+              context.read<ReceptionCubit>().disableDialogPayment();
+              return Container(
+                height: 132.height,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.2),
+                      blurRadius: 4.height,
+                      offset: const Offset(4, -1), // Shadow position
                     ),
                   ],
                 ),
-                SizedBox(
-                  height: 16.height,
+                padding: EdgeInsets.only(
+                  left: 24.width,
+                  top: 16.height,
+                  right: 24.width,
                 ),
-                SimpleButton(
-                    type: TypeSimpButton.orange,
-                    onTap: () {
-                      _callSquareFunction(
-                          total: context.read<ReceptionCubit>().totalPaid,
-                          context: context);
-                    },
-                    content: StringContent.payment.text,
-                    enable: context.read<ReceptionCubit>().totalPaid > 0,
-                    textStyle: MyTextStyle.weight700With(
-                            size: 20.height, lineHeight: 24.height)
-                        .copyWith(color: Colors.white),
-                    width: MediaQuery.of(context).size.width / 3 - 48.width,
-                    height: 52.height)
-              ],
-            ),
-          );
-        });
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          StringContent.amount.text,
+                          style: MyTextStyle.weight500With(
+                                  size: 14.height, lineHeight: 18.height)
+                              .copyWith(color: MyColor.neutral500),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '$totalPaid ${StringContent.unitCurrency.text}',
+                          style: MyTextStyle.weight500With(
+                                  size: 20.height, lineHeight: 24.height)
+                              .copyWith(color: MyColor.neutral900),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 16.height,
+                    ),
+                    SimpleButton(
+                        type: TypeSimpButton.orange,
+                        onTap: () {
+                          _callSquareFunction(
+                              total: context.read<ReceptionCubit>().totalPaid,
+                              context: context);
+                        },
+                        content: StringContent.payment.text,
+                        enable: context.read<ReceptionCubit>().totalPaid > 0,
+                        textStyle: MyTextStyle.weight700With(
+                                size: 20.height, lineHeight: 24.height)
+                            .copyWith(color: Colors.white),
+                        width: MediaQuery.of(context).size.width / 3 - 48.width,
+                        height: 52.height)
+                  ],
+                ),
+              );
+            });
+      },
+    );
   }
 
   Future<void> _callSquareFunction(
@@ -294,7 +312,7 @@ class BottomHistoryReception extends StatelessWidget {
       final String result = await context
           .read<ReceptionCubit>()
           .platform
-          .invokeMethod('callSquareFunction', 1);
+          .invokeMethod('callSquareFunction', total);
       // await platform.invokeMethod('callSquareFunction', 1);
       print('---invokeMethod: $result');
     } on PlatformException catch (e) {
@@ -302,11 +320,13 @@ class BottomHistoryReception extends StatelessWidget {
     }
   }
 
-  void showPaymentResultSuccess({required BuildContext context}) {
+  void showPaymentResultSuccess(
+      {required BuildContext context, required String strInvokedChannel}) {
     context.showDialogVertical(
         title:
             '${StringContent.paymentSuccess.text}\n${StringContent.paymentSuccess.us}',
-        content: StringContent.paymentSuccessDes.text,
+        content: strInvokedChannel,
+        // content: StringContent.paymentSuccessDes.text,
         iconTop: Image.asset(
           AssetPath().icSuccess,
           width: 80.width,
@@ -324,11 +344,13 @@ class BottomHistoryReception extends StatelessWidget {
             }));
   }
 
-  void showPaymentResultFailure({required BuildContext context}) {
+  void showPaymentResultFailure(
+      {required BuildContext context, required String strInvokedChannel}) {
     context.showDialogVertical(
       title:
           '${StringContent.paymentFailure.text}\n${StringContent.paymentFailure.us}',
-      content: StringContent.paymentFailureDes.text,
+      content: strInvokedChannel,
+      // content: StringContent.paymentFailureDes.text,
       iconTop: Image.asset(
         AssetPath().icFailure,
         width: 80.width,

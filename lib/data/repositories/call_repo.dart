@@ -45,8 +45,8 @@ class CallRepo {
     micOn ? _callService.unMuteVoice() : _callService.muteVoice();
   }
 
-  void changeCamera({required bool cameraOn}) {
-    cameraOn ? _callService.onCamera() : _callService.offCamera();
+  void changeCamera({required bool cameraOn}) async {
+    cameraOn ? await _callService.onCamera() : await _callService.offCamera();
   }
 
   Future<WrapResponse<StartCallRes>> startCall() async {

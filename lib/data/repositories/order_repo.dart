@@ -7,6 +7,8 @@ import 'package:lapaz/data/model/order/category_lv2.res.dart';
 import 'package:lapaz/data/model/order/category_lv3.res.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
 import 'package:lapaz/data/model/order/list_order.create.dart';
+import 'package:lapaz/data/model/order/payment.req.dart';
+import 'package:lapaz/data/model/order/payment.res.dart';
 import 'package:lapaz/data/model/order/search_by_jan.res.dart';
 import 'package:lapaz/data/model/order/search_product.res.dart';
 import 'package:lapaz/data/services/order_services.dart';
@@ -53,5 +55,10 @@ class OrderReposisotry {
   Future<WrapResponse<SearchByJanRes>> searchByJan(
       {required String janCode}) async {
     return await _orderService.searchByJan(janCode: janCode);
+  }
+
+  Future<WrapResponse<PaymentRes>> payment(
+      {required PaymentReq paymentReq}) async {
+    return await _orderService.payment(req: paymentReq);
   }
 }

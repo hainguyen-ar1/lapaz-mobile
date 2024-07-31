@@ -17,22 +17,35 @@ class CategoryProductLv3 extends StatelessWidget {
           buildWhen: (previous, current) =>
               previous.changeCate3 != current.changeCate3,
           builder: (context, state) {
-            return GridView.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4,
-                  childAspectRatio:
-                      ((MediaQuery.of(context).size.width * 0.6 - 72) / 4) /
-                          208,
-                  mainAxisSpacing: 16.width,
-                  crossAxisSpacing: 8.height,
-                ),
-                itemCount: state.categoryLv3.length,
-                // padding: const EdgeInsets.only(bottom: 24),
-                itemBuilder: (context, index) {
-                  return ItemDishe(
-                    dataItem: state.categoryLv3[index],
-                  );
-                });
+            return Wrap(
+              spacing: 8.width, // Khoảng cách giữa các phần tử theo chiều ngang
+              runSpacing: 16.height, // Khoảng cách giữa các hàng theo chiều dọc
+              children: state.categoryLv3.map((item) {
+                return SizedBox(
+                  width: 144.width, // Chiều rộng của từng phần tử
+                  height: 208.height, // Chiều cao của từng phần tử
+                  child: ItemDishe(
+                    dataItem: item,
+                  ),
+                );
+              }).toList(),
+            );
+            // return GridView.builder(
+            //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            //       crossAxisCount: 4,
+            //       childAspectRatio:
+            //           ((MediaQuery.of(context).size.width * 0.6 - 72) / 4) /
+            //               208,
+            //       mainAxisSpacing: 16.width,
+            //       crossAxisSpacing: 8.height,
+            //     ),
+            //     itemCount: state.categoryLv3.length,
+            //     // padding: const EdgeInsets.only(bottom: 24),
+            //     itemBuilder: (context, index) {
+            //       return ItemDishe(
+            //         dataItem: state.categoryLv3[index],
+            //       );
+            //     });
           },
         ),
       ),

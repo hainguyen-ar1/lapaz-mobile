@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/presentation/call_page/center_view_call.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/chat/wrap_stack_message.dart';
@@ -131,15 +132,19 @@ class HomePage extends StatelessWidget {
                           return state.showOrderStack
                               ? const SizedBox()
                               : WrapDisableMultiClick(
-                                  onTap: () {
+                                  onTap: () async {
                                     var receptionCubit =
                                         context.read<ReceptionCubit>();
-                                    showDialog(
+                                    context
+                                        .read<CallRepo>()
+                                        .changeCamera(cameraOn: false);
+                                    await showDialog(
                                         context: context,
-                                        builder: (context) => MultiBlocProvider(
+                                        builder: (dcontext) =>
+                                            MultiBlocProvider(
                                               providers: [
                                                 BlocProvider(
-                                                  create: (context) =>
+                                                  create: (dcontext) =>
                                                       QrScanCubit(),
                                                 ),
                                                 BlocProvider.value(
@@ -150,6 +155,15 @@ class HomePage extends StatelessWidget {
                                                 outsideOrder: true,
                                               ),
                                             ));
+
+                                    Future.delayed(const Duration(seconds: 1),
+                                        () {
+                                      context
+                                          .read<CallRepo>()
+                                          .changeCamera(cameraOn: true);
+                                    });
+
+                                    // });
                                   },
                                   child: Image.asset(
                                     AssetPath().imageQR,
