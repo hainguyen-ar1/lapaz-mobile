@@ -79,9 +79,11 @@ Map<String, dynamic> _$OrderProductToJson(OrderProduct instance) =>
 Product _$ProductFromJson(Map<String, dynamic> json) => Product(
       id: (json['id'] as num?)?.toInt(),
       name: json['name'] as String?,
+      image: json['image'] as String?,
     );
 
 Map<String, dynamic> _$ProductToJson(Product instance) => <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
+      'image': instance.image,
     };

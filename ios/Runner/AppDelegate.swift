@@ -7,7 +7,7 @@ import SquarePointOfSaleSDK
 @objc class AppDelegate: FlutterAppDelegate {
   override func application(
     _ application: UIApplication,
-    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     GeneratedPluginRegistrant.register(with: self)
     let controller = window?.rootViewController as! FlutterViewController
@@ -19,9 +19,9 @@ import SquarePointOfSaleSDK
         result(FlutterMethodNotImplemented)
         return
       }
-      self?.callSquareFunction(result: result)
+      self?.callSquareFunction(arguments: call.arguments, result: result)
     }
-    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
     
     override func application(
@@ -30,45 +30,61 @@ import SquarePointOfSaleSDK
         options: [UIApplication.OpenURLOptionsKey: Any] = [:]
     ) -> Bool {
 
-        guard SCCAPIResponse.isSquareResponse(url) else {
+     guard SCCAPIResponse.isSquareResponse(url) else {
             return false
         }
-
-        // The response data is encoded in the URL and can be decoded as an SCCAPIResponse.
         var _: Error?
         do {
             let response = try SCCAPIResponse(responseURL: url)
 
             if let error = response.error {
-                // Handle a failed request.
                 print("Error: \(error.localizedDescription)")
+                let transaction: [String: Any] = [
+                "debugDescription": error.localizedDescription,
+                "requestMetadata": "",
+                "errorCode": ""
+            ]
+            // Gửi thông báo lỗi về Flutter
+            sendTransactionResultToFlutter(method: "onError", transaction: transaction)
             } else {
-              // Print checkout object
-              print("Transaction successful: \(response)")
+                print("Transaction successful: \(response)")
+                let transaction: [String: Any] = [
+                    "clientTransactionId": response.clientTransactionID ?? "",
+                    "serverTransactionId":  "",
+                    "requestMetadata": ""
+            ]
+            // Gửi thông báo thành công về Flutter
+            sendTransactionResultToFlutter(method: "onSuccess", transaction: transaction)
             }
-
         } catch let error as NSError {
-            // Handle unexpected errors.
             print(error.localizedDescription)
+            let transaction: [String: Any] = [
+                "debugDescription": error.localizedDescription,
+                "errorCode": error.code
+            ]
+            // Gửi thông báo lỗi về Flutter
+            sendTransactionResultToFlutter(method: "onError", transaction: transaction)
         }
-        return true
+    return true
     }
+    private func sendTransactionResultToFlutter(method: String, transaction: [String: Any]) {
+    if let controller = window?.rootViewController as? FlutterViewController {
+        let methodChannel = FlutterMethodChannel(name: "com.amco.square/channelSquare",
+                                                  binaryMessenger: controller.binaryMessenger)
+        methodChannel.invokeMethod(method, arguments: transaction)
+    }
+}
 
-  private func callSquareFunction(result: FlutterResult) {
-    // Replace with your app's callback URL as set in the 
-    // Square ApplicationDashboard [https://connect.squareup.com/apps]
-    // You must also declare this URL scheme in <#YOUR_PROJECT#>.plist, 
-    // under URL types.
+  private func callSquareFunction(arguments: Any?, result: @escaping FlutterResult) {
     let yourCallbackURL = URL(string: "amco-square-scheme://callback")!
-    
-    // Specify the amount of money to charge.
+    guard let totalAmount = arguments as? Int else {
+             result(FlutterError(code: "INVALID_ARGUMENT", message: "Total amount is required", details: nil))
+             return
+         }
     var amount: SCCMoney?
     do {
-        amount = try SCCMoney(amountCents: 100, currencyCode: "JPY")
+        amount = try SCCMoney(amountCents: totalAmount, currencyCode: "JPY")
     } catch {}
-
-    // Your client ID is the same as your Square Application ID.
-    // Note: You only need to set your client ID once, before creating your first request.
     SCCAPIRequest.setApplicationID("sq0idp-W1wmJRGmCwGbIdVdL_ABzg")
     // SCCAPIRequest.setApplicationID("sq0idp-yO-XXx05vwMnPHQ3AeoI-Q")
 

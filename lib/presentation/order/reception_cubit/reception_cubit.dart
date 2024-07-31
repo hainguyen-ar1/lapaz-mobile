@@ -9,12 +9,23 @@ import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/order/category_lv3.res.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
 import 'package:lapaz/data/model/order/list_order.create.dart';
+import 'package:lapaz/data/model/order/payment.req.dart';
 import 'package:lapaz/data/model/order/search_product.res.dart';
 import 'package:lapaz/data/repositories/order_repo.dart';
 import 'package:lapaz/presentation/order/reception_cubit/item_order_cart.model.dart';
 import 'package:rxdart/rxdart.dart';
 
 part 'reception_state.dart';
+
+enum KeyMapPayment {
+  clientTransactionId,
+  serverTra1nsactionId,
+  requestMetadata,
+  debugDescription,
+  errorCode
+}
+
+enum PaymentStatus { success, fail }
 
 class ReceptionCubit extends Cubit<ReceptionState> {
   final OrderReposisotry _orderReposisotry = OrderReposisotry();
@@ -36,6 +47,7 @@ class ReceptionCubit extends Cubit<ReceptionState> {
           listSearch: const [],
           listSearchChange: 1,
           paymentResult: PaymentResult(isSuccess: false),
+          ableShowPaymentDialog: false,
         )) {
     getHistoryOrder();
     textController.addListener(() {
@@ -58,17 +70,65 @@ class ReceptionCubit extends Cubit<ReceptionState> {
   }
 
   Future<void> _receiveFromMainActivity(MethodCall call) async {
+    Map<String, dynamic> transaction = {};
     switch (call.method) {
       case "onSuccess":
-        String data = call.arguments;
-        print('---data in flutter : $data');
-        paymentResultStream.add(
-            PaymentResult(isSuccess: true, message: data, transactionId: data));
+        final dynamic result = call.arguments;
+        transaction = Map<String, dynamic>.from(result);
+        var req = PaymentReq(
+            totalAmount: state.total,
+            clientTransactionId:
+                transaction[KeyMapPayment.clientTransactionId.name],
+            serverTransactionId:
+                transaction[KeyMapPayment.serverTra1nsactionId.name],
+            requestMetaData: transaction[KeyMapPayment.requestMetadata.name],
+            message: '',
+            errorCode: '',
+            status: PaymentStatus.success.name);
+        print('----req: ${req.toJson()}');
+        var res = await _orderReposisotry.payment(paymentReq: req);
+        res.when(
+          success: (success) {
+            getHistoryOrder();
+
+            paymentResultStream.add(PaymentResult(
+                isSuccess: true,
+                message: transaction.toString(),
+                transactionId: ''));
+            emit(state.copyWith(ableShowPaymentDialog: true));
+          },
+          error: (error) {
+            paymentResultStream.add(PaymentResult(
+                isSuccess: false, message: error.content ?? error.title));
+          },
+        );
+
         break;
       case "onError":
-        String data = call.arguments;
-        print('---error in flutter : $data');
-        paymentResultStream.add(PaymentResult(isSuccess: false, message: data));
+        final dynamic result = call.arguments;
+        transaction = Map<String, dynamic>.from(result);
+        var req = PaymentReq(
+            totalAmount: 0,
+            clientTransactionId: '',
+            serverTransactionId: '',
+            requestMetaData: '',
+            message: transaction[KeyMapPayment.debugDescription.name],
+            errorCode: transaction[KeyMapPayment.errorCode.name],
+            status: PaymentStatus.fail.name);
+        print('----req: ${req.toJson()}');
+        var res = await _orderReposisotry.payment(paymentReq: req);
+        res.when(
+          success: (success) {
+            paymentResultStream.add(PaymentResult(
+                isSuccess: false,
+                message: transaction[KeyMapPayment.debugDescription.name]));
+            emit(state.copyWith(ableShowPaymentDialog: true));
+          },
+          error: (error) {
+            paymentResultStream.add(PaymentResult(
+                isSuccess: false, message: error.content ?? error.title));
+          },
+        );
     }
   }
 
@@ -181,6 +241,10 @@ class ReceptionCubit extends Cubit<ReceptionState> {
       },
       error: (error) {},
     );
+  }
+
+  disableDialogPayment() {
+    emit(state.copyWith(ableShowPaymentDialog: false));
   }
 
   searchByJan({

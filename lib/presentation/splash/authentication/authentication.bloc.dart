@@ -26,7 +26,7 @@ class AuthenticationBloc
 
   void _onTokenUserChanged(_AuthenticationTokenUserChanged event,
       Emitter<AuthenticationState> emit) {
-    // buildType = event.user?.userType ?? TypeUserLogin.talent;
+    buildType = event.user?.userType ?? TypeUserLogin.talent;
     emit(
       event.user != null
           ? AuthenticationState.authenticated(event.user!)

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lapaz/const/helper/helper.dart';
@@ -23,16 +24,26 @@ class ItemOrder extends StatelessWidget {
         child: Row(
           children: [
             Container(
-                height: 64.height,
-                width: 64.height,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.height),
-                  image: const DecorationImage(
-                    image: NetworkImage(
-                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxRmYX4OqLGoOrbQXe2XFcDAbNphmu7dgkdQ&s"),
+              height: 64.height,
+              width: 64.width,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16.height),
+                image: DecorationImage(
+                  image: NetworkImage(data.item.imageUrl ?? ''),
+                  fit: BoxFit.cover,
+                ),
+              ),
+              child: Image.network(
+                data.item.imageUrl ?? '',
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Image.asset(
+                    AssetPath().icNoImage,
                     fit: BoxFit.cover,
-                  ),
-                )),
+                  );
+                },
+              ),
+            ),
             SizedBox(
               width: 16.width,
             ),
@@ -49,69 +60,74 @@ class ItemOrder extends StatelessWidget {
                       .copyWith(color: MyColor.neutral900),
                 ),
                 const Spacer(),
-                Row(
-                  children: [
-                    Container(
-                      width:
-                          (MediaQuery.of(context).size.width / 3 - 129.width) /
-                              3,
-                      height: 24.height,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        '${data.item.price ?? 0}${StringContent.unitCurrency.text}',
-                        style: MyTextStyle.weight400With(
-                                size: 14.height, lineHeight: 18.height)
-                            .copyWith(color: MyColor.neutral700),
+                SizedBox(
+                  width: MediaQuery.of(context).size.width / 3 - 130.width,
+                  child: Row(
+                    children: [
+                      Container(
+                        width: (MediaQuery.of(context).size.width / 3 -
+                                130.width) /
+                            3,
+                        height: 24.height,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          '${data.item.price ?? 0}${StringContent.unitCurrency.text}',
+                          style: MyTextStyle.weight400With(
+                                  size: 14.height, lineHeight: 18.height)
+                              .copyWith(color: MyColor.neutral700),
+                        ),
                       ),
-                    ),
-                    Container(
-                      width:
-                          (MediaQuery.of(context).size.width / 3 - 129.width) /
-                              3,
-                      height: 24.height,
-                      color: Colors.white,
-                      child: Row(
-                        children: [
-                          GestureDetector(
+                      Container(
+                        width: (MediaQuery.of(context).size.width / 3 -
+                                130.width) /
+                            3,
+                        height: 24.height,
+                        color: Colors.white,
+                        child: Row(
+                          children: [
+                            GestureDetector(
+                                onTap: () {
+                                  context
+                                      .read<ReceptionCubit>()
+                                      .addItemOrderCart(
+                                          newItem: ItemOrderCart(
+                                              item: data.item, quantity: -1));
+                                },
+                                child: SvgPicture.asset(AssetPath().icReduce)),
+                            const Spacer(),
+                            Text(
+                              data.quantity.toString(),
+                              style: MyTextStyle.weight500With(
+                                      size: 16.height, lineHeight: 20.height)
+                                  .copyWith(color: MyColor.neutral900),
+                            ),
+                            const Spacer(),
+                            GestureDetector(
                               onTap: () {
                                 context.read<ReceptionCubit>().addItemOrderCart(
                                     newItem: ItemOrderCart(
-                                        item: data.item, quantity: -1));
+                                        item: data.item, quantity: 1));
                               },
-                              child: SvgPicture.asset(AssetPath().icReduce)),
-                          const Spacer(),
-                          Text(
-                            data.quantity.toString(),
-                            style: MyTextStyle.weight500With(
-                                    size: 16.height, lineHeight: 20.height)
-                                .copyWith(color: MyColor.neutral900),
-                          ),
-                          const Spacer(),
-                          GestureDetector(
-                            onTap: () {
-                              context.read<ReceptionCubit>().addItemOrderCart(
-                                  newItem: ItemOrderCart(
-                                      item: data.item, quantity: 1));
-                            },
-                            child: SvgPicture.asset(AssetPath().icPlus),
-                          ),
-                        ],
+                              child: SvgPicture.asset(AssetPath().icPlus),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    Container(
-                      width:
-                          (MediaQuery.of(context).size.width / 3 - 129.width) /
-                              3,
-                      height: 24.height,
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        '${(data.item.price ?? 1) * data.quantity}${StringContent.unitCurrency.text}',
-                        style: MyTextStyle.weight400With(
-                                size: 14.height, lineHeight: 18.height)
-                            .copyWith(color: MyColor.neutral700),
+                      Container(
+                        width: (MediaQuery.of(context).size.width / 3 -
+                                130.width) /
+                            3,
+                        height: 24.height,
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          '${(data.item.price ?? 1) * data.quantity}${StringContent.unitCurrency.text}',
+                          style: MyTextStyle.weight400With(
+                                  size: 14.height, lineHeight: 18.height)
+                              .copyWith(color: MyColor.neutral700),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 SizedBox(
                   height: 3.height,

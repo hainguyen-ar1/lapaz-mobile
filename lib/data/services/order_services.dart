@@ -15,6 +15,8 @@ import 'package:lapaz/data/model/order/category_lv2.res.dart';
 import 'package:lapaz/data/model/order/category_lv3.res.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
 import 'package:lapaz/data/model/order/list_order.create.dart';
+import 'package:lapaz/data/model/order/payment.req.dart';
+import 'package:lapaz/data/model/order/payment.res.dart';
 import 'package:lapaz/data/model/order/search_by_jan.res.dart';
 import 'package:lapaz/data/model/order/search_product.res.dart';
 import 'package:lapaz/data/services/base_services.dart';
@@ -150,6 +152,20 @@ class OrderServices extends BaseService {
           ? StatusSucess(content: res?.message ?? '')
           : StatusError(content: res?.message ?? MyError.searchProductFailure),
       response: res ?? SearchByJanRes(),
+    );
+  }
+
+  Future<WrapResponse<PaymentRes>> payment({required PaymentReq req}) async {
+    var res = await postWithBody(
+        api: 'tablet/payment',
+        body: req.toJson(),
+        onConvert: (p0) => PaymentRes.fromJson(p0 ?? {}));
+
+    return WrapResponse(
+      statusResponse: isStatusSuccess(status: res?.status)
+          ? StatusSucess(content: res?.message ?? '')
+          : StatusError(content: res?.message ?? MyError.paymentFailure),
+      response: res ?? PaymentRes(),
     );
   }
 }

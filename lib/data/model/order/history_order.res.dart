@@ -55,9 +55,10 @@ class OrderProduct {
 class Product {
   final int? id;
   final String? name;
+  final String? image;
   factory Product.fromJson(Map<String, dynamic> json) =>
       _$ProductFromJson(json);
 
-  Product({this.id, this.name});
+  Product({this.id, this.name, this.image});
   Map<String, dynamic> toJson() => _$ProductToJson(this);
 }
