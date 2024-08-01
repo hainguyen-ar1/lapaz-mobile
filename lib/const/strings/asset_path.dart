@@ -71,4 +71,6 @@ class AssetPath {
   String get icFailure => withFileName(fileName: 'ic_failure.png');
   String get icNoImage => withFileName(fileName: 'ic_no_image.png');
   String get avtCallTime => withFileName(fileName: 'avt_call_time.png');
+  String get icCelender => withFileName(fileName: 'ic_celender.svg');
+  String get icMessage => withFileName(fileName: 'ic_message.svg');
 }

@@ -139,4 +139,7 @@ class StringContent {
       StringRegion(jp: 'お支払い方法を選択してください', us: '', vn: '');
 
   // static var unread = StringRegion(jp: '未読');
+  static var titleCelenderTalent = StringRegion(jp: '予約詳細');
+  static var titleMessageTalent = StringRegion(jp: '');
+
 }

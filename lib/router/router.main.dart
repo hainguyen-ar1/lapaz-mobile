@@ -38,6 +38,8 @@ import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/
 import 'package:lapaz/router/router.path.dart';
 import 'package:rxdart/rxdart.dart';
 
+import '../presentation_idol/home_page_idol/menu_talent_cubit/menu_talent_cubit.dart';
+
 final router = GoRouter(
   observers: [MyNavigatorObserver()],
   routes: [
@@ -154,11 +156,15 @@ final router = GoRouter(
             // ),
             BlocProvider(
               lazy: false,
+              create: (context) => MenuTalentCubit(),
+            ),
+            BlocProvider(
+              lazy: false,
               create: (context) =>
                   SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
             ),
           ],
-          child: const HomePageIdol(),
+          child: const TalentHomePage(),
         ),
       ),
     ),
