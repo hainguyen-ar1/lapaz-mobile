@@ -188,6 +188,8 @@ class MyString {
   static const String contenteNotiSendCodeSuccess =
       '認証メールを送信しました。 スパムフォ ルダもチェックしてください。';
   static const String contentInputCode = 'メールに送信された確認コードを入力してください';
+
+  static const String summary = "概要";
   static String notiErrorConection(String name) {
     return "$nameアカウントとのリンクがエラーです。";
   }

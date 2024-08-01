@@ -14,22 +14,22 @@ class HeaderZone extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-            width: 245.width,
-            height: 42.height,
+            width: 245,
+            height: 42,
             child: Align(
                 alignment: Alignment.center,
                 child: Text(
                   zoneName,
                   style: MyTextStyle.weight500With(
-                          size: 16.height, lineHeight: 20.height)
+                          size: 16, lineHeight: 20)
                       .copyWith(
                           color: isSelected
                               ? MyColor.primary500
                               : MyColor.neutral300),
                 ))),
         Container(
-          height: 2.height,
-          width: 245.width,
+          height: 2,
+          width: 245,
           color: isSelected ? MyColor.primary500 : MyColor.neutral300,
         )
       ],

@@ -54,4 +54,6 @@ class MyColor {
   static const bgrOrderChat = Color(0xffFDF6E6);
   static const bgrOperationChat = Color(0xffF5EEE7);
   static const bgrKitchenChat = Color(0xffE6F2FA);
+  static const colorBorderTables = Color(0xFFebebf0);
+  static const colorTextTitleTable = Color(0xFF808089);
 }

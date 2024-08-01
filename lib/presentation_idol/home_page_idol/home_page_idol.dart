@@ -1,63 +1,73 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:lapaz/const/helper/not_click_multi.dart';
-import 'package:lapaz/data/repositories/idol_repo.dart';
-import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
-import 'package:lapaz/presentation_idol/switch_table/switch_table.popup.dart';
-import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
-import 'package:lapaz/router/router.path.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
+import 'calendar/calendar.cubit.dart';
+import 'calendar/calendar.page.dart';
+import 'header/header_homepage_talent.dart';
+import 'icon_menu_idol.dart';
+import 'left_menu_admin.dart';
+import 'menu_talent_cubit/menu_talent_cubit.dart';
 
-class HomePageIdol extends StatelessWidget {
-  const HomePageIdol({super.key});
+class TalentHomePage extends StatelessWidget {
+  const TalentHomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    var name = context.read<UserRepository>().getUser()?.name ?? '';
+    print('--name talent; $name');
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: Center(
+      body: SizedBox(
+        width: double.infinity,
+        height: double.infinity,
         child: Column(
           children: [
-            const Text(
-              'Homepage idol',
-            ),
-            WrapDisableMultiClick(
-              onTap: () {
-                context.push(MainRouterPath.routerIdolCallPage, extra: '1');
-              },
-              child: Container(
-                height: 100,
-                width: 100,
-                color: Colors.red,
+            const HeaderHomePageTalent(),
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const LeftMenuIdol(),
+                  Expanded(
+                    child: BlocBuilder<MenuTalentCubit, MenuTalentState>(
+                      buildWhen: (previous, current) =>
+                          previous.typeSelected != current.typeSelected,
+                      builder: (context, state) {
+                        return HomePageIdol(type: state.typeSelected);
+                      },
+                    ),
+                  )
+                ],
               ),
-            ),
-            GestureDetector(
-              onTap: () {
-                context
-                    .read<AuthenticationBloc>()
-                    .add(const AuthenticationLogoutRequested());
-              },
-              child: const Text('LOGOUT'),
-            ),
-            GestureDetector(
-              onTap: () {
-                var switchTableCubitOutside = context.read<SwitchTableCubit>();
-                var idolRepoOutside = context.read<IdolRepo>();
-                showDialog(
-                    context: context,
-                    builder: (context) => RepositoryProvider(
-                          create: (context) => idolRepoOutside,
-                          child: BlocProvider(
-                            create: (context) => switchTableCubitOutside,
-                            child: const SwitchTable(),
-                          ),
-                        ));
-              },
-              child: const Text('SHOW SWITCH TABLE'),
             ),
           ],
         ),
       ),
     );
+  }
+}
+
+class HomePageIdol extends StatelessWidget {
+  final IconLeftMenuIdolType type;
+  const HomePageIdol({super.key, required this.type});
+
+  @override
+  Widget build(BuildContext context) {
+    return buildMenuTalent(type);
+  }
+}
+
+Widget buildMenuTalent(IconLeftMenuIdolType type) {
+  switch (type) {
+    case IconLeftMenuIdolType.calendar:
+      return MultiBlocProvider(providers: [
+        BlocProvider(
+          lazy: false,
+          create: (context) => CalendarCubit(),
+        ),
+      ], child: const CalendarPage());
+    case IconLeftMenuIdolType.messsage:
+      return const SizedBox();
   }
 }
