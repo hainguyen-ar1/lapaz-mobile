@@ -60,6 +60,7 @@ dependencies:
   audio_session: ^0.1.19
   mobile_scanner: ^5.1.1
   cached_network_image: ^3.3.1
+  sensors_plus: ^6.0.0
   # record: ^5.1.1
   # audioplayers: ^6.0.0
   # web: ^0.5.1
