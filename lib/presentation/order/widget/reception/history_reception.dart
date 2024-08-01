@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -5,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
@@ -12,6 +14,7 @@ import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
+import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
 
@@ -144,14 +147,25 @@ class ItemProductInOrderHistory extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
+            SizedBox(
                 height: 64.height,
                 width: 64.width,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.height),
-                  image: DecorationImage(
-                    image: NetworkImage(data.product?.image ?? ''),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(16.height),
+                  ),
+                  child: Image.network(
+                    data.product?.image ?? '',
+                    height: 64.height,
+                    width: 64.height,
                     fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Image.asset(
+                        AssetPath().icNoImage,
+                        fit: BoxFit.fill,
+                        width: double.infinity,
+                      );
+                    },
                   ),
                 )),
             SizedBox(
@@ -208,7 +222,6 @@ class BottomHistoryReception extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var totalPaid = context.read<ReceptionCubit>().totalPaid;
     return BlocBuilder<ReceptionCubit, ReceptionState>(
       buildWhen: (previous, current) =>
           previous.ableShowPaymentDialog != current.ableShowPaymentDialog,
@@ -261,39 +274,42 @@ class BottomHistoryReception extends StatelessWidget {
                   top: 16.height,
                   right: 24.width,
                 ),
-                child: Column(
-                  children: [
-                    Row(
+                child: BlocBuilder<ReceptionCubit, ReceptionState>(
+                  buildWhen: (previous, current) =>
+                      previous.orderChange != current.orderChange ||
+                      previous.total != current.total,
+                  builder: (context, state) {
+                    return Column(
                       children: [
-                        Text(
-                          StringContent.amount.text,
-                          style: MyTextStyle.weight500With(
-                                  size: 14.height, lineHeight: 18.height)
-                              .copyWith(color: MyColor.neutral500),
+                        Row(
+                          children: [
+                            Text(
+                              StringContent.amount.text,
+                              style: MyTextStyle.weight500With(
+                                      size: 14.height, lineHeight: 18.height)
+                                  .copyWith(color: MyColor.neutral500),
+                            ),
+                            const Spacer(),
+                            Text(
+                              '${state.total} ${StringContent.unitCurrency.text}',
+                              style: MyTextStyle.weight500With(
+                                      size: 20.height, lineHeight: 24.height)
+                                  .copyWith(color: MyColor.neutral900),
+                            ),
+                          ],
                         ),
-                        const Spacer(),
-                        Text(
-                          '$totalPaid ${StringContent.unitCurrency.text}',
-                          style: MyTextStyle.weight500With(
-                                  size: 20.height, lineHeight: 24.height)
-                              .copyWith(color: MyColor.neutral900),
+                        SizedBox(
+                          height: 16.height,
                         ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 16.height,
-                    ),
-                    BlocBuilder<ReceptionCubit, ReceptionState>(
-                      buildWhen: (previous, current) =>
-                          previous.total != current.total,
-                      builder: (context, state) {
-                        return SimpleButton(
+                        SimpleButton(
                             type: TypeSimpButton.orange,
                             onTap: () {
-                              _callSquareFunction(
-                                  total: state
-                                      .total, // context.read<ReceptionCubit>().totalPaid,
-                                  context: context);
+                              showPopupConfirmPayment(
+                                  context: context, total: state.total);
+                              // _callSquareFunction(
+                              //     total: state
+                              //         .total,
+                              //     context: context);
                             },
                             content: StringContent.payment.text,
                             enable: state.total > 0,
@@ -302,15 +318,85 @@ class BottomHistoryReception extends StatelessWidget {
                                 .copyWith(color: Colors.white),
                             width: MediaQuery.of(context).size.width / 3 -
                                 48.width,
-                            height: 52.height);
-                      },
-                    )
-                  ],
+                            height: 52.height),
+                      ],
+                    );
+                  },
                 ),
               );
             });
       },
     );
+  }
+
+  void showPopupConfirmPayment(
+      {required BuildContext context, required int total}) async {
+    context.showDialogVertical(
+        title: StringContent.paymentTitle.text,
+        content: StringContent.chooseMethodPayment.text,
+        canClickOutside: true,
+        buttonLv1: SimpleButton(
+          type: TypeSimpButton.orange,
+          content: ' \n ',
+          width: 312.width,
+          height: 52.height,
+          onTap: () {
+            context.pop();
+            _callSquareFunction(total: total, context: context);
+          },
+          child: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+              children: <TextSpan>[
+                TextSpan(
+                  text: '${StringContent.paymentNow.text}\n',
+                  style: MyTextStyle.weight700With(
+                      size: 16.height, lineHeight: 23.height),
+                ),
+                TextSpan(
+                    text: StringContent.dontCash.text,
+                    style: MyTextStyle.weight700With(
+                        size: 12.height, lineHeight: 17.height)),
+              ],
+            ),
+          ),
+        ),
+        buttonLv2: SimpleButton(
+          type: TypeSimpButton.orange2,
+          content: '',
+          width: 312.width,
+          height: 52.height,
+          onTap: () {
+            context.pop();
+          },
+          child: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+              children: <TextSpan>[
+                TextSpan(
+                  text: '${StringContent.paymentAfter.text}\n',
+                  style: MyTextStyle.weight700With(
+                      size: 16.height, lineHeight: 23.height),
+                ),
+                TextSpan(
+                    text: StringContent.needCash.text,
+                    style: MyTextStyle.weight700With(
+                        size: 12.height, lineHeight: 17.height)),
+              ],
+            ),
+          ),
+        ),
+        buttonLv3: WrapDisableMultiClick(
+          onTap: () {
+            context.pop();
+          },
+          child: Text(
+            StringContent.cancel.text,
+            style: MyTextStyle.weight700With(
+                    size: 16.height, lineHeight: 23.height)
+                .copyWith(color: MyColor.error500),
+          ),
+        ));
   }
 
   Future<void> _callSquareFunction(
@@ -349,6 +435,9 @@ class BottomHistoryReception extends StatelessWidget {
             height: 52.height,
             onTap: () {
               Navigator.of(context).pop();
+              context
+                  .read<NavbarCubit>()
+                  .changeOrderStack(showOrderStack: false);
             }));
   }
 

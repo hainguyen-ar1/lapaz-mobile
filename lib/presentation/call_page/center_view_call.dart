@@ -12,6 +12,7 @@ import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/call_page/call_view.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
+import 'package:lapaz/presentation/home_page/time_call_cubit/time_call_cubit.dart';
 
 import '../cubit/listen.background.call.cubit.dart';
 import 'idol_call_view/idol_view_cubit.dart';
@@ -40,7 +41,8 @@ class CenterViewCall extends StatelessWidget {
                   BlocProvider(
                     lazy: false,
                     create: (context) => ListenBlackgroundCallCubit(
-                        firebaseRepo: context.read<FirebaseRepo>(), callId: state.channelName),
+                        firebaseRepo: context.read<FirebaseRepo>(),
+                        callId: state.channelName),
                   ),
                 ],
                 child: CallView(
@@ -126,6 +128,13 @@ class CenterViewCall extends StatelessWidget {
                                             .endCall(onError: (errMessage) {
                                           context.read<ErrorCubit>().showDialog(
                                               messageErr: errMessage);
+                                        }, onSucess: () {
+                                          context
+                                              .read<TimeCallCubit>()
+                                              .endTimer();
+                                          context
+                                              .read<CustomerCallCubit>()
+                                              .firstStartCallTime = true;
                                         });
                                       },
                                       child: SvgPicture.asset(

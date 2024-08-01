@@ -70,4 +70,5 @@ class AssetPath {
   String get icSuccess => withFileName(fileName: 'ic_success.png');
   String get icFailure => withFileName(fileName: 'ic_failure.png');
   String get icNoImage => withFileName(fileName: 'ic_no_image.png');
+  String get avtCallTime => withFileName(fileName: 'avt_call_time.png');
 }

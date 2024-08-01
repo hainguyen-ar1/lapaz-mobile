@@ -8,6 +8,7 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
+import 'package:lapaz/presentation/home_page/time_call_cubit/time_call_cubit.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/qr/qr_scan.view.dart';
 import 'package:lapaz/presentation/qr/qr_scan_cubit/qr_scan_cubit.dart';
@@ -56,6 +57,10 @@ class HeaderMenu extends StatelessWidget {
               ),
             ),
           ),
+          SizedBox(
+            width: 24.width,
+          ),
+          const TimeCallWidget(),
           const Spacer(),
           SizedBox(
             height: 40.height,
@@ -134,6 +139,53 @@ class HeaderMenu extends StatelessWidget {
           )
         ],
       ),
+    );
+  }
+}
+
+class TimeCallWidget extends StatelessWidget {
+  const TimeCallWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<TimeCallCubit, TimeCallState>(
+      buildWhen: (previous, current) =>
+          previous.time != current.time || previous.inCall != current.inCall,
+      builder: (context, state) {
+        return state.inCall
+            ? Container(
+                width: 85.width,
+                height: 28.height,
+                decoration: BoxDecoration(
+                  color: MyColor.primary50,
+                  border: Border.all(
+                    color: MyColor.primary500,
+                  ),
+                  borderRadius: BorderRadius.circular(28.height),
+                ),
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(left: 3.width, right: 8.width),
+                      child: Image.asset(
+                        AssetPath().avtCallTime,
+                        width: 20.height,
+                        height: 20.height,
+                      ),
+                    ),
+                    Center(
+                      child: Text(
+                        state.time,
+                        style: MyTextStyle.weight400With(
+                                size: 14.height, lineHeight: 18.height)
+                            .copyWith(color: MyColor.primary500),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : const SizedBox();
+      },
     );
   }
 }

@@ -11,7 +11,7 @@ class QrScanCubit extends Cubit<QrScanState> {
             zoomFactor: 0.0,
             isQrMode: true,
           ),
-        );
+        ) {}
   final MobileScannerController controller = MobileScannerController(
     torchEnabled: false,
   );

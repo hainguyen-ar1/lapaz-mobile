@@ -8,6 +8,7 @@ import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 class SimpleButton extends StatelessWidget {
   final TypeSimpButton type;
   final String content;
+  final Widget? child;
   final double width;
   final double height;
   final TextStyle? textStyle;
@@ -19,6 +20,7 @@ class SimpleButton extends StatelessWidget {
       required this.content,
       required this.width,
       this.textStyle,
+      this.child,
       required this.height,
       this.enable,
       required this.onTap});
@@ -40,14 +42,15 @@ class SimpleButton extends StatelessWidget {
         child: Center(
           child: Align(
             alignment: Alignment.center,
-            child: Text(
-              content,
-              textAlign: TextAlign.center,
-              style: textStyle ??
-                  MyTextStyle.weight700With(
-                          size: 16.height, lineHeight: 24.height)
-                      .copyWith(color: type.textColor),
-            ),
+            child: child ??
+                Text(
+                  content,
+                  textAlign: TextAlign.center,
+                  style: textStyle ??
+                      MyTextStyle.weight700With(
+                              size: 16.height, lineHeight: 24.height)
+                          .copyWith(color: type.textColor),
+                ),
           ),
         ),
       ),

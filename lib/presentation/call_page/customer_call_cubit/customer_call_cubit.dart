@@ -17,10 +17,16 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
       FirebaseFirestore.instance.collection('calls');
   InAppWebViewController? controller;
   var firstLoadIdol = true;
+  var firstStartCallTime = true;
   var watingWhenListUserEmpty = true;
   late Timer timer;
+  final Function onStartTimer;
+  final Function onEndTimer;
 
-  CustomerCallCubit({required this.callRepo})
+  CustomerCallCubit(
+      {required this.callRepo,
+      required this.onStartTimer,
+      required this.onEndTimer})
       : super(const CustomerCallState(
             micOn: true,
             cameraOn: true,
@@ -37,6 +43,10 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
             adminIdFirebase: '',
             listUserInRoom: [])) {
     callRepo.partnerRemoteUid.listen((event) {
+      if (firstStartCallTime) {
+        onStartTimer();
+        firstStartCallTime = false;
+      }
       List<int> newList = List.from(state.listUserInRoom);
       newList.add(event ?? 0);
       emit(state.copyWith(
@@ -57,7 +67,12 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
       print('---list after remove: ${state.listUserInRoom}');
       if (state.listUserInRoom.isEmpty && !watingWhenListUserEmpty) {
         // print('---end call when list user empty');
-        endCall(onError: (onError) {});
+        endCall(
+            onError: (onError) {},
+            onSucess: () {
+              firstStartCallTime = true;
+              onEndTimer();
+            });
       }
     });
 
@@ -198,11 +213,13 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
         });
   }
 
-  void endCall({required Function(String) onError}) async {
+  void endCall(
+      {required Function(String) onError, required Function onSucess}) async {
     callRepo.endCallAgora();
     var res = await callRepo.endCall(channelName: state.channelName);
     res.when(success: (response) {
       debugPrint('---call api end call success');
+      onSucess();
     }, error: (error) {
       onError(error.content ?? '');
     });
