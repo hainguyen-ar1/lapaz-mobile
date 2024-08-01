@@ -30,8 +30,7 @@ class StringContent {
       StringRegion(jp: 'プライバシーモード', us: 'Privacy mode', vn: '');
   static StringRegion onPrivacyMode =
       StringRegion(jp: 'プライバシーモード中', us: '(Privacy Mode Enabled)', vn: '');
-  static StringRegion openLock =
-      StringRegion(jp: '解除する', us: '', vn: '');
+  static StringRegion openLock = StringRegion(jp: '解除する', us: '', vn: '');
   static StringRegion callIdol =
       StringRegion(jp: 'タレントを呼び出す', us: 'Call performers', vn: '');
   static StringRegion privateHeader =
@@ -130,6 +129,14 @@ class StringContent {
   static var error = StringRegion(jp: 'エラー', us: '', vn: '');
   static var scanFailureDes =
       StringRegion(jp: 'スキャンされたコードは無効です\nスタッフをお呼び出しください', us: '', vn: '');
+
+  static var paymentNow = StringRegion(jp: '今すぐお会計', us: '', vn: '');
+  static var paymentAfter = StringRegion(jp: '後でお会計', us: '', vn: '');
+  static var dontCash = StringRegion(jp: '（キャッシュレス決済）', us: '', vn: '');
+  static var needCash = StringRegion(jp: '現金決済やスタッフ対応が必要な場合', us: '', vn: '');
+  static var paymentTitle = StringRegion(jp: 'お支払い', us: '', vn: '');
+  static var chooseMethodPayment =
+      StringRegion(jp: 'お支払い方法を選択してください', us: '', vn: '');
 
   // static var unread = StringRegion(jp: '未読');
 }

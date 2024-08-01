@@ -1,6 +1,8 @@
 import 'dart:math';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -50,128 +52,142 @@ class QrScanView extends StatelessWidget {
                       return HeaderScan(isQrMode: state.isQrMode);
                     },
                   ),
-                  Expanded(
-                      child: Transform.rotate(
-                    angle: -pi / 2,
-                    child: MobileScanner(
-                      controller: context.read<QrScanCubit>().controller,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, child) {
-                        return Container(
-                          height: 200.height,
-                          width: 200.width,
-                          color: Colors.red,
-                          child: const Text('error builder'),
-                        );
-                        // return ScannerErrorWidget(error: error);
-                      },
-                    ),
-                  )),
-                  Container(
-                    height: 170.height,
-                    width: double.infinity,
-                    color: const Color(0xFFEBA400).withOpacity(0.2),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: BlocBuilder<QrScanCubit, QrScanState>(
-                                buildWhen: (previous, current) =>
-                                    previous.zoomFactor != current.zoomFactor,
-                                builder: (context, state) {
-                                  return Slider(
-                                    value: state.zoomFactor,
-                                    activeColor: MyColor.primary500,
-                                    onChanged: (value) {
-                                      print('---value: $value');
-                                      context
-                                          .read<QrScanCubit>()
-                                          .changeZoomFactor(zoomFactor: value);
-                                    },
-                                    min: 0.0,
-                                    max: 1.0,
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                        QrCodeLabel(
-                          outsideOrder: outsideOrder,
-                          barcodes:
-                              context.read<QrScanCubit>().controller.barcodes,
-                          scanFailure: () {
-                            context.showDialogVertical(
-                                title: StringContent.error.text,
-                                content: StringContent.scanFailureDes.text,
-                                iconTop: Image.asset(
-                                  AssetPath().icFailure,
-                                  width: 80.height,
-                                  height: 80.height,
-                                ),
-                                buttonLv1: SimpleButton(
-                                    type: TypeSimpButton.orange,
-                                    content:
-                                        '${StringContent.callStaff.text} ${StringContent.callStaff.us}',
-                                    width: 312.width,
-                                    height: 52.height,
-                                    onTap: () {}),
-                                buttonLv2: SimpleButton(
-                                    type: TypeSimpButton.grey,
-                                    content: StringContent.cancel.text,
-                                    width: 312.width,
-                                    height: 52.height,
-                                    onTap: () {
-                                      context.pop();
-                                    }),
-                                canClickOutside: true);
-                          },
-                        ),
-                        Center(
-                          child: Row(
-                            children: [
-                              const Spacer(),
-                              SimpButtonWithChild(
-                                type: TypeSimpButton.grey,
-                                height: 52.height,
-                                onTap: () => Navigator.pop(context),
-                                width: 150.width,
-                                child: Text(
-                                  StringContent.cancel.text,
-                                  style: MyTextStyle.weight700With(
-                                          size: 16, lineHeight: 23)
-                                      .copyWith(color: MyColor.neutral700),
-                                ),
-                              ),
-                              const Spacer(),
-                              BlocBuilder<QrScanCubit, QrScanState>(
-                                buildWhen: (previous, current) =>
-                                    previous.isQrMode != current.isQrMode,
-                                builder: (context, state) {
-                                  return SimpButtonWithChild(
-                                    type: TypeSimpButton.orange,
-                                    onTap: () {
-                                      context
-                                          .read<QrScanCubit>()
-                                          .changeModeScan();
-                                    },
-                                    height: 52.height,
-                                    width: 150.width,
-                                    child: state.isQrMode
-                                        ? SvgPicture.asset(AssetPath().icJan)
-                                        : SvgPicture.asset(
-                                            AssetPath().icQR,
-                                            color: Colors.white,
-                                          ),
-                                  );
-                                },
-                              ),
-                              const Spacer(),
-                            ],
+                  OrientationBuilder(
+                    builder: (context, orientation) {
+                      print('----orientation: ${orientation.name}');
+                      print('----orientation:');
+                      var orientation2 = MediaQuery.of(context).orientation;
+                      print('----orientation2: ${orientation2.name}');
+                      return SizedBox(
+                        width: 384.width,
+                        height: 384.width,
+                        child: Transform.rotate(
+                          angle: pi / 2,
+                          // angle: -pi / 2,
+                          child: MobileScanner(
+                            controller: context.read<QrScanCubit>().controller,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, child) {
+                              return Container(
+                                height: 200.height,
+                                width: 200.width,
+                                color: Colors.red,
+                                child: const Text('error builder'),
+                              );
+                              // return ScannerErrorWidget(error: error);
+                            },
                           ),
                         ),
-                      ],
+                      );
+                    },
+                  ),
+                  Expanded(
+                    child: Container(
+                      width: double.infinity,
+                      color: const Color(0xFFEBA400).withOpacity(0.2),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: BlocBuilder<QrScanCubit, QrScanState>(
+                                  buildWhen: (previous, current) =>
+                                      previous.zoomFactor != current.zoomFactor,
+                                  builder: (context, state) {
+                                    return Slider(
+                                      value: state.zoomFactor,
+                                      activeColor: MyColor.primary500,
+                                      onChanged: (value) {
+                                        print('---value: $value');
+                                        context
+                                            .read<QrScanCubit>()
+                                            .changeZoomFactor(
+                                                zoomFactor: value);
+                                      },
+                                      min: 0.0,
+                                      max: 1.0,
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                          QrCodeLabel(
+                            outsideOrder: outsideOrder,
+                            barcodes:
+                                context.read<QrScanCubit>().controller.barcodes,
+                            scanFailure: () {
+                              context.showDialogVertical(
+                                  title: StringContent.error.text,
+                                  content: StringContent.scanFailureDes.text,
+                                  iconTop: Image.asset(
+                                    AssetPath().icFailure,
+                                    width: 80.height,
+                                    height: 80.height,
+                                  ),
+                                  buttonLv1: SimpleButton(
+                                      type: TypeSimpButton.orange,
+                                      content:
+                                          '${StringContent.callStaff.text} ${StringContent.callStaff.us}',
+                                      width: 312.width,
+                                      height: 52.height,
+                                      onTap: () {}),
+                                  buttonLv2: SimpleButton(
+                                      type: TypeSimpButton.grey,
+                                      content: StringContent.cancel.text,
+                                      width: 312.width,
+                                      height: 52.height,
+                                      onTap: () {
+                                        context.pop();
+                                      }),
+                                  canClickOutside: true);
+                            },
+                          ),
+                          Center(
+                            child: Row(
+                              children: [
+                                const Spacer(),
+                                SimpButtonWithChild(
+                                  type: TypeSimpButton.grey,
+                                  height: 52.height,
+                                  onTap: () => Navigator.pop(context),
+                                  width: 150.width,
+                                  child: Text(
+                                    StringContent.cancel.text,
+                                    style: MyTextStyle.weight700With(
+                                            size: 16, lineHeight: 23)
+                                        .copyWith(color: MyColor.neutral700),
+                                  ),
+                                ),
+                                const Spacer(),
+                                BlocBuilder<QrScanCubit, QrScanState>(
+                                  buildWhen: (previous, current) =>
+                                      previous.isQrMode != current.isQrMode,
+                                  builder: (context, state) {
+                                    return SimpButtonWithChild(
+                                      type: TypeSimpButton.orange,
+                                      onTap: () {
+                                        context
+                                            .read<QrScanCubit>()
+                                            .changeModeScan();
+                                      },
+                                      height: 52.height,
+                                      width: 150.width,
+                                      child: state.isQrMode
+                                          ? SvgPicture.asset(AssetPath().icJan)
+                                          : SvgPicture.asset(
+                                              AssetPath().icQR,
+                                              color: Colors.white,
+                                            ),
+                                    );
+                                  },
+                                ),
+                                const Spacer(),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   )
                 ],

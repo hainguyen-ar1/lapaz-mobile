@@ -76,7 +76,7 @@ class HeaderReception extends StatelessWidget {
                             ),
                             Container(
                               height: 20.height,
-                              width: 20.height,
+                              width: 20.width,
                               decoration: BoxDecoration(
                                 color: Colors.red,
                                 shape: BoxShape.circle,

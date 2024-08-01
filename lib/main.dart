@@ -20,6 +20,8 @@ import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dar
 import 'package:lapaz/presentation/splash/splash.bloc.dart';
 import 'package:lapaz/router/router.main.dart';
 
+import 'presentation/home_page/time_call_cubit/time_call_cubit.dart';
+
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 final GlobalKey<NavigatorState> homePageKey = GlobalKey<NavigatorState>();
 final GlobalKey<NavigatorState> callPageKey = GlobalKey<NavigatorState>();
@@ -60,7 +62,6 @@ void main() async {
     ));
     authenticationRepository.logInWithToken();
   });
-  
 }
 
 class MyApp extends StatelessWidget {
@@ -90,31 +91,32 @@ class MyApp extends StatelessWidget {
             ),
           ),
           BlocProvider(create: (_) => NavbarCubit()),
+          BlocProvider(create: (_) => TimeCallCubit()),
           BlocProvider(create: (_) => SplashBloc()),
         ],
         child: ConnectivityWrapper(
           child: ErrorWrapper(
             child: LoadingWrapper(
               child: GestureDetector(
-                onTap: (){
-                   FocusScope.of(context).requestFocus(FocusNode());
+                onTap: () {
+                  FocusScope.of(context).requestFocus(FocusNode());
                 },
-              child: MaterialApp.router(
-                debugShowCheckedModeBanner: false,
-                scrollBehavior: const MaterialScrollBehavior().copyWith(
-                  dragDevices: {
-                    buildType == TypeUserLogin.tablet
-                        ? PointerDeviceKind.touch
-                        : PointerDeviceKind.mouse
-                  },
-                ),
-                theme: ThemeData(
-                    primarySwatch: Colors.blue,
-                    fontFamily: 'NotoSansJP',
-                    scaffoldBackgroundColor: Colors.white,
-                    navigationBarTheme: const NavigationBarThemeData(
-                        backgroundColor: Colors.white)),
-                routerConfig: router,
+                child: MaterialApp.router(
+                  debugShowCheckedModeBanner: false,
+                  scrollBehavior: const MaterialScrollBehavior().copyWith(
+                    dragDevices: {
+                      buildType == TypeUserLogin.tablet
+                          ? PointerDeviceKind.touch
+                          : PointerDeviceKind.mouse
+                    },
+                  ),
+                  theme: ThemeData(
+                      primarySwatch: Colors.blue,
+                      fontFamily: 'NotoSansJP',
+                      scaffoldBackgroundColor: Colors.white,
+                      navigationBarTheme: const NavigationBarThemeData(
+                          backgroundColor: Colors.white)),
+                  routerConfig: router,
                 ),
               ),
             ),

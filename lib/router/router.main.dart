@@ -15,6 +15,7 @@ import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_convers
 import 'package:lapaz/presentation/cubit/listen.background.image.cubit.dart';
 import 'package:lapaz/presentation/cubit/listen.status.user.firebase.cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
+import 'package:lapaz/presentation/home_page/time_call_cubit/time_call_cubit.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
 import 'package:lapaz/presentation/login/login_admin.page.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
@@ -89,6 +90,13 @@ final router = GoRouter(
                 lazy: false,
                 create: (context) => CustomerCallCubit(
                   callRepo: context.read<CallRepo>(),
+                  onStartTimer: () {
+                    context.read<TimeCallCubit>().startTimer();
+                  },
+                  onEndTimer: () {
+                    context.read<TimeCallCubit>().endTimer();
+                    // context.read<CustomerCallCubit>().firstStartCallTime = true;
+                  },
                 ),
                 // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
               ),
@@ -109,11 +117,13 @@ final router = GoRouter(
                     currentUserId:
                         context.read<UserRepository>().getUser()?.id ?? 0,
                     firebaseRepo: context.read<FirebaseRepo>(),
-                    authenticationRepository: context.read<AuthenticationRepository>()),
+                    authenticationRepository:
+                        context.read<AuthenticationRepository>()),
               ),
               BlocProvider(
                 lazy: false,
-                create: (context) => ListenBlackgroundImageCubit(firebaseRepo: context.read<FirebaseRepo>()),
+                create: (context) => ListenBlackgroundImageCubit(
+                    firebaseRepo: context.read<FirebaseRepo>()),
               ),
             ],
             child: const HomePage(),

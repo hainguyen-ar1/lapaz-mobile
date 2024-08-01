@@ -144,6 +144,7 @@ class HomePage extends StatelessWidget {
                                             MultiBlocProvider(
                                               providers: [
                                                 BlocProvider(
+                                                  lazy: false,
                                                   create: (dcontext) =>
                                                       QrScanCubit(),
                                                 ),

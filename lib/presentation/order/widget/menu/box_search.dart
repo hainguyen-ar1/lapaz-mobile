@@ -92,6 +92,13 @@ class ItemInBoxSearch extends StatelessWidget {
                         height: 64.height,
                         width: 64.height,
                         fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Image.asset(
+                            AssetPath().icNoImage,
+                            fit: BoxFit.fill,
+                            width: double.infinity,
+                          );
+                        },
                       ),
                     ),
                   ),
