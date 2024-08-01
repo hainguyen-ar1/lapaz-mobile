@@ -203,4 +203,11 @@ class MyString {
       jp: 'このチケットは受け付けられません',
       us: 'Can not receive tranfer ticket',
       vn: 'Không thể nhận vé này');
+
+  static const String titleBooked = "予約済";
+  static const String titleCompleted = "対応済";
+  static const String titleStarted = "開始";
+  static const String titleNotYetCompleted = "未対応";
+  static const String titleCancelled = "キャンセル済";
+
 }

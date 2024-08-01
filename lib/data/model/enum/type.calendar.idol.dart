@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:lapaz/const/strings/string.asset.dart';
 
 enum TypeCalendarIdol {
   @JsonValue("booked")
@@ -22,15 +23,15 @@ extension ValueOnTypeCalendarIdol on TypeCalendarIdol {
   String get getName {
     switch (this) {
       case TypeCalendarIdol.booked:
-        return "予約済";
+        return MyString.titleBooked;
       case TypeCalendarIdol.completed:
-        return "対応済";
+        return MyString.titleCompleted;
       case TypeCalendarIdol.started:
-        return "開始";
+        return MyString.titleStarted;
       case TypeCalendarIdol.notYetCompleted:
-        return "未対応";
+        return MyString.titleNotYetCompleted;
       case TypeCalendarIdol.cancelled:
-        return "キャンセル済";
+        return MyString.titleCancelled;
     }
   }
 
