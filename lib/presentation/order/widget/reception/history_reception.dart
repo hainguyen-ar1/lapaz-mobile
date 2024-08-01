@@ -283,20 +283,28 @@ class BottomHistoryReception extends StatelessWidget {
                     SizedBox(
                       height: 16.height,
                     ),
-                    SimpleButton(
-                        type: TypeSimpButton.orange,
-                        onTap: () {
-                          _callSquareFunction(
-                              total: context.read<ReceptionCubit>().totalPaid,
-                              context: context);
-                        },
-                        content: StringContent.payment.text,
-                        enable: context.read<ReceptionCubit>().totalPaid > 0,
-                        textStyle: MyTextStyle.weight700With(
-                                size: 20.height, lineHeight: 24.height)
-                            .copyWith(color: Colors.white),
-                        width: MediaQuery.of(context).size.width / 3 - 48.width,
-                        height: 52.height)
+                    BlocBuilder<ReceptionCubit, ReceptionState>(
+                      buildWhen: (previous, current) =>
+                          previous.total != current.total,
+                      builder: (context, state) {
+                        return SimpleButton(
+                            type: TypeSimpButton.orange,
+                            onTap: () {
+                              _callSquareFunction(
+                                  total: state
+                                      .total, // context.read<ReceptionCubit>().totalPaid,
+                                  context: context);
+                            },
+                            content: StringContent.payment.text,
+                            enable: state.total > 0,
+                            textStyle: MyTextStyle.weight700With(
+                                    size: 20.height, lineHeight: 24.height)
+                                .copyWith(color: Colors.white),
+                            width: MediaQuery.of(context).size.width / 3 -
+                                48.width,
+                            height: 52.height);
+                      },
+                    )
                   ],
                 ),
               );

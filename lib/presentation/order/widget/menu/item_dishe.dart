@@ -44,12 +44,13 @@ class ItemDishe extends StatelessWidget {
               dataItem.imageUrl ?? "",
               height: 108.height,
               width: double.infinity,
-              fit: BoxFit.cover,
+              fit: BoxFit.fill,
               errorBuilder: (context, error, stackTrace) {
                 return Image.asset(
                   AssetPath().icNoImage,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fill,
                   height: 108.height,
+                  width: double.infinity,
                 );
               },
             ),
@@ -89,6 +90,7 @@ class ItemDishe extends StatelessWidget {
                 const Spacer(),
                 WrapDisableMultiClick(
                   onTap: () {
+                    context.read<ReceptionCubit>().showReception();
                     context.read<ReceptionCubit>().addItemOrderCart(
                         newItem: ItemOrderCart(item: dataItem, quantity: 1));
                   },

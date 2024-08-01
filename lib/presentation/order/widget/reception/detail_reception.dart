@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/string.content.dart';
@@ -91,16 +92,21 @@ class BottomDetailReception extends StatelessWidget {
           SimpleButton(
               type: TypeSimpButton.orange,
               onTap: () {
-                context.read<ReceptionCubit>().createOrder(onRes: (sucess) {
-                  sucess.when(
-                    success: (success) {
-                      context.showSnackBar(
-                          content: sucess.response.message ?? '');
-                    },
-                    error: (error) {
-                      context.showSnackBar(content: error.content ?? '');
-                    },
-                  );
+                context.showLoadingDialog(callback: (dContext) {
+                  context.read<ReceptionCubit>().createOrder(onRes: (sucess) {
+                    sucess.when(
+                      success: (success) {
+                        dContext.pop();
+                        context.read<ReceptionCubit>().showHistory();
+                        // context.showSnackBar(
+                        //     content: sucess.response.message ?? '');
+                      },
+                      error: (error) {
+                        dContext.pop();
+                        context.showSnackBar(content: error.content ?? '');
+                      },
+                    );
+                  });
                 });
               },
               content: StringContent.confirm.text,

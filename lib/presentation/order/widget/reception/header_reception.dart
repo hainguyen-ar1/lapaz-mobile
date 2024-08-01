@@ -55,12 +55,63 @@ class HeaderReception extends StatelessWidget {
                         .copyWith(color: MyColor.neutral900),
                   ),
                   const Spacer(),
-                  ButtonReception(
-                      onPressed: () {
-                        context.read<ReceptionCubit>().showReception();
-                      },
-                      typeButtonReception: TypeButtonReception.cart,
-                      isSelected: !showHistory),
+                  SizedBox(
+                    height: 50.height,
+                    width: 50.width,
+                    child: Stack(children: [
+                      Center(
+                        child: ButtonReception(
+                            onPressed: () {
+                              context.read<ReceptionCubit>().showReception();
+                            },
+                            typeButtonReception: TypeButtonReception.cart,
+                            isSelected: !showHistory),
+                      ),
+                      SizedBox(
+                        width: 50.width,
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 30.width,
+                            ),
+                            Container(
+                              height: 20.height,
+                              width: 20.height,
+                              decoration: BoxDecoration(
+                                color: Colors.red,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: MyColor.neutral100,
+                                ),
+                              ),
+                              child:
+                                  BlocBuilder<ReceptionCubit, ReceptionState>(
+                                buildWhen: (previous, current) =>
+                                    previous.changeItemOrderCart !=
+                                    current.changeItemOrderCart,
+                                builder: (context, state) {
+                                  var itemOrderCart = context
+                                      .read<ReceptionCubit>()
+                                      .state
+                                      .itemOrderCart;
+                                  int totalQuantity = itemOrderCart.fold(
+                                      0, (sum, item) => sum + item.quantity);
+                                  return Text(
+                                    '$totalQuantity',
+                                    style: MyTextStyle.weight500With(
+                                            size: 12.height,
+                                            lineHeight: 16.height)
+                                        .copyWith(color: Colors.white),
+                                    textAlign: TextAlign.center,
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    ]),
+                  ),
                   SizedBox(
                     width: 8.width,
                   ),

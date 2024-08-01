@@ -26,20 +26,20 @@ class ItemOrder extends StatelessWidget {
             Container(
               height: 64.height,
               width: 64.width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16.height),
-                image: DecorationImage(
-                  image: NetworkImage(data.item.imageUrl ?? ''),
-                  fit: BoxFit.cover,
-                ),
-              ),
+              // decoration: BoxDecoration(
+              //   borderRadius: BorderRadius.circular(16.height),
+              //   image: DecorationImage(
+              //     image: NetworkImage(data.item.imageUrl ?? ''),
+              //     fit: BoxFit.cover,
+              //   ),
+              // ),
               child: Image.network(
                 data.item.imageUrl ?? '',
-                fit: BoxFit.cover,
+                fit: BoxFit.fill,
                 errorBuilder: (context, error, stackTrace) {
                   return Image.asset(
                     AssetPath().icNoImage,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.fill,
                   );
                 },
               ),

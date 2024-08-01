@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/data/model/order/category_lv3.res.dart';
 import 'package:lapaz/presentation/order/menu_cubit/menu_cubit.dart';
 import 'package:lapaz/presentation/order/widget/menu/item_dishe.dart';
 
@@ -22,7 +23,10 @@ class CategoryProductLv3 extends StatelessWidget {
               runSpacing: 16.height, // Khoảng cách giữa các hàng theo chiều dọc
               children: state.categoryLv3.map((item) {
                 return SizedBox(
-                  width: 144.width, // Chiều rộng của từng phần tử
+                  width: (MediaQuery.of(context).size.width * (17 / 30) -
+                          72.width) /
+                      4, // Chiều rộng của từng phần tử
+                  // width: 144.width, // Chiều rộng của từng phần tử
                   height: 208.height, // Chiều cao của từng phần tử
                   child: ItemDishe(
                     dataItem: item,
