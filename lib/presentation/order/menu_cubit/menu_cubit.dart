@@ -73,11 +73,21 @@ class MenuCubit extends Cubit<MenuState> {
     emit(state.copyWith(dishEntities: resFake));
   }
 
-  selectItemCategory1({required int idItemCategory1}) async {
+  selectItemCategory1(
+      {required int idItemCategory1, required Function onDone}) async {
     emit(state.copyWith(idCate1selected: idItemCategory1));
     var res2 = await _orderReposisotry.getCateLv2(genresId: idItemCategory1);
     res2.when(
       success: (success) async {
+        if (success.data == null || success.data!.isEmpty) {
+          onDone();
+          emit(state.copyWith(
+              categoryLv2: [],
+              categoryLv3: [],
+              changeCate2: state.changeCate2 + 1,
+              changeCate3: state.changeCate3 + 1));
+          return;
+        }
         emit(state.copyWith(
             categoryLv2: success.data,
             changeCate2: state.changeCate2 + 1,
@@ -88,28 +98,49 @@ class MenuCubit extends Cubit<MenuState> {
               categoriesId: success.data!.first.id ?? 0);
           res3.when(
             success: (success3) {
+              if (success3.data == null || success3.data!.isEmpty) {
+                onDone();
+                emit(state.copyWith(
+                    categoryLv3: [], changeCate3: state.changeCate3 + 1));
+                return;
+              }
+              onDone();
               emit(state.copyWith(
                   categoryLv3: success3.data,
                   changeCate3: state.changeCate3 + 1));
             },
-            error: (error3) {},
+            error: (error3) {
+              onDone();
+            },
           );
         }
       },
-      error: (error) {},
+      error: (error) {
+        onDone();
+      },
     );
   }
 
-  selectItemCategory2({required int idItemCategory2}) async {
+  selectItemCategory2(
+      {required int idItemCategory2, required Function onDone}) async {
     emit(state.copyWith(idCate2selected: idItemCategory2));
     var res3 = await _orderReposisotry.getCateLv3(
         genresId: state.idCate1selected, categoriesId: idItemCategory2);
     res3.when(
       success: (success3) {
+        if (success3.data == null || success3.data!.isEmpty) {
+          onDone();
+          emit(state
+              .copyWith(categoryLv3: [], changeCate3: state.changeCate3 + 1));
+          return;
+        }
+        onDone();
         emit(state.copyWith(
             categoryLv3: success3.data, changeCate3: state.changeCate3 + 1));
       },
-      error: (error3) {},
+      error: (error3) {
+        onDone();
+      },
     );
   }
 }

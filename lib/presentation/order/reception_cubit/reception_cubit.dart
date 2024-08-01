@@ -95,7 +95,10 @@ class ReceptionCubit extends Cubit<ReceptionState> {
                 isSuccess: true,
                 message: transaction.toString(),
                 transactionId: ''));
-            emit(state.copyWith(ableShowPaymentDialog: true));
+            emit(state.copyWith(
+              ableShowPaymentDialog: true,
+              total: 0,
+            ));
           },
           error: (error) {
             paymentResultStream.add(PaymentResult(
@@ -179,6 +182,7 @@ class ReceptionCubit extends Cubit<ReceptionState> {
 
   showHistory() {
     emit(state.copyWith(showHistory: true));
+    getHistoryOrder();
   }
 
   showReception() {
@@ -219,7 +223,9 @@ class ReceptionCubit extends Cubit<ReceptionState> {
     res.when(
         success: (success) {
           clearCartAferCreateOrder();
-          getHistoryOrder();
+          Future.delayed(const Duration(seconds: 1), () {
+            getHistoryOrder();
+          });
         },
         error: (error) {});
     onRes(res);

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
@@ -32,10 +34,13 @@ class CategoryLv2 extends StatelessWidget {
                       children: [
                         WrapDisableMultiClick(
                           onTap: () {
-                            context.read<MenuCubit>().selectItemCategory2(
-                                  idItemCategory2:
-                                      state.categoryLv2[index].id ?? 0,
-                                );
+                            context.showLoadingDialog(callback: (dContext) {
+                              context.read<MenuCubit>().selectItemCategory2(
+                                    idItemCategory2:
+                                        state.categoryLv2[index].id ?? 0,
+                                    onDone: () => dContext.pop(),
+                                  );
+                            });
                           },
                           child: ItemCategory2(
                               isSelected: state.categoryLv2[index].id ==
