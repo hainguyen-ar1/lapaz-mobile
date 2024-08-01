@@ -32,7 +32,10 @@ class QrScanView extends StatelessWidget {
         children: [
           Row(children: [
             WrapDisableMultiClick(
-              onTap: () => Navigator.pop(context),
+              onTap: () {
+                context.read<QrScanCubit>().stopListening();
+                Navigator.pop(context);
+              },
               child: Container(
                 height: double.infinity,
                 width: (MediaQuery.of(context).size.width - 384.width) / 2,
@@ -52,17 +55,18 @@ class QrScanView extends StatelessWidget {
                       return HeaderScan(isQrMode: state.isQrMode);
                     },
                   ),
-                  OrientationBuilder(
-                    builder: (context, orientation) {
-                      print('----orientation: ${orientation.name}');
-                      print('----orientation:');
-                      var orientation2 = MediaQuery.of(context).orientation;
-                      print('----orientation2: ${orientation2.name}');
+                  BlocBuilder<QrScanCubit, QrScanState>(
+                    buildWhen: (previous, current) =>
+                        previous.orientation != current.orientation,
+                    builder: (context, state) {
                       return SizedBox(
                         width: 384.width,
                         height: 384.width,
                         child: Transform.rotate(
-                          angle: pi / 2,
+                          angle: (state.orientation ==
+                                  OrientationEnum.orientationLeft)
+                              ? (pi / 2)
+                              : (-pi / 2),
                           // angle: -pi / 2,
                           child: MobileScanner(
                             controller: context.read<QrScanCubit>().controller,
@@ -150,7 +154,10 @@ class QrScanView extends StatelessWidget {
                                 SimpButtonWithChild(
                                   type: TypeSimpButton.grey,
                                   height: 52.height,
-                                  onTap: () => Navigator.pop(context),
+                                  onTap: () {
+                                    context.read<QrScanCubit>().stopListening();
+                                    Navigator.pop(context);
+                                  },
                                   width: 150.width,
                                   child: Text(
                                     StringContent.cancel.text,
@@ -195,6 +202,7 @@ class QrScanView extends StatelessWidget {
             ),
             WrapDisableMultiClick(
               onTap: () {
+                context.read<QrScanCubit>().stopListening();
                 Navigator.pop(context);
               },
               child: Container(
