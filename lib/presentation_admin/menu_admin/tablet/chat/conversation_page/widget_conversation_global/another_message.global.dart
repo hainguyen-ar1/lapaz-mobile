@@ -56,7 +56,7 @@ class AnotherMessageGlobal extends StatelessWidget {
             (item.createdAt ?? '').revokeTimeZone().toHHmm(),
             style:
                 MyTextStyle.weight500With(size: 7.height, lineHeight: 9.height)
-                    .copyWith(color: Colors.white),
+                    .copyWith(color: Colors.black),
           ),
         ],
       ),

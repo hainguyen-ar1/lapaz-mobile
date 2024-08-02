@@ -129,11 +129,11 @@ class CenterViewHomePage extends StatelessWidget {
                 ],
               ),
               const Spacer(),
-              Image.asset(
-                AssetPath().banner,
-                height: 480.height,
-                width: 360.width,
-              ),
+              // Image.asset(
+              //   AssetPath().banner,
+              //   height: 480.height,
+              //   width: 360.width,
+              // ),
             ],
           ),
         ]),

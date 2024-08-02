@@ -29,7 +29,13 @@ class ConversationKitchenPage extends StatelessWidget {
       color: MyColor.bgrKitchenChat,
       height: 672.height,
       child: (roomKitchen == 0)
-          ? const CircularProgressIndicator()
+          ? const Center(
+              child: SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(),
+              ),
+            )
           : Column(
               children: [
                 Expanded(

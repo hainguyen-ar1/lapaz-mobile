@@ -35,7 +35,7 @@ class OwnMessage extends StatelessWidget {
                           // 'api ${StringContent.read.text} - ${item.id ?? 0} ',
                           style: MyTextStyle.weight500With(
                                   size: 7.height, lineHeight: 9.height)
-                              .copyWith(color: Colors.black),
+                              .copyWith(color: Colors.white),
                         )
                       : StreamBuilder<ItemConversation>(
                           stream: context
