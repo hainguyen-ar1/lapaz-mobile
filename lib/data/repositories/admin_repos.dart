@@ -1,10 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:lapaz/data/model/admin/get_chat_room.res.dart';
 import 'package:lapaz/data/model/admin/get_list_tablet.admin.res.dart';
+import 'package:lapaz/data/model/admin/send.template.message.res.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/enum/room_type.enum.dart';
 import 'package:lapaz/data/model/firebase/users_firebase.dart';
 import 'package:lapaz/data/services/admin_service.dart';
+
+import '../model/admin/get.template.message.res.dart';
 
 class AdminRepo {
   final AdminService _adminService = AdminService();
@@ -39,4 +42,32 @@ class AdminRepo {
       return event.data() ?? UserFirebase();
     });
   }
+  Future<WrapResponse<GetTemplateMessage>> getTemplateMessage(
+      {required RoomTypeEnum roomType}) async {
+    return await _adminService.getTemplateMessage(roomType: roomType);
+  }
+
+  Future<WrapResponse<SendTemplateMessage>> addNewTemplate(
+      {required String name,
+      required String content,
+      required String roomType}) async {
+    return await _adminService.addNewTemplate(
+        name: name, content: content, roomType: roomType);
+  }
+
+  Future<WrapResponse<SendTemplateMessage>> editTemplate(
+      {required int id,
+      required String name,
+      required String content,
+      required String roomType}) async {
+    return await _adminService.editTemplate(
+        id: id, name: name, content: content, roomType: roomType);
+  }
+
+  Future<WrapResponse> deleteTemplate({required int id}) async {
+    return await _adminService.deleteTemplate(
+      id: id,
+    );
+  }
+  
 }

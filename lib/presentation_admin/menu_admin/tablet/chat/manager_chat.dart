@@ -14,13 +14,19 @@ import 'package:lapaz/data/model/enum/type_button_chat.manager.dart';
 import 'package:lapaz/data/model/firebase/status_user.enum.dart';
 import 'package:lapaz/data/model/firebase/users_firebase.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation/share_widget/simple_button.admin.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
-import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_kitchen.page.dart';
-import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_operation.page.dart';
-import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_order.page.dart';
-import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_vtuber.page.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_operation_page/manager.operation.page.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_vtuber_page/manager.vtuber.page.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
+
+import 'manager_chat_page/manager_kitchen_page/manager.kitchen.cubit.dart';
+import 'manager_chat_page/manager_kitchen_page/manager.kitchen.page.dart';
+import 'manager_chat_page/manager_operation_page/manager.operation.cubit.dart';
+import 'manager_chat_page/manager_order_page/manager.order.cubit.dart';
+import 'manager_chat_page/manager_order_page/manager.order.page.dart';
+import 'manager_chat_page/manager_vtuber_page/manager.vtuber.cubit.dart';
 
 class ManagerChat extends StatefulWidget {
   const ManagerChat({super.key});
@@ -82,11 +88,43 @@ class _ManagerChatState extends State<ManagerChat>
                 child: TabBarView(
                   controller: _tabController,
                   physics: const NeverScrollableScrollPhysics(),
-                  children: const [
-                    ManagerVtuberPage(),
-                    ManagerOrderPage(),
-                    ManagerOperationPage(),
-                    ManagerKitchenPage()
+                  children: [
+                    BlocProvider(
+                      create: (context) => ManagerVtuberCubit(
+                        roomId:
+                            context.read<TabletAdminCubit>().state.roomVtuber,
+                        adminRepo: context.read<AdminRepo>(),
+                      ),
+                      child: const ManagerVtuberPage(),
+                    ),
+                    BlocProvider(
+                      create: (context) => ManagerOrderCubit(
+                        roomId:
+                            context.read<TabletAdminCubit>().state.roomOrder,
+                        adminRepo: context.read<AdminRepo>(),
+                      ),
+                      child: const ManagerOrderPage(),
+                    ),
+                    BlocProvider(
+                      create: (context) => ManagerOperationCubit(
+                          roomId: context
+                              .read<TabletAdminCubit>()
+                              .state
+                              .roomOperation,
+                          authenticationRepository:
+                              context.read<AuthenticationRepository>()),
+                      child: const ManagerOperationPage(),
+                    ),
+                    BlocProvider(
+                      create: (context) => ManagerKitchenCubit(
+                          roomId: context
+                              .read<TabletAdminCubit>()
+                              .state
+                              .roomKitchen,
+                          authenticationRepository:
+                              context.read<AuthenticationRepository>()),
+                      child: const ManagerKitchenPage(),
+                    )
                   ],
                 ),
               ),

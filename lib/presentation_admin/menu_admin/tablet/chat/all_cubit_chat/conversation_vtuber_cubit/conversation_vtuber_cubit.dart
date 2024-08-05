@@ -100,6 +100,46 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
     }
   }
 
+  sendMessageTemplate(String content) async {
+    if(content.isEmpty){
+      return;
+    }
+    var idCompare = genUid(length: 5);
+    var itemMessLocal = ItemConversation(
+        id: 0,
+        userId: currentUserId,
+        content: content,
+        messageType: MessageType.text,
+        idCompare: idCompare,
+        sendStatus: SendStatus.sending,
+        read: false,
+        userSendType: buildType);
+    _addNewMess(newMess: itemMessLocal);
+    var res = await _conversationGlobalRepository.sendTextMessage(
+        content: content, roomId: state.roomId);
+
+    res.when(
+      success: (response) {
+        updateStatusSend(
+          idCompare: idCompare,
+          status: SendStatus.sent,
+          sendAt: res.response.data?.createdAt ?? '',
+          read: res.response.data?.read ?? false,
+          id: res.response.data?.id ?? 0,
+        );
+      },
+      error: (error) {
+        print('---error: $error');
+        updateStatusSend(
+            idCompare: idCompare,
+            status: SendStatus.error,
+            sendAt: '',
+            read: false,
+            id: res.response.data?.id ?? 0);
+      },
+    );
+  }
+
   updateStatusSend(
       {required String idCompare,
       required SendStatus status,

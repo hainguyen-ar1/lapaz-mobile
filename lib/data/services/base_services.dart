@@ -161,6 +161,43 @@ class BaseService {
       client.close();
     }
   }
+  Future<T?> put<T>(
+      {required String api,
+      T Function(Map<String, dynamic>?)? onConvert,
+      Map<String, String>? headers,
+      required Map body}) async {
+    var client = http.Client();
+    try {
+      var headerToken = {
+        "Token": (buildType == TypeUserLogin.tablet)
+            ? PrefUtil.getToken() ?? ''
+            : storage.getToken() ?? '',
+        "Accept": "*/*",
+        "content-type": "application/json",
+      };
+      print("url get: $host/$api");
+      print("body: $body");
+      var response = await client
+          .put(Uri.parse('$host/$api'),
+              body: json.encode(body), headers: headers ?? headerToken)
+          .timeout(Duration(seconds: 15));
+      print("response: ${response.statusCode}");
+      print("response: ${response.body}");
+
+      if (onConvert == null) {
+        return (response.statusCode >= 200 && response.statusCode < 300) as T;
+      }
+      var decodedResponse =
+          jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+      return onConvert(decodedResponse);
+    } catch (e) {
+      print('BaseService post $e');
+    } finally {
+      client.close();
+    }
+    return null;
+  }
+
 
   Future<T?> patch<T>(
       {required String api,
@@ -245,11 +282,19 @@ class BaseService {
       Map? body}) async {
     var client = http.Client();
     try {
-      print("url get: $host/$api");
-      print("response: $body");
+      print("url delete: $host/$api");
+      var headerToken = {
+      "Token": (buildType == TypeUserLogin.tablet)
+          ? PrefUtil.getToken() ?? ''
+          : storage.getToken() ?? '',
+      'Content-Type': 'application/json',
+      "Accept": "*/*",
+      "Access-Control-Allow-Origin": "*",
+    };
       var response = await client
-          .delete(Uri.parse('$host/$api'), body: body, headers: headers)
-          .timeout(Duration(seconds: 5));
+          .delete(Uri.parse('$host/$api'), body: body, headers: headers?? headerToken)
+          .timeout(const Duration(seconds: 50));
+      print("response: ${response.statusCode}");
       print("response: ${response.body}");
 
       if (onConvert == null) {
@@ -259,7 +304,7 @@ class BaseService {
           jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
       return onConvert(decodedResponse);
     } catch (e) {
-      print('BaseService post $e');
+      print('BaseService delete $e');
     } finally {
       client.close();
     }

@@ -73,4 +73,7 @@ class AssetPath {
   String get avtCallTime => withFileName(fileName: 'avt_call_time.png');
   String get icCelender => withFileName(fileName: 'ic_celender.svg');
   String get icMessage => withFileName(fileName: 'ic_message.svg');
+  String get icEdit => withFileName(fileName: 'ic_edit.svg');
+  String get icDelete => withFileName(fileName: 'ic_delete.svg');
+
 }

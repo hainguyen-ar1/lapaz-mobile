@@ -37,6 +37,7 @@ ItemConversation _$ItemConversationFromJson(Map<String, dynamic> json) =>
     ItemConversation(
       id: (json['id'] as num?)?.toInt(),
       userId: (json['user_id'] as num?)?.toInt(),
+      userName: json['user_name'] as String?,
       content: json['content'] as String?,
       createdAt: json['created_at'] as String?,
       messageType:
@@ -58,6 +59,7 @@ Map<String, dynamic> _$ItemConversationToJson(ItemConversation instance) =>
     <String, dynamic>{
       'id': instance.id,
       'user_id': instance.userId,
+      'user_name': instance.userName,
       'content': instance.content,
       'created_at': instance.createdAt,
       'message_type': _$MessageTypeEnumMap[instance.messageType],
