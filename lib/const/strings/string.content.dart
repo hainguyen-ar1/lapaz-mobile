@@ -141,5 +141,11 @@ class StringContent {
   // static var unread = StringRegion(jp: '未読');
   static var titleCelenderTalent = StringRegion(jp: '予約詳細');
   static var titleMessageTalent = StringRegion(jp: '');
+  static StringRegion send = StringRegion(jp: '送信');
+  static StringRegion hintTextTemplate = StringRegion(jp: '新しい定型文を追加');
+  static StringRegion titleTemplate = StringRegion(jp: 'タイトル');
+  static StringRegion contentTemplate = StringRegion(jp: 'コンテンツ');
+
+ static StringRegion contentMessageOperation(String name) => StringRegion(jp: '$nameさんがボイスメッセージを送信しました。');
 
 }

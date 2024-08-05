@@ -28,6 +28,8 @@ class ItemConversation {
   final int? id;
   @JsonKey(name: 'user_id')
   final int? userId;
+  @JsonKey(name: 'user_name')
+  final String? userName;
   final String? content;
   @JsonKey(name: 'created_at')
   final String? createdAt;
@@ -51,6 +53,7 @@ class ItemConversation {
   ItemConversation(
       {this.id,
       this.userId,
+      this.userName,
       this.content,
       this.createdAt,
       this.messageType,
@@ -64,6 +67,7 @@ class ItemConversation {
       {int? id,
       int? userId,
       String? content,
+      String? userName,
       String? createdAt,
       MessageType? messageType,
       TypeUserLogin? userSendType,
@@ -75,6 +79,7 @@ class ItemConversation {
     return ItemConversation(
       id: id ?? this.id,
       userId: userId ?? this.userId,
+      userName: userName ?? this.userName,
       content: content ?? this.content,
       createdAt: createdAt ?? this.createdAt,
       messageType: messageType ?? this.messageType,

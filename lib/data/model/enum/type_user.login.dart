@@ -4,10 +4,13 @@ import 'package:lapaz/const/strings/asset_path.dart';
 
 ///[:tablet, :admin, :talent, :kitchen]
 enum TypeUserLogin {
-  tablet,
-  admin,
-  talent,
-  kitchen,
+  tablet("tablet"),
+  admin("admin"),
+  talent("talent"),
+  kitchen("kitchen");
+
+  final String text;
+  const TypeUserLogin(this.text);
 }
 
 extension ValueOnTypeUserLogin on TypeUserLogin {

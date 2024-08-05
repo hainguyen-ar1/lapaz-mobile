@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/icon_menu_admin.dart';
@@ -15,8 +14,8 @@ class MenuAdmin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 672.height,
-      width: 1057.width,
+      height: double.infinity,
+      width:  double.infinity,
       child: buildMenuAdmin(type),
     );
   }

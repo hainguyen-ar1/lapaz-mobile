@@ -6,6 +6,7 @@ import 'package:lapaz/data/model/admin/send_text.res.dart';
 import 'package:lapaz/data/model/admin/send_voice.res.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
+import 'package:lapaz/data/model/chat/joiner.model.dart';
 import 'package:lapaz/data/services/conversation_global.service.dart';
 
 class ConversationGlobalRepository {
@@ -80,5 +81,54 @@ class ConversationGlobalRepository {
       required String fileName}) async {
     return await _conversationGlobalService.sendVoiceMessage(
         recordData: recordData, fileName: fileName, roomId: roomId);
+  }
+
+  Stream<int> listenNumberUnread(
+      {required String roomId, required int userId}) {
+    return _chatCollection
+        .doc(roomId)
+        .collection('joiner')
+        .doc(userId.toString())
+        .withConverter<JoinerModel>(
+          fromFirestore: (snapshot, options) {
+            return JoinerModel.fromJson(snapshot.data() ?? {});
+          },
+          toFirestore: (value, options) => value.toJson(),
+        )
+        .snapshots()
+        .map((event) => event.data()?.totalUnreadMessage ?? 0);
+  }
+
+  Stream<String> listenNameUser({required String roomId}) {
+    return _chatCollection
+        .doc(roomId)
+        .collection('joiner')
+        .withConverter<JoinerModel>(
+          fromFirestore: (snapshot, options) {
+            return JoinerModel.fromJson(snapshot.data() ?? {});
+          },
+          toFirestore: (value, options) => value.toJson(),
+        )
+        .snapshots()
+        .map((event) {
+      var list = event.docChanges
+          .where((element) =>
+              element.type == DocumentChangeType.added ||
+              element.type == DocumentChangeType.removed ||
+              element.type == DocumentChangeType.modified)
+          .map((e) {
+        return e.doc.data() ?? JoinerModel();
+      }).toList();
+      String name = "";
+      for (var element in list) {
+        if (element.name != null && element.name != "") {
+          name = "$name, ${element.name}";
+        }
+      }
+      if (name.isNotEmpty) {
+        name = name.substring(2);
+      }
+      return name;
+    });
   }
 }

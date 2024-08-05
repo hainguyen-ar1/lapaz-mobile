@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/style/color.asset.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
 
 class HeaderHomePageTalent extends StatelessWidget {
   const HeaderHomePageTalent({super.key});
@@ -34,7 +36,7 @@ class HeaderHomePageTalent extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-               
+               TextButton(onPressed: (){ context.read<AuthenticationRepository>().logOut();}, child: Text("Logout"))
               ],
             ),
           ),

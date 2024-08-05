@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/header/header_homepage_admin.dart';
@@ -17,18 +19,22 @@ class AdminHomePage extends StatelessWidget {
       body: Column(
         children: [
           const HeaderHomePageAdmin(),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const LeftMenuAdmin(),
-              BlocBuilder<MenuAdminCubit, MenuAdminState>(
-                buildWhen: (previous, current) =>
-                    previous.typeSelected != current.typeSelected,
-                builder: (context, state) {
-                  return MenuAdmin(type: state.typeSelected);
-                },
-              )
-            ],
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const LeftMenuAdmin(),
+                Expanded(
+                  child: BlocBuilder<MenuAdminCubit, MenuAdminState>(
+                    buildWhen: (previous, current) =>
+                        previous.typeSelected != current.typeSelected,
+                    builder: (context, state) {
+                      return MenuAdmin(type: state.typeSelected);
+                    },
+                  ),
+                )
+              ],
+            ),
           ),
         ],
       ),
