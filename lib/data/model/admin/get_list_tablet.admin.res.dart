@@ -26,7 +26,12 @@ class TabletItemAdmin {
   final List<NotificationTablet>? notifications;
   @JsonKey(name: "last_notification_kind")
   final NotificationKind? lastNotificationKind;
+  @JsonKey(name: "wait_payment")
+  final bool? waitPayment;
+  @JsonKey(name: "had_guest_time")
+  final String? hadGuestTime;
   final ZoneTablet? zone;
+
   factory TabletItemAdmin.fromJson(Map<String, dynamic> json) =>
       _$TabletItemAdminFromJson(json);
 
@@ -36,8 +41,34 @@ class TabletItemAdmin {
       this.status,
       this.notifications,
       this.lastNotificationKind,
+      this.waitPayment,
+      this.hadGuestTime,
       this.zone});
   Map<String, dynamic> toJson() => _$TabletItemAdminToJson(this);
+
+
+  TabletItemAdmin copyWith({
+    int? id,
+    String? numberOfZone,
+    StatusUserFirebase? status,
+    List<NotificationTablet>? notifications,
+    NotificationKind? lastNotificationKind,
+    bool? waitPayment,
+    String? hadGuestTime,
+    ZoneTablet? zone,
+  }) {
+    return TabletItemAdmin(
+      id: id ?? this.id,
+      numberOfZone: numberOfZone ?? this.numberOfZone,
+      status: status ?? this.status,
+      notifications: notifications ?? this.notifications,
+      lastNotificationKind: lastNotificationKind ?? this.lastNotificationKind,
+      waitPayment: waitPayment ?? this.waitPayment,
+      hadGuestTime: hadGuestTime ?? this.hadGuestTime,
+      zone: zone ?? this.zone,
+    );
+  }
+
 }
 
 @JsonSerializable()
@@ -54,7 +85,9 @@ class ZoneTablet {
 @JsonSerializable()
 class NotificationTablet {
   final int? id;
+  @JsonKey(name: "notification_content")
   final String? content;
+  @JsonKey(name: "notification_type")
   final NotificationKind? kind;
   @JsonKey(name: "notified_at")
   final String? notifiedAt;

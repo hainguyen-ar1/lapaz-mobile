@@ -1,91 +1,202 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
-import 'package:lapaz/data/model/admin/get_list_tablet.admin.res.dart';
 import 'package:lapaz/data/model/admin/kind_noti.enum.dart';
+import 'package:lapaz/data/model/firebase/status_user.enum.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
+
+import 'tablet.item.admin.cubit.dart';
+import 'tablet.item.admin.cubit.state.dart';
 
 class TabletItemsAdmin extends StatelessWidget {
-  final TabletItemAdmin tabletItemAdmin;
-  const TabletItemsAdmin({super.key, required this.tabletItemAdmin});
+  const TabletItemsAdmin({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 72.height,
-      width: 234.width,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.height),
-        border: Border.all(color: MyColor.neutral200),
-      ),
-      child: Padding(
-        padding: EdgeInsets.only(left: 24.width, top: 24.height),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                right: 24.width,
+    return BlocBuilder<TabletItemAdminCubit, TabletItemAdminCubitState>(
+      builder: (context, state) {
+        return WrapDisableMultiClick(
+          onTap: () {
+            if (state.tabletItemAdmin.status == StatusUserFirebase.available) {
+              return;
+            }
+            var selectIdTablet = state.tabletItemAdmin.id ?? 0;
+            context.read<TabletAdminCubit>().selectTablet(id: selectIdTablet);
+            context.showLoadingDialog(callback: (dialog) async {
+              context.read<TabletAdminCubit>().getRoomVtuber(
+                    tabletId: selectIdTablet,
+                    roomVtuber: (roomVtuber) {
+                      dialog.pop();
+                      context.read<TabletAdminCubit>().showChat(
+                          roomVtuberId: roomVtuber,
+                          roomSelectedId: selectIdTablet);
+                    },
+                    err: (err) {
+                      dialog.pop();
+                      context.showErrorDialog(
+                          title: "Error", content: err.content ?? '');
+                    },
+                  );
+            });
+          },
+          child: Container(
+            height: 72.height,
+            width: 234.width,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16.height),
+              border: Border.all(color: MyColor.neutral200),
+              color:
+                  state.tabletItemAdmin.status != StatusUserFirebase.available
+                      ? Colors.white
+                      : const Color(0xFFf8f8fc),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(
+                24.width,
               ),
-              child: SizedBox(
-                width: 186.width,
-                height: 46.height,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
+              child: state.tabletItemAdmin.status !=
+                      StatusUserFirebase.available
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: 186.width,
+                          height: state.tabletItemAdmin.hadGuestTime != null &&
+                                  state.tabletItemAdmin.hadGuestTime != ""
+                              ? 64.height
+                              : 46.height,
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Positioned.fill(
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          '${StringContent.numTable.text} ${state.tabletItemAdmin.id}',
+                                          style: MyTextStyle.weight500With(
+                                                  size: 18.height,
+                                                  lineHeight: 24.height)
+                                              .copyWith(
+                                                  color: MyColor.neutral900),
+                                        ),
+                                        Text(
+                                          '${StringContent.zoneWith.text} ${state.tabletItemAdmin.zone?.name ?? ''}',
+                                          style: MyTextStyle.weight500With(
+                                                  size: 12.height,
+                                                  lineHeight: 18.height)
+                                              .copyWith(
+                                                  color: MyColor.neutral500),
+                                        ),
+                                        state.tabletItemAdmin.hadGuestTime !=
+                                                    null &&
+                                                state.tabletItemAdmin
+                                                        .hadGuestTime !=
+                                                    ""
+                                            ? Text(
+                                                state.tabletItemAdmin
+                                                        .hadGuestTime ??
+                                                    "",
+                                                style:
+                                                    MyTextStyle.weight500With(
+                                                            size: 12.height,
+                                                            lineHeight:
+                                                                18.height)
+                                                        .copyWith(
+                                                            color: MyColor
+                                                                .neutral500),
+                                              )
+                                            : const SizedBox.shrink(),
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      height: 40.height,
+                                      width: 40.height,
+                                      child: state.tabletItemAdmin
+                                              .lastNotificationKind?.icon ??
+                                          const SizedBox.shrink(),
+                                    )
+                                  ],
+                                ),
+                              ),
+                              Positioned(
+                                top: -15.height,
+                                right: -15.width,
+                                child: state.tabletItemAdmin.waitPayment == true
+                                    ? Image.asset(
+                                        AssetPath().iconWaitingPayment,
+                                        width: 16.height,
+                                        color: Colors.red)
+                                    : const SizedBox.shrink(),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 3.height,
+                        ),
+                        Container(
+                          width: 186.width,
+                          height: 1.height,
+                          color: MyColor.neutral100,
+                        ),
+                        SizedBox(
+                          height: 24.height,
+                        ),
+                        SingleChildScrollView(
+                          child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: (state.tabletItemAdmin.notifications !=
+                                          null &&
+                                      state.tabletItemAdmin.notifications!
+                                          .isNotEmpty)
+                                  ? state.tabletItemAdmin.notifications!
+                                      .map((e) =>
+                                          LineNoti(content: e.content ?? ''))
+                                      .toList()
+                                  : [const SizedBox()]
+                              // : const SizedBox(),
+                              ),
+                        )
+                      ],
+                    )
+                  : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          '${StringContent.numTable.text} ${tabletItemAdmin.id}',
+                          '${StringContent.numTable.text} ${state.tabletItemAdmin.id}',
                           style: MyTextStyle.weight500With(
                                   size: 18.height, lineHeight: 24.height)
                               .copyWith(color: MyColor.neutral900),
                         ),
                         Text(
-                          '${StringContent.zoneWith.text} ${tabletItemAdmin.zone?.name ?? ''}',
+                          '${StringContent.zoneWith.text} ${state.tabletItemAdmin.zone?.name ?? ''}',
                           style: MyTextStyle.weight500With(
                                   size: 12.height, lineHeight: 18.height)
                               .copyWith(color: MyColor.neutral500),
                         ),
                       ],
                     ),
-                    tabletItemAdmin.lastNotificationKind?.icon ??
-                        SizedBox(
-                          height: 40.height,
-                          width: 40.height,
-                        )
-                  ],
-                ),
-              ),
             ),
-            SizedBox(
-              height: 3.height,
-            ),
-            Container(
-              width: 186.width,
-              height: 1.height,
-              color: MyColor.neutral100,
-            ),
-            SizedBox(
-              height: 24.height,
-            ),
-            Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: (tabletItemAdmin.notifications != null &&
-                        tabletItemAdmin.notifications!.isNotEmpty)
-                    ? tabletItemAdmin.notifications!
-                        .map((e) => LineNoti(content: e.content ?? ''))
-                        .toList()
-                    : [const SizedBox()]
-                // : const SizedBox(),
-                )
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
