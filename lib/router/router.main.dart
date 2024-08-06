@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/config.dart';
+import 'package:lapaz/data/const/shared_storage.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
@@ -34,6 +37,9 @@ import 'package:lapaz/presentation_kitchen/home_page_kitchen/home_page.kitchen.d
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
 import 'package:lapaz/router/router.path.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:lapaz/data/const/storage.dart'
+    if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
+    if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
 
 import '../presentation_idol/home_page_idol/menu_talent_cubit/menu_talent_cubit.dart';
 
@@ -42,10 +48,17 @@ final router = GoRouter(
   observers: [MyNavigatorObserver()],
   navigatorKey: keyRouter,
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const SplashPage()),
+    GoRoute(
+      path: '/',
+      // parentNavigatorKey: keyRouter,
+      builder: (context, state) {
+        return const SplashPage();
+      },
+    ),
     //LOGIN
     GoRoute(
       path: MainRouterPath.routerLogin,
+      // parentNavigatorKey: keyRouter,
       builder: (context, state) => BlocProvider(
         create: (context) => LoginCubit(
             authenticationRepository: context.read<AuthenticationRepository>()),
@@ -54,32 +67,72 @@ final router = GoRouter(
     ),
     GoRoute(
       path: MainRouterPath.routerLoginIdol,
-      builder: (context, state) => BlocProvider(
-        create: (context) => LoginCubit(
-            authenticationRepository: context.read<AuthenticationRepository>()),
-        child: const LoginIdolPage(),
-      ),
+      // parentNavigatorKey: keyRouter,
+      builder: (context, state) {
+        if (buildType == TypeUserLogin.talent) {
+          storage.saveCurrentPath(path: MainRouterPath.routerLoginIdol);
+        } else {
+          if (storage.getToken() == null) {
+            buildType = TypeUserLogin.talent;
+          } else {
+            notRoleRedirect(context);
+          }
+        }
+        return BlocProvider(
+          create: (context) => LoginCubit(
+              authenticationRepository:
+                  context.read<AuthenticationRepository>()),
+          child: const LoginIdolPage(),
+        );
+      },
     ),
     GoRoute(
       path: MainRouterPath.routerLoginAdmin,
-      builder: (context, state) => BlocProvider(
-        create: (context) => LoginCubit(
-            authenticationRepository: context.read<AuthenticationRepository>()),
-        child: const LoginAdminPage(),
-      ),
+      // parentNavigatorKey: keyRouter,
+      builder: (context, state) {
+        if (buildType == TypeUserLogin.admin) {
+          storage.saveCurrentPath(path: MainRouterPath.routerLoginAdmin);
+        } else {
+          if (storage.getToken() == null) {
+            buildType = TypeUserLogin.admin;
+          } else {
+            notRoleRedirect(context);
+          }
+        }
+        return BlocProvider(
+          create: (context) => LoginCubit(
+              authenticationRepository:
+                  context.read<AuthenticationRepository>()),
+          child: const LoginAdminPage(),
+        );
+      },
     ),
     GoRoute(
       path: MainRouterPath.routerLoginKitchen,
-      builder: (context, state) => BlocProvider(
-        create: (context) => LoginCubit(
-            authenticationRepository: context.read<AuthenticationRepository>()),
-        child: const LoginKitchenPage(),
-      ),
+      // parentNavigatorKey: keyRouter,
+      builder: (context, state) {
+        if (buildType == TypeUserLogin.kitchen) {
+          storage.saveCurrentPath(path: MainRouterPath.routerLoginKitchen);
+        } else {
+          if (storage.getToken() == null) {
+            buildType = TypeUserLogin.kitchen;
+          } else {
+            notRoleRedirect(context);
+          }
+        }
+        return BlocProvider(
+          create: (context) => LoginCubit(
+              authenticationRepository:
+                  context.read<AuthenticationRepository>()),
+          child: const LoginKitchenPage(),
+        );
+      },
     ),
 
     //HOME
     GoRoute(
       path: MainRouterPath.routerHomePage,
+      // parentNavigatorKey: keyRouter,
       builder: (context, state) => RepositoryProvider(
         lazy: false,
         create: (context) => CallRepo(),
@@ -135,61 +188,82 @@ final router = GoRouter(
     GoRoute(
       path: MainRouterPath.routerHomePageIdol,
       // parentNavigatorKey: keyRouter,
-      builder: (context, state) => MultiRepositoryProvider(
-        providers: [
-          RepositoryProvider(
-            lazy: false,
-            create: (context) => CallRepo(),
-          ),
-          RepositoryProvider(
-            lazy: false,
-            create: (context) => IdolRepo(),
-          ),
-        ],
-        child: MultiBlocProvider(
+      builder: (context, state) {
+        if (buildType == TypeUserLogin.talent) {
+          storage.saveCurrentPath(path: MainRouterPath.routerHomePageIdol);
+        } else {
+          notRoleRedirect(context);
+        }
+        return MultiRepositoryProvider(
           providers: [
-            // BlocProvider(
-            //   create: (context) => CallIdolCubit(
-            //     callRepo: context.read<CallRepo>(),
-            //   ),
-            //   // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
-            // ),
-            BlocProvider(
+            RepositoryProvider(
               lazy: false,
-              create: (context) => MenuTalentCubit(),
+              create: (context) => CallRepo(),
             ),
-            BlocProvider(
+            RepositoryProvider(
               lazy: false,
-              create: (context) =>
-                  SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
+              create: (context) => IdolRepo(),
             ),
           ],
-          child: const TalentHomePage(),
-        ),
-      ),
+          child: MultiBlocProvider(
+            providers: [
+              // BlocProvider(
+              //   create: (context) => CallIdolCubit(
+              //     callRepo: context.read<CallRepo>(),
+              //   ),
+              //   // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
+              // ),
+              BlocProvider(
+                lazy: false,
+                create: (context) => MenuTalentCubit(),
+              ),
+              BlocProvider(
+                lazy: false,
+                create: (context) =>
+                    SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
+              ),
+            ],
+            child: const TalentHomePage(),
+          ),
+        );
+      },
     ),
     GoRoute(
       path: MainRouterPath.routerHomePageAdmin,
-      builder: (context, state) => RepositoryProvider(
-        create: (context) => AdminRepo(),
-        child: MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              lazy: false,
-              create: (context) => MenuAdminCubit(),
-            ),
-            BlocProvider(
-              lazy: false,
-              create: (context) => TabletAdminCubit(),
-            ),
-          ],
-          child: const AdminHomePage(),
-        ),
-      ),
+      // parentNavigatorKey: keyRouter,
+      builder: (context, state) {
+        if (buildType == TypeUserLogin.admin) {
+          storage.saveCurrentPath(path: MainRouterPath.routerHomePageAdmin);
+        } else {
+          notRoleRedirect(context);
+        }
+        return RepositoryProvider(
+          create: (context) => AdminRepo(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                lazy: false,
+                create: (context) => MenuAdminCubit(),
+              ),
+              BlocProvider(
+                lazy: false,
+                create: (context) => TabletAdminCubit(),
+              ),
+            ],
+            child: const AdminHomePage(),
+          ),
+        );
+      },
     ),
     GoRoute(
         path: MainRouterPath.routerHomePageKitchen,
+        // parentNavigatorKey: keyRouter,
         builder: (context, state) {
+          if (buildType == TypeUserLogin.kitchen) {
+            storage.saveCurrentPath(path: MainRouterPath.routerHomePageKitchen);
+          } else {
+            notRoleRedirect(context);
+          }
           return BlocProvider(
             lazy: false,
             create: (context) => MenuKitchenCubit(),
@@ -199,7 +273,13 @@ final router = GoRouter(
 
     GoRoute(
         path: MainRouterPath.routerIdolCallPage,
+        // parentNavigatorKey: keyRouter,
         builder: (context, state) {
+          if (buildType == TypeUserLogin.talent) {
+            storage.saveCurrentPath(path: MainRouterPath.routerIdolCallPage);
+          } else {
+            notRoleRedirect(context);
+          }
           // var extra = state.extra as IdolCallExtra;
           var extra = IdolCallExtra.fromJson('${state.queryParams['extra']}');
           var encodedToken = state.queryParams['agoraToken'] as String;
@@ -290,6 +370,14 @@ class MyNavigatorObserver extends NavigatorObserver {
     }
     print('didReplace route ${listRoute.join(',')}');
   }
+}
+
+void notRoleRedirect(BuildContext context) {
+  // context.pop();
+  var path = storage.getCurrentPath();
+  print('---not role redirect: $path');
+  context.go(path ?? '/');
+  // keyRouter.currentContext?.push(path ?? '/');
 }
 
 extension RouterMain on BuildContext {

@@ -53,6 +53,7 @@ class AuthenticationRepository {
           PrefUtil.setToken(token: res.response.token ?? '');
         } else {
           storage.saveToken(token: res.response.token ?? '');
+          storage.setSession(res.response.token ?? '');
         }
         logInWithToken();
       }
@@ -69,6 +70,8 @@ class AuthenticationRepository {
   Future<void> logInWithToken() async {
     // userForAuthen.add(UserData());
     // updateUer(UserData());
+    var token = storage.getToken();
+    storage.setSession(token ?? '');
     print('---call logInWithToken');
     var res = await _serviceUser.getUserModel();
     if (res.statusResponse.status == StatusRes.success.text) {
@@ -81,6 +84,7 @@ class AuthenticationRepository {
 
   void requestEmptyTokenUser() {
     storage.removeToken();
+    storage.clearSession();
 
     userForAuthen.add(null);
   }

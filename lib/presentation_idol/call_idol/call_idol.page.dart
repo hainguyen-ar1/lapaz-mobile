@@ -124,7 +124,9 @@ class IdolCallPage extends StatelessWidget {
                                           SizedBox(
                                             height: 24.height,
                                           ),
-                                          const BottomCallPageIdol()
+                                          BottomCallPageIdol(
+                                            tabletId: '${extra.tabletId}',
+                                          )
                                         ],
                                       ),
                                     ),

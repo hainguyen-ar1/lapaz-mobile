@@ -26,12 +26,12 @@ class LoginIdolPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (PrefUtil.getToken() == null) {
-      buildType = TypeUserLogin.talent;
-      print('---set buildType on route loginIdol: $buildType');
-    } else {
-      context.pop();
-    }
+    // if (PrefUtil.getToken() == null) {
+    //   buildType = TypeUserLogin.talent;
+    //   print('---set buildType on route loginIdol: $buildType');
+    // } else {
+    //   context.pop();
+    // }
     return PopScope(
       canPop: false,
       child: SafeArea(
