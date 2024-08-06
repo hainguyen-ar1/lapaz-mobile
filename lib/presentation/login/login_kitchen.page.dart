@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/component/error/error.cubit.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/const/shared_storage.dart';
 import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/login/widget/login_input.dart';
 import 'package:lapaz/presentation/login/widget/password_input.dart';
@@ -19,6 +23,12 @@ class LoginKitchenPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (PrefUtil.getToken() == null) {
+      buildType = TypeUserLogin.kitchen;
+      print('---set buildType on route admin: $buildType');
+    } else {
+      context.pop();
+    }
     return PopScope(
       canPop: false,
       child: SafeArea(

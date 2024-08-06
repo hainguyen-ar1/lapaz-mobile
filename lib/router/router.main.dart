@@ -21,9 +21,6 @@ import 'package:lapaz/presentation/login/login_admin.page.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/login/login_kitchen.page.dart';
 import 'package:lapaz/presentation/login/login_web.page.dart';
-import 'package:lapaz/presentation/order/menu_cubit/menu_cubit.dart';
-import 'package:lapaz/presentation/order/order.page.dart';
-import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/splash/splash.page.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/admin_home_page.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/menu_admin_cubit/menu_admin_cubit.dart';
@@ -40,8 +37,10 @@ import 'package:rxdart/rxdart.dart';
 
 import '../presentation_idol/home_page_idol/menu_talent_cubit/menu_talent_cubit.dart';
 
+final GlobalKey<NavigatorState> keyRouter = GlobalKey<NavigatorState>();
 final router = GoRouter(
   observers: [MyNavigatorObserver()],
+  navigatorKey: keyRouter,
   routes: [
     GoRoute(path: '/', builder: (context, state) => const SplashPage()),
     //LOGIN
@@ -135,6 +134,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: MainRouterPath.routerHomePageIdol,
+      // parentNavigatorKey: keyRouter,
       builder: (context, state) => MultiRepositoryProvider(
         providers: [
           RepositoryProvider(

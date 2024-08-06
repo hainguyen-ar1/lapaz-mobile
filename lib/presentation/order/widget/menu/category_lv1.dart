@@ -59,7 +59,8 @@ class CategoryLv1 extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: MyTextStyle.weight500With(
-                            size: 16.height, lineHeight: 20.height),
+                                size: 16.height, lineHeight: 20.height)
+                            .copyWith(color: Colors.white),
                       ),
                     );
                   },

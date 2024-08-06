@@ -11,7 +11,7 @@ import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/dialog/dialog_show_info.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/main.dart';
-import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
+import 'package:lapaz/presentation/splash/authentication/authentication_cubit/authentication_cubit.dart';
 import 'package:lapaz/presentation/splash/splash.bloc.dart';
 import 'package:lapaz/router/router.path.dart';
 import 'package:lapaz/router/router.main.dart';
@@ -62,6 +62,7 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    print('---auth-build in splash page');
     return BlocListener<ErrorCubit, ErrorState>(
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
@@ -77,10 +78,11 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
           );
         }
       },
-      child: BlocListener<AuthenticationBloc, AuthenticationState>(
+      child: BlocListener<AuthenticationCubit, AuthenticationState>(
         listenWhen: (previous, current) =>
             previous != current || previous.status != current.status,
         listener: (context, state) async {
+          print('---auth-listener in splash page');
           switch (state.status) {
             case AuthenticationStatus.authenticated:
               context.popUntilPath('/');
@@ -91,16 +93,19 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
 
               switch (buildType) {
                 case TypeUserLogin.tablet:
-                  context.push(MainRouterPath.routerHomePage);
+                  keyRouter.currentContext?.push(MainRouterPath.routerHomePage);
                   break;
                 case TypeUserLogin.admin:
-                  context.push(MainRouterPath.routerHomePageAdmin);
+                  keyRouter.currentContext
+                      ?.push(MainRouterPath.routerHomePageAdmin);
                   break;
                 case TypeUserLogin.talent:
-                  context.push(MainRouterPath.routerHomePageIdol);
+                  keyRouter.currentContext
+                      ?.push(MainRouterPath.routerHomePageIdol);
                   break;
                 case TypeUserLogin.kitchen:
-                  context.push(MainRouterPath.routerHomePageKitchen);
+                  keyRouter.currentContext
+                      ?.push(MainRouterPath.routerHomePageKitchen);
                   break;
               }
 
@@ -108,16 +113,19 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
             case AuthenticationStatus.unauthenticated:
               switch (buildType) {
                 case TypeUserLogin.tablet:
-                  context.push(MainRouterPath.routerLogin);
+                  keyRouter.currentContext?.push(MainRouterPath.routerLogin);
                   break;
                 case TypeUserLogin.admin:
-                  context.push(MainRouterPath.routerLoginAdmin);
+                  keyRouter.currentContext
+                      ?.push(MainRouterPath.routerLoginAdmin);
                   break;
                 case TypeUserLogin.talent:
-                  context.push(MainRouterPath.routerLoginIdol);
+                  keyRouter.currentContext
+                      ?.push(MainRouterPath.routerLoginIdol);
                   break;
                 case TypeUserLogin.kitchen:
-                  context.push(MainRouterPath.routerLoginKitchen);
+                  keyRouter.currentContext
+                      ?.push(MainRouterPath.routerLoginKitchen);
                   break;
               }
 
