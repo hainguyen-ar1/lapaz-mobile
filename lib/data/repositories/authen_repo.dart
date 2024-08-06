@@ -98,7 +98,7 @@ class AuthenticationRepository {
     _serviceUser.callHadGuest();
   }
 
-  callStaff() async{
+  callStaff() async {
     await _serviceUser.callStaff();
   }
 }

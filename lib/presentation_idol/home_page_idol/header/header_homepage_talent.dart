@@ -36,7 +36,11 @@ class HeaderHomePageTalent extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-               TextButton(onPressed: (){ context.read<AuthenticationRepository>().logOut();}, child: Text("Logout"))
+                TextButton(
+                    onPressed: () {
+                      context.read<AuthenticationRepository>().logOut();
+                    },
+                    child: Text("Logout"))
               ],
             ),
           ),

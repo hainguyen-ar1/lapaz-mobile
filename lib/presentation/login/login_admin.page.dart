@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/component/error/error.cubit.dart';
+import 'package:lapaz/const/config.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/const/shared_storage.dart';
 import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/login/widget/login_input.dart';
 import 'package:lapaz/presentation/login/widget/password_input.dart';
@@ -19,6 +24,12 @@ class LoginAdminPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (PrefUtil.getToken() == null) {
+      buildType = TypeUserLogin.admin;
+      print('---set buildType on route admin: $buildType');
+    } else {
+      context.pop();
+    }
     return PopScope(
       canPop: false,
       child: SafeArea(
@@ -111,23 +122,28 @@ class LoginAdminPage extends StatelessWidget {
                                             : TypeSimpButton.grey,
                                         content: StringContent.btnLogin.text,
                                         onTap: () async {
-                                          print('---login2');
-                                          if (state.validLogin) {
-                                            var res = await context
-                                                .read<LoginCubit>()
-                                                .login();
-                                            if (res.statusResponse.status !=
-                                                StatusRes.success.text) {
+                                          context.showLoadingDialog(
+                                              callback: (dContext) async {
+                                            print('---login2');
+                                            if (state.validLogin) {
+                                              var res = await context
+                                                  .read<LoginCubit>()
+                                                  .login();
                                               // ignore: use_build_context_synchronously
-                                              context
-                                                  .read<ErrorCubit>()
-                                                  .showDialog(
-                                                      messageErr: res
-                                                              .statusResponse
-                                                              .content ??
-                                                          '');
+                                              dContext.pop();
+                                              if (res.statusResponse.status !=
+                                                  StatusRes.success.text) {
+                                                // ignore: use_build_context_synchronously
+                                                context
+                                                    .read<ErrorCubit>()
+                                                    .showDialog(
+                                                        messageErr: res
+                                                                .statusResponse
+                                                                .content ??
+                                                            '');
+                                              }
                                             }
-                                          }
+                                          });
                                         },
                                         width: double.infinity,
                                         height: 52),

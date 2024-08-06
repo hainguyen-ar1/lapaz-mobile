@@ -16,9 +16,13 @@ import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/data/services/override_handshake.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
-import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
+import 'package:lapaz/presentation/splash/authentication/authentication_cubit/authentication_cubit.dart';
+// import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
 import 'package:lapaz/presentation/splash/splash.bloc.dart';
 import 'package:lapaz/router/router.main.dart';
+import 'package:lapaz/router/router.path.dart';
+import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'presentation/home_page/time_call_cubit/time_call_cubit.dart';
 
@@ -86,9 +90,10 @@ class MyApp extends StatelessWidget {
       child: MultiBlocProvider(
         providers: [
           BlocProvider(
-            create: (_) => AuthenticationBloc(
-              authenticationRepository: authenticationRepository,
-            ),
+            lazy: false,
+            create: (_) => AuthenticationCubit(
+                authenticationRepository: authenticationRepository,
+                contextForAuthen: context),
           ),
           BlocProvider(create: (_) => NavbarCubit()),
           BlocProvider(create: (_) => TimeCallCubit()),
@@ -101,22 +106,85 @@ class MyApp extends StatelessWidget {
                 onTap: () {
                   FocusScope.of(context).requestFocus(FocusNode());
                 },
-                child: MaterialApp.router(
-                  debugShowCheckedModeBanner: false,
-                  scrollBehavior: const MaterialScrollBehavior().copyWith(
-                    dragDevices: {
-                      buildType == TypeUserLogin.tablet
-                          ? PointerDeviceKind.touch
-                          : PointerDeviceKind.mouse
-                    },
+                child: BlocListener<AuthenticationCubit, AuthenticationState>(
+                  listenWhen: (previous, current) =>
+                      previous != current && previous.status != current.status,
+                  listener: (context, state) {
+                    print(
+                        '---listener authen cubit in main ${state.status.name}');
+                    switch (state.status) {
+                      case AuthenticationStatus.authenticated:
+                        // context.popUntilPath('/');
+                        // keyRouter.currentContext?.pop();
+                        // var token = await MySharedPreferences.getToken();
+                        // context.push(MainRouterPath.routerHomePage);
+                        if (!isWeb) {
+                          context.read<SplashBloc>().getAllData();
+                          copyAssetToLocal('assets/index.html', 'index.html');
+                        }
+
+                        switch (buildType) {
+                          case TypeUserLogin.tablet:
+                            keyRouter.currentContext
+                                ?.push(MainRouterPath.routerHomePage);
+                            break;
+                          case TypeUserLogin.admin:
+                            keyRouter.currentContext
+                                ?.push(MainRouterPath.routerHomePageAdmin);
+                            break;
+                          case TypeUserLogin.talent:
+                            keyRouter.currentContext
+                                ?.push(MainRouterPath.routerHomePageIdol);
+                            break;
+                          case TypeUserLogin.kitchen:
+                            keyRouter.currentContext
+                                ?.push(MainRouterPath.routerHomePageKitchen);
+                            break;
+                        }
+
+                        break;
+                      case AuthenticationStatus.unauthenticated:
+                        print('---buildType when logout: ${buildType.name}');
+                        switch (buildType) {
+                          case TypeUserLogin.tablet:
+                            keyRouter.currentContext
+                                ?.push(MainRouterPath.routerLogin);
+                            break;
+                          case TypeUserLogin.admin:
+                            keyRouter.currentContext
+                                ?.push(MainRouterPath.routerLoginAdmin);
+                            break;
+                          case TypeUserLogin.talent:
+                            keyRouter.currentContext
+                                ?.push(MainRouterPath.routerLoginIdol);
+                            break;
+                          case TypeUserLogin.kitchen:
+                            keyRouter.currentContext
+                                ?.push(MainRouterPath.routerLoginKitchen);
+                            break;
+                        }
+
+                        break;
+                      default:
+                    }
+                  },
+                  child: MaterialApp.router(
+                    debugShowCheckedModeBanner: false,
+                    scrollBehavior: const MaterialScrollBehavior().copyWith(
+                      dragDevices: {
+                        buildType == TypeUserLogin.tablet
+                            ? PointerDeviceKind.touch
+                            : PointerDeviceKind.mouse
+                      },
+                    ),
+                    theme: ThemeData(
+                        primarySwatch: Colors.blue,
+                        fontFamily: 'NotoSansJP',
+                        scaffoldBackgroundColor: Colors.white,
+                        navigationBarTheme: const NavigationBarThemeData(
+                            backgroundColor: Colors.white)),
+                    routerConfig: router,
                   ),
-                  theme: ThemeData(
-                      primarySwatch: Colors.blue,
-                      fontFamily: 'NotoSansJP',
-                      scaffoldBackgroundColor: Colors.white,
-                      navigationBarTheme: const NavigationBarThemeData(
-                          backgroundColor: Colors.white)),
-                  routerConfig: router,
                 ),
               ),
             ),
@@ -124,5 +192,22 @@ class MyApp extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+Future<void> copyAssetToLocal(String assetPath, String fileName) async {
+  try {
+    final byteData = await rootBundle.load(assetPath);
+
+    var appDocumentsDirectory = await getApplicationDocumentsDirectory();
+    var path = appDocumentsDirectory.path;
+    final file = File('$path/$fileName');
+
+    await file.writeAsBytes(byteData.buffer
+        .asUint8List(byteData.offsetInBytes, byteData.lengthInBytes));
+
+    print('File saved to ${file.path}');
+  } catch (e) {
+    print('Error: $e');
   }
 }
