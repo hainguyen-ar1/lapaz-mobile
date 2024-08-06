@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
-import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/list_tablet/tablet_item.admin.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
+
+import 'tablet.item.admin.cubit.dart';
 
 class ListTabletAdmin extends StatelessWidget {
   const ListTabletAdmin({super.key});
@@ -31,32 +31,12 @@ class ListTabletAdmin extends StatelessWidget {
                 ),
                 itemCount: state.listTablet.length,
                 itemBuilder: (context, index) {
-                  return WrapDisableMultiClick(
-                    onTap: () {
-                      var selectIdTablet = state.listTablet[index].id ?? 0;
-                      context
-                          .read<TabletAdminCubit>()
-                          .selectTablet(id: selectIdTablet);
-                      context.showLoadingDialog(callback: (dialog) async {
-                        context.read<TabletAdminCubit>().getRoomVtuber(
-                              tabletId: selectIdTablet,
-                              roomVtuber: (roomVtuber) {
-                                dialog.pop();
-                                context.read<TabletAdminCubit>().showChat(
-                                    roomVtuberId: roomVtuber,
-                                    roomSelectedId: selectIdTablet);
-                              },
-                              err: (err) {
-                                dialog.pop();
-                                context.showErrorDialog(
-                                    title: "Error", content: err.content ?? '');
-                              },
-                            );
-                      });
-                    },
-                    child: TabletItemsAdmin(
-                      tabletItemAdmin: state.listTablet[index],
+                  return BlocProvider(
+                    create: (context) => TabletItemAdminCubit(
+                       tabletItemAdmin: state.listTablet[index],
+                       adminRepo: context.read<AdminRepo>()
                     ),
+                    child: const TabletItemsAdmin(),
                   );
                 });
       },
