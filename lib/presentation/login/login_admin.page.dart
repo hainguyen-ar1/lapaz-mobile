@@ -18,18 +18,21 @@ import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/login/widget/login_input.dart';
 import 'package:lapaz/presentation/login/widget/password_input.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
+import 'package:lapaz/data/const/storage.dart'
+    if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
+    if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
 
 class LoginAdminPage extends StatelessWidget {
   const LoginAdminPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    if (PrefUtil.getToken() == null) {
-      buildType = TypeUserLogin.admin;
-      print('---set buildType on route admin: $buildType');
-    } else {
-      context.pop();
-    }
+    // if (storage.getToken() == null) {
+    //   buildType = TypeUserLogin.admin;
+    //   print('---set buildType on route admin: $buildType');
+    // } else {
+    //   context.pop();
+    // }
     return PopScope(
       canPop: false,
       child: SafeArea(

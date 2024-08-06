@@ -15,9 +15,11 @@ import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/share_widget/simp_button_icon.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BottomCallPageIdol extends StatelessWidget {
-  const BottomCallPageIdol({super.key});
+  final String tabletId;
+  const BottomCallPageIdol({super.key, required this.tabletId});
 
   @override
   Widget build(BuildContext context) {
@@ -107,8 +109,10 @@ class BottomCallPageIdol extends StatelessWidget {
             paddingIconText: 8.width,
             paddingHorizontal: 24.width,
             height: 52.height,
-            onTap: () {
-              print('---to order');
+            onTap: () async {
+              // await launchUrl(Uri.parse(
+              // 'https://www.youtube.com/watch?v=z34FYFimc3Y&ab_channel=CapCutChill'));
+              await launchUrl(Uri.parse('/talent/users/$tabletId/orders'));
             },
           ),
           SizedBox(

@@ -12,3 +12,20 @@ String? getToken() {
 void removeToken() {
   PrefUtil.clearPref();
 }
+
+void saveCurrentPath({required String path}) async {
+  PrefUtil.setCurrentPath(path: path);
+}
+
+String? getCurrentPath() {
+  var ref = PrefUtil.getCurrentPath();
+  return ref;
+}
+
+void setSession(String sessionId) {
+  PrefUtil.setValue('auth_token', sessionId);
+}
+
+void clearSession() {
+  PrefUtil.setValue('auth_token', '');
+}

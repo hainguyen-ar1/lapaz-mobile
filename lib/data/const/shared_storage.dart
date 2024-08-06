@@ -42,8 +42,16 @@ class PrefUtil {
     return preferences.getString('token');
   }
 
+  static String? getCurrentPath() {
+    return preferences.getString('current_path');
+  }
+
   static setToken({required String token}) async {
     await preferences.setString('token', token);
+  }
+
+  static setCurrentPath({required String path}) async {
+    await preferences.setString('current_path', path);
   }
 
   static String? getTokenFirebase() {
