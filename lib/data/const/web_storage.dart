@@ -28,3 +28,15 @@ void setSession(String sessionId) {
 void clearSession() {
   window.sessionStorage.remove('auth_token');
 }
+
+void setPermanentCookie(String name, String value) {
+  final expires = DateTime(9999, 12, 31).toUtc().toString();
+  final cookie = '$name=$value; expires=$expires; path=/';
+  document.cookie = cookie;
+}
+
+void deleteCookie(String name) {
+  final expires = DateTime.now().subtract(Duration(days: 1)).toUtc().toString();
+  final cookie = '$name=; expires=$expires; path=/';
+  document.cookie = cookie;
+}

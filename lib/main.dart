@@ -109,7 +109,7 @@ class MyApp extends StatelessWidget {
                 child: BlocListener<AuthenticationCubit, AuthenticationState>(
                   listenWhen: (previous, current) =>
                       previous != current && previous.status != current.status,
-                  listener: (context, state) {
+                  listener: (context, state) async {
                     print(
                         '---listener authen cubit in main ${state.status.name}');
                     switch (state.status) {

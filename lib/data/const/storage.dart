@@ -29,3 +29,7 @@ void setSession(String sessionId) {
 void clearSession() {
   PrefUtil.setValue('auth_token', '');
 }
+
+void setPermanentCookie(String name, String value) {}
+
+void deleteCookie(String name) {}

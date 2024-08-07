@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/icon_menu_admin.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/menu_admin_cubit/menu_admin_cubit.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class LeftMenuAdmin extends StatelessWidget {
   const LeftMenuAdmin({super.key});
@@ -25,29 +27,61 @@ class LeftMenuAdmin extends StatelessWidget {
           return Column(
             children: [
               IconMenuAdmin(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuAdminType.tablet),
+                typeSelect: state.typeSelected,
+                type: IconLeftMenuAdminType.tablet,
+                onTap: () {},
+              ),
               IconMenuAdmin(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuAdminType.speaker),
+                typeSelect: state.typeSelected,
+                type: IconLeftMenuAdminType.speaker,
+                onTap: () async {
+                  await launchUrl(Uri.parse('/admin/vtubers'));
+                },
+              ),
               IconMenuAdmin(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuAdminType.zone),
+                typeSelect: state.typeSelected,
+                type: IconLeftMenuAdminType.zone,
+                onTap: () async {
+                  var storeId =
+                      context.read<UserRepository>().getUser()?.storeId ?? 0;
+                  await launchUrl(Uri.parse('/admin/stores/$storeId/zones'));
+                },
+              ),
               IconMenuAdmin(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuAdminType.device),
+                typeSelect: state.typeSelected,
+                type: IconLeftMenuAdminType.device,
+                onTap: () async {
+                  await launchUrl(Uri.parse('/admin/products'));
+                },
+              ),
               IconMenuAdmin(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuAdminType.product),
+                typeSelect: state.typeSelected,
+                type: IconLeftMenuAdminType.product,
+                onTap: () async {
+                  await launchUrl(Uri.parse('/admin/products'));
+                },
+              ),
               IconMenuAdmin(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuAdminType.order),
+                typeSelect: state.typeSelected,
+                type: IconLeftMenuAdminType.order,
+                onTap: () async {
+                  await launchUrl(Uri.parse('/admin/orders'));
+                },
+              ),
               IconMenuAdmin(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuAdminType.vtuber),
+                typeSelect: state.typeSelected,
+                type: IconLeftMenuAdminType.vtuber,
+                onTap: () async {
+                  await launchUrl(Uri.parse('/admin/idols'));
+                },
+              ),
               IconMenuAdmin(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuAdminType.background),
+                typeSelect: state.typeSelected,
+                type: IconLeftMenuAdminType.background,
+                onTap: () async {
+                  await launchUrl(Uri.parse('/admin/background_stores'));
+                },
+              ),
             ],
           );
         },

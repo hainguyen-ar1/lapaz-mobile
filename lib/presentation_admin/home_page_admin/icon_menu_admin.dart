@@ -22,15 +22,20 @@ enum IconLeftMenuAdminType {
 class IconMenuAdmin extends StatelessWidget {
   final IconLeftMenuAdminType typeSelect;
   final IconLeftMenuAdminType type;
+  final Function onTap;
   const IconMenuAdmin(
-      {super.key, required this.typeSelect, required this.type});
+      {super.key,
+      required this.typeSelect,
+      required this.type,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     var isSelect = typeSelect == type;
     return WrapDisableMultiClick(
       onTap: () {
-        context.read<MenuAdminCubit>().changeSelect(type: type);
+        // context.read<MenuAdminCubit>().changeSelect(type: type);
+        onTap();
       },
       child: Container(
         height: 72,

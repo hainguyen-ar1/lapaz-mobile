@@ -72,8 +72,17 @@ class AuthenticationRepository {
     // updateUer(UserData());
     var token = storage.getToken();
     storage.setSession(token ?? '');
+    storage.setPermanentCookie('auth_token', token ?? '');
     print('---call logInWithToken');
     var res = await _serviceUser.getUserModel();
+    res.when(
+      success: (success) {
+        if (success.data?.userType != null) {
+          buildType = success.data!.userType!;
+        }
+      },
+      error: (error) {},
+    );
     if (res.statusResponse.status == StatusRes.success.text) {
       userForAuthen.add(res.response.data);
       updateUer(res.response.data!);
@@ -85,6 +94,7 @@ class AuthenticationRepository {
   void requestEmptyTokenUser() {
     storage.removeToken();
     storage.clearSession();
+    storage.deleteCookie('auth_token');
 
     userForAuthen.add(null);
   }

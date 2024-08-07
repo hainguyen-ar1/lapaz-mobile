@@ -12,9 +12,13 @@ enum IconLeftMenuKitchenType { order, chat }
 class IconMenuKitchen extends StatelessWidget {
   final IconLeftMenuKitchenType typeSelect;
   final IconLeftMenuKitchenType type;
+  final Function onTapOutSide;
 
   const IconMenuKitchen(
-      {super.key, required this.typeSelect, required this.type});
+      {super.key,
+      required this.typeSelect,
+      required this.type,
+      required this.onTapOutSide});
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +26,7 @@ class IconMenuKitchen extends StatelessWidget {
     return WrapDisableMultiClick(
       onTap: () {
         context.read<MenuKitchenCubit>().changeSelected(type);
+        onTapOutSide();
       },
       child: Container(
         height: 72.height,
@@ -37,7 +42,7 @@ class IconMenuKitchen extends StatelessWidget {
             SizedBox(
               width: 68.width,
               child: SvgPicture.asset(type.iconPath,
-                  color: isSelect ? MyColor.primary500 : MyColor.neutral500),
+                  color: isSelect ? MyColor.primary500 : MyColor.neutral400),
             ),
           ],
         ),

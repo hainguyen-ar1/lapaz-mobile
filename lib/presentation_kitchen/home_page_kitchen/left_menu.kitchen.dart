@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/icon_menu.kitchen.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class LeftMenuKitchen extends StatelessWidget {
   const LeftMenuKitchen({super.key});
@@ -12,7 +13,7 @@ class LeftMenuKitchen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 76.width,
+      width: 72,
       decoration: const BoxDecoration(
         border: Border(
           right: BorderSide(color: MyColor.neutral100),
@@ -25,8 +26,8 @@ class LeftMenuKitchen extends StatelessWidget {
           return Column(
             children: [
               Container(
-                height: 72.height,
-                width: 76.width,
+                height: 72,
+                width: 72,
                 decoration: const BoxDecoration(
                   border: Border(
                     bottom: BorderSide(color: MyColor.neutral100),
@@ -34,16 +35,27 @@ class LeftMenuKitchen extends StatelessWidget {
                 ),
                 child: Image.asset(
                   AssetPath().logoLapaz,
-                  height: 24.height,
-                  width: 39.width,
+                  height: 24,
+                  width: 39,
+                ),
+              ),
+              WrapDisableMultiClick(
+                onTap: () async {
+                  await launchUrl(Uri.parse('/kitchen/orders'));
+                },
+                child: IconMenuKitchen(
+                  typeSelect: state.typeSelected,
+                  type: IconLeftMenuKitchenType.order,
+                  onTapOutSide: () async {
+                    await launchUrl(Uri.parse('/kitchen/orders'));
+                  },
                 ),
               ),
               IconMenuKitchen(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuKitchenType.order),
-              IconMenuKitchen(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuKitchenType.chat),
+                typeSelect: state.typeSelected,
+                type: IconLeftMenuKitchenType.chat,
+                onTapOutSide: () {},
+              ),
             ],
           );
         },
