@@ -45,105 +45,102 @@ class SwitchTable extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: 32,
                   vertical: 32,
                 ),
-                child: Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text(
-                        StringContent.listDevice.text,
-                        style: MyTextStyle.weight500With(
-                                size: 24, lineHeight: 29)
-                            .copyWith(color: MyColor.neutral900),
-                      ),
-                      const SizedBox(
-                        height: 16,
-                      ),
-                      BlocBuilder<SwitchTableCubit, SwitchTableState>(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      StringContent.listDevice.text,
+                      style: MyTextStyle.weight500With(size: 24, lineHeight: 29)
+                          .copyWith(color: MyColor.neutral900),
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    Expanded(
+                      child: BlocBuilder<SwitchTableCubit, SwitchTableState>(
                         buildWhen: (previous, current) => previous != current,
                         builder: (context, state) {
                           return Container(
                             height: 44,
                             width: double.infinity,
                             color: Colors.white,
-                            child: Expanded(
-                                child: ListView.builder(
-                                    scrollDirection: Axis.horizontal,
-                                    itemBuilder: (context, index) {
-                                      return WrapDisableMultiClick(
-                                        onTap: () {
-                                          context
-                                              .read<SwitchTableCubit>()
-                                              .changeZoneSelectedIndex(
-                                                  index: index,
-                                                  zoneId: state.zones
-                                                          .data?[index].id ??
+                            child: ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                itemBuilder: (context, index) {
+                                  return WrapDisableMultiClick(
+                                    onTap: () {
+                                      context
+                                          .read<SwitchTableCubit>()
+                                          .changeZoneSelectedIndex(
+                                              index: index,
+                                              zoneId:
+                                                  state.zones.data?[index].id ??
                                                       0);
-                                        },
-                                        child: HeaderZone(
-                                          isSelected:
-                                              index == state.zoneSelectedIndex,
-                                          zoneName:
-                                              state.zones.data?[index].name ??
-                                                  '',
-                                        ),
-                                      );
                                     },
-                                    itemCount: state.zones.data?.length)),
+                                    child: HeaderZone(
+                                      isSelected:
+                                          index == state.zoneSelectedIndex,
+                                      zoneName:
+                                          state.zones.data?[index].name ?? '',
+                                    ),
+                                  );
+                                },
+                                itemCount: state.zones.data?.length),
                           );
                         },
                       ),
-                      SizedBox(
-                        height: 24,
+                    ),
+                    SizedBox(
+                      height: 24,
+                    ),
+                    SizedBox(
+                      width: 736,
+                      // height: 497.height,
+                      height: 540,
+                      child: BlocBuilder<SwitchTableCubit, SwitchTableState>(
+                        buildWhen: (previous, current) =>
+                            previous != current &&
+                            previous.tablets.data != current.tablets.data,
+                        builder: (context, state) {
+                          return GridView.builder(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisSpacing: 45,
+                                    mainAxisSpacing: 45,
+                                    crossAxisCount: 4),
+                            itemCount: state.tablets.data?.length,
+                            itemBuilder: (context, index) {
+                              return StreamBuilder<UserFirebase>(
+                                  stream: context
+                                      .read<IdolRepo>()
+                                      .listenUserFirebase(
+                                          userId:
+                                              '${state.tablets.data?[index].id}'),
+                                  builder: (context, snapshot) {
+                                    print(
+                                        '---new status: ${snapshot.data?.status}');
+                                    return TableItem(
+                                      status: snapshot.data?.status ??
+                                          StatusUserFirebase.none,
+                                      // status: StatusUserFirebase.waiting,
+                                      tableId:
+                                          state.tablets.data?[index].id ?? 0,
+                                      tableName: state.tablets.data?[index]
+                                              .numberOfZone ??
+                                          'Table ${index + 1} ',
+                                    );
+                                  });
+                            },
+                          );
+                        },
                       ),
-                      SizedBox(
-                        width: 736,
-                        // height: 497.height,
-                        height: 540,
-                        child: BlocBuilder<SwitchTableCubit, SwitchTableState>(
-                          buildWhen: (previous, current) =>
-                              previous != current &&
-                              previous.tablets.data != current.tablets.data,
-                          builder: (context, state) {
-                            return GridView.builder(
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisSpacing: 45,
-                                      mainAxisSpacing: 45,
-                                      crossAxisCount: 4),
-                              itemCount: state.tablets.data?.length,
-                              itemBuilder: (context, index) {
-                                return StreamBuilder<UserFirebase>(
-                                    stream: context
-                                        .read<IdolRepo>()
-                                        .listenUserFirebase(
-                                            userId:
-                                                '${state.tablets.data?[index].id}'),
-                                    builder: (context, snapshot) {
-                                      print(
-                                          '---new status: ${snapshot.data?.status}');
-                                      return TableItem(
-                                        status: snapshot.data?.status ??
-                                            StatusUserFirebase.none,
-                                        // status: StatusUserFirebase.waiting,
-                                        tableId:
-                                            state.tablets.data?[index].id ?? 0,
-                                        tableName: state.tablets.data?[index]
-                                                .numberOfZone ??
-                                            'Table ${index + 1} ',
-                                      );
-                                    });
-                              },
-                            );
-                          },
-                        ),
-                      )
-                    ],
-                  ),
+                    )
+                  ],
                 ),
               )
             ],

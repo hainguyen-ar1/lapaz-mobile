@@ -10,7 +10,7 @@ class LeftMenuIdol extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 80,
+      width: 72,
       decoration: const BoxDecoration(
         border: Border(
           right: BorderSide(color: MyColor.neutral100),
