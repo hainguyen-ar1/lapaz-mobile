@@ -27,7 +27,7 @@ class IconMenuTalent extends StatelessWidget {
       },
       child: Container(
         height: 72,
-        width: 80,
+        width: 72,
         color: isSelect ? MyColor.primary50 : Colors.white,
         child: Row(
           children: [
@@ -39,7 +39,7 @@ class IconMenuTalent extends StatelessWidget {
             SizedBox(
               width: 64,
               child: SvgPicture.asset(type.iconPath,
-                  color: isSelect ? MyColor.primary500 : MyColor.neutral500),
+                  color: isSelect ? MyColor.primary500 : MyColor.neutral400),
               //  Icon(
               //   type.icon,
               //   color: isSelect ? MyColor.primary500 : MyColor.neutral500,

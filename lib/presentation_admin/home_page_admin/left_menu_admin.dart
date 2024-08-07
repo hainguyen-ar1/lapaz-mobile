@@ -11,7 +11,7 @@ class LeftMenuAdmin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 76.width,
+      width: 72,
       height: 672.height,
       decoration: const BoxDecoration(
         border: Border(

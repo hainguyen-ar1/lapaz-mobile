@@ -16,7 +16,7 @@ class HeaderHomePageAdmin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 72.height,
+      height: 72,
       width: double.infinity,
       decoration: const BoxDecoration(
           border: Border(bottom: BorderSide(color: MyColor.neutral100))),
@@ -24,8 +24,8 @@ class HeaderHomePageAdmin extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            height: 72.height,
-            width: 76.width,
+            height: 72,
+            width: 72,
             decoration: const BoxDecoration(
               border: Border(
                 right: BorderSide(
@@ -43,8 +43,7 @@ class HeaderHomePageAdmin extends StatelessWidget {
             child: Row(
               children: [
                 Padding(
-                  padding: EdgeInsets.only(
-                      left: 24.width, top: 24.height, bottom: 24.height),
+                  padding: const EdgeInsets.only(left: 24, top: 24, bottom: 24),
                   child: BlocBuilder<MenuAdminCubit, MenuAdminState>(
                     buildWhen: (previous, current) =>
                         previous.typeSelected != current.typeSelected,

@@ -15,12 +15,8 @@
             "request": "launch",
             "type": "dart",
             "program": "lib/main.dart",
-<<<<<<< Updated upstream
-            "args": ["-d", "chrome","--web-port", "8000"]
-=======
-            "flutterMode": "release",
+            // "flutterMode": "release",
             "args": ["-d", "chrome","--web-port", "8000"],
->>>>>>> Stashed changes
         },
         {
             "name": "lapaz mobile",

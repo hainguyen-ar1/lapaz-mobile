@@ -33,8 +33,8 @@ class IconMenuAdmin extends StatelessWidget {
         context.read<MenuAdminCubit>().changeSelect(type: type);
       },
       child: Container(
-        height: 72.height,
-        width: 72.width,
+        height: 72,
+        width: 72,
         color: isSelect ? MyColor.primary50 : Colors.white,
         child: Row(
           children: [
@@ -44,9 +44,13 @@ class IconMenuAdmin extends StatelessWidget {
               color: isSelect ? MyColor.primary500 : Colors.white,
             ),
             SizedBox(
-              width: 68.width,
-              child: SvgPicture.asset(type.iconPath,
-                  color: isSelect ? MyColor.primary500 : MyColor.neutral500),
+              width: 67,
+              child: SvgPicture.asset(
+                type.iconPath,
+                color: isSelect ? MyColor.primary500 : MyColor.neutral400,
+                width: 24,
+                height: 24,
+              ),
               //  Icon(
               //   type.icon,
               //   color: isSelect ? MyColor.primary500 : MyColor.neutral500,
