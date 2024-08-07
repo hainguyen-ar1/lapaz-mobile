@@ -35,15 +35,6 @@ class LeftMenuIdolCall extends StatelessWidget {
                 ),
               ),
               IconLeftMenuIdol(
-                isSelect: state.menuSelected == IconLeftMenuIdolType.order,
-                type: IconLeftMenuIdolType.order,
-                onTap: () {
-                  context
-                      .read<ManagerIdolCubit>()
-                      .changeSelectedMenu(type: IconLeftMenuIdolType.order);
-                },
-              ),
-              IconLeftMenuIdol(
                 isSelect: state.menuSelected == IconLeftMenuIdolType.chat,
                 type: IconLeftMenuIdolType.chat,
                 onTap: () {

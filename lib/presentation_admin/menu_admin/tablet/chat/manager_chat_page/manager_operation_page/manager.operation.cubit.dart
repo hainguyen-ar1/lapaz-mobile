@@ -14,6 +14,8 @@ class ManagerOperationCubit extends Cubit<ManagerOperationCubitState> {
   late StreamSubscription<String> _listenNameUser;
 
   final int roomId;
+  bool isFirst = true;
+
   ManagerOperationCubit(
       {required this.roomId, required this.authenticationRepository})
       : super(const ManagerOperationCubitState(countUnread: 0, nameUser: '')) {
@@ -30,11 +32,14 @@ class ManagerOperationCubit extends Cubit<ManagerOperationCubitState> {
 
     _listenNameUser = conversationGlobalRepository
         .listenNameUser(
-          roomId: roomId.toString(),
-        )
-        .listen((event) {
-          emit(state.copyWith(nameUser: event));
-        });
+      roomId: roomId.toString(),
+    ).listen((event) {
+      if (isFirst) {
+        emit(state.copyWith(nameUser: event));
+        isFirst = false;
+        return;
+      }
+    });
   }
 
   @override
