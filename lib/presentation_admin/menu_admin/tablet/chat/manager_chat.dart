@@ -90,6 +90,7 @@ class _ManagerChatState extends State<ManagerChat>
                   physics: const NeverScrollableScrollPhysics(),
                   children: [
                     BlocProvider(
+                      lazy: false,
                       create: (context) => ManagerVtuberCubit(
                         roomId:
                             context.read<TabletAdminCubit>().state.roomVtuber,
@@ -98,6 +99,7 @@ class _ManagerChatState extends State<ManagerChat>
                       child: const ManagerVtuberPage(),
                     ),
                     BlocProvider(
+                      lazy: false,
                       create: (context) => ManagerOrderCubit(
                         roomId:
                             context.read<TabletAdminCubit>().state.roomOrder,
@@ -106,6 +108,7 @@ class _ManagerChatState extends State<ManagerChat>
                       child: const ManagerOrderPage(),
                     ),
                     BlocProvider(
+                      lazy: false,
                       create: (context) => ManagerOperationCubit(
                           roomId: context
                               .read<TabletAdminCubit>()
@@ -116,6 +119,7 @@ class _ManagerChatState extends State<ManagerChat>
                       child: const ManagerOperationPage(),
                     ),
                     BlocProvider(
+                      lazy: false,
                       create: (context) => ManagerKitchenCubit(
                           roomId: context
                               .read<TabletAdminCubit>()

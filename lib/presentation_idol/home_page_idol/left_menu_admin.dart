@@ -25,9 +25,6 @@ class LeftMenuIdol extends StatelessWidget {
               IconMenuTalent(
                   typeSelect: state.typeSelected,
                   type: IconLeftMenuIdolType.calendar),
-              IconMenuTalent(
-                  typeSelect: state.typeSelected,
-                  type: IconLeftMenuIdolType.messsage),
             ],
           );
         },

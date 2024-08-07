@@ -12,6 +12,7 @@ class ManagerKitchenCubit extends Cubit<ManagerKitchenCubitState> {
       ConversationGlobalRepository();
   late StreamSubscription<int> _listenNumberUnread;
   late StreamSubscription<String> _listenNameUser;
+  bool isFirst = true;
 
   final int roomId;
   ManagerKitchenCubit(
@@ -33,7 +34,12 @@ class ManagerKitchenCubit extends Cubit<ManagerKitchenCubitState> {
           roomId: roomId.toString(),
         )
         .listen((event) {
-          emit(state.copyWith(nameUser: event));
+          if (isFirst) {
+             emit(state.copyWith(nameUser: event));
+            isFirst = false;
+            return;
+          }
+         
         });
   }
 

@@ -133,7 +133,7 @@ class AdminService extends BaseService {
 
   Future<WrapResponse> deleteTemplate({required int id}) async {
     var res = await postWithBody(
-      api: '${buildType.name}/templates/delete/$id',
+      api: '${buildType.name}/templates/$id/delete',
       body: {},
       onConvert: (p0) {
         print("data: $p0");
