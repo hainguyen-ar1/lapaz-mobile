@@ -26,9 +26,9 @@ import 'package:path_provider/path_provider.dart';
 
 import 'presentation/home_page/time_call_cubit/time_call_cubit.dart';
 
-final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-final GlobalKey<NavigatorState> homePageKey = GlobalKey<NavigatorState>();
-final GlobalKey<NavigatorState> callPageKey = GlobalKey<NavigatorState>();
+// final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+// final GlobalKey<NavigatorState> homePageKey = GlobalKey<NavigatorState>();
+// final GlobalKey<NavigatorState> callPageKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -95,7 +95,9 @@ class MyApp extends StatelessWidget {
                 authenticationRepository: authenticationRepository,
                 contextForAuthen: context),
           ),
-          BlocProvider(create: (_) => NavbarCubit()),
+          BlocProvider(
+            create: (context) => NavbarCubit(),
+          ),
           BlocProvider(create: (_) => TimeCallCubit()),
           BlocProvider(create: (_) => SplashBloc()),
         ],
@@ -114,7 +116,7 @@ class MyApp extends StatelessWidget {
                         '---listener authen cubit in main ${state.status.name}');
                     switch (state.status) {
                       case AuthenticationStatus.authenticated:
-                        // context.popUntilPath('/');
+                        keyRouter.currentContext?.popUntilPath('/');
                         // keyRouter.currentContext?.pop();
                         // var token = await MySharedPreferences.getToken();
                         // context.push(MainRouterPath.routerHomePage);
@@ -144,6 +146,7 @@ class MyApp extends StatelessWidget {
 
                         break;
                       case AuthenticationStatus.unauthenticated:
+                        keyRouter.currentContext?.popUntilPath('/');
                         print('---buildType when logout: ${buildType.name}');
                         switch (buildType) {
                           case TypeUserLogin.tablet:

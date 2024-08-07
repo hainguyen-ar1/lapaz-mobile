@@ -19,7 +19,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
   var firstLoadIdol = true;
   var firstStartCallTime = true;
   var watingWhenListUserEmpty = true;
-  late Timer timer;
+  Timer? timer;
   final Function onStartTimer;
   final Function onEndTimer;
 
@@ -132,7 +132,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
   @override
   Future<void> close() {
     print('---close cubit');
-    timer.cancel();
+    timer?.cancel();
     callRepo.endCall(channelName: state.channelName);
     callRepo.endCallAgora();
     return super.close();

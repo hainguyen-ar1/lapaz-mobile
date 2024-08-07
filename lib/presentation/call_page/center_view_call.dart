@@ -29,7 +29,7 @@ class CenterViewCall extends StatelessWidget {
           previous != current && previous.callStatus != current.callStatus,
       builder: (context, state) {
         return Scaffold(
-          key: callPageKey,
+          // key: callPageKey,
           backgroundColor: Colors.transparent,
           body: Stack(
             children: [

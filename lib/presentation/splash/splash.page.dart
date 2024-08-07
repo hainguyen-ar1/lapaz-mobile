@@ -62,91 +62,92 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    print('---auth-build in splash page');
-    return BlocListener<ErrorCubit, ErrorState>(
-      listenWhen: (previous, current) => previous.status != current.status,
-      listener: (context, state) {
-        if (state.status == ErrorStatus.showing) {
-          showDialog(
-            context: context,
-            builder: (context) => DialogShowInfo(
-              content: state.messageErr,
-              onAccept: () {
-                context.read<ErrorCubit>().closeDialog();
-              },
-            ),
-          );
-        }
-      },
-      child: BlocListener<AuthenticationCubit, AuthenticationState>(
-        listenWhen: (previous, current) =>
-            previous != current || previous.status != current.status,
-        listener: (context, state) async {
-          print('---auth-listener in splash page');
-          switch (state.status) {
-            case AuthenticationStatus.authenticated:
-              context.popUntilPath('/');
-              // var token = await MySharedPreferences.getToken();
-              // context.push(MainRouterPath.routerHomePage);
-              context.read<SplashBloc>().getAllData();
-              copyAssetToLocal('assets/index.html', 'index.html');
+    return SizedBox();
+    // print('---auth-build in splash page');
+    // return BlocListener<ErrorCubit, ErrorState>(
+    //   listenWhen: (previous, current) => previous.status != current.status,
+    //   listener: (context, state) {
+    //     if (state.status == ErrorStatus.showing) {
+    //       showDialog(
+    //         context: context,
+    //         builder: (context) => DialogShowInfo(
+    //           content: state.messageErr,
+    //           onAccept: () {
+    //             context.read<ErrorCubit>().closeDialog();
+    //           },
+    //         ),
+    //       );
+    //     }
+    //   },
+    //   child: BlocListener<AuthenticationCubit, AuthenticationState>(
+    //     listenWhen: (previous, current) =>
+    //         previous != current || previous.status != current.status,
+    //     listener: (context, state) async {
+    //       print('---auth-listener in splash page');
+    //       switch (state.status) {
+    //         case AuthenticationStatus.authenticated:
+    //           context.popUntilPath('/');
+    //           // var token = await MySharedPreferences.getToken();
+    //           // context.push(MainRouterPath.routerHomePage);
+    //           context.read<SplashBloc>().getAllData();
+    //           copyAssetToLocal('assets/index.html', 'index.html');
 
-              switch (buildType) {
-                case TypeUserLogin.tablet:
-                  keyRouter.currentContext?.push(MainRouterPath.routerHomePage);
-                  break;
-                case TypeUserLogin.admin:
-                  keyRouter.currentContext
-                      ?.push(MainRouterPath.routerHomePageAdmin);
-                  break;
-                case TypeUserLogin.talent:
-                  keyRouter.currentContext
-                      ?.push(MainRouterPath.routerHomePageIdol);
-                  break;
-                case TypeUserLogin.kitchen:
-                  keyRouter.currentContext
-                      ?.push(MainRouterPath.routerHomePageKitchen);
-                  break;
-              }
+    //           switch (buildType) {
+    //             case TypeUserLogin.tablet:
+    //               keyRouter.currentContext?.push(MainRouterPath.routerHomePage);
+    //               break;
+    //             case TypeUserLogin.admin:
+    //               keyRouter.currentContext
+    //                   ?.push(MainRouterPath.routerHomePageAdmin);
+    //               break;
+    //             case TypeUserLogin.talent:
+    //               keyRouter.currentContext
+    //                   ?.push(MainRouterPath.routerHomePageIdol);
+    //               break;
+    //             case TypeUserLogin.kitchen:
+    //               keyRouter.currentContext
+    //                   ?.push(MainRouterPath.routerHomePageKitchen);
+    //               break;
+    //           }
 
-              break;
-            case AuthenticationStatus.unauthenticated:
-              switch (buildType) {
-                case TypeUserLogin.tablet:
-                  keyRouter.currentContext?.push(MainRouterPath.routerLogin);
-                  break;
-                case TypeUserLogin.admin:
-                  keyRouter.currentContext
-                      ?.push(MainRouterPath.routerLoginAdmin);
-                  break;
-                case TypeUserLogin.talent:
-                  keyRouter.currentContext
-                      ?.push(MainRouterPath.routerLoginIdol);
-                  break;
-                case TypeUserLogin.kitchen:
-                  keyRouter.currentContext
-                      ?.push(MainRouterPath.routerLoginKitchen);
-                  break;
-              }
+    //           break;
+    //         case AuthenticationStatus.unauthenticated:
+    //           switch (buildType) {
+    //             case TypeUserLogin.tablet:
+    //               keyRouter.currentContext?.push(MainRouterPath.routerLogin);
+    //               break;
+    //             case TypeUserLogin.admin:
+    //               keyRouter.currentContext
+    //                   ?.push(MainRouterPath.routerLoginAdmin);
+    //               break;
+    //             case TypeUserLogin.talent:
+    //               keyRouter.currentContext
+    //                   ?.push(MainRouterPath.routerLoginIdol);
+    //               break;
+    //             case TypeUserLogin.kitchen:
+    //               keyRouter.currentContext
+    //                   ?.push(MainRouterPath.routerLoginKitchen);
+    //               break;
+    //           }
 
-              break;
-            default:
-          }
-        },
-        child: Scaffold(
-          key: navigatorKey,
-          body: Container(
-              width: MediaQuery.of(context).size.width,
-              height: MediaQuery.of(context).size.height,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(MyImageAsset.backgroundSplash),
-                    fit: BoxFit.cover),
-              ),
-              child: const Center(child: Text('SPLASH'))),
-        ),
-      ),
-    );
+    //           break;
+    //         default:
+    //       }
+    //     },
+    //     child: Scaffold(
+    //       // key: navigatorKey,
+    //       body: Container(
+    //           width: MediaQuery.of(context).size.width,
+    //           height: MediaQuery.of(context).size.height,
+    //           decoration: BoxDecoration(
+    //             image: DecorationImage(
+    //                 image: AssetImage(MyImageAsset.backgroundSplash),
+    //                 fit: BoxFit.cover),
+    //           ),
+    //           child: const Center(child: Text('SPLASH'))),
+    //     ),
+    //   ),
+    // );
   }
 
   @override

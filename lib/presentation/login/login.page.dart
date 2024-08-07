@@ -12,7 +12,6 @@ import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/login/widget/login_input.dart';
 import 'package:lapaz/presentation/login/widget/password_input.dart';
-import 'package:lapaz/presentation/share_widget/header_timer.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
 
 class LoginPage extends StatelessWidget {

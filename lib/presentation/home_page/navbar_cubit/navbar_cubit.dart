@@ -9,7 +9,7 @@ import 'package:lapaz/data/model/enum/page_view.enum.dart';
 part 'navbar_state.dart';
 
 class NavbarCubit extends Cubit<NavbarState> {
-  final PageController pageController = PageController();
+  late PageController pageController;
   late Timer _timer;
   int timeShowPopupMessage = 60;
   int timeCounter = 0;
@@ -23,7 +23,12 @@ class NavbarCubit extends Cubit<NavbarState> {
           showNavBar: true,
         )) {
     startTimer();
+    pageController = PageController();
   }
+  reCreatePageController() {
+    pageController = PageController();
+  }
+
   changeIndexSelected({required TypeNavBar indexSelected}) {
     emit(
       state.copyWith(
@@ -96,7 +101,9 @@ class NavbarCubit extends Cubit<NavbarState> {
 
   @override
   Future<void> close() {
+    print('---@close navbar cubit');
     _timer.cancel();
+    pageController.dispose();
     return super.close();
   }
 }
