@@ -15,6 +15,7 @@ import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/share_widget/simp_button_icon.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
+import 'package:lapaz/presentation_idol/call_idol/upload_profile_idol/upload.profile.idol.page.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class BottomCallPageIdol extends StatelessWidget {
@@ -70,8 +71,21 @@ class BottomCallPageIdol extends StatelessWidget {
           SizedBox(
             width: 16.width,
           ),
-          SvgPicture.asset(
-            AssetPath().icChangeBgrIdol,
+          BlocBuilder<CallIdolCubit, CallIdolState>(
+            builder: (context, state) {
+              return WrapDisableMultiClick(
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) =>
+                        UploadProfileIdolPage(roomId: state.channelName),
+                  );
+                },
+                child: SvgPicture.asset(
+                  AssetPath().icChangeBgrIdol,
+                ),
+              );
+            },
           ),
           SizedBox(
             width: 16.width,
