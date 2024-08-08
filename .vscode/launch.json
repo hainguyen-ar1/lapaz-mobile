@@ -15,12 +15,7 @@
             "request": "launch",
             "type": "dart",
             "program": "lib/main.dart",
-<<<<<<< HEAD
-            // "flutterMode": "release",
-            "args": ["-d", "chrome","--web-port", "8000"],
-=======
             "args": ["-d", "chrome","--web-port", "8000"]
->>>>>>> 2964fcd (add change vrm and background idol call)
         },
         {
             "name": "lapaz mobile",
