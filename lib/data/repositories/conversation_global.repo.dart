@@ -131,4 +131,40 @@ class ConversationGlobalRepository {
       return name;
     });
   }
+
+  Stream<String> listenLastSenderName({required String roomId}) {
+    return _chatCollection.doc(roomId).snapshots().map((event) {
+      var map = event.data() ??{};
+      return map['user_name_last_send'];
+    });
+
+    //     .collection('joiner')
+    //     .withConverter<JoinerModel>(
+    //       fromFirestore: (snapshot, options) {
+    //         return JoinerModel.fromJson(snapshot.data() ?? {});
+    //       },
+    //       toFirestore: (value, options) => value.toJson(),
+    //     )
+    //     .snapshots()
+    //     .map((event) {
+    //   var list = event.docChanges
+    //       .where((element) =>
+    //           element.type == DocumentChangeType.added ||
+    //           element.type == DocumentChangeType.removed ||
+    //           element.type == DocumentChangeType.modified)
+    //       .map((e) {
+    //     return e.doc.data() ?? JoinerModel();
+    //   }).toList();
+    //   String name = "";
+    //   for (var element in list) {
+    //     if (element.name != null && element.name != "") {
+    //       name = "$name, ${element.name}";
+    //     }
+    //   }
+    //   if (name.isNotEmpty) {
+    //     name = name.substring(2);
+    //   }
+    //   return name;
+    // });
+  }
 }

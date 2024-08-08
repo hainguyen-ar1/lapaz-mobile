@@ -96,34 +96,35 @@ class MenuKitchenCubit extends Cubit<MenuKitchenState> {
         print('---error MenuKitchenCubit: $error');
       },
     );
-    var listTablet = state.listTableKitchen;
-    if (listTablet.isNotEmpty) {
-      for (var element in listTablet) {
-        if (element.id != null) {
-          var res = await adminRepo.getAllChatRoomAdmin(
-              roomType: RoomTypeEnum.chatKitchen);
-          res.when(
-            success: (success) {
-              if (success.data != null && success.data!.isNotEmpty) {
-                for (int i = 0; i < success.data!.length; i++) {
-                  var table = success.data![i].tableId ?? 0;
-                  var room = success.data![i].id;
-                  if (room != null) {
-                    emit(state.copyWith(tableMapRoomKitchen: {
-                      ...state.tableMapRoomKitchen,
-                      table: room
-                    }));
-                  }
-                }
-              }
-              print('---map kitchenm : ${state.tableMapRoomKitchen}');
-            },
-            error: (error) {
-              print('--err getListTableKitchen : ${error.content}');
-            },
-          );
+    // var listTablet = state.listTableKitchen;
+    // if (listTablet.isNotEmpty) {
+    //   for (var element in listTablet) {
+    //     if (element.id != null) {
+
+    //     }
+    //   }
+    // }
+    var res123 =
+        await adminRepo.getAllChatRoomAdmin(roomType: RoomTypeEnum.chatKitchen);
+    res123.when(
+      success: (success) {
+        if (success.data != null && success.data!.isNotEmpty) {
+          for (int i = 0; i < success.data!.length; i++) {
+            var table = success.data![i].tableId ?? 0;
+            var room = success.data![i].id;
+            if (room != null) {
+              emit(state.copyWith(tableMapRoomKitchen: {
+                ...state.tableMapRoomKitchen,
+                table: room
+              }));
+            }
+          }
         }
-      }
-    }
+        print('---map kitchenm : ${state.tableMapRoomKitchen}');
+      },
+      error: (error) {
+        print('--err getListTableKitchen : ${error.content}');
+      },
+    );
   }
 }
