@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-
+// ignore: avoid_web_libraries_in_flutter
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
@@ -161,6 +161,7 @@ class BaseService {
       client.close();
     }
   }
+
   Future<T?> put<T>(
       {required String api,
       T Function(Map<String, dynamic>?)? onConvert,
@@ -197,7 +198,6 @@ class BaseService {
     }
     return null;
   }
-
 
   Future<T?> patch<T>(
       {required String api,
@@ -284,15 +284,16 @@ class BaseService {
     try {
       print("url delete: $host/$api");
       var headerToken = {
-      "Token": (buildType == TypeUserLogin.tablet)
-          ? PrefUtil.getToken() ?? ''
-          : storage.getToken() ?? '',
-      'Content-Type': 'application/json',
-      "Accept": "*/*",
-      "Access-Control-Allow-Origin": "*",
-    };
+        "Token": (buildType == TypeUserLogin.tablet)
+            ? PrefUtil.getToken() ?? ''
+            : storage.getToken() ?? '',
+        'Content-Type': 'application/json',
+        "Accept": "*/*",
+        "Access-Control-Allow-Origin": "*",
+      };
       var response = await client
-          .delete(Uri.parse('$host/$api'), body: body, headers: headers?? headerToken)
+          .delete(Uri.parse('$host/$api'),
+              body: body, headers: headers ?? headerToken)
           .timeout(const Duration(seconds: 50));
       print("response: ${response.statusCode}");
       print("response: ${response.body}");
@@ -407,7 +408,7 @@ class BaseService {
       'file[]', // Tên của field trong API
       fileBytes,
       filename: fileName,
-      contentType: MediaType.parse('audio/m4a'),
+      // contentType: MediaType.parse('audio/m4a'),
     ));
     try {
       final response = await request.send();
@@ -636,6 +637,80 @@ class BaseService {
       }
     } catch (e) {
       print('BaseService post $e');
+    }
+    return null;
+  }
+
+  Future<T?> sendVrmFileWed<T>(
+      {required Uint8List fileBytesVrm,
+      required String fileNameVrm,
+      required Uint8List fileBytesImage,
+      required String fileNameImage,
+      T Function(Map<String, dynamic>?)? onConvert,
+      required String path}) async {
+    var headerToken = {
+      "Token": (buildType == TypeUserLogin.tablet)
+          ? PrefUtil.getToken() ?? ''
+          : storage.getToken() ?? '',
+      "Content-Type": "multipart/form-data",
+      "Accept": "*/*",
+    };
+    final request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$host/$path'),
+    )..headers.addAll(headerToken);
+    request.files.add(
+        http.MultipartFile.fromBytes('file', fileBytesVrm, filename: fileNameVrm));
+    request.files.add(
+        http.MultipartFile.fromBytes('image', fileBytesImage, filename: fileNameImage));
+    try {
+      final response =
+          await request.send().timeout(const Duration(seconds: 120));
+      print("response: ${response.statusCode}");
+      var res = await response.stream.bytesToString();
+      if (onConvert == null) {
+        return (response.statusCode >= 200 && response.statusCode < 300) as T;
+      }
+      var decodedResponse = jsonDecode(res) as Map<String, dynamic>;
+      return onConvert(decodedResponse);
+    } catch (e) {
+      print(e);
+    }
+    return null;
+  }
+
+    Future<T?> sendFileFromWeb<T>(
+      {required Uint8List fileBytes,
+      required String fileName,
+      required Map<String, String> body,
+      T Function(Map<String, dynamic>?)? onConvert,
+      required String path}) async {
+    var headerToken = {
+      "Token": (buildType == TypeUserLogin.tablet)
+          ? PrefUtil.getToken() ?? ''
+          : storage.getToken() ?? '',
+      "Content-Type": "multipart/form-data",
+      "Accept": "*/*",
+    };
+    final request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$host/$path'),
+    )..headers.addAll(headerToken);
+    request.files.add(
+        http.MultipartFile.fromBytes('file', fileBytes, filename: fileName));
+    request.fields.addAll(body);
+    try {
+      final response =
+          await request.send().timeout(const Duration(seconds: 120));
+      print("response: ${response.statusCode}");
+      var res = await response.stream.bytesToString();
+      if (onConvert == null) {
+        return (response.statusCode >= 200 && response.statusCode < 300) as T;
+      }
+      var decodedResponse = jsonDecode(res) as Map<String, dynamic>;
+      return onConvert(decodedResponse);
+    } catch (e) {
+      print(e);
     }
     return null;
   }

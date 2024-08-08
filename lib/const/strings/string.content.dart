@@ -148,4 +148,13 @@ class StringContent {
 
  static StringRegion contentMessageOperation(String name) => StringRegion(jp: '$nameさんがボイスメッセージを送信しました。');
 
+  static var avatarBackground = StringRegion(jp: 'アバター・背景');
+  static var avatarTitle = StringRegion(jp: 'アバター設定');
+  static var backgroundTitle = StringRegion(jp: '背景設定');
+  static var uploadVrm = StringRegion(jp: "アップロード済みアバター");
+  static var titlePopupUploadAvatar = StringRegion(jp: "アバターをアップロード");
+  static var titleVrmUpload = StringRegion(jp: "VRMファイル");
+  static var titleImageUpload = StringRegion(jp: "アバターの写真");
+  static var requireUploadFile = StringRegion(jp: "ファイルのアップロードは必須です");
+  static var uploadMotion = StringRegion(jp: "アップロード済みモーション");
 }

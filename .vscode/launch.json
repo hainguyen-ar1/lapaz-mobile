@@ -15,8 +15,7 @@
             "request": "launch",
             "type": "dart",
             "program": "lib/main.dart",
-            // "flutterMode": "release",
-            "args": ["-d", "chrome","--web-port", "8000"],
+            "args": ["-d", "chrome","--web-port", "8000"]
         },
         {
             "name": "lapaz mobile",

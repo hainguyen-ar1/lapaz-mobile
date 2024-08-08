@@ -1,14 +1,27 @@
+import 'dart:typed_data';
+
 import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/my_error.dart';
+import 'package:lapaz/data/model/base/res.enum.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/base/get_status_res.dart';
 import 'package:lapaz/data/model/enum/room_type.enum.dart';
+import 'package:lapaz/data/model/idol/avatar.idol.model.dart';
+import 'package:lapaz/data/model/idol/background.idol.model.dart';
+import 'package:lapaz/data/model/idol/get.avatar.idol.dart';
+import 'package:lapaz/data/model/idol/get.background.idol.dart';
+import 'package:lapaz/data/model/idol/get.motion.idol.dart';
 import 'package:lapaz/data/model/idol/get_room.res.dart';
 import 'package:lapaz/data/model/idol/get_tablet.res.dart';
 import 'package:lapaz/data/model/idol/get_zone.res.dart';
+import 'package:lapaz/data/model/idol/motion.idol.model.dart';
+import 'package:lapaz/data/model/idol/send.avatar.idol.model.dart';
+import 'package:lapaz/data/model/idol/send.motion.idol.model.dart';
 import 'package:lapaz/data/services/base_services.dart';
+
+import '../model/idol/send.background.idol.model.dart';
 
 class IdolServices extends BaseService {
   Future<WrapResponse<GetTabletResponse>> getTabletAvilableForTalent(
@@ -50,5 +63,147 @@ class IdolServices extends BaseService {
           : StatusError(content: res?.message ?? MyError.getRoomFailure),
       response: res ?? GetRoomResponse(),
     );
+  }
+
+  Future<AvatarIdolModel?> uploadAvater({
+    required Uint8List fileBytesVrm,
+    required String fileNameVrm,
+    required Uint8List fileBytesImage,
+    required String fileNameImage,
+  }) async {
+    try {
+      var response = await sendVrmFileWed<SendAvatarIdol>(
+        path: 'talent/vrms/upload_idol',
+        fileBytesVrm: fileBytesVrm,
+        fileNameVrm: fileNameVrm,
+        fileBytesImage: fileBytesImage,
+        fileNameImage: fileNameImage,
+        onConvert: (p0) {
+          print("object: $p0");
+          return SendAvatarIdol.fromJson(p0 ?? {});
+        },
+      );
+      return response?.data;
+    } catch (e) {
+      print("Error: $e");
+      return null;
+    }
+  }
+
+  Future<List<AvatarIdolModel>> getListAvatar() async {
+    try {
+      var response = await get(
+        route: 'talent/vrms/idols',
+        onConvert: (p0) => GetAvatarIdolResponse.fromJson(p0 ?? {}),
+      );
+      return response?.data ?? [];
+    } catch (e) {
+      print("Error: $e");
+      return [];
+    }
+  }
+
+  Future<bool> changeIdol(
+      {int? idolId, required String roomId, required String idolName}) async {
+    try {
+      var response = await postWithBody(
+        api: 'talent/calls/$roomId/change_idol',
+        body: {"idol_name": idolName, "idol_id": idolId},
+        onConvert: (p0) {
+          print("data: $p0");
+          return GetAvatarIdolResponse.fromJson(p0 ?? {});
+        },
+      );
+      return response?.status == StatusRes.success;
+    } catch (e) {
+      print("Error: $e");
+      return false;
+    }
+  }
+
+  Future<List<MotionIdolModel>> getListMotion(int idolId) async {
+    try {
+      var response = await get(
+        route: 'talent/vrms/motions?idol_id=$idolId',
+        onConvert: (p0) => GetMotionIdolResponse.fromJson(p0 ?? {}),
+      );
+      return response?.data ?? [];
+    } catch (e) {
+      print("Error: $e");
+      return [];
+    }
+  }
+
+  Future<MotionIdolModel?> uploadMotion(
+      {required String fileName,
+      required Uint8List fileBytes,
+      required int idolId}) async {
+    try {
+      var response = await sendFileFromWeb<SendMotionIdol>(
+        path: 'talent/vrms/upload_motion',
+        fileBytes: fileBytes,
+        fileName: fileName,
+        body: {"idol_id": idolId.toString()},
+        onConvert: (p0) {
+          print("object: $p0");
+          return SendMotionIdol.fromJson(p0 ?? {});
+        },
+      );
+      return response?.data;
+    } catch (e) {
+      print("Error: $e");
+      return null;
+    }
+  }
+
+  Future<BackgroundIdolModel?> uploadBackground(
+      {required String fileName, required Uint8List fileBytes}) async {
+    try {
+      var response = await sendFileFromWeb<SendBackgroundIdol>(
+        path: 'talent/vrms/upload_background',
+        fileBytes: fileBytes,
+        fileName: fileName,
+        body: {},
+        onConvert: (p0) {
+          print("object: $p0");
+          return SendBackgroundIdol.fromJson(p0 ?? {});
+        },
+      );
+      return response?.data;
+    } catch (e) {
+      print("Error: $e");
+      return null;
+    }
+  }
+
+  Future<List<BackgroundIdolModel>> getListBackground() async {
+    try {
+      var response = await get(
+        route: 'talent/vrms/backgrounds',
+        onConvert: (p0) => GetBackgroundIdolResponse.fromJson(p0 ?? {}),
+      );
+      return response?.data ?? [];
+    } catch (e) {
+      print("Error: $e");
+      return [];
+    }
+  }
+
+  Future<bool> changeBackground(
+      {int? backgroundId, required String roomId}) async {
+    try {
+      var response = await postWithBody(
+        api: 'talent/calls/$roomId/change_background',
+        body: {"background_id": backgroundId},
+        onConvert: (p0) {
+          print("data: $p0");
+          return GetAvatarIdolResponse.fromJson(p0 ?? {});
+        },
+      );
+      return response?.status == StatusRes.success;
+    } catch (e) {
+      print("Error: $e");
+      return false;
+    }
   }
 }
