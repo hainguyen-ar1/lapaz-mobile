@@ -81,6 +81,10 @@ class CallAdminCubit extends Cubit<CallAdminState> {
     });
   }
 
+  showEmotion() {
+    emit(state.copyWith(showMotion: !state.showMotion));
+  }
+
   changeMotion({required DataListMotion motion}) {
     emit(state.copyWith(motionSelected: motion));
     callRepo.changeMotion(

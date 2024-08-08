@@ -77,23 +77,19 @@ class _ManagerChatIdolState extends State<ManagerChatIdol>
                     controller: _tabController,
                     physics: const NeverScrollableScrollPhysics(),
                     children: [
-                      Expanded(
-                        child: BlocProvider(
-                          create: (context) => ManagerVtuberCubit(
-                            roomId: state.roomVtuber,
-                            adminRepo: AdminRepo(),
-                          ),
-                          child: const ManagerVtuberPage(),
+                      BlocProvider(
+                        create: (context) => ManagerVtuberCubit(
+                          roomId: state.roomVtuber,
+                          adminRepo: AdminRepo(),
                         ),
+                        child: const ManagerVtuberPage(),
                       ),
-                      Expanded(
-                        child: BlocProvider(
-                          create: (context) => ManagerOperationCubit(
-                              authenticationRepository:
-                                  context.read<AuthenticationRepository>(),
-                              roomId: state.roomOperation),
-                          child: const ManagerOperationPage(),
-                        ),
+                      BlocProvider(
+                        create: (context) => ManagerOperationCubit(
+                            authenticationRepository:
+                                context.read<AuthenticationRepository>(),
+                            roomId: state.roomOperation),
+                        child: const ManagerOperationPage(),
                       ),
                     ],
                   ),

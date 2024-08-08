@@ -25,6 +25,7 @@ class AnotherMessageGlobal extends StatelessWidget {
       width: 430.width,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           showAvatar
               ? SizedBox(

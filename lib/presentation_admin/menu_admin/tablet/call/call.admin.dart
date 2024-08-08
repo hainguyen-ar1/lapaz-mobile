@@ -51,7 +51,7 @@ class CallAdmin extends StatelessWidget {
                 ],
                 child: ConversationOrderPage(
                   roomOrder: stateAdmin.roomOrder,
-                  maxWidth: 430.width,
+                  maxWidth: 234.width,
                 ),
               ),
             ),

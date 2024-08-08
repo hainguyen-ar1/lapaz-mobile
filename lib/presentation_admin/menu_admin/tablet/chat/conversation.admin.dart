@@ -19,77 +19,73 @@ class ConversationAdmin extends StatelessWidget {
     print('builder outside');
     var stateAdmin = context.watch<TabletAdminCubit>().state;
 
-    return SizedBox(
-      width: 711.width,
-      height: 672.height,
-      child: PageView(
-        controller: context.read<TabletAdminCubit>().pageController,
-        physics: const NeverScrollableScrollPhysics(),
-        children: [
-          RepositoryProvider(
-            create: (context) => ConversationGlobalRepository(),
-            child: MultiBlocProvider(
-              providers: [
-                BlocProvider(
-                  create: (context) => RecordInputGlobalCubit(
-                      type: ConversationType.adminVtuber),
-                ),
-              ],
-              child: ConversationVtuberPage(
-                maxWidth: 430.width,
-                roomVtuber: stateAdmin.roomVtuber,
+    return PageView(
+      controller: context.read<TabletAdminCubit>().pageController,
+      physics: const NeverScrollableScrollPhysics(),
+      children: [
+        RepositoryProvider(
+          create: (context) => ConversationGlobalRepository(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) =>
+                    RecordInputGlobalCubit(type: ConversationType.adminVtuber),
               ),
+            ],
+            child: ConversationVtuberPage(
+              maxWidth: 430.width,
+              roomVtuber: stateAdmin.roomVtuber,
             ),
           ),
-          RepositoryProvider(
-            create: (context) => ConversationGlobalRepository(),
-            child: MultiBlocProvider(
-              providers: [
-                BlocProvider(
-                  lazy: false,
-                  create: (context) =>
-                      RecordInputGlobalCubit(type: ConversationType.adminOrder),
-                ),
-              ],
-              child: ConversationOrderPage(
-                roomOrder: stateAdmin.roomOrder,
-                maxWidth: 430.width,
+        ),
+        RepositoryProvider(
+          create: (context) => ConversationGlobalRepository(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                lazy: false,
+                create: (context) =>
+                    RecordInputGlobalCubit(type: ConversationType.adminOrder),
               ),
+            ],
+            child: ConversationOrderPage(
+              roomOrder: stateAdmin.roomOrder,
+              maxWidth: 430.width,
             ),
           ),
-          RepositoryProvider(
-            create: (context) => ConversationGlobalRepository(),
-            child: MultiBlocProvider(
-              providers: [
-                BlocProvider(
-                  lazy: false,
-                  create: (context) => RecordInputGlobalCubit(
-                      type: ConversationType.adminOperation),
-                ),
-              ],
-              child: ConversationOperationPage(
-                roomOperation: stateAdmin.roomOperation,
-                maxWidth: 430.width,
+        ),
+        RepositoryProvider(
+          create: (context) => ConversationGlobalRepository(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                lazy: false,
+                create: (context) => RecordInputGlobalCubit(
+                    type: ConversationType.adminOperation),
               ),
+            ],
+            child: ConversationOperationPage(
+              roomOperation: stateAdmin.roomOperation,
+              maxWidth: 430.width,
             ),
           ),
-          RepositoryProvider(
-            create: (context) => ConversationGlobalRepository(),
-            child: MultiBlocProvider(
-              providers: [
-                BlocProvider(
-                  create: (context) => RecordInputGlobalCubit(
-                      type: ConversationType.adminKitchen),
-                ),
-              ],
-              child: ConversationKitchenPage(
-                roomKitchen: stateAdmin.roomKitchen,
-                maxWidth: 430.width,
+        ),
+        RepositoryProvider(
+          create: (context) => ConversationGlobalRepository(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) =>
+                    RecordInputGlobalCubit(type: ConversationType.adminKitchen),
               ),
+            ],
+            child: ConversationKitchenPage(
+              roomKitchen: stateAdmin.roomKitchen,
+              maxWidth: 430.width,
             ),
-          )
-        ],
-      ),
+          ),
+        )
+      ],
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,7 +53,9 @@ class ChatAdmin extends StatelessWidget {
       child: const Row(
         children: [
           ManagerChat(),
-          Expanded(child: ConversationAdmin()),
+          Expanded(
+            child: ConversationAdmin(),
+          ),
         ],
       ),
     );

@@ -18,8 +18,7 @@ class HeaderTabletAction extends StatelessWidget {
     return switch (screenShow) {
       TabletAdminScreenShow.listTablet => Text(
           IconLeftMenuAdminType.tablet.title,
-          style: MyTextStyle.weight500With(
-              size: 20.height, lineHeight: 24.height)),
+          style: MyTextStyle.weight500With(size: 20, lineHeight: 24)),
       TabletAdminScreenShow.chat => headerBackButton(
           context: context,
           onTap: () {
@@ -53,8 +52,7 @@ Widget headerBackButton(
               width: 24.width, height: 24.height),
           Text(
             StringContent.back.text,
-            style: MyTextStyle.weight500With(
-                size: 20.height, lineHeight: 24.height),
+            style: MyTextStyle.weight500With(size: 20, lineHeight: 24),
           )
         ],
       ),

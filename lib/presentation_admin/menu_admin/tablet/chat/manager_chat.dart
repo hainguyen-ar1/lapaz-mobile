@@ -55,7 +55,6 @@ class _ManagerChatState extends State<ManagerChat>
     var tabletId = context.read<TabletAdminCubit>().state.tabletSelectedId;
     return SizedBox(
         width: 346.width,
-        height: 672.height,
         child: Padding(
           padding: EdgeInsets.only(
               left: 24.width,

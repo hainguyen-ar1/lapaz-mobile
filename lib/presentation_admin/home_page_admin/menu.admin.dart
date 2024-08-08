@@ -15,7 +15,7 @@ class MenuAdmin extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: double.infinity,
-      width:  double.infinity,
+      width: double.infinity,
       child: buildMenuAdmin(type),
     );
   }
