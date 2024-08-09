@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/assets/image.asset.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/const/strings/string.asset.dart';
+import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
@@ -56,26 +62,192 @@ class HeaderHomePageAdmin extends StatelessWidget {
                   width: 20,
                 ),
                 const Text('Admin Home Page'),
-                GestureDetector(
-                  onTap: () {
-                    context.read<AuthenticationRepository>().logOut();
-                  },
-                  child: const Text('LOGOUT'),
-                ),
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 16, bottom: 16, right: 24),
-            child: SizedBox(
-                height: 40.height,
-                width: 60.width,
-                child: Image.asset(
-                  AssetPath().avatarCall,
-                )),
-          ),
+          const AvatarHeader(),
         ],
       ),
+    );
+  }
+}
+
+class AvatarHeader extends StatelessWidget {
+  const AvatarHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 16, bottom: 16, right: 24),
+      child: SizedBox(
+          height: 40,
+          width: 60,
+          child: WrapDisableMultiClick(
+            onTap: () {
+              showDialog(
+                  barrierColor: Colors.transparent,
+                  context: context,
+                  builder: (context) => Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          const SizedBox(height: 66),
+                          Material(
+                            textStyle:
+                                const TextStyle(fontFamily: 'NotoSansJP'),
+                            color: Colors.transparent,
+                            child: Column(
+                              children: [
+                                Container(
+                                  width: 240,
+                                  height: 130,
+                                  margin: const EdgeInsets.only(right: 24),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(16),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.2),
+                                        blurRadius: 12,
+                                        offset: const Offset(
+                                            0, 0), // Shadow position
+                                      ),
+                                    ],
+                                  ),
+                                  child: Stack(
+                                    clipBehavior: Clip.none,
+                                    children: [
+                                      Positioned(
+                                        top: -10,
+                                        right: 30,
+                                        child: Image.asset(
+                                            MyImageAsset.imageTriangle,
+                                            width: 18,
+                                            height: 18),
+                                      ),
+                                      Positioned.fill(
+                                          child: Column(
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.all(16),
+                                            decoration: const BoxDecoration(
+                                                border: Border(
+                                                    bottom: BorderSide(
+                                                        color: MyColor
+                                                            .neutral100))),
+                                            child: Row(
+                                              children: [
+                                                Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                            right: 16),
+                                                    width: 40,
+                                                    height: 40,
+                                                    decoration: BoxDecoration(
+                                                        image: DecorationImage(
+                                                            image: AssetImage(
+                                                                MyImageAsset
+                                                                    .imageAvatar)),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(20),
+                                                        border: Border.all(
+                                                            color: MyColor
+                                                                .neutral100))),
+                                                Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text("さくらさん",
+                                                        maxLines: 1,
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
+                                                        style: MyTextStyle
+                                                            .weight500With(
+                                                                size: 16,
+                                                                lineHeight:
+                                                                    20)),
+                                                    Text("sakura01@gmail.com",
+                                                        maxLines: 1,
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
+                                                        style: MyTextStyle.body1
+                                                            .copyWith(
+                                                                fontSize: 14,
+                                                                color: MyColor
+                                                                    .neutral500,
+                                                                height:
+                                                                    20 / 14))
+                                                  ],
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                          WrapDisableMultiClick(
+                                            onTap: () {
+                                              context.showDialogAcceptOrNot(
+                                                title:
+                                                    StringContent.logout.text,
+                                                content: StringContent
+                                                    .confirmLogout.text,
+                                                buttonContent:
+                                                    MyString.settingsLogout,
+                                                buttonCancel:
+                                                    StringContent.cancel.text,
+                                                onClick: () {
+                                                  context
+                                                      .read<
+                                                          AuthenticationRepository>()
+                                                      .logOut();
+                                                },
+                                                onCancel: () {},
+                                              );
+                                            },
+                                            child: Padding(
+                                              padding: const EdgeInsets.all(16),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(MyString.settingsLogout,
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: MyTextStyle
+                                                          .weight500With(
+                                                              size: 16,
+                                                              lineHeight: 20)),
+                                                  SvgPicture.asset(
+                                                    AssetPath().icLogout,
+                                                    width: 24,
+                                                    height: 24,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ))
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ));
+            },
+            child: Row(
+              children: [
+                Image.asset(
+                  AssetPath().avatarCall,
+                  width: 40,
+                ),
+                const Icon(Icons.keyboard_arrow_down, size: 12)
+              ],
+            ),
+          )),
     );
   }
 }
