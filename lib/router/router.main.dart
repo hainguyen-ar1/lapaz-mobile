@@ -288,6 +288,7 @@ final router = GoRouter(
           print('---decode Token: $decodeToken');
 
           extra = extra.copyWith(agoraToken: decodeToken);
+          var zoneId = state.queryParams['zone'] as String;
           return MultiRepositoryProvider(
             providers: [
               RepositoryProvider(
@@ -317,11 +318,13 @@ final router = GoRouter(
                   create: (context) => ManagerIdolCubit(
                     tabletId: extra.tabletId,
                     idolRepo: context.read<IdolRepo>(),
+                    zoneId: zoneId,
                   ),
                 )
               ],
               child: IdolCallPage(
                 extra: extra,
+                zoneId: zoneId,
               ),
             ),
           );

@@ -22,10 +22,8 @@ import 'package:lapaz/presentation_idol/chat_manager_operation/chat_manager_oper
 class IdolCallPage extends StatelessWidget {
   final bool inCalling = true;
   final IdolCallExtra extra;
-  const IdolCallPage({
-    super.key,
-    required this.extra,
-  });
+  final String zoneId;
+  const IdolCallPage({super.key, required this.extra, required this.zoneId});
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +173,7 @@ class IdolCallPage extends StatelessWidget {
                                             return (state.roomOrder != 0)
                                                 ? ConversationOrderPage(
                                                     roomOrder: state.roomOrder,
-                                                    maxWidth: 430.width,
+                                                    maxWidth: 234.width,
                                                     heightOutsideConversation:
                                                         1080.height,
                                                     heightListMess: 904.height,

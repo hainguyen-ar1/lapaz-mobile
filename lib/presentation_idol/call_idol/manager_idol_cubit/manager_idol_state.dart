@@ -8,6 +8,7 @@ class ManagerIdolState extends Equatable {
   final int roomVtuber;
   final int roomOperation;
   final int roomOrder;
+  final GetTabletResponse tablets;
   const ManagerIdolState(
       {required this.menuSelected,
       required this.isShowOrder,
@@ -15,7 +16,8 @@ class ManagerIdolState extends Equatable {
       required this.roomVtuber,
       required this.roomOperation,
       required this.roomOrder,
-      required this.currentPageView});
+      required this.currentPageView,
+      required this.tablets});
 
   @override
   List<Object> get props => [
@@ -26,6 +28,7 @@ class ManagerIdolState extends Equatable {
         roomVtuber,
         roomOperation,
         roomOrder,
+        tablets,
       ];
 
   ManagerIdolState copyWith({
@@ -36,6 +39,7 @@ class ManagerIdolState extends Equatable {
     int? roomVtuber,
     int? roomOperation,
     int? roomOrder,
+    GetTabletResponse? tablets,
   }) {
     return ManagerIdolState(
       menuSelected: menuSelected ?? this.menuSelected,
@@ -45,6 +49,7 @@ class ManagerIdolState extends Equatable {
       roomVtuber: roomVtuber ?? this.roomVtuber,
       roomOperation: roomOperation ?? this.roomOperation,
       roomOrder: roomOrder ?? this.roomOrder,
+      tablets: tablets ?? this.tablets,
     );
   }
 }

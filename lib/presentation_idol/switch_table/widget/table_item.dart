@@ -53,6 +53,12 @@ class TableItem extends StatelessWidget {
                         context.showLoadingDialog(callback: (loading) async {
                           context.read<SwitchTableCubit>().checkJoinCall(
                               onSuccess: (channelName, agoraToken) {
+                                var zoneId =
+                                    context.read<SwitchTableCubit>().zoneId;
+
+                                // var tabletExtra =
+                                //     ListTabletExtra(data: listTablet);
+
                                 var extra = IdolCallExtra(
                                     channelName: channelName,
                                     agoraToken: agoraToken,
@@ -62,7 +68,7 @@ class TableItem extends StatelessWidget {
                                     Uri.encodeComponent(agoraToken);
                                 loading.pop();
                                 context.push(
-                                  '${MainRouterPath.routerIdolCallPage}?extra=${extra.toJson()}&agoraToken=$encodedToken',
+                                  '${MainRouterPath.routerIdolCallPage}?extra=${extra.toJson()}&agoraToken=$encodedToken&zone=$zoneId',
                                 );
                               },
                               onErr: (errMessage) {

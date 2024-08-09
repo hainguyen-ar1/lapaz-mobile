@@ -95,7 +95,7 @@ class SwitchTable extends StatelessWidget {
                         },
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 24,
                     ),
                     SizedBox(
@@ -109,7 +109,7 @@ class SwitchTable extends StatelessWidget {
                         builder: (context, state) {
                           return GridView.builder(
                             gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
+                                const SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisSpacing: 45,
                                     mainAxisSpacing: 45,
                                     crossAxisCount: 4),

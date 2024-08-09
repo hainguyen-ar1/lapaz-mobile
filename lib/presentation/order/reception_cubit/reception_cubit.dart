@@ -19,7 +19,7 @@ part 'reception_state.dart';
 
 enum KeyMapPayment {
   clientTransactionId,
-  serverTra1nsactionId,
+  serverTransactionId,
   requestMetadata,
   debugDescription,
   errorCode
@@ -80,7 +80,7 @@ class ReceptionCubit extends Cubit<ReceptionState> {
             clientTransactionId:
                 transaction[KeyMapPayment.clientTransactionId.name],
             serverTransactionId:
-                transaction[KeyMapPayment.serverTra1nsactionId.name],
+                transaction[KeyMapPayment.serverTransactionId.name],
             requestMetaData: transaction[KeyMapPayment.requestMetadata.name],
             message: '',
             errorCode: '',
