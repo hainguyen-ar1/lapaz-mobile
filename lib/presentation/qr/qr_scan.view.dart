@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/component/loading/loading.cubit.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
@@ -14,6 +15,8 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
+import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/qr/qr_code.label.dart';
 import 'package:lapaz/presentation/qr/qr_scan_cubit/qr_scan_cubit.dart';
 import 'package:lapaz/presentation/qr/simple_button.with_child.dart';
@@ -135,7 +138,18 @@ class QrScanView extends StatelessWidget {
                                           '${StringContent.callStaff.text} ${StringContent.callStaff.us}',
                                       width: 312.width,
                                       height: 52.height,
-                                      onTap: () {}),
+                                      onTap: () async {
+                                        context
+                                            .read<LoadingCubit>()
+                                            .makeLoading(seconds: 10);
+                                        await context
+                                            .read<AuthenticationRepository>()
+                                            .callStaff();
+                                        context
+                                            .read<LoadingCubit>()
+                                            .makeNoneLoading();
+                                        context.pop();
+                                      }),
                                   buttonLv2: SimpleButton(
                                       type: TypeSimpButton.grey,
                                       content: StringContent.cancel.text,

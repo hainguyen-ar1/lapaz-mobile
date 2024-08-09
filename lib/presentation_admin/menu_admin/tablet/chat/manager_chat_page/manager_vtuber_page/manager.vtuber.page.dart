@@ -130,7 +130,7 @@ class ManagerVtuberPage extends StatelessWidget {
                                               BorderRadius.circular(16.height),
                                         ),
                                         child: Center(
-                                          child: Text(StringContent.send.text,
+                                          child: Text(StringContent.sendTemplate.text,
                                               textAlign: TextAlign.center,
                                               style: MyTextStyle.weight700With(
                                                       size: 16.height,

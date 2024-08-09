@@ -142,6 +142,7 @@ class StringContent {
   static var titleCelenderTalent = StringRegion(jp: '予約詳細');
   static var titleMessageTalent = StringRegion(jp: '');
   static StringRegion send = StringRegion(jp: '送信');
+  static StringRegion sendTemplate = StringRegion(jp: '保存');
   static StringRegion hintTextTemplate = StringRegion(jp: '新しい定型文を追加');
   static StringRegion titleTemplate = StringRegion(jp: 'タイトル');
   static StringRegion contentTemplate = StringRegion(jp: 'コンテンツ');

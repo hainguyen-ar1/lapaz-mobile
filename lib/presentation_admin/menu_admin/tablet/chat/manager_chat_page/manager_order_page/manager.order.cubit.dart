@@ -8,7 +8,7 @@ import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'manager.order.cubit.state.dart';
 
 class ManagerOrderCubit extends Cubit<ManagerOrderCubitState> {
- final AdminRepo adminRepo;
+  final AdminRepo adminRepo;
   final int roomId;
   final TextEditingController controllerNameTemplate = TextEditingController();
   final TextEditingController controllerContentTemplate =
@@ -53,6 +53,10 @@ class ManagerOrderCubit extends Cubit<ManagerOrderCubitState> {
   }
 
   senTemplateMessage() async {
+    if (controllerNameTemplate.text.isEmpty ||
+        controllerContentTemplate.text.isEmpty) {
+      return;
+    }
     emit(state.copyWith(status: VtuberStatus.loading));
     if (isUpdate) {
       var response = await adminRepo.editTemplate(
@@ -99,6 +103,7 @@ class ManagerOrderCubit extends Cubit<ManagerOrderCubitState> {
         emit(state.copyWith(status: VtuberStatus.error));
       }
     }
+    offPopupAddMessage();
   }
 
   deleteTempalate(int index) async {
