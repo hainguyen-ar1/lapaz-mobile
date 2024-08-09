@@ -53,6 +53,10 @@ class ManagerVtuberCubit extends Cubit<ManagerVtuberCubitState> {
   }
 
   senTemplateMessage() async {
+    if (controllerNameTemplate.text.isEmpty ||
+        controllerContentTemplate.text.isEmpty) {
+      return;
+    }
     emit(state.copyWith(status: VtuberStatus.loading));
     if (isUpdate) {
       var response = await adminRepo.editTemplate(
@@ -99,6 +103,7 @@ class ManagerVtuberCubit extends Cubit<ManagerVtuberCubitState> {
         emit(state.copyWith(status: VtuberStatus.error));
       }
     }
+    offPopupAddMessage();
   }
 
   deleteTempalate(int index) async {
