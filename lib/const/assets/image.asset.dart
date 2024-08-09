@@ -38,4 +38,6 @@ class MyImageAsset {
   static String noImage = '$baseAsset/no_image.png';
   static String doubleFlashAbove = '$baseAsset/double_flash_above.png';
   static String doubleFlashBelow = '$baseAsset/double_flash_below.png';
+  static String imageAvatar = '$baseAsset/image_avatar.png';
+  static String imageTriangle = '$baseAsset/image_triangle.png';
 }
