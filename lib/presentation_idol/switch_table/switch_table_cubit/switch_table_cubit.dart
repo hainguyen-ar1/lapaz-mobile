@@ -20,7 +20,7 @@ class SwitchTableCubit extends Cubit<SwitchTableState> {
         ) {
     getZone();
   }
-
+  int get zoneId => state.zones.data![state.zoneSelectedIndex].id ?? 0;
   void getZone() async {
     var res = await idolRepo.getZone(storeId: '1');
     if (res.response.data != null) {

@@ -22,6 +22,7 @@ import 'package:lapaz/presentation/splash/splash.bloc.dart';
 import 'package:lapaz/router/router.main.dart';
 import 'package:lapaz/router/router.path.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lapaz/url_strategy.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'presentation/home_page/time_call_cubit/time_call_cubit.dart';
@@ -59,6 +60,7 @@ void main() async {
     DeviceOrientation.landscapeLeft,
     DeviceOrientation.landscapeRight,
   ]).then((_) {
+    configureApp();
     runApp(MyApp(
       authenticationRepository: authenticationRepository,
       firebaseRepo: firebaseRepo,

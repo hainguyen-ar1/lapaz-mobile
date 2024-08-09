@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/enum/room_type.enum.dart';
+import 'package:lapaz/data/model/idol/get_tablet.res.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
 import 'package:lapaz/presentation_idol/call_idol/widget/icon_left_menu.dart';
 
@@ -10,19 +11,30 @@ part 'manager_idol_state.dart';
 class ManagerIdolCubit extends Cubit<ManagerIdolState> {
   final int tabletId;
   final IdolRepo idolRepo;
+  final String zoneId;
   final PageController pageController = PageController();
-  ManagerIdolCubit({required this.tabletId, required this.idolRepo})
-      : super(const ManagerIdolState(
-            menuSelected: IconLeftMenuIdolType.chat,
-            isShowOrder: false,
-            isShowChat: false,
-            currentPageView: 0,
-            roomVtuber: 0,
-            roomOperation: 0,
-            roomOrder: 0)) {
+  ManagerIdolCubit(
+      {required this.tabletId, required this.idolRepo, required this.zoneId})
+      : super(ManagerIdolState(
+          menuSelected: IconLeftMenuIdolType.chat,
+          isShowOrder: false,
+          isShowChat: false,
+          currentPageView: 0,
+          roomVtuber: 0,
+          roomOperation: 0,
+          roomOrder: 0,
+          tablets: GetTabletResponse(),
+        )) {
+    getTableOfZone(zoneId: int.parse(zoneId));
     getRoomVtuber();
     getRoomOperation();
     getRoomOrder();
+  }
+  void getTableOfZone({required int zoneId}) async {
+    var res = await idolRepo.getTabletAvilableForTalent(
+        storeId: '1', zoneId: '$zoneId');
+    print(res.response.data);
+    emit(state.copyWith(tablets: res.response));
   }
 
   getRoomOrder() async {
