@@ -1,7 +1,7 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
@@ -14,6 +14,7 @@ import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
+import 'package:lapaz/data/model/order/note_square.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
@@ -342,7 +343,19 @@ class BottomHistoryReception extends StatelessWidget {
           height: 52.height,
           onTap: () {
             context.pop();
-            _callSquareFunction(total: total, context: context);
+            var listOrder = toNoteSquare(
+                orders: context.read<ReceptionCubit>().state.orders);
+            print('--listOrder: ${listOrder}');
+            List<String> jsonStringList = listOrder.map((item) {
+              Map<String, dynamic> jsonMap = item.toJson();
+              return jsonEncode(jsonMap);
+            }).toList();
+
+            print('---jsonStringList : ${jsonStringList.toString()}');
+            _callSquareFunction(
+                total: total,
+                listItems: jsonStringList.toString(),
+                context: context);
           },
           child: RichText(
             textAlign: TextAlign.center,
@@ -400,14 +413,20 @@ class BottomHistoryReception extends StatelessWidget {
   }
 
   Future<void> _callSquareFunction(
-      {required int total, required BuildContext context}) async {
-    // const platform = MethodChannel('com.amco.square/channelSquare');
+      {required int total,
+      required String listItems,
+      required BuildContext context}) async {
     try {
+      final Map<String, dynamic> arguments = {
+        'total': total,
+        'listItems': listItems,
+      };
+      final String mapArgument = jsonEncode(arguments);
+
       final String result = await context
           .read<ReceptionCubit>()
           .platform
-          .invokeMethod('callSquareFunction', total);
-      // await platform.invokeMethod('callSquareFunction', 1);
+          .invokeMethod('callSquareFunction', mapArgument);
       print('---invokeMethod: $result');
     } on PlatformException catch (e) {
       print("Failed to call Square function: '${e.message}'.");
@@ -461,9 +480,18 @@ class BottomHistoryReception extends StatelessWidget {
           height: 52.height,
           onTap: () {
             context.pop();
+            var listOrder = toNoteSquare(
+                orders: context.read<ReceptionCubit>().state.orders);
+            List<String> jsonListNote = listOrder.map((item) {
+              Map<String, dynamic> jsonMap = item.toJson();
+              return jsonEncode(jsonMap);
+            }).toList();
+
+            print('---jsonStringList : ${jsonListNote.toString()}');
             _callSquareFunction(
                 total: context.read<ReceptionCubit>().totalPaid,
-                context: context);
+                context: context,
+                listItems: jsonListNote.toString());
           }),
       buttonLv2: SimpleButton(
           type: TypeSimpButton.orange2,
@@ -473,10 +501,24 @@ class BottomHistoryReception extends StatelessWidget {
           height: 52.height,
           onTap: () {
             context.pop();
-            _callSquareFunction(
-                total: context.read<ReceptionCubit>().totalPaid,
-                context: context);
+            // _callSquareFunction(
+            //     total: context.read<ReceptionCubit>().totalPaid,
+            //     context: context);
           }),
     );
   }
+}
+
+List<ItemOrderSquare> toNoteSquare({required List<OrderHistory>? orders}) {
+  List<ItemOrderSquare> items = [];
+  orders?.forEach((element) {
+    element.orderProducts?.forEach((orderProduct) {
+      items.add(ItemOrderSquare(
+          name: orderProduct.product?.name ?? "",
+          quantity: orderProduct.quantity ?? 0,
+          totalPrice:
+              (orderProduct.price ?? 0) * (orderProduct.quantity ?? 0)));
+    });
+  });
+  return items;
 }

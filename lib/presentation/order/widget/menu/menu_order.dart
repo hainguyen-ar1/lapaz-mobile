@@ -22,7 +22,7 @@ class MenuOrder extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  // height: MediaQuery.of(context).size.height - 60,
+                  height: MediaQuery.of(context).size.height - 60,
                   width: MediaQuery.of(context).size.width * 1 / 10,
                   child: const CategoryLv1(),
                 ),

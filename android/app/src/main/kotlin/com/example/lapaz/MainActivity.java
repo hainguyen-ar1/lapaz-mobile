@@ -17,6 +17,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.reflect.TypeToken;
+import java.lang.reflect.Type;
 
 
 public class MainActivity extends FlutterActivity {
@@ -39,10 +43,13 @@ public class MainActivity extends FlutterActivity {
             .setMethodCallHandler(
                 (call, result) -> {
                     if (call.method.equals("callSquareFunction")) {
-                        int totalPrice=call.arguments();
-                        startTransaction(totalPrice);
-                        // String greeting = sayHello();
-                        // result.success(greeting);
+                        String jsonString = call.arguments();
+                        Gson gson = new Gson();
+                        JsonObject jsonObject = gson.fromJson(jsonString, JsonObject.class);
+                        int totalPrice = jsonObject.get("total").getAsInt();
+                        String listItems = jsonObject.get("listItems").getAsString();
+                        System.out.println("---@ listItemsNative:"+listItems);
+                        startTransaction(totalPrice,listItems);
                     } else {
                         result.notImplemented();
                     }
@@ -50,10 +57,30 @@ public class MainActivity extends FlutterActivity {
             );
     }
     
-    public void startTransaction(int totalPrice) {
+    public void startTransaction(int totalPrice, String listItems) {
+        Gson gson = new Gson();
+        Type listType = new TypeToken<List<ItemOrderSquare>>() {}.getType();
+        List<ItemOrderSquare> orderList = gson.fromJson(listItems, listType);
+        StringBuilder resultBuilder = new StringBuilder();
+        for (ItemOrderSquare item : orderList) {
+            if (item.getQuantity() > 0) {
+                int totalPriceForItem = item.getTotalPrice() * item.getQuantity();
+                resultBuilder.append(item.getName())
+                        .append("   x")
+                        .append(item.getQuantity())
+                        .append("   ")
+                        .append(totalPriceForItem)
+                        .append("¥")
+                        .append("\n");
+            }
+        }
+
+        String noteBill = resultBuilder.toString();
+        System.out.println("---resultBuilder"+noteBill);
         ChargeRequest request = new ChargeRequest.Builder(
                 totalPrice,
                 CurrencyCode.JPY)
+                .note(noteBill)
                 .build();
         try {
             Intent intent = posClient.createChargeIntent(request);
@@ -118,5 +145,29 @@ public class MainActivity extends FlutterActivity {
 
     private String sayHello() {
         return "Hello from Android";
+    }
+}
+
+class ItemOrderSquare {
+    private String name;
+    private int quantity;
+    private int totalPrice;
+
+    public ItemOrderSquare(String name, int quantity, int totalPrice) {
+        this.name = name;
+        this.quantity = quantity;
+        this.totalPrice = totalPrice;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public int getTotalPrice() {
+        return totalPrice;
     }
 }
