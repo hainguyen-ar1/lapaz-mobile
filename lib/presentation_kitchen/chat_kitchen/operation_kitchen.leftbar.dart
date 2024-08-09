@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation_kitchen/chat_kitchen/item_chat.kitchen.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
+import 'item_leftbar_cubit/item.leftbar.cubit.dart';
 
 class OperationKitchenLeftBar extends StatelessWidget {
   const OperationKitchenLeftBar({super.key});
@@ -20,13 +22,20 @@ class OperationKitchenLeftBar extends StatelessWidget {
           itemCount: listData.length,
           itemBuilder: (context, index) {
             var table = listData[index].id ?? 0;
-
-            return WrapDisableMultiClick(
-              onTap: () {
-                context.read<MenuKitchenCubit>().changeTableSelected(table);
-              },
-              child: ItemChatKitchen(
-                item: listData[index],
+            var roomId = state.tableMapRoom[table];
+            return BlocProvider(
+              create: (context) => ItemLeftBarCubit(
+                  roomId: roomId.toString(),
+                  userId: context
+                          .read<AuthenticationRepository>()
+                          .currentUser
+                          ?.id ??
+                      -1),
+              child: WrapDisableMultiClick(
+                onTap: () {
+                  context.read<MenuKitchenCubit>().changeTableSelected(table);
+                },
+                child: ItemChatKitchen(),
               ),
             );
           },

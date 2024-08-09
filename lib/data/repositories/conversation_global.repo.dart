@@ -131,4 +131,11 @@ class ConversationGlobalRepository {
       return name;
     });
   }
+
+  Stream<String> listenLastSenderName({required String roomId}) {
+    return _chatCollection.doc(roomId).snapshots().map((event) {
+      var map = event.data() ??{};
+      return map['user_name_last_send'];
+    });
+  }
 }

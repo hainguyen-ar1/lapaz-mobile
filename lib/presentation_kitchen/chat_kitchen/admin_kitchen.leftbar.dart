@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation_kitchen/chat_kitchen/item_chat.kitchen.dart';
+import 'package:lapaz/presentation_kitchen/chat_kitchen/item_leftbar_cubit/item.leftbar.cubit.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
 
 class AdminKitchenLeftbar extends StatelessWidget {
@@ -13,22 +15,32 @@ class AdminKitchenLeftbar extends StatelessWidget {
       buildWhen: (previous, current) =>
           previous.listTableKitchen != current.listTableKitchen,
       builder: (context, state) {
-        var listData = state.listTableKitchen;
-        var tableFirst = listData[0].id ?? 0;
+        var listData = state.tableMapRoomKitchen.keys.toList();
+        var tableFirst = listData[0];
         context.read<MenuKitchenCubit>().changeTableSelectedKitchen(tableFirst);
         return ListView.builder(
           itemCount: listData.length,
           itemBuilder: (context, index) {
-            var table = listData[index].id ?? 0;
-            return WrapDisableMultiClick(
-                onTap: () {
-                  context
-                      .read<MenuKitchenCubit>()
-                      .changeTableSelectedKitchen(table);
-                },
-                child: ItemChatKitchen(
-                  item: listData[index],
-                ));
+            var table = listData[index];
+            var roomId = state.tableMapRoomKitchen[table];
+            print("tabletable: ${table}");
+            print("tabletableroomId: ${roomId}");
+            return BlocProvider(
+              create: (context) => ItemLeftBarCubit(
+                  roomId: roomId.toString(),
+                  userId: context
+                          .read<AuthenticationRepository>()
+                          .currentUser
+                          ?.id ??
+                      -1),
+              child: WrapDisableMultiClick(
+                  onTap: () {
+                    context
+                        .read<MenuKitchenCubit>()
+                        .changeTableSelectedKitchen(table);
+                  },
+                  child: const ItemChatKitchen()),
+            );
           },
         );
       },
