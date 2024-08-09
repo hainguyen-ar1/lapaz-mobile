@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:lapaz/data/model/base/res.enum.dart';
+import 'package:lapaz/data/model/order/note_square.dart';
+import 'package:lapaz/presentation/order/widget/reception/item_order.dart';
 part 'history_order.res.g.dart';
 
 @JsonSerializable()
