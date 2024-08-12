@@ -130,9 +130,8 @@ class SwitchTable extends StatelessWidget {
                                       // status: StatusUserFirebase.waiting,
                                       tableId:
                                           state.tablets.data?[index].id ?? 0,
-                                      tableName: state.tablets.data?[index]
-                                              .numberOfZone ??
-                                          'Table ${index + 1} ',
+                                      tableName:
+                                          "${state.tablets.data?[index].seat?.name ?? ""}-${state.tablets.data?[index].zone?.name ?? ""}",
                                     );
                                   });
                             },

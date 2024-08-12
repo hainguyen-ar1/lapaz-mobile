@@ -89,7 +89,8 @@ class TabletItemsAdmin extends StatelessWidget {
                                           MainAxisAlignment.center,
                                       children: [
                                         Text(
-                                          '${StringContent.numTable.text} ${state.tabletItemAdmin.id}',
+                                          // '${StringContent.numTable.text} ${state.tabletItemAdmin.id}',
+                                           "${state.tabletItemAdmin.seat?.name ?? ""}-${state.tabletItemAdmin.zone?.name ?? ""}",
                                           style: MyTextStyle.weight500With(
                                                   size: 18.height,
                                                   lineHeight: 24.height)

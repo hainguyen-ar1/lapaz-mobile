@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/repositories/message.repo.dart';
-import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/another_message.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/own_message.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';

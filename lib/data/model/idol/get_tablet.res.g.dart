@@ -36,6 +36,9 @@ DataTablet _$DataTabletFromJson(Map<String, dynamic> json) => DataTablet(
           : Zone.fromJson(json['zone'] as Map<String, dynamic>),
       id: (json['id'] as num?)?.toInt(),
       numberOfZone: json['number_of_zone'] as String?,
+      seat: json['seat'] == null
+          ? null
+          : Zone.fromJson(json['seat'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$DataTabletToJson(DataTablet instance) =>
@@ -43,6 +46,7 @@ Map<String, dynamic> _$DataTabletToJson(DataTablet instance) =>
       'status': _$StatusUserFirebaseEnumMap[instance.status],
       'id': instance.id,
       'number_of_zone': instance.numberOfZone,
+      'seat': instance.seat,
       'zone': instance.zone,
     };
 

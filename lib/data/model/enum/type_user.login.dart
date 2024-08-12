@@ -21,7 +21,7 @@ extension ValueOnTypeUserLogin on TypeUserLogin {
       case TypeUserLogin.admin:
         return SvgPicture.asset(AssetPath().avtAdmin);
       case TypeUserLogin.talent:
-        return Image.asset(AssetPath().avtIdol2);
+        return Image.asset(AssetPath().avatarIdol);
       case TypeUserLogin.kitchen:
         return SvgPicture.asset(AssetPath().avtKitchen);
     }

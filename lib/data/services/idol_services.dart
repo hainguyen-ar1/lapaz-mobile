@@ -28,7 +28,10 @@ class IdolServices extends BaseService {
       {required String storeId, required String zoneId}) async {
     var res = await get(
       route: 'talent/tablets?store_id=$storeId&zone_id=$zoneId',
-      onConvert: (p0) => GetTabletResponse.fromJson(p0 ?? {}),
+      onConvert: (p0) {
+        print("p0p0p0p0p0: $p0");
+        return GetTabletResponse.fromJson(p0 ?? {});
+      },
     );
     return WrapResponse(
         statusResponse: isStatusSuccess(status: res?.status)
