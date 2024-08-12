@@ -35,7 +35,16 @@ class TableCalendarWidget extends StatelessWidget {
                               SizedBox(
                                 child: ComponentTableCalendar(
                                   listData: tableCalendarCubitState.listData,
-                                  dayOfWeek: calendarCubitState.selectedWeek,
+                                  // dayOfWeek: calendarCubitState.selectedWeek,
+                                  dayOfWeek: [
+                                    DateTime(2024, 08, 05),
+                                    DateTime(2024, 08, 06),
+                                    DateTime(2024, 08, 07),
+                                    DateTime(2024, 08, 08),
+                                    DateTime(2024, 08, 09),
+                                    DateTime(2024, 08, 10),
+                                    DateTime(2024, 08, 11),
+                                  ],
                                 ),
                               )))
             ],

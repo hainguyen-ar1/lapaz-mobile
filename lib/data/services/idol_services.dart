@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-
+import 'package:http_parser/http_parser.dart';
 import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/base/res.enum.dart';
@@ -163,6 +163,7 @@ class IdolServices extends BaseService {
         path: 'talent/vrms/upload_background',
         fileBytes: fileBytes,
         fileName: fileName,
+        contentType: MediaType('image', fileName.split('.').last),
         body: {},
         onConvert: (p0) {
           print("object: $p0");

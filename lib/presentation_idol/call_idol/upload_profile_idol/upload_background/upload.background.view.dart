@@ -56,8 +56,7 @@ class UploadBackgroundView extends StatelessWidget {
                                     Positioned.fill(
                                       child: CachedNetworkImage(
                                         imageUrl:
-                                            element.document?.urlPath ??
-                                                "",
+                                            element.document?.urlPath ?? "",
                                         imageBuilder:
                                             (context, imageProvider) =>
                                                 Container(
@@ -75,7 +74,8 @@ class UploadBackgroundView extends StatelessWidget {
                                       ),
                                     ),
                                     Positioned.fill(
-                                      child: state.idBackgroundSelect == element.id
+                                      child: state.idBackgroundSelect ==
+                                              element.id
                                           ? Container(
                                               decoration: BoxDecoration(
                                                 border: Border.all(

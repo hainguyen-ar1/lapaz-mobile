@@ -659,10 +659,14 @@ class BaseService {
       'POST',
       Uri.parse('$host/$path'),
     )..headers.addAll(headerToken);
-    request.files.add(
-        http.MultipartFile.fromBytes('file', fileBytesVrm, filename: fileNameVrm));
-    request.files.add(
-        http.MultipartFile.fromBytes('image', fileBytesImage, filename: fileNameImage));
+    request.files.add(http.MultipartFile.fromBytes('file', fileBytesVrm,
+        filename: fileNameVrm));
+    request.files.add(http.MultipartFile.fromBytes(
+      'image',
+      fileBytesImage,
+      filename: fileNameImage,
+      contentType: MediaType('image', fileNameImage.split('.').last),
+    ));
     try {
       final response =
           await request.send().timeout(const Duration(seconds: 120));
@@ -679,11 +683,12 @@ class BaseService {
     return null;
   }
 
-    Future<T?> sendFileFromWeb<T>(
+  Future<T?> sendFileFromWeb<T>(
       {required Uint8List fileBytes,
       required String fileName,
       required Map<String, String> body,
       T Function(Map<String, dynamic>?)? onConvert,
+      final MediaType? contentType,
       required String path}) async {
     var headerToken = {
       "Token": (buildType == TypeUserLogin.tablet)
@@ -696,8 +701,8 @@ class BaseService {
       'POST',
       Uri.parse('$host/$path'),
     )..headers.addAll(headerToken);
-    request.files.add(
-        http.MultipartFile.fromBytes('file', fileBytes, filename: fileName));
+    request.files.add(http.MultipartFile.fromBytes('file', fileBytes,
+        filename: fileName, contentType: contentType));
     request.fields.addAll(body);
     try {
       final response =
