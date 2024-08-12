@@ -27,7 +27,7 @@ class AnotherMessage extends StatelessWidget {
                   height: 42.height,
                   width: 42.height,
                   child: item.userSendType == TypeUserLogin.talent
-                      ? Image.asset(AssetPath().avtIdol2)
+                      ? Image.asset(AssetPath().avatarIdol)
                       : item.userSendType == TypeUserLogin.admin
                           ? SvgPicture.asset(AssetPath().avtAdmin)
                           : Image.asset(AssetPath().avtIdol2),

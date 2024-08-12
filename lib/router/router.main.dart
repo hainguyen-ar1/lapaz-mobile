@@ -320,7 +320,12 @@ final router = GoRouter(
                     idolRepo: context.read<IdolRepo>(),
                     zoneId: zoneId,
                   ),
-                )
+                ),
+                BlocProvider(
+                lazy: false,
+                create: (context) =>
+                    SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
+              ),
               ],
               child: IdolCallPage(
                 extra: extra,

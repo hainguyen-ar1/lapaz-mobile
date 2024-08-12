@@ -77,5 +77,5 @@ class AssetPath {
   String get icDelete => withFileName(fileName: 'ic_delete.svg');
   String get iconWaitingPayment => withFileName(fileName: 'icon_waiting_payment.png');
   String get icLogout => withFileName(fileName: 'ic_logout.svg');
-
+  String get avatarIdol => withFileName(fileName: 'avatar_idol.png');
 }

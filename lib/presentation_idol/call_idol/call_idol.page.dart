@@ -51,7 +51,7 @@ class IdolCallPage extends StatelessWidget {
                           height: double.infinity,
                           child: Column(
                             children: [
-                              const HeaderIdolCall(),
+                              HeaderIdolCall(extra: extra),
                               Expanded(
                                   child: Row(
                                 children: [
@@ -179,12 +179,14 @@ class IdolCallPage extends StatelessWidget {
                                                     heightListMess: 904.height,
                                                     widthRecordInput: 200.width,
                                                   )
-                                                : const SizedBox(
-                                                    height: 40,
-                                                    width: 40,
-                                                    child:
-                                                        CircularProgressIndicator(),
-                                                  );
+                                                : const Center(
+                                                  child: SizedBox(
+                                                      height: 40,
+                                                      width: 40,
+                                                      child:
+                                                          CircularProgressIndicator(),
+                                                    ),
+                                                );
                                           },
                                         ),
                                       ),

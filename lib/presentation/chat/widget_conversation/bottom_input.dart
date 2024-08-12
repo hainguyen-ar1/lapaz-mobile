@@ -22,7 +22,7 @@ class BottomInputTablet extends StatelessWidget {
         decoration: InputDecoration(
           hintText: '文字を入力またはボイスチャットする',
           hintStyle:
-              MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
+              MyTextStyle.weight500With(size: 14.height, lineHeight: 21.height)
                   .copyWith(color: MyColor.neutral400),
           filled: true,
           fillColor: Colors.white,

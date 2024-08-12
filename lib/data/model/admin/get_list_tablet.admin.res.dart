@@ -31,6 +31,7 @@ class TabletItemAdmin {
   @JsonKey(name: "had_guest_time")
   final String? hadGuestTime;
   final ZoneTablet? zone;
+  final ZoneTablet? seat;
 
   factory TabletItemAdmin.fromJson(Map<String, dynamic> json) =>
       _$TabletItemAdminFromJson(json);
@@ -43,7 +44,8 @@ class TabletItemAdmin {
       this.lastNotificationKind,
       this.waitPayment,
       this.hadGuestTime,
-      this.zone});
+      this.zone,
+      this.seat});
   Map<String, dynamic> toJson() => _$TabletItemAdminToJson(this);
 
 
@@ -56,6 +58,7 @@ class TabletItemAdmin {
     bool? waitPayment,
     String? hadGuestTime,
     ZoneTablet? zone,
+    ZoneTablet? seat,
   }) {
     return TabletItemAdmin(
       id: id ?? this.id,
@@ -66,6 +69,7 @@ class TabletItemAdmin {
       waitPayment: waitPayment ?? this.waitPayment,
       hadGuestTime: hadGuestTime ?? this.hadGuestTime,
       zone: zone ?? this.zone,
+      seat: seat ?? this.seat,
     );
   }
 

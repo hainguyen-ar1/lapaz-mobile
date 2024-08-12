@@ -44,6 +44,9 @@ TabletItemAdmin _$TabletItemAdminFromJson(Map<String, dynamic> json) =>
       zone: json['zone'] == null
           ? null
           : ZoneTablet.fromJson(json['zone'] as Map<String, dynamic>),
+      seat: json['seat'] == null
+          ? null
+          : ZoneTablet.fromJson(json['seat'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$TabletItemAdminToJson(TabletItemAdmin instance) =>
@@ -57,6 +60,7 @@ Map<String, dynamic> _$TabletItemAdminToJson(TabletItemAdmin instance) =>
       'wait_payment': instance.waitPayment,
       'had_guest_time': instance.hadGuestTime,
       'zone': instance.zone,
+      'seat': instance.seat,
     };
 
 const _$StatusUserFirebaseEnumMap = {
