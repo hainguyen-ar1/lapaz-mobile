@@ -1,6 +1,7 @@
 part of 'reception_cubit.dart';
 
 class ReceptionState extends Equatable {
+  final ReceptionStatus status;
   final bool showHistory;
   final List<ItemOrderCart> itemOrderCart;
   final int changeItemOrderCart;
@@ -14,6 +15,7 @@ class ReceptionState extends Equatable {
   final bool ableShowPaymentDialog;
 
   const ReceptionState({
+    required this.status,
     required this.showHistory,
     required this.itemOrderCart,
     required this.changeItemOrderCart,
@@ -29,6 +31,7 @@ class ReceptionState extends Equatable {
 
   @override
   List<Object> get props => [
+        status,
         showHistory,
         itemOrderCart,
         changeItemOrderCart,
@@ -43,6 +46,7 @@ class ReceptionState extends Equatable {
       ];
 
   ReceptionState copyWith({
+    ReceptionStatus? status,
     bool? showHistory,
     List<ItemOrderCart>? itemOrderCart,
     int? changeItemOrderCart,
@@ -56,6 +60,7 @@ class ReceptionState extends Equatable {
     bool? ableShowPaymentDialog,
   }) {
     return ReceptionState(
+      status: status ?? this.status,
       showHistory: showHistory ?? this.showHistory,
       itemOrderCart: itemOrderCart ?? this.itemOrderCart,
       changeItemOrderCart: changeItemOrderCart ?? this.changeItemOrderCart,
@@ -79,3 +84,5 @@ class PaymentResult {
 
   PaymentResult({required this.isSuccess, this.message, this.transactionId});
 }
+
+enum ReceptionStatus { initial, loading, success, error }

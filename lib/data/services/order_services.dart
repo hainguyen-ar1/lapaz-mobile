@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/data/model/base/get_status_res.dart';
@@ -9,6 +10,7 @@ import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/error/error.model.dart';
+import 'package:lapaz/data/model/firebase/users_firebase.dart';
 import 'package:lapaz/data/model/login/response.user.model.dart';
 import 'package:lapaz/data/model/order/category_lv1.res.dart';
 import 'package:lapaz/data/model/order/category_lv2.res.dart';
@@ -22,6 +24,8 @@ import 'package:lapaz/data/model/order/search_product.res.dart';
 import 'package:lapaz/data/services/base_services.dart';
 
 class OrderServices extends BaseService {
+  final CollectionReference _collectionUser =
+      FirebaseFirestore.instance.collection('users');
   Future<ResponseModel<SimpResponse>> getDishe() async {
     ResponseModel<SimpResponse> responseOrderModel =
         ResponseModel<SimpResponse>();
@@ -167,5 +171,24 @@ class OrderServices extends BaseService {
           : StatusError(content: res?.message ?? MyError.paymentFailure),
       response: res ?? PaymentRes(),
     );
+  }
+
+  Stream<int> listenUserLastOrder({required String userId}) {
+    return _collectionUser
+        .doc(userId)
+        .withConverter(
+            fromFirestore: (snapshot, option) {
+              if (snapshot.data() != null &&
+                  snapshot.data()!.containsKey("last_order_id")) {
+                return snapshot.data()!['last_order_id'] ?? 0;
+              } else {
+                return 0;
+              }
+            },
+            toFirestore: (value, option) => {'last_order_id': value})
+        .snapshots()
+        .map((event) {
+      return event.data() ?? 0;
+    });
   }
 }

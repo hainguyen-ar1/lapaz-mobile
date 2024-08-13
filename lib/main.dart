@@ -60,7 +60,7 @@ void main() async {
     DeviceOrientation.landscapeLeft,
     DeviceOrientation.landscapeRight,
   ]).then((_) {
-    configureApp();
+    // configureApp();
     runApp(MyApp(
       authenticationRepository: authenticationRepository,
       firebaseRepo: firebaseRepo,

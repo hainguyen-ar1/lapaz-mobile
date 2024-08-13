@@ -35,8 +35,11 @@ class ReceptionCubit extends Cubit<ReceptionState> {
   final platform = const MethodChannel('com.amco.square/channelSquare');
   BehaviorSubject<PaymentResult?> paymentResultStream =
       BehaviorSubject<PaymentResult?>();
-  ReceptionCubit()
+  final int currentUser;
+  late StreamSubscription<int> streamListenUserLastOrder;
+  ReceptionCubit({required this.currentUser})
       : super(ReceptionState(
+          status: ReceptionStatus.loading,
           showHistory: false,
           itemOrderCart: const [],
           changeItemOrderCart: 1,
@@ -59,11 +62,18 @@ class ReceptionCubit extends Cubit<ReceptionState> {
       emit(state.copyWith(showBoxSearch: focusNode.hasFocus));
     });
     platform.setMethodCallHandler(_receiveFromMainActivity);
+
+    streamListenUserLastOrder = _orderReposisotry
+        .listenUserLastOrder(userId: currentUser.toString())
+        .listen((event) {
+      getHistoryOrder();
+    });
   }
 
   @override
   Future<void> close() {
     textController.dispose();
+    streamListenUserLastOrder.cancel();
     focusNode.dispose();
     debounce?.cancel();
     return super.close();
@@ -236,16 +246,22 @@ class ReceptionCubit extends Cubit<ReceptionState> {
         itemOrderCart: [], changeItemOrderCart: state.changeItemOrderCart + 1));
   }
 
+  // last_order_id
+
   getHistoryOrder() async {
+    emit(state.copyWith(status: ReceptionStatus.loading));
     var res = await _orderReposisotry.getHistoryOrder();
     res.when(
       success: (success) {
         emit(state.copyWith(
+            status: ReceptionStatus.success,
             orders: success.data?.orders ?? [],
             orderChange: state.orderChange + 1,
             total: success.data?.total ?? 0));
       },
-      error: (error) {},
+      error: (error) {
+        emit(state.copyWith(status: ReceptionStatus.error));
+      },
     );
   }
 
