@@ -30,7 +30,8 @@ class HistoryReception extends StatelessWidget {
           child: BlocBuilder<ReceptionCubit, ReceptionState>(
             buildWhen: (previous, current) =>
                 previous.orderChange != current.orderChange ||
-                previous.total != current.total,
+                previous.total != current.total ||
+                previous.status!= current.status,
             builder: (context, state) {
               var data = state.orders;
               return ListView.builder(

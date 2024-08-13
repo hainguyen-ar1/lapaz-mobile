@@ -61,4 +61,8 @@ class OrderReposisotry {
       {required PaymentReq paymentReq}) async {
     return await _orderService.payment(req: paymentReq);
   }
+
+  Stream<int> listenUserLastOrder({required String userId}) {
+    return _orderService.listenUserLastOrder(userId: userId);
+  }
 }

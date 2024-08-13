@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/presentation/call_page/center_view_call.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
@@ -32,7 +33,7 @@ class HomePage extends StatelessWidget {
           body: Container(
             child: BlocProvider(
               lazy: false,
-              create: (context) => ReceptionCubit(),
+              create: (context) => ReceptionCubit(currentUser: context.read<AuthenticationRepository>().currentUser?.id??0),
               child: Stack(
                 children: [
                   Positioned.fill(child:
