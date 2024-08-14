@@ -65,8 +65,8 @@ class _ManagerChatIdolState extends State<ManagerChatIdol>
                     indicatorWeight: 2,
                     unselectedLabelColor: MyColor.neutral300,
                     tabs: [
-                      Tab(text: StringContent.manager.us ?? ''),
-                      Tab(text: StringContent.operation.us ?? ''),
+                      Tab(text: StringContent.manager.text),
+                      Tab(text: StringContent.operation.text),
                     ],
                     controller: _tabController,
                     onTap: (index) {},

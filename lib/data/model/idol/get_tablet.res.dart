@@ -25,10 +25,13 @@ class DataTablet {
   @JsonKey(name: "seat")
   final Zone? seat;
   final Zone? zone;
+  @JsonKey(name: "had_guest_time")
+  final String? hadGuestTime;
+
   factory DataTablet.fromJson(Map<String, dynamic> json) =>
       _$DataTabletFromJson(json);
 
-  DataTablet({this.status, this.zone, this.id, this.numberOfZone, this.seat});
+  DataTablet({this.status, this.zone, this.id, this.numberOfZone, this.seat, this.hadGuestTime});
   Map<String, dynamic> toJson() => _$DataTabletToJson(this);
 }
 
