@@ -16,11 +16,13 @@ class TableItem extends StatelessWidget {
   final StatusUserFirebase status;
   final int tableId;
   final String tableName;
+  final String hadGuestTime;
   const TableItem(
       {super.key,
       required this.status,
       required this.tableId,
-      required this.tableName});
+      required this.tableName,
+      required this.hadGuestTime});
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +107,14 @@ class TableItem extends StatelessWidget {
                   )
                 : SizedBox(
                     height: 34.height,
+                  ),
+            status == StatusUserFirebase.hadGuest
+                ? Text(
+                    hadGuestTime,
+                    style: MyTextStyle.body1
+                        .copyWith(fontSize: 16, color: MyColor.neutral500),
                   )
+                : const SizedBox.shrink()
           ],
         ),
       ),

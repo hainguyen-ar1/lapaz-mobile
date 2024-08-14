@@ -13,6 +13,7 @@ class SwitchTableCubit extends Cubit<SwitchTableState> {
   SwitchTableCubit({required this.idolRepo})
       : super(
           SwitchTableState(
+            status: SwitchTableStatus.initial,
             zones: GetZoneRes(data: []),
             tablets: GetTabletResponse(data: []),
             zoneSelectedIndex: 0,
@@ -24,12 +25,12 @@ class SwitchTableCubit extends Cubit<SwitchTableState> {
   void getZone() async {
     var res = await idolRepo.getZone(storeId: '1');
     if (res.response.data != null) {
-      getTableOfZone(zoneId: res.response.data![0].id ?? 0);
+    await  getTableOfZone(zoneId: res.response.data![0].id ?? 0);
     }
     emit(state.copyWith(zones: res.response));
   }
 
-  void getTableOfZone({required int zoneId}) async {
+  getTableOfZone({required int zoneId}) async {
     var res = await idolRepo.getTabletAvilableForTalent(
         storeId: '1', zoneId: '$zoneId');
     print(res.response.data);

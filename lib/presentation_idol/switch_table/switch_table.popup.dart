@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
@@ -104,8 +104,9 @@ class SwitchTable extends StatelessWidget {
                       height: 540,
                       child: BlocBuilder<SwitchTableCubit, SwitchTableState>(
                         buildWhen: (previous, current) =>
-                            previous != current &&
-                            previous.tablets.data != current.tablets.data,
+                            previous != current ||
+                            previous.tablets.data != current.tablets.data ||
+                            previous.status != current.status,
                         builder: (context, state) {
                           return GridView.builder(
                             gridDelegate:
@@ -124,14 +125,37 @@ class SwitchTable extends StatelessWidget {
                                   builder: (context, snapshot) {
                                     print(
                                         '---new status: ${snapshot.data?.status}');
-                                    return TableItem(
-                                      status: snapshot.data?.status ??
-                                          StatusUserFirebase.none,
-                                      // status: StatusUserFirebase.waiting,
-                                      tableId:
-                                          state.tablets.data?[index].id ?? 0,
-                                      tableName:
-                                          "${state.tablets.data?[index].seat?.name ?? ""}-${state.tablets.data?[index].zone?.name ?? ""}",
+                                    return Stack(
+                                      children: [
+                                        Positioned.fill(
+                                          child: TableItem(
+                                              status: snapshot.data?.status ??
+                                                  StatusUserFirebase.none,
+                                              // status: StatusUserFirebase.waiting,
+                                              tableId: state.tablets
+                                                      .data?[index].id ??
+                                                  0,
+                                              tableName:
+                                                  "${state.tablets.data?[index].seat?.name ?? ""}-${state.tablets.data?[index].zone?.name ?? ""}",
+                                              hadGuestTime: state
+                                                      .tablets
+                                                      .data?[index]
+                                                      .hadGuestTime ??
+                                                  ""),
+                                        ),
+                                        Positioned(
+                                          top: 9,
+                                          right: 9,
+                                          child:
+                                              snapshot.data?.waitPayment == true
+                                                  ? Image.asset(
+                                                      AssetPath()
+                                                          .iconWaitingPayment,
+                                                      width: 22,
+                                                      color: Colors.red)
+                                                  : const SizedBox.shrink(),
+                                        )
+                                      ],
                                     );
                                   });
                             },

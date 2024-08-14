@@ -57,12 +57,13 @@ class ViewItem extends StatelessWidget {
           ? () {
               var switchTableCubitOutside = context.read<SwitchTableCubit>();
               var idolRepoOutside = context.read<IdolRepo>();
+              context.read<SwitchTableCubit>().getZone();
               showDialog(
                   context: context,
                   builder: (context) => RepositoryProvider(
                         create: (context) => idolRepoOutside,
-                        child: BlocProvider(
-                          create: (context) => switchTableCubitOutside,
+                        child: BlocProvider.value(
+                          value: switchTableCubitOutside,
                           child: const SwitchTable(),
                         ),
                       ));

@@ -57,8 +57,8 @@ class _ManagerChatKitchenState extends State<ManagerChatKitchen>
                 indicatorWeight: 2,
                 unselectedLabelColor: MyColor.neutral300,
                 tabs: [
-                  Tab(text: StringContent.operation.us ?? ''),
-                  Tab(text: StringContent.manager.us ?? ''),
+                  Tab(text: StringContent.operation.text),
+                  Tab(text: StringContent.manager.text),
                 ],
                 controller: _tabController,
                 onTap: (index) {},
