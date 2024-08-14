@@ -8,10 +8,9 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
+import 'package:lapaz/presentation/cubit/listen.background.image.cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
-
-import '../cubit/listen.background.call.cubit.dart';
 
 class WaitingIdol extends StatelessWidget {
   final CallStatus callStatus;
@@ -28,7 +27,7 @@ class WaitingIdol extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-              child: BlocBuilder<ListenBlackgroundCallCubit, String?>(
+              child: BlocBuilder<ListenBlackgroundImageCubit, String?>(
             builder: (context, state) => state != null && state != ""
                 ? CachedNetworkImage(
                     imageUrl: state,

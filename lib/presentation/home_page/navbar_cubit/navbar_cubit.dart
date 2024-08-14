@@ -65,8 +65,6 @@ class NavbarCubit extends Cubit<NavbarState> {
       } else {
         closeMessage();
         timeCounter = timeShowPopupMessage;
-        _timer.cancel();
-        timer.cancel();
       }
     });
   }

@@ -29,6 +29,22 @@ const _$StatusResEnumMap = {
   StatusRes.none: 'none',
 };
 
+GetTabletAdmin _$GetTabletAdminFromJson(Map<String, dynamic> json) =>
+    GetTabletAdmin(
+      status: $enumDecodeNullable(_$StatusResEnumMap, json['status']),
+      message: json['message'] as String?,
+      data: json['data'] == null
+          ? null
+          : TabletItemAdmin.fromJson(json['data'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$GetTabletAdminToJson(GetTabletAdmin instance) =>
+    <String, dynamic>{
+      'status': _$StatusResEnumMap[instance.status],
+      'message': instance.message,
+      'data': instance.data,
+    };
+
 TabletItemAdmin _$TabletItemAdminFromJson(Map<String, dynamic> json) =>
     TabletItemAdmin(
       id: (json['id'] as num?)?.toInt(),

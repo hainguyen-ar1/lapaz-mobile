@@ -158,46 +158,72 @@ class UploadAvatarView extends StatelessWidget {
                   const SizedBox(height: 12),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
-                    child: Row(
-                        children: state.listMotion
-                            .map((item) => item.id == -1
-                                ? GestureDetector(
-                                    onTap: () async {
-                                      context
-                                          .read<UploadAvatarCubit>()
-                                          .uploadMotion();
-                                    },
-                                    child: Container(
-                                      width: 56,
-                                      height: 56,
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                          color: Colors.black.withOpacity(0.1)),
-                                      child: const Center(
-                                        child: Icon(Icons.add,
-                                            color: MyColor.neutral400,
-                                            size: 30),
-                                      ),
+                    child: state.listMotion.length < 9
+                        ? Row(
+                            children: state.listMotion
+                                .map((item) => item.id == -1
+                                    ? GestureDetector(
+                                        onTap: () async {
+                                          context
+                                              .read<UploadAvatarCubit>()
+                                              .uploadMotion();
+                                        },
+                                        child: Container(
+                                          width: 56,
+                                          height: 56,
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              color: Colors.black
+                                                  .withOpacity(0.1)),
+                                          child: const Center(
+                                            child: Icon(Icons.add,
+                                                color: MyColor.neutral400,
+                                                size: 30),
+                                          ),
+                                        ),
+                                      )
+                                    : Container(
+                                        height: 56,
+                                        padding: const EdgeInsets.all(10),
+                                        margin: const EdgeInsets.only(left: 16),
+                                        decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(10),
+                                            color:
+                                                Colors.black.withOpacity(0.1)),
+                                        child: Center(
+                                          child: Text(
+                                            item.name ?? "",
+                                            style: MyTextStyle.weight500With(
+                                                    size: 14, lineHeight: 15)
+                                                .copyWith(
+                                                    color: MyColor.neutral900),
+                                          ),
+                                        ),
+                                      ))
+                                .toList())
+                        : Row(
+                            children: [
+                              for (var i = 1; i < state.listMotion.length; i++)
+                                Container(
+                                  height: 56,
+                                  padding: const EdgeInsets.all(10),
+                                  margin: const EdgeInsets.only(right: 16),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10),
+                                      color: Colors.black.withOpacity(0.1)),
+                                  child: Center(
+                                    child: Text(
+                                      state.listMotion[i].name ?? "",
+                                      style: MyTextStyle.weight500With(
+                                              size: 14, lineHeight: 15)
+                                          .copyWith(color: MyColor.neutral900),
                                     ),
-                                  )
-                                : Container(
-                                    height: 56,
-                                    padding: const EdgeInsets.all(10),
-                                    margin: const EdgeInsets.only(left: 16),
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        color: Colors.black.withOpacity(0.1)),
-                                    child: Center(
-                                      child: Text(
-                                        item.name ?? "",
-                                        style: MyTextStyle.weight500With(
-                                                size: 14, lineHeight: 15)
-                                            .copyWith(color: MyColor.neutral900),
-                                      ),
-                                    ),
-                                  ))
-                            .toList()),
+                                  ),
+                                )
+                            ],
+                          ),
                   )
                 ],
               ),

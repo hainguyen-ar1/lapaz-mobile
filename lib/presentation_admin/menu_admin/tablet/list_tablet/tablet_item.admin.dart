@@ -1,9 +1,13 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:lapaz/const/component/loading/loading.cubit.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
@@ -87,10 +91,12 @@ class TabletItemsAdmin extends StatelessWidget {
                                     Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           // '${StringContent.numTable.text} ${state.tabletItemAdmin.id}',
-                                           "${state.tabletItemAdmin.seat?.name ?? ""}-${state.tabletItemAdmin.zone?.name ?? ""}",
+                                          "${state.tabletItemAdmin.seat?.name ?? ""}-${state.tabletItemAdmin.zone?.name ?? ""}",
                                           style: MyTextStyle.weight500With(
                                                   size: 18.height,
                                                   lineHeight: 24.height)
@@ -126,13 +132,29 @@ class TabletItemsAdmin extends StatelessWidget {
                                             : const SizedBox.shrink(),
                                       ],
                                     ),
-                                    SizedBox(
-                                      height: 40.height,
-                                      width: 40.height,
-                                      child: state.tabletItemAdmin
-                                              .lastNotificationKind?.icon ??
-                                          const SizedBox.shrink(),
-                                    )
+                                    state.tabletItemAdmin
+                                                .lastNotificationKind !=
+                                            null
+                                        ? WrapDisableMultiClick(
+                                            onTap: () async {
+                                              context
+                                                  .read<LoadingCubit>()
+                                                  .makeLoading(seconds: 5);
+                                              await context
+                                                  .read<TabletItemAdminCubit>()
+                                                  .acceptNotification();
+                                              context
+                                                  .read<LoadingCubit>()
+                                                  .makeNoneLoading();
+                                            },
+                                            child: SizedBox(
+                                              height: 40.height,
+                                              width: 40.height,
+                                              child: state.tabletItemAdmin
+                                                  .lastNotificationKind?.icon,
+                                            ),
+                                          )
+                                        : const SizedBox.shrink()
                                   ],
                                 ),
                               ),
@@ -163,15 +185,13 @@ class TabletItemsAdmin extends StatelessWidget {
                         SingleChildScrollView(
                           child: Column(
                               mainAxisAlignment: MainAxisAlignment.start,
-                              children: (state.tabletItemAdmin.notifications !=
-                                          null &&
-                                      state.tabletItemAdmin.notifications!
-                                          .isNotEmpty)
-                                  ? state.tabletItemAdmin.notifications!
-                                      .map((e) =>
-                                          LineNoti(content: e.content ?? ''))
+                              children: (state.notifications.isNotEmpty)
+                                  ? state.notifications
+                                      .map((e) => LineNoti(
+                                          content:
+                                              "${timeAgo(e.notifiedAt ?? "")} ${e.content ?? ''}"))
                                       .toList()
-                                  : [const SizedBox()]
+                                  : []
                               // : const SizedBox(),
                               ),
                         )
@@ -225,5 +245,29 @@ class LineNoti extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+String timeAgo(String dateTimeString) {
+  try {
+    DateTime dateTime = DateTime.parse(dateTimeString).toLocal();
+
+    DateTime now = DateTime.now();
+
+    Duration difference = now.difference(dateTime);
+
+    if (difference.inMinutes < 1) {
+      return "数秒前";
+    } else if (difference.inMinutes < 60) {
+      return "${difference.inMinutes}分前";
+    } else if (difference.inHours < 24) {
+      return "${difference.inHours}時間前";
+    } else if (difference.inDays < 7) {
+      return "${difference.inDays}日前";
+    } else {
+      return DateFormat('yyyy/MM/dd').format(dateTime);
+    }
+  } catch (e) {
+    return "";
   }
 }
