@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/const/strings/string.content.dart';
@@ -10,7 +8,6 @@ import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/error/error.model.dart';
-import 'package:lapaz/data/model/firebase/users_firebase.dart';
 import 'package:lapaz/data/model/login/response.user.model.dart';
 import 'package:lapaz/data/model/order/category_lv1.res.dart';
 import 'package:lapaz/data/model/order/category_lv2.res.dart';
@@ -171,6 +168,28 @@ class OrderServices extends BaseService {
           : StatusError(content: res?.message ?? MyError.paymentFailure),
       response: res ?? PaymentRes(),
     );
+  }
+
+  Future<WrapResponse<SimpRes>> paymentLate() async {
+    var res = await postWithBody(
+      api: 'tablet/wait_payment',
+      body: {},
+      onConvert: (p0) => SimpRes.fromJson(p0 ?? {}),
+    );
+
+    return WrapResponse(
+      statusResponse: isStatusSuccess(status: res?.status)
+          ? StatusSucess(content: res?.message ?? '')
+          : StatusError(content: res?.message ?? MyError.paymentLateFailure),
+      response: res ?? SimpRes(),
+    );
+    // await Future.delayed(Duration(seconds: 2));
+    // return WrapResponse(
+    //     statusResponse:
+    //         StatusResponse(status: StatusRes.error.name, content: 'ontent err'),
+    //     response: SimpRes(
+    //       message: 'StringContent.paymentLateSuccess.text',
+    //     ));
   }
 
   Stream<int> listenUserLastOrder({required String userId}) {

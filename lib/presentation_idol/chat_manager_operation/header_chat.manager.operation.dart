@@ -4,6 +4,7 @@ import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/presentation/order/widget/menu/header_menu.dart';
 import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
 
 class HeaderChatManagerOperation extends StatelessWidget {
@@ -33,15 +34,14 @@ class HeaderChatManagerOperation extends StatelessWidget {
                       size: 20.height, lineHeight: 24.height)
                   .copyWith(color: MyColor.neutral900),
             ),
+            SizedBox(
+              width: 16.width,
+            ),
             WrapDisableMultiClick(
               onTap: () {
                 context.read<ManagerIdolCubit>().changeShowChat();
               },
-              child: Container(
-                height: 32.height,
-                width: 84.width,
-                color: Colors.yellow,
-              ),
+              child: const TimeCallWidget(),
             )
           ],
         ),

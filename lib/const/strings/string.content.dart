@@ -102,7 +102,7 @@ class StringContent {
   static var read = StringRegion(jp: '既読');
   // static var read = StringRegion(jp: '既読');
   static var unread = StringRegion(jp: '未読');
-  static var waitingAdminJoin = StringRegion(jp: 'マネージャーが入っております。しばらくお待ちください。');
+  static var waitingAdminJoin = StringRegion(jp: 'マネージャーが入っております');
   static var waitAndSmile = StringRegion(jp: 'お待ちください...');
   static var unitCurrency = StringRegion(jp: '円', us: '', vn: 'VNĐ');
   static var successDefault = StringRegion(jp: '成功', us: '', vn: '');
@@ -147,7 +147,8 @@ class StringContent {
   static StringRegion titleTemplate = StringRegion(jp: 'タイトル');
   static StringRegion contentTemplate = StringRegion(jp: 'コンテンツ');
 
- static StringRegion contentMessageOperation(String name) => StringRegion(jp: '$nameさんがボイスメッセージを送信しました。');
+  static StringRegion contentMessageOperation(String name) =>
+      StringRegion(jp: '$nameさんがボイスメッセージを送信しました。');
 
   static var avatarBackground = StringRegion(jp: 'アバター・背景');
   static var avatarTitle = StringRegion(jp: 'アバター設定');

@@ -27,4 +27,5 @@ class MyError {
   static const String getHistoryOrderFailure = 'get history order failure';
   static const String searchProductFailure = 'search product failure';
   static const String paymentFailure = 'payment failure';
+  static const String paymentLateFailure = 'payment late failure';
 }

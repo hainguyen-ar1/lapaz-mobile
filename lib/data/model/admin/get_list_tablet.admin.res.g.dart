@@ -77,6 +77,7 @@ const _$NotificationKindEnumMap = {
   NotificationKind.orderFood: 'orderFood',
   NotificationKind.staff: 'staff',
   NotificationKind.report: 'report',
+  NotificationKind.none: 'none',
 };
 
 ZoneTablet _$ZoneTabletFromJson(Map<String, dynamic> json) => ZoneTablet(

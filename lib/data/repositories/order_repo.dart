@@ -1,6 +1,8 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:lapaz/data/model/base/simp.res.dart';
 import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
+import 'package:lapaz/data/model/firebase/users_firebase.dart';
 import 'package:lapaz/data/model/login/response.user.model.dart';
 import 'package:lapaz/data/model/order/category_lv1.res.dart';
 import 'package:lapaz/data/model/order/category_lv2.res.dart';
@@ -15,9 +17,24 @@ import 'package:lapaz/data/services/order_services.dart';
 
 class OrderReposisotry {
   final OrderServices _orderService;
+  final CollectionReference _collectionUser =
+      FirebaseFirestore.instance.collection('users');
 
   OrderReposisotry({OrderServices? orderService})
       : _orderService = orderService ?? OrderServices();
+
+  Stream<UserFirebase> listenUserFirebase({required String userId}) {
+    return _collectionUser
+        .doc(userId)
+        .withConverter(
+            fromFirestore: (snapshot, option) =>
+                UserFirebase.fromJson(snapshot.data() ?? {}),
+            toFirestore: (user, option) => user.toJson())
+        .snapshots()
+        .map((event) {
+      return event.data() ?? UserFirebase();
+    });
+  }
 
   Future<ResponseModel<SimpResponse>> getDishe() async {
     return await _orderService.getDishe();
@@ -60,6 +77,10 @@ class OrderReposisotry {
   Future<WrapResponse<PaymentRes>> payment(
       {required PaymentReq paymentReq}) async {
     return await _orderService.payment(req: paymentReq);
+  }
+
+  Future<WrapResponse<SimpRes>> paymentLate() async {
+    return await _orderService.paymentLate();
   }
 
   Stream<int> listenUserLastOrder({required String userId}) {

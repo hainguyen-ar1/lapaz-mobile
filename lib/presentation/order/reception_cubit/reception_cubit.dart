@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/base/simp.res.dart';
+import 'package:lapaz/data/model/base/status_response.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/order/category_lv3.res.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
@@ -37,7 +38,8 @@ class ReceptionCubit extends Cubit<ReceptionState> {
       BehaviorSubject<PaymentResult?>();
   final int currentUser;
   late StreamSubscription<int> streamListenUserLastOrder;
-  ReceptionCubit({required this.currentUser})
+  final Function(int) paymentReq;
+  ReceptionCubit({required this.currentUser, required this.paymentReq})
       : super(ReceptionState(
           status: ReceptionStatus.loading,
           showHistory: false,
@@ -67,6 +69,12 @@ class ReceptionCubit extends Cubit<ReceptionState> {
         .listenUserLastOrder(userId: currentUser.toString())
         .listen((event) {
       getHistoryOrder();
+    });
+
+    _orderReposisotry
+        .listenUserFirebase(userId: currentUser.toString())
+        .listen((event) {
+      print('---ReceptionCubit listenUserFirebase: ${event.paymentRequest}');
     });
   }
 
@@ -205,6 +213,11 @@ class ReceptionCubit extends Cubit<ReceptionState> {
     emit(state.copyWith(
         itemOrderCart: newList,
         changeItemOrderCart: state.changeItemOrderCart + 1));
+  }
+
+  Future<WrapResponse<SimpRes>> paymentLate() async {
+    var res = await _orderReposisotry.paymentLate();
+    return res;
   }
 
   List<ItemOrderCart> addItemToList(

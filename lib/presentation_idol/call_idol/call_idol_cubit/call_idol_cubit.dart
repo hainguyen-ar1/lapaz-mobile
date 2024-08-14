@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,8 +17,16 @@ class CallIdolCubit extends Cubit<CallIdolState> {
   final Function onEndCall;
   final CollectionReference _collectionRoom =
       FirebaseFirestore.instance.collection('calls');
+  var firstStartCallTime = true;
+  var watingWhenListUserEmpty = true;
+  final Function onStartTimer;
+  final Function onEndTimer;
   CallIdolCubit(
-      {required this.callRepo, required this.extra, required this.onEndCall})
+      {required this.callRepo,
+      required this.extra,
+      required this.onEndCall,
+      required this.onStartTimer,
+      required this.onEndTimer})
       : super(
           CallIdolState(
             micOn: true,
@@ -44,6 +54,10 @@ class CallIdolCubit extends Cubit<CallIdolState> {
     });
 
     callRepo.partnerRemoteUid.listen((event) {
+      if (firstStartCallTime) {
+        onStartTimer();
+        firstStartCallTime = false;
+      }
       List<int> newList = List.from(state.listUserInRoom);
       newList.add(event ?? 0);
       emit(state.copyWith(
@@ -69,6 +83,8 @@ class CallIdolCubit extends Cubit<CallIdolState> {
         endCall(
             onSuccess: () {
               onEndCall();
+              firstStartCallTime = true;
+              onEndTimer();
             },
             onError: (onError) {});
       }
@@ -141,6 +157,7 @@ class CallIdolCubit extends Cubit<CallIdolState> {
         token: agoraToken,
         channelName: channelName,
         onSuccess: (connect) {
+          watingWhenListUserEmpty = false;
           emit(state.copyWith(
               callStatus: connect ? CallStatus.connected : CallStatus.end));
         });
