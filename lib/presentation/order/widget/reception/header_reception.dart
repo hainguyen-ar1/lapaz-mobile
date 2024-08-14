@@ -67,48 +67,44 @@ class HeaderReception extends StatelessWidget {
                             typeButtonReception: TypeButtonReception.cart,
                             isSelected: !showHistory),
                       ),
-                      SizedBox(
-                        width: 50.width,
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              width: 30.width,
-                            ),
-                            Container(
-                              height: 20.height,
-                              width: 20.width,
-                              decoration: BoxDecoration(
-                                color: Colors.red,
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: MyColor.neutral100,
+                      BlocBuilder<ReceptionCubit, ReceptionState>(
+                        builder: (context, state) {
+                          var itemOrderCart = context
+                              .read<ReceptionCubit>()
+                              .state
+                              .itemOrderCart;
+                          int totalQuantity = itemOrderCart.fold(
+                              0, (sum, item) => sum + item.quantity);
+                          return totalQuantity > 0 ? SizedBox(
+                            width: 50.width,
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  width: 30.width,
                                 ),
-                              ),
-                              child:
-                                  BlocBuilder<ReceptionCubit, ReceptionState>(
-                                buildWhen: (previous, current) =>
-                                    previous.changeItemOrderCart !=
-                                    current.changeItemOrderCart,
-                                builder: (context, state) {
-                                  var itemOrderCart = context
-                                      .read<ReceptionCubit>()
-                                      .state
-                                      .itemOrderCart;
-                                  int totalQuantity = itemOrderCart.fold(
-                                      0, (sum, item) => sum + item.quantity);
-                                  return Text(
+                                Container(
+                                  height: 20.height,
+                                  width: 20.width,
+                                  decoration: BoxDecoration(
+                                    color: Colors.red,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: MyColor.neutral100,
+                                    ),
+                                  ),
+                                  child: Text(
                                     '$totalQuantity',
                                     style: MyTextStyle.weight500With(
                                             size: 12.height,
                                             lineHeight: 16.height)
                                         .copyWith(color: Colors.white),
                                     textAlign: TextAlign.center,
-                                  );
-                                },
-                              ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ):const SizedBox.shrink();
+                        },
                       )
                     ]),
                   ),

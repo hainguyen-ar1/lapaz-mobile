@@ -35,7 +35,7 @@ class HeaderIdolCall extends StatelessWidget {
                   child: state.tablets.data != null &&
                           state.tablets.data!.isNotEmpty
                       ? ListView.builder(
-                          itemCount: state.zones.data?.length ?? 0,
+                          itemCount: state.tablets.data?.length ?? 0,
                           scrollDirection: Axis.horizontal,
                           itemBuilder: ((context, index) => Padding(
                                 padding: const EdgeInsets.only(right: 8),

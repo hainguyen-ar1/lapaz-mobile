@@ -15,7 +15,7 @@ extension ValueOfKindNoti on NotificationKind {
       case NotificationKind.report:
         return SvgPicture.asset(AssetPath().icReport);
       case NotificationKind.none:
-        return SvgPicture.asset(AssetPath().icReport);
+        return const SizedBox.shrink();
     }
   }
 }

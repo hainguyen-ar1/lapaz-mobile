@@ -146,4 +146,28 @@ class AdminService extends BaseService {
             : StatusError(content: res?.message ?? MyError.getRoomAdminFailure),
         response: "");
   }
+
+  acceptNotification({required int tabletId}) async {
+     try{
+      await postWithBody(
+      api: '${buildType.name}/tablets/accept_notification?tablet_id=$tabletId',
+      body: {},
+    );
+     }catch (e) {
+      print("Error: $e");
+     }
+  }
+
+  Future<TabletItemAdmin?> getTabletItemAdmin({required int tabletId}) async {
+    try {
+      var res = await get<GetTabletAdmin>(
+        route: '${buildType.name}/tablets/notifications?tablet_id=$tabletId',
+        onConvert: (p0) => GetTabletAdmin.fromJson(p0 ?? {}),
+      );
+      return res?.data;
+    } catch (e) {
+      print("Error: $e");
+      return null;
+    }
+  }
 }

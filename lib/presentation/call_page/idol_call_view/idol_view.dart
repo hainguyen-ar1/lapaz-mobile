@@ -3,12 +3,15 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:io' show Platform;
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/data/model/call/user_mute.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 
+import '../../cubit/listen.background.call.cubit.dart';
 import 'idol_view_cubit.dart';
 
 class IdolVrmCallView extends StatefulWidget {
@@ -103,52 +106,80 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
         }
         InAppWebViewSettings initialSettings = _getInAppWebViewSettings();
         String path = _getInAppWebViewPath(state);
-        return GestureDetector(
-          onTap: () {
-            print('-----tap webview');
-          },
-          child: InAppWebView(
-            initialSettings: initialSettings,
-            initialUrlRequest: URLRequest(url: WebUri(path)),
-            // 'https://lapaz-bucket.s3.us-east-2.amazonaws.com/talent_3/index.html')),
-            onLoadStart: (controller, url) {
-              print('start webview');
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                onTap: () {
+                  print('-----tap webview');
+                },
+                child: InAppWebView(
+                  initialSettings: initialSettings,
+                  initialUrlRequest: URLRequest(url: WebUri(path)),
+                  // 'https://lapaz-bucket.s3.us-east-2.amazonaws.com/talent_3/index.html')),
+                  onLoadStart: (controller, url) {
+                    print('start webview');
 
-              print(url);
-            },
-            onWebViewCreated: (controller) {
-              _controller = controller;
-              context.read<CustomerCallCubit>().controller = controller;
-            },
-            onReceivedError: (controller, request, error) {
-              print('error webview');
+                    print(url);
+                  },
+                  onWebViewCreated: (controller) {
+                    _controller = controller;
+                    context.read<CustomerCallCubit>().controller = controller;
+                  },
+                  onReceivedError: (controller, request, error) {
+                    print('error webview');
 
-              print(error);
-            },
-            onReceivedServerTrustAuthRequest: (_, challenge) async {
-              return ServerTrustAuthResponse(
-                  action: ServerTrustAuthResponseAction.PROCEED);
-            },
-            onConsoleMessage: (controller, consoleMessage) {},
-            onLoadStop: (controller, url) {
-              print('onLoadStop webview');
-              // Future.delayed(const Duration(seconds: 3), () {
-              //   _controller?.evaluateJavascript(source: """
-              //                     window.dispatchEvent(new CustomEvent("changeVrm", {detail: ${jsonEncode({
-              //         'idolName': 'Sena_Saotome_normal.vrm',
-              //       })}}));
-              //                 """);
-              // });
-              // Future.delayed(const Duration(seconds: 10), () {
-              //   _controller?.evaluateJavascript(source: """
-              //                     window.dispatchEvent(new CustomEvent("changeBvh", {detail: ${jsonEncode({
-              //         'idolBvh': 'VRMA_04',
-              //       })}}));
-              //                 """);
-              // });
-              print(url);
-            },
-          ),
+                    print(error);
+                  },
+                  onReceivedServerTrustAuthRequest: (_, challenge) async {
+                    return ServerTrustAuthResponse(
+                        action: ServerTrustAuthResponseAction.PROCEED);
+                  },
+                  onConsoleMessage: (controller, consoleMessage) {},
+                  onLoadStop: (controller, url) {
+                    print('onLoadStop webview');
+                    // Future.delayed(const Duration(seconds: 3), () {
+                    //   _controller?.evaluateJavascript(source: """
+                    //                     window.dispatchEvent(new CustomEvent("changeVrm", {detail: ${jsonEncode({
+                    //         'idolName': 'Sena_Saotome_normal.vrm',
+                    //       })}}));
+                    //                 """);
+                    // });
+                    // Future.delayed(const Duration(seconds: 10), () {
+                    //   _controller?.evaluateJavascript(source: """
+                    //                     window.dispatchEvent(new CustomEvent("changeBvh", {detail: ${jsonEncode({
+                    //         'idolBvh': 'VRMA_04',
+                    //       })}}));
+                    //                 """);
+                    // });
+                    print(url);
+                  },
+                ),
+              ),
+            ),
+            Positioned.fill(
+                child: BlocBuilder<ListenBlackgroundCallCubit, String?>(
+              builder: (context, state) {
+                return state != null && state != ""
+                    ? CachedNetworkImage(
+                        imageUrl: state,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) => Image.asset(
+                          AssetPath().bgrSplash,
+                          fit: BoxFit.cover,
+                        ),
+                        errorWidget: (context, url, error) => Image.asset(
+                          AssetPath().bgrSplash,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    : Image.asset(
+                        AssetPath().bgrSplash,
+                        fit: BoxFit.cover,
+                      );
+              },
+            )),
+          ],
         );
       },
     );

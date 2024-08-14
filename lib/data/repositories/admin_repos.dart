@@ -69,5 +69,12 @@ class AdminRepo {
       id: id,
     );
   }
+
+  acceptNotification({required int tabletId}) async{
+    await _adminService.acceptNotification(tabletId: tabletId);
+  }
   
+  Future<TabletItemAdmin?> getTabletItemAdmin({required int tabletId}) async {
+    return await _adminService.getTabletItemAdmin(tabletId: tabletId);
+  }
 }

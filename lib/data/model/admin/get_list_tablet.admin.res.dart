@@ -17,6 +17,19 @@ class ListTabletAdmin {
   Map<String, dynamic> toJson() => _$ListTabletAdminToJson(this);
 }
 
+
+@JsonSerializable()
+class GetTabletAdmin {
+  final StatusRes? status;
+  final String? message;
+  final TabletItemAdmin? data;
+  factory GetTabletAdmin.fromJson(Map<String, dynamic> json) =>
+      _$GetTabletAdminFromJson(json);
+
+  GetTabletAdmin({this.status, this.message, this.data});
+  Map<String, dynamic> toJson() => _$GetTabletAdminToJson(this);
+}
+
 @JsonSerializable()
 class TabletItemAdmin {
   final int? id;

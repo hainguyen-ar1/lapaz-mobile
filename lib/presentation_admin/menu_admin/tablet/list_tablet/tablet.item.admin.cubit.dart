@@ -16,6 +16,7 @@ class TabletItemAdminCubit extends Cubit<TabletItemAdminCubitState> {
       : super(TabletItemAdminCubitState(
           status: TabletItemStatus.initial,
           tabletItemAdmin: tabletItemAdmin,
+          notifications: tabletItemAdmin.notifications ?? [],
         )) {
     _listenUserFirebase = adminRepo
         .listenUserFirebase(userId: tabletItemAdmin.id.toString())
@@ -28,7 +29,22 @@ class TabletItemAdminCubit extends Cubit<TabletItemAdminCubitState> {
             waitPayment: event.waitPayment,
             status: event.status,
           )));
+      getListNotification();
     });
+  }
+
+  getListNotification() async {
+    var responseGet =
+        await adminRepo.getTabletItemAdmin(tabletId: tabletItemAdmin.id ?? -1);
+    if (responseGet?.notifications != null) {
+      emit(state.copyWith(
+          status: TabletItemStatus.success,
+          notifications: responseGet?.notifications ?? []));
+    }
+  }
+
+  acceptNotification() async {
+    await adminRepo.acceptNotification(tabletId: tabletItemAdmin.id ?? -1);
   }
 
   @override
