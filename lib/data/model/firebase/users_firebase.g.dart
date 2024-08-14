@@ -13,8 +13,10 @@ UserFirebase _$UserFirebaseFromJson(Map<String, dynamic> json) => UserFirebase(
       userType: json['user_type'] as String?,
       zone: json['zone'] as String?,
       lastNotificationKind: $enumDecodeNullable(
-          _$NotificationKindEnumMap, json['last_notification_kind']),
+          _$NotificationKindEnumMap, json['last_notification_kind'],
+          unknownValue: NotificationKind.none),
       waitPayment: json['wait_payment'] as bool?,
+      paymentRequest: (json['payment_request'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$UserFirebaseToJson(UserFirebase instance) =>
@@ -27,6 +29,7 @@ Map<String, dynamic> _$UserFirebaseToJson(UserFirebase instance) =>
       'last_notification_kind':
           _$NotificationKindEnumMap[instance.lastNotificationKind],
       'wait_payment': instance.waitPayment,
+      'payment_request': instance.paymentRequest,
     };
 
 const _$StatusUserFirebaseEnumMap = {
@@ -43,4 +46,5 @@ const _$NotificationKindEnumMap = {
   NotificationKind.orderFood: 'orderFood',
   NotificationKind.staff: 'staff',
   NotificationKind.report: 'report',
+  NotificationKind.none: 'none',
 };

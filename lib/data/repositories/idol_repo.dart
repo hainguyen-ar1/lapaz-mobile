@@ -66,31 +66,41 @@ class IdolRepo {
     );
   }
 
-  Future<List<AvatarIdolModel>> getListAvatar() async{
+  Future<List<AvatarIdolModel>> getListAvatar() async {
     return await _idolServices.getListAvatar();
   }
 
-  Future<bool> changeIdol({int? idolId, required String roomId, required String idolName}) async {
-    return await _idolServices.changeIdol(idolId: idolId, roomId: roomId, idolName: idolName);
+  Future<bool> changeIdol(
+      {int? idolId, required String roomId, required String idolName}) async {
+    return await _idolServices.changeIdol(
+        idolId: idolId, roomId: roomId, idolName: idolName);
   }
 
-  Future<List<MotionIdolModel>> getListMotion(int idolId) async{
+  Future<List<MotionIdolModel>> getListMotion(int idolId) async {
     return await _idolServices.getListMotion(idolId);
   }
 
-  Future<MotionIdolModel?> uploadMotion({required String fileName, required Uint8List fileBytes, required int idolId}) async{
-     return await _idolServices.uploadMotion(fileName: fileName, fileBytes: fileBytes, idolId: idolId);
+  Future<MotionIdolModel?> uploadMotion(
+      {required String fileName,
+      required Uint8List fileBytes,
+      required int idolId}) async {
+    return await _idolServices.uploadMotion(
+        fileName: fileName, fileBytes: fileBytes, idolId: idolId);
   }
 
-  Future<BackgroundIdolModel?>  uploadBackground({required String fileName, required Uint8List fileBytes}) async{
-    return await _idolServices.uploadBackground(fileName: fileName, fileBytes: fileBytes);
+  Future<BackgroundIdolModel?> uploadBackground(
+      {required String fileName, required Uint8List fileBytes}) async {
+    return await _idolServices.uploadBackground(
+        fileName: fileName, fileBytes: fileBytes);
   }
 
-  Future<List<BackgroundIdolModel>> getListBackground() async{
+  Future<List<BackgroundIdolModel>> getListBackground() async {
     return await _idolServices.getListBackground();
   }
 
-  Future<bool>  changeBackground({int? backgroundId, required String roomId}) async{
-    return await _idolServices.changeBackground(backgroundId: backgroundId, roomId: roomId);
+  Future<bool> changeBackground(
+      {int? backgroundId, required String roomId}) async {
+    return await _idolServices.changeBackground(
+        backgroundId: backgroundId, roomId: roomId);
   }
 }

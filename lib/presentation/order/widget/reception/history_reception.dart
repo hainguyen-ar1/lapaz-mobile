@@ -31,7 +31,7 @@ class HistoryReception extends StatelessWidget {
             buildWhen: (previous, current) =>
                 previous.orderChange != current.orderChange ||
                 previous.total != current.total ||
-                previous.status!= current.status,
+                previous.status != current.status,
             builder: (context, state) {
               var data = state.orders;
               return ListView.builder(
@@ -380,8 +380,28 @@ class BottomHistoryReception extends StatelessWidget {
           content: '',
           width: 312.width,
           height: 52.height,
-          onTap: () {
-            context.pop();
+          onTap: () async {
+            context.showLoadingDialog(
+              callback: (dContext) async {
+                var res = await context.read<ReceptionCubit>().paymentLate();
+                // ignore: use_build_context_synchronously
+                dContext.pop();
+                res.when(
+                  success: (success) {
+                    context.pop();
+                    context
+                        .read<NavbarCubit>()
+                        .changeOrderStack(showOrderStack: false);
+                  },
+                  error: (error) {
+                    context.showErrorDialog(
+                      title: error.title ?? '',
+                      content: error.content ?? '',
+                    );
+                  },
+                );
+              },
+            );
           },
           child: RichText(
             textAlign: TextAlign.center,

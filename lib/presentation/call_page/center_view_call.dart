@@ -8,7 +8,6 @@ import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/repositories/firebase_repo.dart';
-import 'package:lapaz/main.dart';
 import 'package:lapaz/presentation/call_page/call_view.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';

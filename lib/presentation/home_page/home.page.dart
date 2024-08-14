@@ -33,7 +33,15 @@ class HomePage extends StatelessWidget {
           body: Container(
             child: BlocProvider(
               lazy: false,
-              create: (context) => ReceptionCubit(currentUser: context.read<AuthenticationRepository>().currentUser?.id??0),
+              create: (context) => ReceptionCubit(
+                  currentUser: context
+                          .read<AuthenticationRepository>()
+                          .currentUser
+                          ?.id ??
+                      0,
+                  paymentReq: (paymentReq) {
+                    print('---on call back paymentReq in homepage $paymentReq');
+                  }),
               child: Stack(
                 children: [
                   Positioned.fill(child:

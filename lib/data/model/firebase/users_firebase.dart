@@ -14,6 +14,7 @@ class UserFirebase {
     this.zone,
     this.lastNotificationKind,
     this.waitPayment,
+    this.paymentRequest,
   });
 
   factory UserFirebase.fromJson(Map<String, dynamic> json) =>
@@ -26,11 +27,13 @@ class UserFirebase {
   final String? userType;
   final String? zone;
 
-  @JsonKey(name: "last_notification_kind")
+  @JsonKey(
+      name: "last_notification_kind", unknownEnumValue: NotificationKind.none)
   final NotificationKind? lastNotificationKind;
   @JsonKey(name: "wait_payment")
   final bool? waitPayment;
-
+  @JsonKey(name: "payment_request")
+  final int? paymentRequest;
 
   Map<String, dynamic> toJson() => _$UserFirebaseToJson(this);
 }

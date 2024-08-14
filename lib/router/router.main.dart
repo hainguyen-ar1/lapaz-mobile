@@ -310,6 +310,12 @@ final router = GoRouter(
                     },
                     callRepo: context.read<CallRepo>(),
                     extra: extra,
+                    onStartTimer: () {
+                      context.read<TimeCallCubit>().startTimer();
+                    },
+                    onEndTimer: () {
+                      context.read<TimeCallCubit>().endTimer();
+                    },
                   ),
                   // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
                 ),
@@ -322,10 +328,10 @@ final router = GoRouter(
                   ),
                 ),
                 BlocProvider(
-                lazy: false,
-                create: (context) =>
-                    SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
-              ),
+                  lazy: false,
+                  create: (context) =>
+                      SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
+                ),
               ],
               child: IdolCallPage(
                 extra: extra,
