@@ -17,6 +17,7 @@ UserFirebase _$UserFirebaseFromJson(Map<String, dynamic> json) => UserFirebase(
           unknownValue: NotificationKind.none),
       waitPayment: json['wait_payment'] as bool?,
       paymentRequest: (json['payment_request'] as num?)?.toInt(),
+      lastOrderId: (json['last_order_id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$UserFirebaseToJson(UserFirebase instance) =>
@@ -30,6 +31,7 @@ Map<String, dynamic> _$UserFirebaseToJson(UserFirebase instance) =>
           _$NotificationKindEnumMap[instance.lastNotificationKind],
       'wait_payment': instance.waitPayment,
       'payment_request': instance.paymentRequest,
+      'last_order_id': instance.lastOrderId,
     };
 
 const _$StatusUserFirebaseEnumMap = {

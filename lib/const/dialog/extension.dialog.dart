@@ -42,75 +42,173 @@ extension ExtensionDialog on BuildContext {
     VoidCallback? onTapLv1,
     VoidCallback? onTapLv2,
     VoidCallback? onTapLv3,
+    VoidCallback? onPopScope,
     bool? canClickOutside,
   }) async {
     await showDialog(
       context: this,
       barrierDismissible: canClickOutside ?? false,
       builder: (context) {
-        return Center(
-          child: Container(
-            width: 360.width,
-            // height: 206,
-            decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(32.height)),
-            padding:
-                EdgeInsets.symmetric(horizontal: 24.width, vertical: 32.height),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: (iconTop != null) ? 32.height : 0),
-                  child: iconTop ?? const SizedBox(),
-                ),
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  style: MyTextStyle.weight500With(
-                          size: 20.height, lineHeight: 24.height)
-                      .copyWith(color: MyColor.neutral900),
-                ),
-                SizedBox(
-                  height: 32.height,
-                ),
-                Text(content,
+        return PopScope(
+          canPop: true,
+          child: Center(
+            child: Container(
+              width: 360.width,
+              // height: 206,
+              decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(32.height)),
+              padding: EdgeInsets.symmetric(
+                  horizontal: 24.width, vertical: 32.height),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                        bottom: (iconTop != null) ? 32.height : 0),
+                    child: iconTop ?? const SizedBox(),
+                  ),
+                  Text(
+                    title,
                     textAlign: TextAlign.center,
-                    style: MyTextStyle.weight400With(
-                            size: 14.height, lineHeight: 18.height)
-                        .copyWith(color: MyColor.neutral500)),
-                SizedBox(
-                  height: 32.height,
-                ),
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: (buttonLv1 != null) ? 16.height : 0),
-                  child: GestureDetector(
-                    onTap: () {
-                      onTapLv1?.call();
-                    },
-                    child: buttonLv1 ?? const SizedBox(),
+                    maxLines: 2,
+                    style: MyTextStyle.weight500With(
+                            size: 20.height, lineHeight: 24.height)
+                        .copyWith(color: MyColor.neutral900),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: (buttonLv2 != null) ? 16.height : 0),
-                  child: GestureDetector(
-                    onTap: () {
-                      onTapLv2?.call();
-                    },
-                    child: buttonLv2 ?? const SizedBox(),
+                  SizedBox(
+                    height: 32.height,
                   ),
-                ),
-                GestureDetector(
-                  onTap: () {
-                    onTapLv3?.call();
-                  },
-                  child: buttonLv3 ?? const SizedBox(),
-                ),
-              ],
+                  Text(content,
+                      textAlign: TextAlign.center,
+                      style: MyTextStyle.weight400With(
+                              size: 14.height, lineHeight: 18.height)
+                          .copyWith(color: MyColor.neutral500)),
+                  SizedBox(
+                    height: 32.height,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                        bottom: (buttonLv1 != null) ? 16.height : 0),
+                    child: GestureDetector(
+                      onTap: () {
+                        onTapLv1?.call();
+                      },
+                      child: buttonLv1 ?? const SizedBox(),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                        bottom: (buttonLv2 != null) ? 16.height : 0),
+                    child: GestureDetector(
+                      onTap: () {
+                        onTapLv2?.call();
+                      },
+                      child: buttonLv2 ?? const SizedBox(),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      onTapLv3?.call();
+                    },
+                    child: buttonLv3 ?? const SizedBox(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future showDialogVerticalPayment({
+    required String title,
+    required String content,
+    Widget? iconTop,
+    Widget? buttonLv1,
+    Widget? buttonLv2,
+    Widget? buttonLv3,
+    VoidCallback? onTapLv1,
+    VoidCallback? onTapLv2,
+    VoidCallback? onTapLv3,
+    VoidCallback? onPopScope,
+    bool? canClickOutside,
+    BuildContext? context,
+  }) async {
+    await showDialog(
+      context: this,
+      barrierDismissible: canClickOutside ?? false,
+      builder: (context) {
+        return PopScope(
+          canPop: true,
+          onPopInvoked: (didPop) {
+            onPopScope?.call();
+          },
+          child: Center(
+            child: Container(
+              width: 360.width,
+              // height: 206,
+              decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(32.height)),
+              padding: EdgeInsets.symmetric(
+                  horizontal: 24.width, vertical: 32.height),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                        bottom: (iconTop != null) ? 32.height : 0),
+                    child: iconTop ?? const SizedBox(),
+                  ),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: MyTextStyle.weight500With(
+                            size: 20.height, lineHeight: 24.height)
+                        .copyWith(color: MyColor.neutral900),
+                  ),
+                  SizedBox(
+                    height: 32.height,
+                  ),
+                  Text(content,
+                      textAlign: TextAlign.center,
+                      style: MyTextStyle.weight400With(
+                              size: 14.height, lineHeight: 18.height)
+                          .copyWith(color: MyColor.neutral500)),
+                  SizedBox(
+                    height: 32.height,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                        bottom: (buttonLv1 != null) ? 16.height : 0),
+                    child: GestureDetector(
+                      onTap: () {
+                        onTapLv1?.call();
+                      },
+                      child: buttonLv1 ?? const SizedBox(),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                        bottom: (buttonLv2 != null) ? 16.height : 0),
+                    child: GestureDetector(
+                      onTap: () {
+                        onTapLv2?.call();
+                      },
+                      child: buttonLv2 ?? const SizedBox(),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      onTapLv3?.call();
+                    },
+                    child: buttonLv3 ?? const SizedBox(),
+                  ),
+                ],
+              ),
             ),
           ),
         );

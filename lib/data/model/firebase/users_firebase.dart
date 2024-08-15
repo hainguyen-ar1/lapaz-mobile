@@ -6,16 +6,16 @@ part 'users_firebase.g.dart';
 
 @JsonSerializable()
 class UserFirebase {
-  UserFirebase({
-    this.id,
-    this.status,
-    this.store,
-    this.userType,
-    this.zone,
-    this.lastNotificationKind,
-    this.waitPayment,
-    this.paymentRequest,
-  });
+  UserFirebase(
+      {this.id,
+      this.status,
+      this.store,
+      this.userType,
+      this.zone,
+      this.lastNotificationKind,
+      this.waitPayment,
+      this.paymentRequest,
+      this.lastOrderId});
 
   factory UserFirebase.fromJson(Map<String, dynamic> json) =>
       _$UserFirebaseFromJson(json);
@@ -34,6 +34,8 @@ class UserFirebase {
   final bool? waitPayment;
   @JsonKey(name: "payment_request")
   final int? paymentRequest;
+  @JsonKey(name: 'last_order_id')
+  final int? lastOrderId;
 
   Map<String, dynamic> toJson() => _$UserFirebaseToJson(this);
 }
