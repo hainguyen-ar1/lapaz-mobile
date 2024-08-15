@@ -39,8 +39,10 @@ class ReceptionCubit extends Cubit<ReceptionState> {
   final int currentUser;
   late StreamSubscription<int> streamListenUserLastOrder;
   final Function(int) paymentReq;
-  ReceptionCubit({required this.currentUser, required this.paymentReq})
-      : super(ReceptionState(
+  ReceptionCubit({
+    required this.currentUser,
+    required this.paymentReq,
+  }) : super(ReceptionState(
           status: ReceptionStatus.loading,
           showHistory: false,
           itemOrderCart: const [],
@@ -53,6 +55,9 @@ class ReceptionCubit extends Cubit<ReceptionState> {
           listSearchChange: 1,
           paymentResult: PaymentResult(isSuccess: false),
           ableShowPaymentDialog: false,
+          showPaymentDialog: false,
+          lastOrder: 0,
+          reqPayment: 0,
         )) {
     getHistoryOrder();
     textController.addListener(() {
@@ -70,12 +75,6 @@ class ReceptionCubit extends Cubit<ReceptionState> {
         .listen((event) {
       getHistoryOrder();
     });
-
-    _orderReposisotry
-        .listenUserFirebase(userId: currentUser.toString())
-        .listen((event) {
-      print('---ReceptionCubit listenUserFirebase: ${event.paymentRequest}');
-    });
   }
 
   @override
@@ -85,6 +84,41 @@ class ReceptionCubit extends Cubit<ReceptionState> {
     focusNode.dispose();
     debounce?.cancel();
     return super.close();
+  }
+
+  copyWithOutside(
+      {ReceptionStatus? status,
+      bool? showHistory,
+      List<ItemOrderCart>? itemOrderCart,
+      int? changeItemOrderCart,
+      List<OrderHistory>? orders,
+      int? orderChange,
+      int? total,
+      bool? showBoxSearch,
+      List<DataSearchPrduct>? listSearch,
+      int? listSearchChange,
+      PaymentResult? paymentResult,
+      bool? ableShowPaymentDialog,
+      bool? showPaymentDialog,
+      int? lastOrder,
+      int? reqPayment}) {
+    emit(state.copyWith(
+      status: status,
+      showHistory: showHistory,
+      itemOrderCart: itemOrderCart,
+      changeItemOrderCart: changeItemOrderCart,
+      orders: orders,
+      orderChange: orderChange,
+      total: total,
+      showBoxSearch: showBoxSearch,
+      listSearch: listSearch,
+      listSearchChange: listSearchChange,
+      paymentResult: paymentResult,
+      ableShowPaymentDialog: ableShowPaymentDialog,
+      showPaymentDialog: showPaymentDialog,
+      lastOrder: lastOrder,
+      reqPayment: reqPayment,
+    ));
   }
 
   Future<void> _receiveFromMainActivity(MethodCall call) async {
@@ -304,5 +338,9 @@ class ReceptionCubit extends Cubit<ReceptionState> {
         onFailure();
       },
     );
+  }
+
+  updateStatusShowDialogPayment({required bool show}) {
+    emit(state.copyWith(showPaymentDialog: show));
   }
 }

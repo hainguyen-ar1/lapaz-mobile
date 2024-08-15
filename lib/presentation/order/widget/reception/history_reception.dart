@@ -306,6 +306,9 @@ class BottomHistoryReception extends StatelessWidget {
                         SimpleButton(
                             type: TypeSimpButton.orange,
                             onTap: () {
+                              context
+                                  .read<ReceptionCubit>()
+                                  .updateStatusShowDialogPayment(show: true);
                               showPopupConfirmPayment(
                                   context: context, total: state.total);
                               // _callSquareFunction(
@@ -329,129 +332,6 @@ class BottomHistoryReception extends StatelessWidget {
             });
       },
     );
-  }
-
-  void showPopupConfirmPayment(
-      {required BuildContext context, required int total}) async {
-    context.showDialogVertical(
-        title: StringContent.paymentTitle.text,
-        content: StringContent.chooseMethodPayment.text,
-        canClickOutside: true,
-        buttonLv1: SimpleButton(
-          type: TypeSimpButton.orange,
-          content: ' \n ',
-          width: 312.width,
-          height: 52.height,
-          onTap: () {
-            context.pop();
-            var listOrder = toNoteSquare(
-                orders: context.read<ReceptionCubit>().state.orders);
-            print('--listOrder: ${listOrder}');
-            List<String> jsonStringList = listOrder.map((item) {
-              Map<String, dynamic> jsonMap = item.toJson();
-              return jsonEncode(jsonMap);
-            }).toList();
-
-            print('---jsonStringList : ${jsonStringList.toString()}');
-            _callSquareFunction(
-                total: total,
-                listItems: jsonStringList.toString(),
-                context: context);
-          },
-          child: RichText(
-            textAlign: TextAlign.center,
-            text: TextSpan(
-              children: <TextSpan>[
-                TextSpan(
-                  text: '${StringContent.paymentNow.text}\n',
-                  style: MyTextStyle.weight700With(
-                      size: 16.height, lineHeight: 23.height),
-                ),
-                TextSpan(
-                    text: StringContent.dontCash.text,
-                    style: MyTextStyle.weight700With(
-                        size: 12.height, lineHeight: 17.height)),
-              ],
-            ),
-          ),
-        ),
-        buttonLv2: SimpleButton(
-          type: TypeSimpButton.orange2,
-          content: '',
-          width: 312.width,
-          height: 52.height,
-          onTap: () async {
-            context.showLoadingDialog(
-              callback: (dContext) async {
-                var res = await context.read<ReceptionCubit>().paymentLate();
-                // ignore: use_build_context_synchronously
-                dContext.pop();
-                res.when(
-                  success: (success) {
-                    context.pop();
-                    context
-                        .read<NavbarCubit>()
-                        .changeOrderStack(showOrderStack: false);
-                  },
-                  error: (error) {
-                    context.showErrorDialog(
-                      title: error.title ?? '',
-                      content: error.content ?? '',
-                    );
-                  },
-                );
-              },
-            );
-          },
-          child: RichText(
-            textAlign: TextAlign.center,
-            text: TextSpan(
-              children: <TextSpan>[
-                TextSpan(
-                  text: '${StringContent.paymentAfter.text}\n',
-                  style: MyTextStyle.weight700With(
-                      size: 16.height, lineHeight: 23.height),
-                ),
-                TextSpan(
-                    text: StringContent.needCash.text,
-                    style: MyTextStyle.weight700With(
-                        size: 12.height, lineHeight: 17.height)),
-              ],
-            ),
-          ),
-        ),
-        buttonLv3: WrapDisableMultiClick(
-          onTap: () {
-            context.pop();
-          },
-          child: Text(
-            StringContent.cancel.text,
-            style: MyTextStyle.weight700With(
-                    size: 16.height, lineHeight: 23.height)
-                .copyWith(color: MyColor.error500),
-          ),
-        ));
-  }
-
-  Future<void> _callSquareFunction(
-      {required int total,
-      required String listItems,
-      required BuildContext context}) async {
-    try {
-      final Map<String, dynamic> arguments = {
-        'total': total,
-        'listItems': listItems,
-      };
-      final String mapArgument = jsonEncode(arguments);
-
-      final String result = await context
-          .read<ReceptionCubit>()
-          .platform
-          .invokeMethod('callSquareFunction', mapArgument);
-      print('---invokeMethod: $result');
-    } on PlatformException catch (e) {
-      print("Failed to call Square function: '${e.message}'.");
-    }
   }
 
   void showPaymentResultSuccess(
@@ -509,7 +389,7 @@ class BottomHistoryReception extends StatelessWidget {
             }).toList();
 
             print('---jsonStringList : ${jsonListNote.toString()}');
-            _callSquareFunction(
+            callSquareFunction(
                 total: context.read<ReceptionCubit>().totalPaid,
                 context: context,
                 listItems: jsonListNote.toString());
@@ -542,4 +422,170 @@ List<ItemOrderSquare> toNoteSquare({required List<OrderHistory>? orders}) {
     });
   });
   return items;
+}
+
+void showPopupConfirmPayment(
+    {required BuildContext context, required int total}) async {
+  context.showDialogVerticalPayment(
+    title: StringContent.paymentTitle.text,
+    content: StringContent.chooseMethodPayment.text,
+    canClickOutside: false,
+    buttonLv1: SimpleButton(
+      type: TypeSimpButton.orange,
+      content: ' \n ',
+      width: 312.width,
+      height: 52.height,
+      onTap: () {
+        context
+            .read<ReceptionCubit>()
+            .updateStatusShowDialogPayment(show: false);
+        context.pop();
+        var listOrder =
+            toNoteSquare(orders: context.read<ReceptionCubit>().state.orders);
+        print('--listOrder: ${listOrder}');
+        // List<String> jsonStringList = listOrder.map((item) {
+        //   Map<String, dynamic> jsonMap = item.toJson();
+        //   return jsonEncode(jsonMap);
+        // }).toList();
+
+        // print('---jsonStringList : ${jsonStringList.toString()}');
+        // callSquareFunction(
+        //     total: total,
+        //     listItems: jsonStringList.toString(),
+        //     context: context);
+        List<String> jsonStringList = listOrder.map((item) {
+          Map<String, dynamic> jsonMap = item.toJson();
+          return jsonEncode(jsonMap);
+        }).toList();
+
+        String finalJsonString = '[';
+        int currentLength = finalJsonString.length;
+
+        for (int i = 0; i < jsonStringList.length; i++) {
+          String jsonItem = jsonStringList[i];
+
+          // Kiểm tra nếu thêm item này vào sẽ vượt quá 500 ký tự
+          if (currentLength + jsonItem.length + 1 > 500) {
+            break; // Dừng lại nếu vượt quá 500 ký tự
+          }
+
+          // Thêm item vào chuỗi JSON
+          if (i > 0) {
+            finalJsonString +=
+                ','; // Thêm dấu phẩy nếu không phải item đầu tiên
+          }
+          finalJsonString += jsonItem;
+          currentLength = finalJsonString.length;
+        }
+
+        finalJsonString += ']';
+
+        print('---finalJsonString: ${finalJsonString}');
+
+        callSquareFunction(
+          total: total,
+          listItems: finalJsonString,
+          context: context,
+        );
+      },
+      child: RichText(
+        textAlign: TextAlign.center,
+        text: TextSpan(
+          children: <TextSpan>[
+            TextSpan(
+              text: '${StringContent.paymentNow.text}\n',
+              style: MyTextStyle.weight700With(
+                  size: 16.height, lineHeight: 23.height),
+            ),
+            TextSpan(
+                text: StringContent.dontCash.text,
+                style: MyTextStyle.weight700With(
+                    size: 12.height, lineHeight: 17.height)),
+          ],
+        ),
+      ),
+    ),
+    buttonLv2: SimpleButton(
+      type: TypeSimpButton.orange2,
+      content: '',
+      width: 312.width,
+      height: 52.height,
+      onTap: () async {
+        context.showLoadingDialog(
+          callback: (dContext) async {
+            var res = await context.read<ReceptionCubit>().paymentLate();
+            // ignore: use_build_context_synchronously
+            dContext.pop();
+            res.when(
+              success: (success) {
+                context
+                    .read<NavbarCubit>()
+                    .changeOrderStack(showOrderStack: false);
+                context.pop();
+              },
+              error: (error) {
+                context.showErrorDialog(
+                  title: error.title ?? '',
+                  content: error.content ?? '',
+                );
+              },
+            );
+          },
+        );
+      },
+      child: RichText(
+        textAlign: TextAlign.center,
+        text: TextSpan(
+          children: <TextSpan>[
+            TextSpan(
+              text: '${StringContent.paymentAfter.text}\n',
+              style: MyTextStyle.weight700With(
+                  size: 16.height, lineHeight: 23.height),
+            ),
+            TextSpan(
+                text: StringContent.needCash.text,
+                style: MyTextStyle.weight700With(
+                    size: 12.height, lineHeight: 17.height)),
+          ],
+        ),
+      ),
+    ),
+    buttonLv3: WrapDisableMultiClick(
+      onTap: () {
+        context.pop();
+        context
+            .read<ReceptionCubit>()
+            .updateStatusShowDialogPayment(show: false);
+      },
+      child: Text(
+        StringContent.cancel.text,
+        style: MyTextStyle.weight700With(size: 16.height, lineHeight: 23.height)
+            .copyWith(color: MyColor.error500),
+      ),
+    ),
+    onPopScope: () {
+      context.read<ReceptionCubit>().updateStatusShowDialogPayment(show: false);
+    },
+  );
+}
+
+Future<void> callSquareFunction(
+    {required int total,
+    required String listItems,
+    required BuildContext context}) async {
+  try {
+    final Map<String, dynamic> arguments = {
+      'total': total,
+      'listItems': listItems,
+    };
+    final String mapArgument = jsonEncode(arguments);
+
+    final String result = await context
+        .read<ReceptionCubit>()
+        .platform
+        .invokeMethod('callSquareFunction', mapArgument);
+    print('---invokeMethod: $result');
+  } on PlatformException catch (e) {
+    print("Failed to call Square function: '${e.message}'.");
+  }
 }

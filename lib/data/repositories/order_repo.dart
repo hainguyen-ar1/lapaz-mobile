@@ -36,6 +36,18 @@ class OrderReposisotry {
     });
   }
 
+  Future<UserFirebase> getUserFirebase({required String userId}) async {
+    final snapshot = await _collectionUser
+        .doc(userId)
+        .withConverter(
+            fromFirestore: (snapshot, option) =>
+                UserFirebase.fromJson(snapshot.data() ?? {}),
+            toFirestore: (user, option) => user.toJson())
+        .get();
+
+    return snapshot.data() ?? UserFirebase();
+  }
+
   Future<ResponseModel<SimpResponse>> getDishe() async {
     return await _orderService.getDishe();
   }

@@ -13,6 +13,9 @@ class ReceptionState extends Equatable {
   final int listSearchChange;
   final PaymentResult paymentResult;
   final bool ableShowPaymentDialog;
+  final bool showPaymentDialog;
+  final int lastOrder;
+  final int reqPayment;
 
   const ReceptionState({
     required this.status,
@@ -27,6 +30,9 @@ class ReceptionState extends Equatable {
     required this.listSearchChange,
     required this.paymentResult,
     required this.ableShowPaymentDialog,
+    required this.showPaymentDialog,
+    required this.lastOrder,
+    required this.reqPayment,
   });
 
   @override
@@ -43,37 +49,44 @@ class ReceptionState extends Equatable {
         listSearchChange,
         paymentResult,
         ableShowPaymentDialog,
+        showPaymentDialog,
+        lastOrder,
+        reqPayment,
       ];
 
-  ReceptionState copyWith({
-    ReceptionStatus? status,
-    bool? showHistory,
-    List<ItemOrderCart>? itemOrderCart,
-    int? changeItemOrderCart,
-    List<OrderHistory>? orders,
-    int? orderChange,
-    int? total,
-    bool? showBoxSearch,
-    List<DataSearchPrduct>? listSearch,
-    int? listSearchChange,
-    PaymentResult? paymentResult,
-    bool? ableShowPaymentDialog,
-  }) {
+  ReceptionState copyWith(
+      {ReceptionStatus? status,
+      bool? showHistory,
+      List<ItemOrderCart>? itemOrderCart,
+      int? changeItemOrderCart,
+      List<OrderHistory>? orders,
+      int? orderChange,
+      int? total,
+      bool? showBoxSearch,
+      List<DataSearchPrduct>? listSearch,
+      int? listSearchChange,
+      PaymentResult? paymentResult,
+      bool? ableShowPaymentDialog,
+      bool? showPaymentDialog,
+      int? lastOrder,
+      int? reqPayment}) {
     return ReceptionState(
-      status: status ?? this.status,
-      showHistory: showHistory ?? this.showHistory,
-      itemOrderCart: itemOrderCart ?? this.itemOrderCart,
-      changeItemOrderCart: changeItemOrderCart ?? this.changeItemOrderCart,
-      orders: orders ?? this.orders,
-      orderChange: orderChange ?? this.orderChange,
-      total: total ?? this.total,
-      showBoxSearch: showBoxSearch ?? this.showBoxSearch,
-      listSearch: listSearch ?? this.listSearch,
-      listSearchChange: listSearchChange ?? this.listSearchChange,
-      paymentResult: paymentResult ?? this.paymentResult,
-      ableShowPaymentDialog:
-          ableShowPaymentDialog ?? this.ableShowPaymentDialog,
-    );
+        status: status ?? this.status,
+        showHistory: showHistory ?? this.showHistory,
+        itemOrderCart: itemOrderCart ?? this.itemOrderCart,
+        changeItemOrderCart: changeItemOrderCart ?? this.changeItemOrderCart,
+        orders: orders ?? this.orders,
+        orderChange: orderChange ?? this.orderChange,
+        total: total ?? this.total,
+        showBoxSearch: showBoxSearch ?? this.showBoxSearch,
+        listSearch: listSearch ?? this.listSearch,
+        listSearchChange: listSearchChange ?? this.listSearchChange,
+        paymentResult: paymentResult ?? this.paymentResult,
+        ableShowPaymentDialog:
+            ableShowPaymentDialog ?? this.ableShowPaymentDialog,
+        showPaymentDialog: showPaymentDialog ?? this.showPaymentDialog,
+        lastOrder: lastOrder ?? this.lastOrder,
+        reqPayment: reqPayment ?? this.reqPayment);
   }
 }
 
