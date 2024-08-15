@@ -77,4 +77,8 @@ class AdminRepo {
   Future<TabletItemAdmin?> getTabletItemAdmin({required int tabletId}) async {
     return await _adminService.getTabletItemAdmin(tabletId: tabletId);
   }
+
+  callKitchen({required int tabletId}) async{
+    await _adminService.callKitchen(tabletId: tabletId);
+  }
 }

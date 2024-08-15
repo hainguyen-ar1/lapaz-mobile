@@ -148,4 +148,8 @@ class CallAdminCubit extends Cubit<CallAdminState> {
     callRepo.changeMic(micOn: !state.micOn);
     emit(state.copyWith(micOn: !state.micOn));
   }
+
+  callKitchen({required int tabletId}) async{
+     await adminRepo.callKitchen(tabletId: tabletId);
+  }
 }

@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -12,11 +10,15 @@ import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation/share_widget/simp_button_icon.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/upload_profile_idol/upload.profile.idol.page.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'widget_show_chat/widget.show.chat.cubit.dart';
+import 'widget_show_chat/widget.show.chat.dart';
 
 class BottomCallPageIdol extends StatelessWidget {
   final String tabletId;
@@ -132,22 +134,15 @@ class BottomCallPageIdol extends StatelessWidget {
           SizedBox(
             width: 16.width,
           ),
-          SimpleButtonIcon(
-            type: TypeSimpButton.orange2,
-            content: StringContent.connectAdmin.text,
-            width: 147.width,
-            icon: SvgPicture.asset(
-              AssetPath().icMess,
-              width: 24.width,
-              height: 24.height,
-            ),
-            paddingIconText: 8.width,
-            paddingHorizontal: 24.width,
-            height: 52.height,
-            onTap: () {
-              print('---to chat');
-              context.read<ManagerIdolCubit>().changeShowChat();
-            },
+          BlocProvider(
+            lazy: false,
+            create: (context) => WidgetShowChatCubit(
+                currenUserId:
+                    context.read<AuthenticationRepository>().currentUser?.id ??
+                        -1,
+                tabletId: context.read<ManagerIdolCubit>().tabletId,
+                idolRepo: context.read<ManagerIdolCubit>().idolRepo),
+            child: const WidgetShowChat(),
           ),
         ],
       ),

@@ -103,4 +103,12 @@ class IdolRepo {
     return await _idolServices.changeBackground(
         backgroundId: backgroundId, roomId: roomId);
   }
+
+  callKitchen({required int tabletId}) async {
+    await _idolServices.callKitchen(tabletId: tabletId);
+  }
+
+  report({required int tabletId}) async{
+    await _idolServices.report(tabletId: tabletId);
+  }
 }

@@ -111,4 +111,12 @@ class ManagerIdolCubit extends Cubit<ManagerIdolState> {
       isShowOrder: !state.isShowOrder,
     ));
   }
+
+  callKitchen() async {
+    await idolRepo.callKitchen(tabletId: tabletId);
+  }
+
+  report() async {
+    await idolRepo.report(tabletId: tabletId);
+  }
 }

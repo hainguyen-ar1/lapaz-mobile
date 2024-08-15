@@ -47,6 +47,9 @@ class ItemConversation {
   final bool? isLocalMessage;
   @JsonKey(defaultValue: false)
   final bool? read;
+  @JsonKey(name: 'viewers')
+  final List<int>? viewers;
+  
   factory ItemConversation.fromJson(Map<String, dynamic> json) =>
       _$ItemConversationFromJson(json);
 
@@ -62,7 +65,8 @@ class ItemConversation {
       this.sendStatus,
       this.isLocalMessage,
       this.read,
-      this.documentsVoice});
+      this.documentsVoice,
+      this.viewers});
   ItemConversation copyWith(
       {int? id,
       int? userId,
@@ -75,7 +79,8 @@ class ItemConversation {
       SendStatus? sendStatus,
       bool? isLocalMessage,
       bool? read,
-      List<String>? documentsVoice}) {
+      List<String>? documentsVoice,
+      List<int>? viewers}) {
     return ItemConversation(
       id: id ?? this.id,
       userId: userId ?? this.userId,
@@ -89,6 +94,7 @@ class ItemConversation {
       isLocalMessage: isLocalMessage ?? this.isLocalMessage,
       read: read ?? this.read,
       documentsVoice: documentsVoice ?? this.documentsVoice,
+      viewers: viewers ?? this.viewers,
     );
   }
 

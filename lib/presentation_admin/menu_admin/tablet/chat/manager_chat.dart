@@ -1,8 +1,12 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/component/error/error.cubit.dart';
+import 'package:lapaz/const/component/loading/loading.cubit.dart';
+import 'package:lapaz/const/component/toast/toast.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
@@ -182,7 +186,12 @@ class _ManagerChatState extends State<ManagerChat>
                     icon: SvgPicture.asset(AssetPath().icCheff),
                     paddingIconText: 8.height,
                     height: 76.height,
-                    onTap: () {},
+                    onTap: () async {
+                      context.read<LoadingCubit>().makeLoading(seconds: 10);
+                      await context.read<CallAdminCubit>().callKitchen(tabletId: tabletId);
+                      showToast(context: context, color: const Color(0xFFCEF6CA), timeHint: 5, msg: StringContent.notifyCallKitchenSuccess.text);
+                      context.read<LoadingCubit>().makeNoneLoading();
+                    },
                     enable: true,
                   ),
                 ],
