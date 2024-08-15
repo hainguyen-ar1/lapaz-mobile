@@ -31,6 +31,7 @@ class TimerHoldingAdmin {
             onTap: () async {
               context.read<LoadingCubit>().makeLoading(seconds: 10);
               await context.read<TabletChatRepo>().cleanTable();
+              context.read<TabletConversationCubit>().cleanMessageLocal();
               context.read<LoadingCubit>().makeNoneLoading();
               context.pop();
             },

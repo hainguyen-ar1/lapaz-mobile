@@ -33,7 +33,7 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
           tabletChatRepo.initForNewMess(
               roomId: '${response.chatRoom?.id!}',
               onNewMess: (newMess) {
-                if (newMess.userId != currentUserId) {
+                if (newMess.userId != currentUserId && newMess.id != 0) {
                   _addNewMess(newMess: newMess);
                 }
               });
@@ -165,9 +165,13 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
 
   cleanMessage() async {
     var check = await tabletChatRepo.cleanMessage();
-    if(check){
+    if (check) {
       emit(state.copyWith(conversations: []));
     }
+  }
+
+  cleanMessageLocal() {
+    emit(state.copyWith(conversations: []));
   }
 
   @override
