@@ -317,7 +317,7 @@ class BottomHistoryReception extends StatelessWidget {
                               //     context: context);
                             },
                             content: StringContent.payment.text,
-                            enable: state.total > 0,
+                            enable: state.orders.isNotEmpty,
                             textStyle: MyTextStyle.weight700With(
                                     size: 20.height, lineHeight: 24.height)
                                 .copyWith(color: Colors.white),
