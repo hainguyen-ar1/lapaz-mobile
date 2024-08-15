@@ -21,7 +21,8 @@ class TabletChatService extends BaseService {
       {required int page}) async {
     try {
       var res = await get(
-        route: 'tablet/messages?page=$page',
+        route: 'tablet/messages',
+        // route: 'tablet/messages?page=$page',
         onConvert: (p0) => GetConversationRes.fromJson(p0 ?? {}),
       );
       return WrapResponse(

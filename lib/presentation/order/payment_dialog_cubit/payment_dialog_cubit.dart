@@ -18,10 +18,7 @@ class PaymentDialogCubit extends Cubit<PaymentDialogState> {
     required this.receptionCubit,
     required this.currentUser,
   }) : super(const PaymentDialogState()) {
-    if (firstInit) {
-      initLastOrderAndReqPayment();
-      firstInit = false;
-    }
+    initLastOrderAndReqPayment();
   }
 
   initLastOrderAndReqPayment() async {
@@ -36,21 +33,26 @@ class PaymentDialogCubit extends Cubit<PaymentDialogState> {
         .listenUserFirebase(userId: currentUser.toString())
         .listen((event) {
       print('---ReceptionCubit listenUserFirebase: ${event.paymentRequest}');
-      if (!receptionCubit.state.showPaymentDialog &&
-          event.paymentRequest != receptionCubit.state.reqPayment) {
-        //show dialog payment
-        onPaymentReq(receptionCubit.state.total);
-        print('---show dialog payment');
-        receptionCubit.copyWithOutside(
-            showPaymentDialog: true, reqPayment: event.paymentRequest);
-      }
-      if (receptionCubit.state.showPaymentDialog &&
-          event.lastOrderId != receptionCubit.state.lastOrder) {
-        //close dialog payment
-        cancelPaymentReq();
-        print('---close dialog payment');
-        receptionCubit.copyWithOutside(
-            showPaymentDialog: false, lastOrder: event.lastOrderId);
+
+      if (firstInit) {
+        firstInit = false;
+      } else {
+        if (!receptionCubit.state.showPaymentDialog &&
+            event.paymentRequest != receptionCubit.state.reqPayment) {
+          //show dialog payment
+          onPaymentReq(receptionCubit.state.total);
+          print('---show dialog payment');
+          receptionCubit.copyWithOutside(
+              showPaymentDialog: true, reqPayment: event.paymentRequest);
+        }
+        if (receptionCubit.state.showPaymentDialog &&
+            event.lastOrderId != receptionCubit.state.lastOrder) {
+          //close dialog payment
+          cancelPaymentReq();
+          print('---close dialog payment');
+          receptionCubit.copyWithOutside(
+              showPaymentDialog: false, lastOrder: event.lastOrderId);
+        }
       }
     });
   }
