@@ -210,4 +210,26 @@ class IdolServices extends BaseService {
       return false;
     }
   }
+
+  callKitchen({required int tabletId}) async {
+    try {
+      await postWithBody(
+        api: '${buildType.name}/tablets/call_kitchen?tablet_id=$tabletId',
+        body: {},
+      );
+    } catch (e) {
+      print("Error: $e");
+    }
+  }
+
+  report({required int tabletId}) async{
+    try {
+      await postWithBody(
+        api: '${buildType.name}/tablets/report?tablet_id=$tabletId',
+        body: {},
+      );
+    } catch (e) {
+      print("Error: $e");
+    }
+  }
 }

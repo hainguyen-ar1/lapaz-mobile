@@ -159,4 +159,6 @@ class StringContent {
   static var titleImageUpload = StringRegion(jp: "アバターの写真");
   static var requireUploadFile = StringRegion(jp: "ファイルのアップロードは必須です");
   static var uploadMotion = StringRegion(jp: "アップロード済みモーション");
+  static var notifyReportSuccess = StringRegion(jp: "マネージャーにトラブルベルしました！");
+  static var notifyCallKitchenSuccess = StringRegion(jp: "キッチンにベルしました！");
 }

@@ -58,10 +58,6 @@ class HeaderHomePageAdmin extends StatelessWidget {
                     },
                   ),
                 ),
-                const SizedBox(
-                  width: 20,
-                ),
-                const Text('Admin Home Page'),
               ],
             ),
           ),

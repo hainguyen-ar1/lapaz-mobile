@@ -170,4 +170,15 @@ class AdminService extends BaseService {
       return null;
     }
   }
+
+  callKitchen({required int tabletId}) async {
+    try {
+      await postWithBody(
+        api: '${buildType.name}/tablets/call_kitchen?tablet_id=$tabletId',
+        body: {},
+      );
+    } catch (e) {
+      print("Error: $e");
+    }
+  }
 }

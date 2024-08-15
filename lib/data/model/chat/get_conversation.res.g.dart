@@ -53,6 +53,9 @@ ItemConversation _$ItemConversationFromJson(Map<String, dynamic> json) =>
       documentsVoice: (json['documents_voice'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      viewers: (json['viewers'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList(),
     );
 
 Map<String, dynamic> _$ItemConversationToJson(ItemConversation instance) =>
@@ -69,6 +72,7 @@ Map<String, dynamic> _$ItemConversationToJson(ItemConversation instance) =>
       'sendStatus': _$SendStatusEnumMap[instance.sendStatus],
       'isLocalMessage': instance.isLocalMessage,
       'read': instance.read,
+      'viewers': instance.viewers,
     };
 
 const _$MessageTypeEnumMap = {
