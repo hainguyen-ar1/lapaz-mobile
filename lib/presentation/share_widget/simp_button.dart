@@ -28,7 +28,9 @@ class SimpleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WrapDisableMultiClick(
-      onTap: onTap,
+      onTap: () {
+        if (enable ?? true) onTap();
+      },
       child: Container(
         width: width,
         height: height,
