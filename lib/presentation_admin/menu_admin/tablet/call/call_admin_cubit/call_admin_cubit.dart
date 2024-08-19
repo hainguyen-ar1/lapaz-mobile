@@ -58,6 +58,14 @@ class CallAdminCubit extends Cubit<CallAdminState> {
       }
     });
   }
+
+  @override
+  Future<void> close() {
+    callRepo.endCallAgora();
+    endCall(onSuccess: () {}, onError: (error) {});
+    return super.close();
+  }
+
   Stream<RoomCallFirebase> listenRoomFirebase({required String roomId}) {
     return _collectionRoom
         .doc(roomId)
@@ -149,7 +157,7 @@ class CallAdminCubit extends Cubit<CallAdminState> {
     emit(state.copyWith(micOn: !state.micOn));
   }
 
-  callKitchen({required int tabletId}) async{
-     await adminRepo.callKitchen(tabletId: tabletId);
+  callKitchen({required int tabletId}) async {
+    await adminRepo.callKitchen(tabletId: tabletId);
   }
 }

@@ -8,6 +8,8 @@ import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/conversation_global.repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
+import 'package:lapaz/presentation/call_page/idol_call_view/idol_view_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/conversation_order.page.dart';
@@ -35,188 +37,200 @@ class IdolCallPage extends StatelessWidget {
             previous.isShowChat != current.isShowChat ||
             previous.isShowOrder != current.isShowOrder,
         builder: (showContext, showState) {
-          return BlocBuilder<CallIdolCubit, CallIdolState>(
-            buildWhen: (previous, current) =>
-                previous != current &&
-                previous.callStatus != current.callStatus,
-            builder: (context, state) {
-              return Row(
-                children: [
-                  const LeftMenuIdolCall(),
-                  Expanded(
-                    child: Stack(
-                      children: [
-                        SizedBox(
-                          width: 1844.width,
-                          height: double.infinity,
-                          child: Column(
-                            children: [
-                              HeaderIdolCall(extra: extra),
-                              Expanded(
-                                  child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 24.width,
-                                          vertical: 24.height),
-                                      child: Column(
-                                        children: [
-                                          SizedBox(
-                                            height: 40.height,
-                                            child: Row(
-                                              children: [
-                                                Text(
-                                                  extra.tabletName,
-                                                  style:
-                                                      MyTextStyle.weight500With(
-                                                              size: 24.height,
-                                                              lineHeight:
-                                                                  29.height)
-                                                          .copyWith(
-                                                              color:
-                                                                  Colors.black),
-                                                ),
-                                                SizedBox(
-                                                  width: 24.width,
-                                                ),
-                                                Container(
-                                                  height: 40.height,
-                                                  width: 88.width,
-                                                  alignment: Alignment.center,
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.white,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            12),
-                                                    border: Border.all(
-                                                      color: MyColor.primary500,
-                                                      width: 2,
-                                                    ),
-                                                  ),
-                                                  child: Text(
-                                                    StringContent
-                                                        .switchTable.text,
+          return PopScope(
+            canPop: true,
+            onPopInvoked: (didPop) {
+              // print('---didpop: $didPop');
+              context.read<CallIdolCubit>().close();
+            },
+            child: BlocBuilder<CallIdolCubit, CallIdolState>(
+              buildWhen: (previous, current) =>
+                  previous != current &&
+                  previous.callStatus != current.callStatus,
+              builder: (context, state) {
+                return Row(
+                  children: [
+                    const LeftMenuIdolCall(),
+                    Expanded(
+                      child: Stack(
+                        children: [
+                          SizedBox(
+                            width: 1844.width,
+                            height: double.infinity,
+                            child: Column(
+                              children: [
+                                HeaderIdolCall(extra: extra),
+                                Expanded(
+                                    child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 24.width,
+                                            vertical: 24.height),
+                                        child: Column(
+                                          children: [
+                                            SizedBox(
+                                              height: 40.height,
+                                              child: Row(
+                                                children: [
+                                                  Text(
+                                                    extra.tabletName,
                                                     style: MyTextStyle
-                                                            .weight700With(
-                                                                size: 14.height,
+                                                            .weight500With(
+                                                                size: 24.height,
                                                                 lineHeight:
-                                                                    20.height)
+                                                                    29.height)
                                                         .copyWith(
-                                                            color: MyColor
-                                                                .primary500),
+                                                            color:
+                                                                Colors.black),
                                                   ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            height: 24.height,
-                                          ),
-                                          SizedBox(
-                                            height: 808.height,
-                                            width: 1368.width,
-                                            child: IdolCallView(
-                                                inCalling: inCalling),
-                                          ),
-                                          SizedBox(
-                                            height: 24.height,
-                                          ),
-                                          BottomCallPageIdol(
-                                            tabletId: '${extra.tabletId}',
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    width: 428.width,
-                                    height: double.infinity,
-                                    decoration: const BoxDecoration(
-                                        border: Border(
-                                            left: BorderSide(
-                                                color: MyColor.neutral100,
-                                                width: 1))),
-                                    child: RepositoryProvider(
-                                      create: (context) =>
-                                          ConversationGlobalRepository(),
-                                      child: MultiBlocProvider(
-                                        providers: [
-                                          BlocProvider(
-                                            lazy: false,
-                                            create: (context) =>
-                                                ConversationOrderCubit(
-                                              tabletId: context
-                                                  .read<ManagerIdolCubit>()
-                                                  .tabletId,
-                                              currentUserId: context
-                                                      .read<UserRepository>()
-                                                      .getUser()
-                                                      ?.id ??
-                                                  0,
-                                            ),
-                                          ),
-                                          BlocProvider(
-                                            lazy: false,
-                                            create: (context) =>
-                                                RecordInputGlobalCubit(
-                                                    type: ConversationType
-                                                        .adminOrder),
-                                          ),
-                                        ],
-                                        child: BlocBuilder<ManagerIdolCubit,
-                                            ManagerIdolState>(
-                                          buildWhen: (previous, current) =>
-                                              previous.roomOrder !=
-                                              current.roomOrder,
-                                          builder: (context, state) {
-                                            return (state.roomOrder != 0)
-                                                ? ConversationOrderPage(
-                                                    roomOrder: state.roomOrder,
-                                                    maxWidth: 234.width,
-                                                    heightOutsideConversation:
-                                                        1080.height,
-                                                    heightListMess: 904.height,
-                                                    widthRecordInput: 200.width,
-                                                  )
-                                                : const Center(
-                                                  child: SizedBox(
-                                                      height: 40,
-                                                      width: 40,
-                                                      child:
-                                                          CircularProgressIndicator(),
+                                                  SizedBox(
+                                                    width: 24.width,
+                                                  ),
+                                                  Container(
+                                                    height: 40.height,
+                                                    width: 88.width,
+                                                    alignment: Alignment.center,
+                                                    decoration: BoxDecoration(
+                                                      color: Colors.white,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              12),
+                                                      border: Border.all(
+                                                        color:
+                                                            MyColor.primary500,
+                                                        width: 2,
+                                                      ),
                                                     ),
-                                                );
-                                          },
+                                                    child: Text(
+                                                      StringContent
+                                                          .switchTable.text,
+                                                      style: MyTextStyle
+                                                              .weight700With(
+                                                                  size:
+                                                                      14.height,
+                                                                  lineHeight:
+                                                                      20.height)
+                                                          .copyWith(
+                                                              color: MyColor
+                                                                  .primary500),
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              height: 24.height,
+                                            ),
+                                            SizedBox(
+                                              height: 808.height,
+                                              width: 1368.width,
+                                              child: IdolCallView(
+                                                  inCalling: inCalling),
+                                            ),
+                                            SizedBox(
+                                              height: 24.height,
+                                            ),
+                                            BottomCallPageIdol(
+                                              tabletId: '${extra.tabletId}',
+                                            )
+                                          ],
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ],
-                              ))
-                            ],
+                                    Container(
+                                      width: 428.width,
+                                      height: double.infinity,
+                                      decoration: const BoxDecoration(
+                                          border: Border(
+                                              left: BorderSide(
+                                                  color: MyColor.neutral100,
+                                                  width: 1))),
+                                      child: RepositoryProvider(
+                                        create: (context) =>
+                                            ConversationGlobalRepository(),
+                                        child: MultiBlocProvider(
+                                          providers: [
+                                            BlocProvider(
+                                              lazy: false,
+                                              create: (context) =>
+                                                  ConversationOrderCubit(
+                                                tabletId: context
+                                                    .read<ManagerIdolCubit>()
+                                                    .tabletId,
+                                                currentUserId: context
+                                                        .read<UserRepository>()
+                                                        .getUser()
+                                                        ?.id ??
+                                                    0,
+                                              ),
+                                            ),
+                                            BlocProvider(
+                                              lazy: false,
+                                              create: (context) =>
+                                                  RecordInputGlobalCubit(
+                                                      type: ConversationType
+                                                          .adminOrder),
+                                            ),
+                                          ],
+                                          child: BlocBuilder<ManagerIdolCubit,
+                                              ManagerIdolState>(
+                                            buildWhen: (previous, current) =>
+                                                previous.roomOrder !=
+                                                current.roomOrder,
+                                            builder: (context, state) {
+                                              return (state.roomOrder != 0)
+                                                  ? ConversationOrderPage(
+                                                      roomOrder:
+                                                          state.roomOrder,
+                                                      maxWidth: 234.width,
+                                                      heightOutsideConversation:
+                                                          1080.height,
+                                                      heightListMess:
+                                                          904.height,
+                                                      widthRecordInput:
+                                                          200.width,
+                                                    )
+                                                  : const Center(
+                                                      child: SizedBox(
+                                                        height: 40,
+                                                        width: 40,
+                                                        child:
+                                                            CircularProgressIndicator(),
+                                                      ),
+                                                    );
+                                            },
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ))
+                              ],
+                            ),
                           ),
-                        ),
-                        showState.isShowChat
-                            ? Container(
-                                height: double.infinity,
-                                width: 1844.width,
-                                color: Colors.white,
-                                child: const ChatManagerOperation())
-                            : const SizedBox(),
-                        showState.isShowOrder
-                            ? Container(
-                                color: Colors.green,
-                                height: double.infinity,
-                                width: 1844.width,
-                                child: const Text('order'))
-                            : const SizedBox(),
-                      ],
+                          showState.isShowChat
+                              ? Container(
+                                  height: double.infinity,
+                                  width: 1844.width,
+                                  color: Colors.white,
+                                  child: const ChatManagerOperation())
+                              : const SizedBox(),
+                          showState.isShowOrder
+                              ? Container(
+                                  color: Colors.green,
+                                  height: double.infinity,
+                                  width: 1844.width,
+                                  child: const Text('order'))
+                              : const SizedBox(),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              );
-            },
+                  ],
+                );
+              },
+            ),
           );
         },
       ),

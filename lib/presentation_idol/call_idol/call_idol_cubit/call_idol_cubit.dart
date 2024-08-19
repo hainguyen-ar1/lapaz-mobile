@@ -115,6 +115,12 @@ class CallIdolCubit extends Cubit<CallIdolState> {
     });
   }
 
+  @override
+  Future<void> close() {
+    endCall(onSuccess: () {}, onError: (onError) {});
+    return super.close();
+  }
+
   Stream<RoomCallFirebase> listenRoomFirebase({required String roomId}) {
     return _collectionRoom
         .doc(roomId)
