@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lapaz/const/helper/helper.dart';
@@ -11,6 +12,7 @@ import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_vtuber_cubit/conversation_vtuber_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/focus_node_cubit/focus_node_cubit.dart';
 
 class BottomInputGlobal extends StatelessWidget {
   final ConversationType conversationType;
@@ -20,65 +22,80 @@ class BottomInputGlobal extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 56.height,
-      child: TextFormField(
-        controller: _controllerInConversationType(
-            type: conversationType, context: context),
-        style: MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
-            .copyWith(color: MyColor.neutral900),
-        decoration: InputDecoration(
-          hintText: StringContent.typeOrVoice.text,
-          contentPadding: EdgeInsets.only(
-            top: 28.height,
-          ),
-          hintStyle:
+      child: KeyboardListener(
+        focusNode: context.read<FocusNodeCubit>().focusNode,
+        onKeyEvent: (KeyEvent event) {
+          if (event.logicalKey == LogicalKeyboardKey.enter) {
+            // Chặn sự kiện Enter để không mất focus
+
+            _sendMessage(context: context, type: conversationType);
+            _retainFocus(context);
+          }
+        },
+        child: TextFormField(
+          controller: _controllerInConversationType(
+              type: conversationType, context: context),
+          focusNode: context.read<FocusNodeCubit>().focusNode1,
+          canRequestFocus: true,
+          style:
               MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
-                  .copyWith(color: MyColor.neutral400),
-          filled: true,
-          fillColor: Colors.white,
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(56.height),
-            borderSide: const BorderSide(
-              color: MyColor.neutral400,
-              width: 1,
+                  .copyWith(color: MyColor.neutral900),
+          decoration: InputDecoration(
+            hintText: StringContent.typeOrVoice.text,
+            contentPadding: EdgeInsets.only(
+              top: 28.height,
             ),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(56.height),
-            borderSide: const BorderSide(
-              color: MyColor.neutral400,
-              width: 1,
-            ),
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(56.height),
-            borderSide: const BorderSide(
-              color: MyColor.neutral400,
-              width: 1,
-            ),
-          ),
-          prefixIcon: Padding(
-            padding: EdgeInsets.all(16.height),
-            child: WrapDisableMultiClick(
-              onTap: () {
-                context.read<RecordInputGlobalCubit>().start();
-              },
-              child: SvgPicture.asset(
-                AssetPath().icRecord,
-                width: 24.height,
-                height: 24.height,
+            hintStyle: MyTextStyle.weight500With(
+                    size: 14.height, lineHeight: 18.height)
+                .copyWith(color: MyColor.neutral400),
+            filled: true,
+            fillColor: Colors.white,
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(56.height),
+              borderSide: const BorderSide(
+                color: MyColor.neutral400,
+                width: 1,
               ),
             ),
-          ),
-          suffixIcon: WrapDisableMultiClick(
-            onTap: () {
-              _sendMessage(context: context, type: conversationType);
-            },
-            child: Padding(
-              padding: EdgeInsets.all(8.height),
-              child: SvgPicture.asset(
-                AssetPath().icSendMess,
-                width: 40.height,
-                height: 40.height,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(56.height),
+              borderSide: const BorderSide(
+                color: MyColor.neutral400,
+                width: 1,
+              ),
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(56.height),
+              borderSide: const BorderSide(
+                color: MyColor.neutral400,
+                width: 1,
+              ),
+            ),
+            prefixIcon: Padding(
+              padding: EdgeInsets.all(16.height),
+              child: WrapDisableMultiClick(
+                onTap: () {
+                  context.read<RecordInputGlobalCubit>().start();
+                },
+                child: SvgPicture.asset(
+                  AssetPath().icRecord,
+                  width: 24.height,
+                  height: 24.height,
+                ),
+              ),
+            ),
+            suffixIcon: WrapDisableMultiClick(
+              onTap: () {
+                _sendMessage(context: context, type: conversationType);
+                _retainFocus(context);
+              },
+              child: Padding(
+                padding: EdgeInsets.all(8.height),
+                child: SvgPicture.asset(
+                  AssetPath().icSendMess,
+                  width: 40.height,
+                  height: 40.height,
+                ),
               ),
             ),
           ),
@@ -93,8 +110,10 @@ void _sendMessage(
   switch (type) {
     case ConversationType.adminVtuber:
       context.read<ConversationVtuberCubit>().sendMessage();
+      break;
     case ConversationType.adminOrder:
       context.read<ConversationOrderCubit>().sendMessage();
+      break;
     case ConversationType.adminOperation:
     // no case
     case ConversationType.adminKitchen:
@@ -102,6 +121,14 @@ void _sendMessage(
     case ConversationType.vtuberAdmin:
     //TODO add
   }
+}
+
+void _retainFocus(BuildContext context) {
+  // Đảm bảo yêu cầu focus lại ngay lập tức
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final focusNode = context.read<FocusNodeCubit>().focusNode1;
+    focusNode.requestFocus();
+  });
 }
 
 TextEditingController _controllerInConversationType(
