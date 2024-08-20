@@ -11,6 +11,7 @@ import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/r
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/bottom_input.global.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/conversation.global.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/record_input.global.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/focus_node_cubit/focus_node_cubit.dart';
 
 class ConversationVtuberPage extends StatelessWidget {
   final ConversationType conversationType = ConversationType.adminVtuber;
@@ -56,8 +57,12 @@ class ConversationVtuberPage extends StatelessWidget {
                 return AnimatedSwitcher(
                   duration: const Duration(milliseconds: 1000),
                   child: state.recordStatus == RecordStatus.sended
-                      ? BottomInputGlobal(
-                          conversationType: conversationType,
+                      ? BlocProvider(
+                          lazy: false,
+                          create: (context) => FocusNodeCubit(),
+                          child: BottomInputGlobal(
+                            conversationType: conversationType,
+                          ),
                         )
                       : RecordInputGlobal(
                           type: ConversationType.adminVtuber,
