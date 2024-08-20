@@ -67,6 +67,7 @@ class CallIdolCubit extends Cubit<CallIdolState> {
       }
       print(
           '---listUserInRoom ${state.listUserInRoom} in callRepo.partnerRemoteUid ');
+
       if ('$event' == state.adminIdFirebase) {
         print('---@ idol end call when admin join ');
       }
@@ -78,7 +79,6 @@ class CallIdolCubit extends Cubit<CallIdolState> {
       emit(state.copyWith(
           listUserInRoom: list, listChange: state.listChange + 1));
       print('---listUserInRoom ${state.listUserInRoom} in callRepo.userLeave ');
-
       if ('$event' == state.tabletIdFirebase) {
         endCall(
             onSuccess: () {
@@ -166,6 +166,12 @@ class CallIdolCubit extends Cubit<CallIdolState> {
           watingWhenListUserEmpty = false;
           emit(state.copyWith(
               callStatus: connect ? CallStatus.connected : CallStatus.end));
+          Future.delayed(const Duration(seconds: 5), () {
+            if (!state.listUserInRoom
+                .contains(int.tryParse(state.tabletIdFirebase))) {
+              onEndCall();
+            }
+          });
         });
   }
 

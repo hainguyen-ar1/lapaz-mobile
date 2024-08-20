@@ -137,6 +137,13 @@ class CallAdminCubit extends Cubit<CallAdminState> {
         tabletIdFirebase: event.agoraUidTablet,
       ));
     });
+
+    Future.delayed(const Duration(seconds: 5), () {
+      if (!state.listUserInRoom
+          .contains(int.tryParse(state.tabletIdFirebase))) {
+        onEndCall();
+      }
+    });
   }
 
   void endCall(
