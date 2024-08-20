@@ -76,17 +76,72 @@ return super.application(application, didFinishLaunchingWithOptions: launchOptio
 }
 
   private func callSquareFunction(arguments: Any?, result: @escaping FlutterResult) {
+    // Giải mã JSON từ chuỗi arguments
+    guard let jsonString = arguments as? String,
+          let jsonData = jsonString.data(using: .utf8),
+          let jsonObject = try? JSONSerialization.jsonObject(with: jsonData, options: []),
+          let argumentDict = jsonObject as? [String: Any] else {
+        result(FlutterError(code: "INVALID_ARGUMENT", message: "Invalid JSON format", details: nil))
+        return
+    }
+
+    // Lấy giá trị `total` và `listItems`
+    guard let totalAmount = argumentDict["total"] as? Int,
+          let listItems = argumentDict["listItems"] as? String else {
+        result(FlutterError(code: "MISSING_ARGUMENTS", message: "Required arguments are missing", details: nil))
+        return
+    }
+
+    // Chuyển đổi `listItems` JSON thành danh sách đối tượng trong Swift
+    guard let listItemsData = listItems.data(using: .utf8) else {
+        result(FlutterError(code: "INVALID_LIST_ITEMS", message: "List items data is invalid", details: nil))
+        return
+    }
+
+    struct ItemOrderSquare: Codable {
+        let name: String
+        let quantity: Int
+        let totalPrice: Int
+    }
+
+    var orderList: [ItemOrderSquare] = []
+    do {
+        orderList = try JSONDecoder().decode([ItemOrderSquare].self, from: listItemsData)
+    } catch {
+        result(FlutterError(code: "JSON_DECODE_ERROR", message: "Failed to decode list items", details: error.localizedDescription))
+        return
+    }
+
+    // Tạo chuỗi định dạng từ danh sách đối tượng
+    var resultBuilder = ""
+    for item in orderList {
+        if item.quantity > 0 {
+            let totalPriceForItem = item.totalPrice * item.quantity
+            let itemString = "\(item.name)   x\(item.quantity)   \(totalPriceForItem)¥\n"
+            
+            // Kiểm tra nếu chuỗi vượt quá 500 ký tự
+            if resultBuilder.count + itemString.count > 500 {
+                break
+            }
+            
+            resultBuilder += itemString
+        }
+    }
+
+    let noteBill = resultBuilder
+    print("---resultBuilder: \(noteBill)")
+
+    // Sử dụng noteBill trong yêu cầu
     let yourCallbackURL = URL(string: "amco-square-scheme://callback")!
-    guard let totalAmount = arguments as? Int else {
-             result(FlutterError(code: "INVALID_ARGUMENT", message: "Total amount is required", details: nil))
-             return
-         }
     var amount: SCCMoney?
     do {
         amount = try SCCMoney(amountCents: totalAmount, currencyCode: "JPY")
-    } catch {}
+    } catch {
+        result(FlutterError(code: "INVALID_AMOUNT", message: "Failed to create amount", details: error.localizedDescription))
+        return
+    }
+
     SCCAPIRequest.setApplicationID("sq0idp-W1wmJRGmCwGbIdVdL_ABzg")
-    // SCCAPIRequest.setApplicationID("sq0idp-yO-XXx05vwMnPHQ3AeoI-Q")
 
     var request: SCCAPIRequest?
     do {
@@ -95,8 +150,7 @@ return super.application(application, didFinishLaunchingWithOptions: launchOptio
             amount: amount!,
             userInfoString: nil,
             locationID: "L33VZ329GSQJK",
-            // locationID: "LHFV8R4XK13QZ",
-            notes: nil,
+            notes: noteBill, // Sử dụng noteBill cho note
             customerID: nil,
             supportedTenderTypes: SCCAPIRequestTenderTypes.all,
             clearsDefaultFees: false,
@@ -104,17 +158,19 @@ return super.application(application, didFinishLaunchingWithOptions: launchOptio
             disablesKeyedInCardEntry: false,
             skipsReceipt: false)
     } catch {
-        print(error)
+        result(FlutterError(code: "REQUEST_CREATION_FAILED", message: "Failed to create request", details: error.localizedDescription))
+        return
     }
 
-    var success = false
     do {
-        let response = try SCCAPIConnection.perform(request!)
-        success = true
+        try SCCAPIConnection.perform(request!)
+        result("Success")
     } catch let error as NSError {
-        print(error)
+        result(FlutterError(code: "API_CALL_FAILED", message: "Failed to perform API call", details: error.localizedDescription))
     }
-    }
+}
+
+
    
 }
 
