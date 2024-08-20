@@ -38,7 +38,8 @@ class PaymentDialogCubit extends Cubit<PaymentDialogState> {
         firstInit = false;
       } else {
         if (!receptionCubit.state.showPaymentDialog &&
-            event.paymentRequest != receptionCubit.state.reqPayment) {
+            event.paymentRequest != receptionCubit.state.reqPayment &&
+            event.paymentRequest != null) {
           //show dialog payment
           onPaymentReq(receptionCubit.state.total);
           print('---show dialog payment');
