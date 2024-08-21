@@ -227,17 +227,19 @@ class BaseService {
       }, onDone: () async {
         // Display percentage of completion
         print(
-            'downloadPercentage: ${route} ${downloaded / r.contentLength! * 100}');
-
+            'downloadPercentage: ${route} ${downloaded / (r.contentLength??0) * 100}');
         // Save the file
-        final Uint8List bytes = Uint8List(r.contentLength!);
-        int offset = 0;
-        for (List<int> chunk in chunks) {
-          bytes.setRange(offset, offset + chunk.length, chunk);
-          offset += chunk.length;
+        if (r.contentLength != null) {
+          final Uint8List bytes = Uint8List(r.contentLength ?? 0);
+          int offset = 0;
+          for (List<int> chunk in chunks) {
+            bytes.setRange(offset, offset + chunk.length, chunk);
+            offset += chunk.length;
+          }
+          callBack(bytes);
+          return;
         }
-        callBack(bytes);
-        return;
+       
       });
     });
   }

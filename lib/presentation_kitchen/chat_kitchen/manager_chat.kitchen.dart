@@ -63,6 +63,7 @@ class _ManagerChatKitchenState extends State<ManagerChatKitchen>
                 controller: _tabController,
                 onTap: (index) {},
               ),
+              SizedBox(height: 16.height),
               Expanded(
                 child: TabBarView(
                   controller: _tabController,

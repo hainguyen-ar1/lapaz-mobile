@@ -26,21 +26,29 @@ class AdminKitchenLeftbar extends StatelessWidget {
             print("tabletable: ${table}");
             print("tabletableroomId: ${roomId}");
             return BlocProvider(
-              create: (context) => ItemLeftBarCubit(
-                  roomId: roomId.toString(),
-                  userId: context
-                          .read<AuthenticationRepository>()
-                          .currentUser
-                          ?.id ??
-                      -1),
-              child: WrapDisableMultiClick(
-                  onTap: () {
-                    context
-                        .read<MenuKitchenCubit>()
-                        .changeTableSelectedKitchen(table);
+                create: (context) => ItemLeftBarCubit(
+                    roomId: roomId.toString(),
+                    userId: context
+                            .read<AuthenticationRepository>()
+                            .currentUser
+                            ?.id ??
+                        -1),
+                child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
+                  buildWhen: (previous, current) =>
+                      previous.tableSelectedKitchen != current.tableSelectedKitchen,
+                  builder: (context, stateTableSelected) {
+                    return WrapDisableMultiClick(
+                      onTap: () {
+                        context
+                            .read<MenuKitchenCubit>()
+                            .changeTableSelectedKitchen(table);
+                      },
+                      child: ItemChatKitchen(
+                        isSelected: stateTableSelected.tableSelectedKitchen == table,
+                      ),
+                    );
                   },
-                  child: const ItemChatKitchen()),
-            );
+                ));
           },
         );
       },

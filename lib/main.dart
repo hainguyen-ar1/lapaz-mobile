@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/component/connectivity/connectivity.wrapper.dart';
 import 'package:lapaz/const/component/error/error.wrapper.dart';
+import 'package:lapaz/const/component/loading/loading.cubit.dart';
 import 'package:lapaz/const/component/loading/loading.wrapper.dart';
 import 'package:lapaz/const/config.dart';
 import 'package:lapaz/data/const/shared_storage.dart';
@@ -123,7 +124,8 @@ class MyApp extends StatelessWidget {
                         // var token = await MySharedPreferences.getToken();
                         // context.push(MainRouterPath.routerHomePage);
                         if (!isWeb) {
-                          context.read<SplashBloc>().getAllData();
+                          
+                          await context.read<SplashBloc>().getAllData();
                           copyAssetToLocal('assets/index.html', 'index.html');
                         }
 
