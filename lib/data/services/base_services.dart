@@ -39,7 +39,7 @@ class BaseService {
           jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
       return onConvert(decodedResponse);
     } catch (e) {
-      print('BaseService get $e');
+      print('BaseService get  $route :$e');
     } finally {
       client.close();
     }
@@ -555,7 +555,7 @@ class BaseService {
           jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
       return onConvert(decodedResponse);
     } catch (e) {
-      print('BaseService get $e');
+      print('BaseService getOriginal $route: $e');
     } finally {
       client.close();
     }

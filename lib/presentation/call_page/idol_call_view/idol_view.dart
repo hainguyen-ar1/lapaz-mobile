@@ -109,6 +109,28 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
         return Stack(
           children: [
             Positioned.fill(
+                child: BlocBuilder<ListenBlackgroundCallCubit, String?>(
+              builder: (context, state) {
+                return state != null && state != ""
+                    ? CachedNetworkImage(
+                        imageUrl: state,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) => Image.asset(
+                          AssetPath().bgrSplash,
+                          fit: BoxFit.cover,
+                        ),
+                        errorWidget: (context, url, error) => Image.asset(
+                          AssetPath().bgrSplash,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    : Image.asset(
+                        AssetPath().bgrSplash,
+                        fit: BoxFit.cover,
+                      );
+              },
+            )),
+            Positioned.fill(
               child: GestureDetector(
                 onTap: () {
                   print('-----tap webview');
@@ -157,28 +179,6 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
                 ),
               ),
             ),
-            Positioned.fill(
-                child: BlocBuilder<ListenBlackgroundCallCubit, String?>(
-              builder: (context, state) {
-                return state != null && state != ""
-                    ? CachedNetworkImage(
-                        imageUrl: state,
-                        fit: BoxFit.cover,
-                        placeholder: (context, url) => Image.asset(
-                          AssetPath().bgrSplash,
-                          fit: BoxFit.cover,
-                        ),
-                        errorWidget: (context, url, error) => Image.asset(
-                          AssetPath().bgrSplash,
-                          fit: BoxFit.cover,
-                        ),
-                      )
-                    : Image.asset(
-                        AssetPath().bgrSplash,
-                        fit: BoxFit.cover,
-                      );
-              },
-            )),
           ],
         );
       },

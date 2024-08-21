@@ -154,7 +154,7 @@ class TimeCallWidget extends StatelessWidget {
       builder: (context, state) {
         return state.inCall
             ? Container(
-                width: 85.width,
+                // width: 85.width,
                 height: 28.height,
                 decoration: BoxDecoration(
                   color: MyColor.primary50,
@@ -181,6 +181,9 @@ class TimeCallWidget extends StatelessWidget {
                             .copyWith(color: MyColor.primary500),
                       ),
                     ),
+                    SizedBox(
+                      width: 8.width,
+                    )
                   ],
                 ),
               )
