@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
-import 'package:lapaz/presentation/chat/widget_conversation/voice_message.dart';
+import 'package:lapaz/data/model/enum/conversation.type.dart';
+import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/voice_mess.global.dart';
 
 class InfoMessage extends StatelessWidget {
   final ItemConversation item;
@@ -16,10 +19,26 @@ class InfoMessage extends StatelessWidget {
       case MessageType.text:
         return TextMess(item: item, isAnother: isAnother);
       case MessageType.voice:
-        return VoiceMess(
-            key: ValueKey('conversation_key_${item.id}'),
-            item: item,
-            isAnother: isAnother);
+        // return VoiceMess(
+        //     key: ValueKey('conversation_key_${item.id}'),
+        //     item: item,
+        //     isAnother: isAnother);
+        return (item.documentsVoice != null && item.documentsVoice!.isNotEmpty)
+            ? BlocProvider(
+                lazy: false,
+                key: ValueKey('conversation_bloc_key_${item.id ?? -1}'),
+                create: (context) => context
+                    .read<TabletConversationCubit>()
+                    .getMessageVoiceCubit(item.id ?? -1),
+                child: Builder(builder: (context) {
+                  return VoiceMessGlobal(
+                      maxWidth: 284.width,
+                      item: item,
+                      isAnother: isAnother,
+                      conversationType: ConversationType.adminOrder);
+                }),
+              )
+            : const SizedBox();
       default:
         return TextMess(item: item, isAnother: isAnother);
     }

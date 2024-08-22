@@ -7,12 +7,12 @@ import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/repositories/tablet_chat_repo.dart';
-import 'package:lapaz/presentation/chat/voice/message_voice_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/voice_message_cubit/voice_message_cubit.dart';
 part 'tablet_conversation_state.dart';
 
 class TabletConversationCubit extends Cubit<TabletConversationState> {
   final TabletChatRepo tabletChatRepo;
-  final Map<int, MessageVoiceCubit> listCubit = {};
+  final Map<int, VoiceMessageCubit> listCubit = {};
   final TextEditingController textController = TextEditingController();
   final int currentUserId;
   TabletConversationCubit(
@@ -154,11 +154,26 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
         conversations: listComplete, sendMess: state.sendMess + 1));
   }
 
-  MessageVoiceCubit getMessageVoiceCubit(int id) {
+  // MessageVoiceCubit getMessageVoiceCubit(int id) {
+  //   if (listCubit[id] == null) {
+  //     listCubit[id] = MessageVoiceCubit(
+  //         tabletChatRepo: tabletChatRepo,
+  //         item: state.conversations.firstWhere((element) => element.id == id));
+  //   }
+  //   return listCubit[id]!;
+  // }
+  VoiceMessageCubit getMessageVoiceCubit(int id) {
     if (listCubit[id] == null) {
-      listCubit[id] = MessageVoiceCubit(
-          tabletChatRepo: tabletChatRepo,
-          item: state.conversations.firstWhere((element) => element.id == id));
+      var item = state.conversations.firstWhere(
+        (element) => element.id == id,
+        orElse: () => ItemConversation(),
+      );
+      listCubit[id] = VoiceMessageCubit(
+          uriVoice:
+              (item.documentsVoice != null && item.documentsVoice!.isNotEmpty)
+                  ? item.documentsVoice!.first
+                  : '',
+          item: item);
     }
     return listCubit[id]!;
   }

@@ -106,7 +106,6 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
     }
   }
 
-
   sendMessageTemplate(String content) async {
     if (content.isEmpty) {
       return;
