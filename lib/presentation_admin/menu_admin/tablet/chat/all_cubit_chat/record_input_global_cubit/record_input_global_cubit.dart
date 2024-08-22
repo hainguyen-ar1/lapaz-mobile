@@ -87,7 +87,14 @@ class RecordInputGlobalCubit extends Cubit<RecordInputGlobalState>
         final devs = await audioRecorder.listInputDevices();
         print(devs.toString());
 
-        const config = RecordConfig(encoder: encoder, numChannels: 1);
+        // const config = RecordConfig(encoder: encoder, numChannels: 1);
+        const config = RecordConfig(
+          encoder: AudioEncoder.opus, // Thay đổi encoder sang Opus
+          sampleRate: 44100, // Đặt sample rate
+          bitRate: 64000, // Đặt bit rate
+          numChannels: 1, // Mono
+        );
+
         emit(state.copyWith(
             recordStatus: RecordStatus.recording, isPlaying: false));
         // Record to file
