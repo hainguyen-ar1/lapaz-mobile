@@ -31,11 +31,20 @@ class OperationKitchenLeftBar extends StatelessWidget {
                           .currentUser
                           ?.id ??
                       -1),
-              child: WrapDisableMultiClick(
-                onTap: () {
-                  context.read<MenuKitchenCubit>().changeTableSelected(table);
+              child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
+                buildWhen: (previous, current) =>  previous.tableSelected != current.tableSelected,
+                builder: (context, stateTableSelected) {
+                  return WrapDisableMultiClick(
+                    onTap: () {
+                      context
+                          .read<MenuKitchenCubit>()
+                          .changeTableSelected(table);
+                    },
+                    child: ItemChatKitchen(
+                      isSelected: stateTableSelected.tableSelected == table,
+                    ),
+                  );
                 },
-                child: ItemChatKitchen(),
               ),
             );
           },

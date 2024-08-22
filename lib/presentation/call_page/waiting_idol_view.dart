@@ -11,6 +11,7 @@ import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_c
 import 'package:lapaz/presentation/cubit/listen.background.image.cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
+import 'package:lapaz/presentation/splash/splash.bloc.dart';
 
 class WaitingIdol extends StatelessWidget {
   final CallStatus callStatus;
@@ -90,6 +91,7 @@ class WaitingIdol extends StatelessWidget {
                                 .changePageView(type: PageViewType.home);
                             context.read<CustomerCallCubit>().backHome();
                             context.read<NavbarCubit>().resetShowNavBar();
+                            context.read<SplashBloc>().getAllData();
                           },
                           type: TypeSimpButton.orange,
                           content: StringContent.endCall.text,

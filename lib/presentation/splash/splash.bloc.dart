@@ -6,22 +6,22 @@ import 'package:lapaz/data/const/shared_storage.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:repository_setting/setting.repository.dart';
 
-import 'splash.bloc.event.dart';
 import 'splash.bloc.state.dart';
 
-class SplashBloc extends Bloc<SplashEvent, SplashState> {
+class SplashBloc extends Cubit<SplashState> {
   SettingRepository settingRepository = SettingRepository();
-  SplashBloc() : super(SplashStateInitial());
+  SplashBloc() : super(const SplashState(splashStatus: SplashStatus.initial));
 
   Future<void> getAllData() async {
     if (!kIsWeb) {
+      emit(state.copyWith(splashStatus: SplashStatus.loading));
       var appDocumentsDirectory = await getApplicationDocumentsDirectory();
       var path = appDocumentsDirectory.path;
       Map<String, String> headerToken = {
         "Token": PrefUtil.getToken() ?? '',
         "Accept": "*/*",
       };
-      bool isFirstTime = PrefUtil.getIsFirstDownLoad() ?? true;
+       bool isFirstTime = PrefUtil.getIsFirstDownLoad() ?? true;
       // bool isFirstTime = true;
       // bool isFirstTime = true;
       // bool isFirstTime = PrefUtil.getValue('isFirstTime', true) as bool;
@@ -30,19 +30,22 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
       // PrefUtil.setFirstDownLoad(isFirst: false);
       // PrefUtil.setValue('isFirstTime', false);
       if (settingData?.data != null && settingData!.data!.isNotEmpty) {
-        settingData.data!.forEach((element) async {
-          await Future.delayed(const Duration(milliseconds: 100));
-          print('---@ each dowload file ${element.path}');
-          await settingRepository.downloadFile(element.path ?? '',
-              ((data) async {
-            var file = File('$path/${element.name}');
-            await file.writeAsBytes(
-              data,
-            );
-          }));
-          PrefUtil.setFirstDownLoad(isFirst: false);
-        });
+        if (settingData.data != null) {
+          for (var element in settingData.data!) {
+            await Future.delayed(const Duration(milliseconds: 100));
+            print('---@ each dowload file ${element.path}');
+            await settingRepository.downloadFile(element.path ?? '',
+                ((data) async {
+              var file = File('$path/${element.name}');
+              await file.writeAsBytes(
+                data,
+              );
+            }));
+            PrefUtil.setFirstDownLoad(isFirst: false);
+          }
+        }
       }
+      emit(state.copyWith(splashStatus: SplashStatus.success));
     }
   }
 }
