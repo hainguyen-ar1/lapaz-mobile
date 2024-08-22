@@ -101,7 +101,7 @@ class StringContent {
   static var report = StringRegion(jp: '管理者');
   static var read = StringRegion(jp: '既読');
   // static var read = StringRegion(jp: '既読');
-  static var unread = StringRegion(jp: '未読');
+  static var unread = StringRegion(jp: '');
   static var waitingAdminJoin = StringRegion(jp: 'マネージャーが入っております');
   static var waitAndSmile = StringRegion(jp: 'お待ちください...');
   static var unitCurrency = StringRegion(jp: '円', us: '', vn: 'VNĐ');

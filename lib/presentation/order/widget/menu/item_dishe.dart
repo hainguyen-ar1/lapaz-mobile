@@ -81,11 +81,14 @@ class ItemDishe extends StatelessWidget {
                 left: 8.width, right: 8.height, bottom: 8.width),
             child: Row(
               children: [
-                Text(
-                  "${dataItem.price ?? "*"} ${StringContent.unitCurrency.text}",
-                  style: MyTextStyle.weight400With(
-                          size: 14.height, lineHeight: 18.height)
-                      .copyWith(color: MyColor.neutral700),
+                SizedBox(
+                  width: 100.width,
+                  child: Text(
+                    "${dataItem.price ?? "*"} ${StringContent.unitCurrency.text}",
+                    style: MyTextStyle.weight400With(
+                            size: 14.height, lineHeight: 18.height)
+                        .copyWith(color: MyColor.neutral700),
+                  ),
                 ),
                 const Spacer(),
                 WrapDisableMultiClick(
