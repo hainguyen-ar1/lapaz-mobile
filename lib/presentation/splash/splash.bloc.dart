@@ -21,7 +21,7 @@ class SplashBloc extends Cubit<SplashState> {
         "Token": PrefUtil.getToken() ?? '',
         "Accept": "*/*",
       };
-      bool isFirstTime = true;
+       bool isFirstTime = PrefUtil.getIsFirstDownLoad() ?? true;
       // bool isFirstTime = true;
       // bool isFirstTime = true;
       // bool isFirstTime = PrefUtil.getValue('isFirstTime', true) as bool;
