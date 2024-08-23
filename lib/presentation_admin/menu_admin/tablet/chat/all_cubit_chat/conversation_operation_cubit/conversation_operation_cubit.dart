@@ -23,6 +23,7 @@ class ConversationOperationCubit extends Cubit<ConversationOperationState> {
   }) : super(const ConversationOperationState(
           roomId: 0,
           conversations: [],
+          conversationChange: 0,
           sendMess: 1,
         )) {
     print('---on create ConversationOperationCubit $tabletId');
@@ -60,7 +61,8 @@ class ConversationOperationCubit extends Cubit<ConversationOperationState> {
 
   _addNewMess({required ItemConversation newMess}) {
     emit(state.copyWith(
-        conversations: List.from([newMess, ...state.conversations])));
+        conversations: List.from([newMess, ...state.conversations]),
+        conversationChange: state.conversationChange + 1));
   }
 
   updateStatusSend(
@@ -74,7 +76,9 @@ class ConversationOperationCubit extends Cubit<ConversationOperationState> {
         listComplete[index].copyWith(sendStatus: status, createdAt: sendAt);
 
     emit(state.copyWith(
-        conversations: listComplete, sendMess: state.sendMess + 1));
+        conversations: listComplete,
+        sendMess: state.sendMess + 1,
+        conversationChange: state.conversationChange + 1));
   }
 
   sendVoiceMessage(

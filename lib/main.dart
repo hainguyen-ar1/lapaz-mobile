@@ -25,6 +25,7 @@ import 'package:lapaz/router/router.path.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/url_strategy.dart';
 import 'package:path_provider/path_provider.dart';
+import 'dart:html' as html;
 
 import 'presentation/home_page/time_call_cubit/time_call_cubit.dart';
 
@@ -61,7 +62,7 @@ void main() async {
     DeviceOrientation.landscapeLeft,
     DeviceOrientation.landscapeRight,
   ]).then((_) {
-    // configureApp();
+    configureApp();
     runApp(MyApp(
       authenticationRepository: authenticationRepository,
       firebaseRepo: firebaseRepo,
@@ -124,7 +125,6 @@ class MyApp extends StatelessWidget {
                         // var token = await MySharedPreferences.getToken();
                         // context.push(MainRouterPath.routerHomePage);
                         if (!isWeb) {
-                          
                           await context.read<SplashBloc>().getAllData();
                           copyAssetToLocal('assets/index.html', 'index.html');
                         }
@@ -143,8 +143,16 @@ class MyApp extends StatelessWidget {
                                 ?.push(MainRouterPath.routerHomePageIdol);
                             break;
                           case TypeUserLogin.kitchen:
+                            if (Uri.base.path == "/homePageKitchen") {
+                              keyRouter.currentContext
+                                  ?.push(MainRouterPath.routerHomePageKitchen);
+                            } else {
+                              html.window
+                                  .open('$hostBase/kitchen/orders', '_self');
+                            }
                             keyRouter.currentContext
                                 ?.push(MainRouterPath.routerHomePageKitchen);
+
                             break;
                         }
 

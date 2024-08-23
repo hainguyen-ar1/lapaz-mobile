@@ -13,11 +13,15 @@ class OperationKitchenLeftBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
       buildWhen: (previous, current) =>
-          previous.listTableOperation != current.listTableOperation,
+          previous.listTableOperation != current.listTableOperation ||
+          previous.listOperationChange != current.listOperationChange,
       builder: (context, state) {
         var listData = state.listTableOperation;
-        var tableFirst = listData[0].id ?? 0;
-        context.read<MenuKitchenCubit>().changeTableSelected(tableFirst);
+        if (listData.isNotEmpty) {
+          var tableFirst = listData[0].id ?? 0;
+          context.read<MenuKitchenCubit>().changeTableSelected(tableFirst);
+          print('---@changeTabelSelected: $tableFirst');
+        }
         return ListView.builder(
           itemCount: listData.length,
           itemBuilder: (context, index) {
@@ -32,7 +36,8 @@ class OperationKitchenLeftBar extends StatelessWidget {
                           ?.id ??
                       -1),
               child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
-                buildWhen: (previous, current) =>  previous.tableSelected != current.tableSelected,
+                buildWhen: (previous, current) =>
+                    previous.tableSelected != current.tableSelected,
                 builder: (context, stateTableSelected) {
                   return WrapDisableMultiClick(
                     onTap: () {

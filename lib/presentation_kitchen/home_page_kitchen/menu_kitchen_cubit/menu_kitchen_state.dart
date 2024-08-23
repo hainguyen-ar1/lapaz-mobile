@@ -6,8 +6,10 @@ class MenuKitchenState extends Equatable {
   final int tableSelected;
   final int tableSelectedKitchen;
   final List<TabletItemAdmin> listTableOperation;
+  final int listOperationChange;
   final Map<int, int> tableMapRoom;
   final List<TabletItemAdmin> listTableKitchen;
+  final int listKitchenChange;
   final Map<int, int> tableMapRoomKitchen;
 
   const MenuKitchenState(
@@ -18,7 +20,9 @@ class MenuKitchenState extends Equatable {
       required this.tableSelected,
       required this.tableSelectedKitchen,
       required this.listTableKitchen,
-      required this.tableMapRoomKitchen});
+      required this.tableMapRoomKitchen,
+      required this.listOperationChange,
+      required this.listKitchenChange});
 
   @override
   List<Object> get props => [
@@ -29,7 +33,9 @@ class MenuKitchenState extends Equatable {
         listTableOperation,
         tableMapRoom,
         listTableKitchen,
-        tableMapRoomKitchen
+        tableMapRoomKitchen,
+        listOperationChange,
+        listKitchenChange,
       ];
   MenuKitchenState copyWith({
     IconLeftMenuKitchenType? typeSelected,
@@ -40,6 +46,8 @@ class MenuKitchenState extends Equatable {
     List<TabletItemAdmin>? listTableKitchen,
     Map<int, int>? tableMapRoom,
     Map<int, int>? tableMapRoomKitchen,
+    int? listOperationChange,
+    int? listKitchenChange,
   }) {
     return MenuKitchenState(
       typeSelected: typeSelected ?? this.typeSelected,
@@ -50,6 +58,8 @@ class MenuKitchenState extends Equatable {
       tableMapRoom: tableMapRoom ?? this.tableMapRoom,
       listTableKitchen: listTableKitchen ?? this.listTableKitchen,
       tableMapRoomKitchen: tableMapRoomKitchen ?? this.tableMapRoomKitchen,
+      listOperationChange: listOperationChange ?? this.listOperationChange,
+      listKitchenChange: listKitchenChange ?? this.listKitchenChange,
     );
   }
 }
