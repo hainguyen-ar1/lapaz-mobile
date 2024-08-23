@@ -64,7 +64,7 @@ class LoginAdminPage extends StatelessWidget {
                               Padding(
                                 padding:
                                     EdgeInsets.symmetric(vertical: 32.height),
-                                child: SvgPicture.asset(AssetPath().icLogin),
+                                child: Image.asset(AssetPath().icLogin),
                               ),
                               Text(
                                 StringContent.login.text,

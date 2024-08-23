@@ -17,7 +17,7 @@ class HeaderPrivate extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 24, top: 6, bottom: 6),
-            child: SvgPicture.asset(AssetPath().logo),
+            child: Image.asset(AssetPath().logo),
           ),
           const SizedBox(
             width: 16,
