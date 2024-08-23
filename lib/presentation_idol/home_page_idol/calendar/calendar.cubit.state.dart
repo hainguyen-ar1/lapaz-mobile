@@ -36,7 +36,7 @@ class CalendarCubitState extends Equatable {
   }
 }
 
-List<String> listWeek = ["日", "月", "火", "水", "木", "金", "土"];
+List<String> listWeek = [ "月", "火", "水", "木", "金", "土", "日"];
 List<String> listHour = [
   "00:00",
   "01:00",

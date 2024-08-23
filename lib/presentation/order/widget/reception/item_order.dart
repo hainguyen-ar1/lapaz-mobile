@@ -9,6 +9,7 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/presentation/order/reception_cubit/item_order_cart.model.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
+import 'package:lapaz/presentation/order/widget/menu/item_dishe.dart';
 
 class ItemOrder extends StatelessWidget {
   final ItemOrderCart data;
@@ -104,6 +105,10 @@ class ItemOrder extends StatelessWidget {
                             const Spacer(),
                             GestureDetector(
                               onTap: () {
+                                if(data.quantity >= (data.item.quantity??0)){
+                                  showPaymentResultFailure(context: context, number: data.item.quantity ?? 0);
+                                  return;
+                                }
                                 context.read<ReceptionCubit>().addItemOrderCart(
                                     newItem: ItemOrderCart(
                                         item: data.item, quantity: 1));

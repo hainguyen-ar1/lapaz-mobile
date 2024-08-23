@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/component/error/error.cubit.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
@@ -86,33 +90,58 @@ class IdolCallPage extends StatelessWidget {
                                                   SizedBox(
                                                     width: 24.width,
                                                   ),
-                                                  Container(
-                                                    height: 40.height,
-                                                    width: 88.width,
-                                                    alignment: Alignment.center,
-                                                    decoration: BoxDecoration(
-                                                      color: Colors.white,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              12),
-                                                      border: Border.all(
-                                                        color:
-                                                            MyColor.primary500,
-                                                        width: 2,
+                                                  WrapDisableMultiClick(
+                                                    onTap: () {
+                                                      context.showLoadingDialog(
+                                                          callback: (loading) {
+                                                        context
+                                                            .read<
+                                                                CallIdolCubit>()
+                                                            .endCall(
+                                                                onError: (err) {
+                                                          loading.pop();
+                                                          context
+                                                              .read<
+                                                                  ErrorCubit>()
+                                                              .showDialog(
+                                                                  messageErr:
+                                                                      err);
+                                                        }, onSuccess: () {
+                                                          // loading.pop();
+                                                          print(
+                                                              '---encall from idol success');
+                                                          // GoRouter.of(context).pop();
+                                                        });
+                                                      });
+                                                    },
+                                                    child: Container(
+                                                      height: 40.height,
+                                                      width: 88.width,
+                                                      alignment: Alignment.center,
+                                                      decoration: BoxDecoration(
+                                                        color: Colors.white,
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                12),
+                                                        border: Border.all(
+                                                          color:
+                                                              MyColor.primary500,
+                                                          width: 2,
+                                                        ),
                                                       ),
-                                                    ),
-                                                    child: Text(
-                                                      StringContent
-                                                          .switchTable.text,
-                                                      style: MyTextStyle
-                                                              .weight700With(
-                                                                  size:
-                                                                      14.height,
-                                                                  lineHeight:
-                                                                      20.height)
-                                                          .copyWith(
-                                                              color: MyColor
-                                                                  .primary500),
+                                                      child: Text(
+                                                        StringContent
+                                                            .switchTable.text,
+                                                        style: MyTextStyle
+                                                                .weight700With(
+                                                                    size:
+                                                                        14.height,
+                                                                    lineHeight:
+                                                                        20.height)
+                                                            .copyWith(
+                                                                color: MyColor
+                                                                    .primary500),
+                                                      ),
                                                     ),
                                                   )
                                                 ],
