@@ -1,4 +1,5 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/admin/get_list_motion.res.dart';
@@ -12,6 +13,8 @@ import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/call/join_call.res.dart';
 import 'package:lapaz/data/model/call/start_call.res.dart';
 import 'package:lapaz/data/model/call/user_mute.dart';
+import 'package:lapaz/data/model/idol/get.motion.idol.dart';
+import 'package:lapaz/data/model/idol/motion.idol.model.dart';
 import 'package:lapaz/data/services/base_services.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:rxdart/rxdart.dart';
@@ -235,11 +238,106 @@ class CallService extends BaseService {
     // );
   }
 
+  Stream<int> listenIdolIdInCall({required String callId}) {
+    return FirebaseFirestore.instance
+        .collection('calls')
+        .doc(callId)
+        .withConverter(
+            fromFirestore: (snapshot, option) {
+              if (snapshot.data() != null &&
+                  snapshot.data()!.containsKey("idol_id")) {
+                return snapshot.data()!['idol_id'] ?? 0;
+              } else {
+                return 0;
+              }
+            },
+            toFirestore: (value, option) => {'idol_id': value})
+        .snapshots()
+        .map((event) {
+      return event.data() ?? 0;
+    });
+  }
+
+  Stream<int> listenIdolAdminIdInCall({required String callId}) {
+    return FirebaseFirestore.instance
+        .collection('calls')
+        .doc(callId)
+        .withConverter(
+            fromFirestore: (snapshot, option) {
+              if (snapshot.data() != null &&
+                  snapshot.data()!.containsKey("idol_admin_id")) {
+                return snapshot.data()!['idol_admin_id'] ?? 0;
+              } else {
+                return 0;
+              }
+            },
+            toFirestore: (value, option) => {'idol_admin_id': value})
+        .snapshots()
+        .map((event) {
+      return event.data() ?? 0;
+    });
+  }
+
+
+  Stream<int> listenMotionIdInCall({required String callId}) {
+    return FirebaseFirestore.instance
+        .collection('calls')
+        .doc(callId)
+        .withConverter(
+            fromFirestore: (snapshot, option) {
+              if (snapshot.data() != null &&
+                  snapshot.data()!.containsKey("motion_id")) {
+                return snapshot.data()!['motion_id'] ?? -1;
+              } else {
+                return -2;
+              }
+            },
+            toFirestore: (value, option) => {'motion_id': value})
+        .snapshots()
+        .map((event) {
+      return event.data() ?? -3;
+    });
+  }
+
+  Stream<int> listenMotionAdminIdInCall({required String callId}) {
+    return FirebaseFirestore.instance
+        .collection('calls')
+        .doc(callId)
+        .withConverter(
+            fromFirestore: (snapshot, option) {
+              if (snapshot.data() != null &&
+                  snapshot.data()!.containsKey("motion_admin_id")) {
+                return snapshot.data()!['motion_admin_id'] ?? 0;
+              } else {
+                return 0;
+              }
+            },
+            toFirestore: (value, option) => {'motion_admin_id': value})
+        .snapshots()
+        .map((event) {
+      return event.data() ?? 0;
+    });
+  }
+
+
+  Future<List<MotionIdolModel>> getListMotionNew(int idolId) async {
+    try {
+      var response = await get(
+        route: '${buildType.name}/vrms/motions?idol_id=$idolId',
+        onConvert: (p0) => GetMotionIdolResponse.fromJson(p0 ?? {}),
+      );
+      return response?.data ?? [];
+    } catch (e) {
+      print("Error: $e");
+      return [];
+    }
+  }
+
   Future<WrapResponse<SimpRes>> changeMotion(
-      {required String roomId, required String motionName}) async {
+      {required String roomId, required int motionId}) async {
     var res = await postWithBody(
       api: '${buildType.name}/calls/$roomId/change_motion',
-      body: {"motion_name": motionName},
+      body: {"motion_id": motionId},
       onConvert: (p0) => SimpRes.fromJson(p0 ?? {}),
     );
     return WrapResponse(

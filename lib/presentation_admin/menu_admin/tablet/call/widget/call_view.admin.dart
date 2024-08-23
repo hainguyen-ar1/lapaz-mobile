@@ -33,7 +33,9 @@ class CallViewAdmin extends StatelessWidget {
             child: const RemoteVideoCallAdmin(),
           ),
           const Spacer(),
-          const BottomActionCallAdmin()
+          BottomActionCallAdmin(
+             tabletId: context.read<TabletAdminCubit>().state.tabletSelectedId.toString(),
+          )
         ],
       ),
     );

@@ -47,6 +47,9 @@ class CallIdolCubit extends Cubit<CallIdolState> {
       callRepo.updateUidFirebase(uid: event ?? 0, channel: state.channelName);
     });
     listenRoomFirebase(roomId: extra.channelName).listen((event) {
+      if (isClosed) {
+        return;
+      }
       emit(state.copyWith(
         tabletIdFirebase: event.agoraUidTablet,
         adminIdFirebase: event.agoraUidAdmin,
@@ -132,13 +135,6 @@ class CallIdolCubit extends Cubit<CallIdolState> {
         .map((event) {
       return event.data() ?? RoomCallFirebase();
     });
-  }
-
-  changeMotion({required DataListMotion motion}) {
-    emit(state.copyWith(motionSelected: motion));
-    callRepo.changeMotion(
-        roomId: state.channelName,
-        motionName: state.motionSelected.nameMotion ?? '');
   }
 
   void callAgora({

@@ -2,10 +2,11 @@ import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
-import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
-import 'package:lapaz/presentation_idol/call_idol/widget/change_motion.dart';
+
+import '../listen_idol_and_motion/listen.idol.and.motion.cubit.dart';
+import '../listen_idol_and_motion/listen.idol.and.motion.dart';
 
 class RemoteVideoCallAdmin extends StatelessWidget {
   const RemoteVideoCallAdmin({super.key});
@@ -89,32 +90,18 @@ class RemoteVideoCallAdmin extends StatelessWidget {
           ),
           BlocBuilder<CallAdminCubit, CallAdminState>(
             buildWhen: (previous, current) =>
-                previous.listMotion != current.listMotion ||
-                previous.motionSelected != current.motionSelected ||
-                previous.showMotion != current.showMotion,
+                previous.showMotion != current.showMotion ||
+                previous.channelName != current.channelName,
             builder: (context, state) {
-              var select = context.read<CallAdminCubit>().state.motionSelected;
-              return (state.showMotion == true)
-                  ? SizedBox(
-                      width: 240.width,
-                      child: Wrap(
-                        spacing: 8.width,
-                        runSpacing: 8.height,
-                        children: List.generate(
-                            state.listMotion.length,
-                            (index) => WrapDisableMultiClick(
-                                  onTap: () {
-                                    context.read<CallAdminCubit>().changeMotion(
-                                        motion: state.listMotion[index]);
-                                  },
-                                  child: ItemMotion(
-                                    motion: state.listMotion[index],
-                                    select: select,
-                                  ),
-                                )).toList(),
-                      ),
+              return state.showMotion
+                  ? BlocProvider(
+                      lazy: false,
+                      create: (context) => ListenIdolAndMotionCubit(
+                          callRepo: context.read<CallAdminCubit>().callRepo,
+                          roomId: state.channelName),
+                      child: const ListenIdolAndMotion(),
                     )
-                  : const SizedBox();
+                  : const SizedBox.shrink();
             },
           )
         ],
