@@ -101,7 +101,7 @@ class BottomCallPageIdol extends StatelessWidget {
                 }, onSuccess: () {
                   loading.pop();
                   print('---encall from idol success');
-                  // GoRouter.of(context).pop();
+                  GoRouter.of(context).pop();
                 });
               });
             },

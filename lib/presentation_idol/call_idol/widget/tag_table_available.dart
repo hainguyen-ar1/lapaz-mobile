@@ -12,7 +12,6 @@ class TagTableAvailable extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 40.height,
-      width: 80.width,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color:isJoinRoom? MyColor.primary500 : Colors.white,

@@ -20,6 +20,7 @@ class ListenIdolAndMotion extends StatelessWidget {
           child: Wrap(
             spacing: 8.width,
             runSpacing: 8.height,
+            alignment: WrapAlignment.end,
             children: List.generate(
                 state.listMotion.length,
                 (index) => WrapDisableMultiClick(

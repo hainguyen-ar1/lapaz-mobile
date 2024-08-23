@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/presentation/order/widget/menu/header_menu.dart';
@@ -29,7 +30,7 @@ class HeaderChatManagerOperation extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              'お客対応',
+              StringContent.connectAdmin.text,
               style: MyTextStyle.weight500With(
                       size: 20.height, lineHeight: 24.height)
                   .copyWith(color: MyColor.neutral900),

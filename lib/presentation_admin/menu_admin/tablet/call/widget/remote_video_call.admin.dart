@@ -67,7 +67,7 @@ class RemoteVideoCallAdmin extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 24, right: 24),
+                padding: const EdgeInsets.only(top: 24, right: 24, bottom: 24),
                 child: SizedBox(
                   width: 160,
                   height: 90,
@@ -88,21 +88,24 @@ class RemoteVideoCallAdmin extends StatelessWidget {
               ),
             ],
           ),
-          BlocBuilder<CallAdminCubit, CallAdminState>(
-            buildWhen: (previous, current) =>
-                previous.showMotion != current.showMotion ||
-                previous.channelName != current.channelName,
-            builder: (context, state) {
-              return state.showMotion
-                  ? BlocProvider(
-                      lazy: false,
-                      create: (context) => ListenIdolAndMotionCubit(
-                          callRepo: context.read<CallAdminCubit>().callRepo,
-                          roomId: state.channelName),
-                      child: const ListenIdolAndMotion(),
-                    )
-                  : const SizedBox.shrink();
-            },
+          Padding(
+            padding: const EdgeInsets.only(right: 24),
+            child: BlocBuilder<CallAdminCubit, CallAdminState>(
+              buildWhen: (previous, current) =>
+                  previous.showMotion != current.showMotion ||
+                  previous.channelName != current.channelName,
+              builder: (context, state) {
+                return state.showMotion
+                    ? BlocProvider(
+                        lazy: false,
+                        create: (context) => ListenIdolAndMotionCubit(
+                            callRepo: context.read<CallAdminCubit>().callRepo,
+                            roomId: state.channelName),
+                        child: const ListenIdolAndMotion(),
+                      )
+                    : const SizedBox.shrink();
+              },
+            ),
           )
         ],
       ),

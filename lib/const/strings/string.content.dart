@@ -159,6 +159,8 @@ class StringContent {
   static var titleImageUpload = StringRegion(jp: "アバターの写真");
   static var requireUploadFile = StringRegion(jp: "ファイルのアップロードは必須です");
   static var uploadMotion = StringRegion(jp: "アップロード済みモーション");
-  static var notifyReportSuccess = StringRegion(jp: "マネージャーにトラブルベルしました！");
-  static var notifyCallKitchenSuccess = StringRegion(jp: "キッチンにベルしました！");
+  static var notifyReportSuccess = StringRegion(jp: "マネージャーを呼び出しました！");
+  static var notifyCallKitchenSuccess = StringRegion(jp: "キッチンを呼び出しました！");
+  static var titleExceededQuantity = StringRegion(jp: "在庫の数量を超えています");
+  static StringRegion contentExceededQuantity(int number) => StringRegion(jp: "この商品は在庫に$numberつあります。");
 }
