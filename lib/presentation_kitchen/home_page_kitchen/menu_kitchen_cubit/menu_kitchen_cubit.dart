@@ -13,14 +13,16 @@ class MenuKitchenCubit extends Cubit<MenuKitchenState> {
   final PageController pageController = PageController();
   MenuKitchenCubit()
       : super(MenuKitchenState(
-            typeSelected: IconLeftMenuKitchenType.order,
+            typeSelected: IconLeftMenuKitchenType.chat,
             currentPageview: RoomTypeKitchenEnum.chatOperation.index,
             tableSelected: 0,
             tableSelectedKitchen: 0,
             listTableOperation: const [],
             tableMapRoom: const {},
             listTableKitchen: const [],
-            tableMapRoomKitchen: const {})) {
+            tableMapRoomKitchen: const {},
+            listOperationChange: 0,
+            listKitchenChange: 0)) {
     getListTableOperation();
     getListTableKitchen();
   }
@@ -41,7 +43,8 @@ class MenuKitchenCubit extends Cubit<MenuKitchenState> {
     emit(state.copyWith(currentPageview: index));
   }
 
-  changeTableSelected(int table) {
+  changeTableSelected(int table) async {
+    await Future.delayed(const Duration(milliseconds: 2000));
     emit(state.copyWith(tableSelected: table));
   }
 
@@ -53,7 +56,10 @@ class MenuKitchenCubit extends Cubit<MenuKitchenState> {
     var res = await adminRepo.getListTabletAdmin();
     res.when(
       success: (success) {
-        emit(state.copyWith(listTableOperation: success.data ?? []));
+        print('---getListTableOperation');
+        emit(state.copyWith(
+            listTableOperation: success.data ?? [],
+            listOperationChange: state.listOperationChange + 1));
       },
       error: (error) {
         print('---error MenuKitchenCubit: $error');
@@ -90,7 +96,9 @@ class MenuKitchenCubit extends Cubit<MenuKitchenState> {
     var res = await adminRepo.getListTabletAdmin();
     res.when(
       success: (success) {
-        emit(state.copyWith(listTableKitchen: success.data ?? []));
+        emit(state.copyWith(
+            listTableKitchen: success.data ?? [],
+            listKitchenChange: state.listKitchenChange + 1));
       },
       error: (error) {
         print('---error MenuKitchenCubit: $error');

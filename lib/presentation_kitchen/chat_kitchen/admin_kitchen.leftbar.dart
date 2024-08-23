@@ -13,44 +13,54 @@ class AdminKitchenLeftbar extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
       buildWhen: (previous, current) =>
-          previous.listTableKitchen != current.listTableKitchen,
+          previous.listTableKitchen != current.listTableKitchen ||
+          previous.listKitchenChange != current.listKitchenChange,
       builder: (context, state) {
         var listData = state.tableMapRoomKitchen.keys.toList();
-        var tableFirst = listData[0];
-        context.read<MenuKitchenCubit>().changeTableSelectedKitchen(tableFirst);
-        return ListView.builder(
-          itemCount: listData.length,
-          itemBuilder: (context, index) {
-            var table = listData[index];
-            var roomId = state.tableMapRoomKitchen[table];
-            print("tabletable: ${table}");
-            print("tabletableroomId: ${roomId}");
-            return BlocProvider(
-                create: (context) => ItemLeftBarCubit(
-                    roomId: roomId.toString(),
-                    userId: context
-                            .read<AuthenticationRepository>()
-                            .currentUser
-                            ?.id ??
-                        -1),
-                child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
-                  buildWhen: (previous, current) =>
-                      previous.tableSelectedKitchen != current.tableSelectedKitchen,
-                  builder: (context, stateTableSelected) {
-                    return WrapDisableMultiClick(
-                      onTap: () {
-                        context
-                            .read<MenuKitchenCubit>()
-                            .changeTableSelectedKitchen(table);
-                      },
-                      child: ItemChatKitchen(
-                        isSelected: stateTableSelected.tableSelectedKitchen == table,
-                      ),
-                    );
-                  },
-                ));
-          },
-        );
+        if (listData.isNotEmpty) {
+          var tableFirst = listData.first;
+          context
+              .read<MenuKitchenCubit>()
+              .changeTableSelectedKitchen(tableFirst);
+        }
+        return listData.isEmpty
+            ? const SizedBox()
+            : ListView.builder(
+                itemCount: listData.length,
+                itemBuilder: (context, index) {
+                  var table = listData[index];
+                  var roomId = state.tableMapRoomKitchen[table];
+                  print("tabletable: ${table}");
+                  print("tabletableroomId: ${roomId}");
+                  return BlocProvider(
+                      create: (context) => ItemLeftBarCubit(
+                          roomId: roomId.toString(),
+                          userId: context
+                                  .read<AuthenticationRepository>()
+                                  .currentUser
+                                  ?.id ??
+                              -1),
+                      child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
+                        buildWhen: (previous, current) =>
+                            previous.tableSelectedKitchen !=
+                            current.tableSelectedKitchen,
+                        builder: (context, stateTableSelected) {
+                          return WrapDisableMultiClick(
+                            onTap: () {
+                              context
+                                  .read<MenuKitchenCubit>()
+                                  .changeTableSelectedKitchen(table);
+                            },
+                            child: ItemChatKitchen(
+                              isSelected:
+                                  stateTableSelected.tableSelectedKitchen ==
+                                      table,
+                            ),
+                          );
+                        },
+                      ));
+                },
+              );
       },
     );
   }

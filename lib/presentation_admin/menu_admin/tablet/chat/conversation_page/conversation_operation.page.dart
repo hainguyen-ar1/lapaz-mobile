@@ -30,71 +30,79 @@ class ConversationOperationPage extends StatelessWidget {
     return Container(
       color: MyColor.bgrOperationChat,
       height: 672.height,
-      child: (roomOperation == 0)
-          ? const CircularProgressIndicator()
-          : Column(
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 24.width, vertical: 24.height),
-                    child: BlocBuilder<ConversationOperationCubit,
-                        ConversationOperationState>(
-                      buildWhen: (previous, current) =>
-                          previous.conversations != current.conversations ||
-                          previous.sendMess != current.sendMess,
-                      builder: (context, state) {
-                        return ConversationGlobal(
+      child:
+          BlocBuilder<ConversationOperationCubit, ConversationOperationState>(
+        buildWhen: (previous, current) =>
+            previous.conversations != current.conversations ||
+            previous.sendMess != current.sendMess,
+        builder: (context, state) {
+          return state.conversations.isEmpty
+              ? const Center(
+                  child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                ))
+              : Column(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 24.width, vertical: 24.height),
+                        child: ConversationGlobal(
                           listConversation: state.conversations,
                           currentUserId:
                               context.read<UserRepository>().getUser()?.id ?? 0,
                           conversationType: conversationType,
                           maxWidth: maxWidth,
                           roomId: state.roomId,
-                        );
-                      },
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                      horizontal: 24.width, vertical: 24.height),
-                  child: BlocBuilder<RecordInputGlobalCubit,
-                      RecordInputGlobalState>(
-                    buildWhen: (previous, current) =>
-                        previous.recordStatus != current.recordStatus,
-                    builder: (context, state) {
-                      return AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 1000),
-                        child: state.recordStatus == RecordStatus.sended
-                            ? SimpleButtonVoice(
-                                type: conversationType,
-                                content: StringContent.record.text,
-                                width: 192.width,
-                                icon: SvgPicture.asset(
-                                  AssetPath().icRecordMic,
-                                  width: 24.height,
-                                  height: 24.height,
-                                ),
-                                paddingIconText: 8.width,
-                                height: 52.height,
-                                onTap: () {
-                                  context
-                                      .read<RecordInputGlobalCubit>()
-                                      .start();
-                                },
-                                colorBorder: MyColor.secondary300,
-                              )
-                            : RecordInputGlobal(
-                                type: ConversationType.adminOperation,
-                                widthRecordInput: 463.width,
-                              ),
-                      );
-                    },
-                  ),
-                )
-              ],
-            ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 24.width, vertical: 24.height),
+                      child: BlocBuilder<RecordInputGlobalCubit,
+                          RecordInputGlobalState>(
+                        buildWhen: (previous, current) =>
+                            previous.recordStatus != current.recordStatus,
+                        builder: (context, state) {
+                          return AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 1000),
+                            child: state.recordStatus == RecordStatus.sended
+                                ? SimpleButtonVoice(
+                                    type: conversationType,
+                                    content: StringContent.record.text,
+                                    width: 192.width,
+                                    icon: SvgPicture.asset(
+                                      AssetPath().icRecordMic,
+                                      width: 24.height,
+                                      height: 24.height,
+                                    ),
+                                    paddingIconText: 8.width,
+                                    height: 52.height,
+                                    onTap: () {
+                                      context
+                                          .read<RecordInputGlobalCubit>()
+                                          .start();
+                                    },
+                                    colorBorder: MyColor.secondary300,
+                                  )
+                                : RecordInputGlobal(
+                                    type: ConversationType.adminOperation,
+                                    widthRecordInput: 463.width,
+                                  ),
+                          );
+                        },
+                      ),
+                    )
+                  ],
+                );
+        },
+      ),
     );
   }
 }

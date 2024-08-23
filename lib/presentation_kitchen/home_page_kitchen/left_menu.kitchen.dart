@@ -49,7 +49,7 @@ class LeftMenuKitchen extends StatelessWidget {
                   await launchUrl(Uri.parse('/kitchen/orders'));
                 },
                 child: IconMenuKitchen(
-                  typeSelect: state.typeSelected,
+                  typeSelect: IconLeftMenuKitchenType.chat,
                   type: IconLeftMenuKitchenType.order,
                   onTapOutSide: () async {
                     await launchUrl(Uri.parse('/kitchen/orders'));
@@ -57,13 +57,14 @@ class LeftMenuKitchen extends StatelessWidget {
                 ),
               ),
               IconMenuKitchen(
-                typeSelect: state.typeSelected,
+                typeSelect: IconLeftMenuKitchenType.chat,
+                // typeSelect: state.typeSelected,
                 type: IconLeftMenuKitchenType.chat,
                 onTapOutSide: () {},
               ),
               const Spacer(),
               Container(
-                margin: const EdgeInsets.only(bottom: 12,top: 12),
+                margin: const EdgeInsets.only(bottom: 12, top: 12),
                 child: WrapDisableMultiClick(
                   onTap: () {
                     context.showDialogAcceptOrNot(
