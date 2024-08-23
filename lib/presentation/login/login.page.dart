@@ -58,7 +58,7 @@ class LoginPage extends StatelessWidget {
                             Padding(
                               padding:
                                   EdgeInsets.symmetric(vertical: 32.height),
-                              child: SvgPicture.asset(
+                              child: Image.asset(
                                 AssetPath().icLogin,
                                 height: 48.height,
                               ),

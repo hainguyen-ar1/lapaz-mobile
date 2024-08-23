@@ -9,8 +9,8 @@ class AssetPath {
   String get icOrder => withFileName(fileName: 'ic_order.svg');
   String get bgrSplash => withFileName(fileName: 'bgr_splash.png');
   String get bgrNavBar => withFileName(fileName: 'bgr_navbar.png');
-  String get icLogin => withFileName(fileName: 'logo_login.svg');
-  String get logo => withFileName(fileName: 'logo.svg');
+  String get icLogin => withFileName(fileName: 'vcast.png');
+  String get logo => withFileName(fileName: 'vcast.png');
   String get lineMeo => withFileName(fileName: 'line_meo.svg');
   String get qc => withFileName(fileName: 'qc.svg');
   String get banner => withFileName(fileName: 'banner.png');
@@ -28,7 +28,7 @@ class AssetPath {
   String get icEndCall => withFileName(fileName: 'ic_endcall.svg');
   String get idolHome => withFileName(fileName: 'ic_idol_home.png');
   String get icOrderIdol => withFileName(fileName: 'ic_order_idol.svg');
-  String get logoLapaz => withFileName(fileName: 'logo_lapaz.png');
+  String get logoLapaz => withFileName(fileName: 'vcast.png');
   String get idolV1 => withFileName(fileName: 'idol_v1.png');
   String get icChangeBgrIdol => withFileName(fileName: 'ic_change_bgr.svg');
   String get icEmotion => withFileName(fileName: 'ic_emotion.svg');

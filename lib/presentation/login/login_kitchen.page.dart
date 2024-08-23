@@ -64,7 +64,7 @@ class LoginKitchenPage extends StatelessWidget {
                               Padding(
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 64),
-                                child: SvgPicture.asset(AssetPath().icLogin),
+                                child: Image.asset(AssetPath().icLogin),
                               ),
                               Text(
                                 StringContent.login.text,
