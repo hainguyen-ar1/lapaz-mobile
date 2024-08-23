@@ -11,9 +11,11 @@ import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/presentation/share_widget/simp_button_icon.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BottomActionCallAdmin extends StatelessWidget {
-  const BottomActionCallAdmin({super.key});
+  final String tabletId;
+  const BottomActionCallAdmin({super.key, required this.tabletId});
 
   @override
   Widget build(BuildContext context) {
@@ -83,8 +85,9 @@ class BottomActionCallAdmin extends StatelessWidget {
             paddingIconText: 8.width,
             paddingHorizontal: 24.width,
             height: 52.width,
-            onTap: () {
+            onTap: () async{
               print('---to order');
+               await launchUrl(Uri.parse('/talent/users/$tabletId/orders'));
             },
           ),
         ],

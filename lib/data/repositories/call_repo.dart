@@ -5,6 +5,7 @@ import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/call/join_call.res.dart';
 import 'package:lapaz/data/model/call/start_call.res.dart';
 import 'package:lapaz/data/model/call/user_mute.dart';
+import 'package:lapaz/data/model/idol/motion.idol.model.dart';
 import 'package:lapaz/data/services/call_service.dart';
 
 class CallRepo {
@@ -71,10 +72,30 @@ class CallRepo {
     return res;
   }
 
+  Stream<int> listenIdolIdInCall({required String callId}) {
+    return _callService.listenIdolIdInCall(callId: callId);
+  }
+
+  Stream<int> listenIdolAdminIdInCall({required String callId}) {
+    return _callService.listenIdolAdminIdInCall(callId: callId);
+  }
+
+  Stream<int> listenMotionIdInCall({required String callId}) {
+    return _callService.listenMotionIdInCall(callId: callId);
+  }
+
+  Stream<int> listenMotionAdminIdInCall({required String callId}) {
+    return _callService.listenMotionAdminIdInCall(callId: callId);
+  }
+
+  Future<List<MotionIdolModel>> getListMotionNew(int idolId) async {
+    return await _callService.getListMotionNew(idolId);
+  }
+
   Future<WrapResponse<SimpRes>> changeMotion(
-      {required String roomId, required String motionName}) async {
+      {required String roomId, required int motionId}) async {
     final res =
-        await _callService.changeMotion(roomId: roomId, motionName: motionName);
+        await _callService.changeMotion(roomId: roomId, motionId: motionId);
     return res;
   }
 

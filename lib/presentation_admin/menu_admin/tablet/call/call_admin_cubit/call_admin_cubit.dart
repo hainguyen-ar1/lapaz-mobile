@@ -97,7 +97,7 @@ class CallAdminCubit extends Cubit<CallAdminState> {
     emit(state.copyWith(motionSelected: motion));
     callRepo.changeMotion(
         roomId: state.channelName,
-        motionName: state.motionSelected.nameMotion ?? '');
+        motionId: state.motionSelected.id ?? -1);
   }
 
   checkJoinCall(
