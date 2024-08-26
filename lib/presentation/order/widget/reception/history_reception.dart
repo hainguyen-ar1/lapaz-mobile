@@ -20,7 +20,6 @@ import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
-import 'package:vibration/vibration.dart';
 
 class HistoryReception extends StatelessWidget {
   const HistoryReception({super.key});
