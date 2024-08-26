@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/component/loading/loading.cubit.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
@@ -15,9 +16,11 @@ import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/data/model/order/history_order.res.dart';
 import 'package:lapaz/data/model/order/note_square.dart';
+import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
+import 'package:vibration/vibration.dart';
 
 class HistoryReception extends StatelessWidget {
   const HistoryReception({super.key});
@@ -303,7 +306,8 @@ class BottomHistoryReception extends StatelessWidget {
                         SizedBox(
                           height: 16.height,
                         ),
-                        SimpleButton(
+                        Container(),
+                        DokunDokunButton(
                             type: TypeSimpButton.orange,
                             onTap: () {
                               context
@@ -311,10 +315,6 @@ class BottomHistoryReception extends StatelessWidget {
                                   .updateStatusShowDialogPayment(show: true);
                               showPopupConfirmPayment(
                                   context: context, total: state.total);
-                              // _callSquareFunction(
-                              //     total: state
-                              //         .total,
-                              //     context: context);
                             },
                             content: StringContent.payment.text,
                             enable: state.orders.isNotEmpty,
@@ -400,11 +400,11 @@ class BottomHistoryReception extends StatelessWidget {
               '${StringContent.callStaff.text} ${StringContent.callStaff.us}',
           width: 312.width,
           height: 52.height,
-          onTap: () {
+          onTap: () async {
+            context.read<LoadingCubit>().makeLoading(seconds: 10);
+            await context.read<AuthenticationRepository>().callStaff();
+            context.read<LoadingCubit>().makeNoneLoading();
             context.pop();
-            // _callSquareFunction(
-            //     total: context.read<ReceptionCubit>().totalPaid,
-            //     context: context);
           }),
     );
   }

@@ -20,9 +20,9 @@ class ListenStatusUserFirebaseCubit extends Cubit<StatusUserFirebase> {
     });
   }
 
-  callHadGuest() {
+  callHadGuest() async{
     if (state == StatusUserFirebase.available) {
-      authenticationRepository.callHadGuest();
+     await  authenticationRepository.callHadGuest();
     }
   }
 }

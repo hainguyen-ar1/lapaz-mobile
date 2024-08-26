@@ -64,16 +64,20 @@ class ServiceUser extends BaseService {
   }
 
   callHadGuest() async {
-    await postWithBody(
-      api: 'tablet/had_guest',
-      body: {},
-      onConvert: (p0) {
-        print("had_guest: ${p0}");
-      },
-    );
+    try {
+      await postWithBody(
+        api: 'tablet/had_guest',
+        body: {},
+        onConvert: (p0) {
+          print("had_guest: ${p0}");
+        },
+      );
+    } catch (e) {
+      print("Error callHadGuest: $e");
+    }
   }
 
- callStaff() async{
+  callStaff() async {
     await postWithBody(
       api: 'tablet/call_staff',
       body: {},

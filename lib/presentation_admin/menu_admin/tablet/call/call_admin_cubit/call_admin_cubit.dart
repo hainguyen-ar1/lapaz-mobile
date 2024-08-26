@@ -159,8 +159,8 @@ class CallAdminCubit extends Cubit<CallAdminState> {
     emit(state.copyWith(callStatus: CallStatus.end));
   }
 
-  changeMic() {
-    callRepo.changeMic(micOn: !state.micOn);
+  changeMic() async{
+    await callRepo.changeMic(micOn: !state.micOn);
     emit(state.copyWith(micOn: !state.micOn));
   }
 

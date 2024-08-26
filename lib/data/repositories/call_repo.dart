@@ -42,8 +42,8 @@ class CallRepo {
     print('endCall repository');
   }
 
-  void changeMic({required bool micOn}) {
-    micOn ? _callService.unMuteVoice() : _callService.muteVoice();
+  changeMic({required bool micOn}) async {
+    micOn ? await _callService.unMuteVoice() :await _callService.muteVoice();
   }
 
   void changeCamera({required bool cameraOn}) async {

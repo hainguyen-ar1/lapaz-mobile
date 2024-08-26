@@ -39,7 +39,7 @@ class StringContent {
       StringRegion(jp: '店員呼出', us: '', vn: '');
   static StringRegion dialogCallStaffContent =
       StringRegion(jp: '店員をお呼び出しでしょうか? (Staff call)');
-  static StringRegion cancel = StringRegion(jp: 'キャンセル');
+  static StringRegion cancel = StringRegion(jp: 'キャンセル', us: 'Cancel');
   static StringRegion call = StringRegion(jp: '呼び出す');
   static StringRegion calling = StringRegion(jp: '呼び出し中...');
   static StringRegion callEnd = StringRegion(jp: '通話終了');
@@ -50,7 +50,7 @@ class StringContent {
   static StringRegion nextStep = StringRegion(jp: '続行するアクションを選択してください');
   static StringRegion completeTable = StringRegion(jp: 'お客さま入れ替え完了');
   static StringRegion delChat = StringRegion(jp: 'チャット履歴クリア');
-  static StringRegion logout = StringRegion(jp: 'ログアウト?');
+  static StringRegion logout = StringRegion(jp: 'ログアウト');
   static StringRegion confirmLogout = StringRegion(jp: '本当にログアウトしてもよろしいですか?');
   static StringRegion no = StringRegion(jp: 'いいえ');
   static StringRegion home = StringRegion(jp: 'ホームへ');
@@ -87,7 +87,7 @@ class StringContent {
   static var interrupt = StringRegion(jp: '割り込み出演');
   static var ringKitchen = StringRegion(jp: 'キッチン');
   static var typeOrVoice = StringRegion(jp: '文字を入力またはボイスチャットする');
-  static var order = StringRegion(jp: '注文');
+  static var order = StringRegion(jp: '注文', us: 'Order');
   static var vtuber = StringRegion(jp: '出演者', us: 'Vtuber');
   static var orders = StringRegion(jp: 'お客様', us: 'Orders');
   static var operation = StringRegion(jp: '業務用', us: 'Operation');
@@ -163,4 +163,6 @@ class StringContent {
   static var notifyCallKitchenSuccess = StringRegion(jp: "キッチンを呼び出しました！");
   static var titleExceededQuantity = StringRegion(jp: "在庫の数量を超えています");
   static StringRegion contentExceededQuantity(int number) => StringRegion(jp: "この商品は在庫に$numberつあります。");
+  static var titleComfirmOrder = StringRegion(jp: "注文を確定 (Confirm )");
+  static var contentComfirmOrder = StringRegion(jp: "本当に注文してもよろしいですか?");
 }

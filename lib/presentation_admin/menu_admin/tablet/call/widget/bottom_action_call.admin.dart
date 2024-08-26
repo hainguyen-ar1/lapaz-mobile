@@ -8,6 +8,7 @@ import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
+import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button_icon.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
@@ -23,18 +24,27 @@ class BottomActionCallAdmin extends StatelessWidget {
       height: 64,
       child: Row(
         children: [
-          WrapDisableMultiClick(
-            onTap: () {
-              context.read<CallAdminCubit>().changeMic();
+          BlocBuilder<CallAdminCubit, CallAdminState>(
+            builder: (context, state) {
+              return state.callStatus == CallStatus.connected
+                  ? WrapDisableMultiClick(
+                      onTap: () {
+                        context.read<CallAdminCubit>().changeMic();
+                      },
+                      child: BlocBuilder<CallAdminCubit, CallAdminState>(
+                        buildWhen: (previous, current) =>
+                            previous.micOn != current.micOn,
+                        builder: (context, state) {
+                          return SvgPicture.asset(
+                            state.micOn
+                                ? AssetPath().icMic
+                                : AssetPath().icMicDisable,
+                          );
+                        },
+                      ),
+                    )
+                  : const SizedBox.shrink();
             },
-            child: BlocBuilder<CallAdminCubit, CallAdminState>(
-              buildWhen: (previous, current) => previous.micOn != current.micOn,
-              builder: (context, state) {
-                return SvgPicture.asset(
-                  state.micOn ? AssetPath().icMic : AssetPath().icMicDisable,
-                );
-              },
-            ),
           ),
           const SizedBox(
             width: 16,
@@ -85,9 +95,9 @@ class BottomActionCallAdmin extends StatelessWidget {
             paddingIconText: 8.width,
             paddingHorizontal: 24.width,
             height: 52.width,
-            onTap: () async{
+            onTap: () async {
               print('---to order');
-               await launchUrl(Uri.parse('/talent/users/$tabletId/orders'));
+              await launchUrl(Uri.parse('/talent/users/$tabletId/orders'));
             },
           ),
         ],
