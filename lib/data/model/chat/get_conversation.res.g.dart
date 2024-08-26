@@ -78,6 +78,7 @@ Map<String, dynamic> _$ItemConversationToJson(ItemConversation instance) =>
 const _$MessageTypeEnumMap = {
   MessageType.text: 'text',
   MessageType.voice: 'voice',
+  MessageType.noti: 'noti',
 };
 
 const _$TypeUserLoginEnumMap = {

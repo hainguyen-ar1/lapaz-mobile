@@ -4,7 +4,7 @@ import 'package:lapaz/data/model/enum/room_type.enum.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 part 'get_conversation.res.g.dart';
 
-enum MessageType { text, voice }
+enum MessageType { text, voice, noti }
 
 enum SendStatus { sending, sent, error }
 
@@ -49,7 +49,7 @@ class ItemConversation {
   final bool? read;
   @JsonKey(name: 'viewers')
   final List<int>? viewers;
-  
+
   factory ItemConversation.fromJson(Map<String, dynamic> json) =>
       _$ItemConversationFromJson(json);
 
