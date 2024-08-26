@@ -29,7 +29,7 @@ class NavBarButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(typeNavBar.iconPath),
+            SizedBox(height: 32.height, width: 32.width,child: SvgPicture.asset(typeNavBar.iconPath)),
             SizedBox(
               width: 16.width,
             ),
