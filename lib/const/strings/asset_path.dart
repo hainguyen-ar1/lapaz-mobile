@@ -5,7 +5,7 @@ String withFileName({required String fileName}) {
 class AssetPath {
   String get icHome => withFileName(fileName: 'ic_home.svg');
   String get icBell => withFileName(fileName: 'ic_bell.svg');
-  String get icMess => withFileName(fileName: 'ic_mess.svg');
+  String get icMess => withFileName(fileName: 'ic_mess1.svg');
   String get icOrder => withFileName(fileName: 'ic_order.svg');
   String get bgrSplash => withFileName(fileName: 'bgr_splash.png');
   String get bgrNavBar => withFileName(fileName: 'bgr_navbar.png');
