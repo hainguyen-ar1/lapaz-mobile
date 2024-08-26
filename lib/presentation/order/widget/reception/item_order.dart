@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,25 +25,23 @@ class ItemOrder extends StatelessWidget {
         width: MediaQuery.of(context).size.width / 3 - 48.width,
         child: Row(
           children: [
-            Container(
+            SizedBox(
               height: 64.height,
               width: 64.width,
-              // decoration: BoxDecoration(
-              //   borderRadius: BorderRadius.circular(16.height),
-              //   image: DecorationImage(
-              //     image: NetworkImage(data.item.imageUrl ?? ''),
-              //     fit: BoxFit.cover,
-              //   ),
-              // ),
-              child: Image.network(
-                data.item.imageUrl ?? '',
-                fit: BoxFit.fill,
-                errorBuilder: (context, error, stackTrace) {
-                  return Image.asset(
-                    AssetPath().icNoImage,
-                    fit: BoxFit.fill,
-                  );
-                },
+              child: ClipRRect(
+                borderRadius: BorderRadius.all(
+                  Radius.circular(16.height),
+                ),
+                child: Image.network(
+                  data.item.imageUrl ?? '',
+                  fit: BoxFit.fill,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Image.asset(
+                      AssetPath().icNoImage,
+                      fit: BoxFit.cover,
+                    );
+                  },
+                ),
               ),
             ),
             SizedBox(
