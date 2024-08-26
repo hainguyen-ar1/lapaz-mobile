@@ -74,6 +74,7 @@ final router = GoRouter(
         } else {
           if (storage.getToken() == null) {
             buildType = TypeUserLogin.talent;
+            storage.saveBuildType(buildType: buildType.name);
           } else {
             notRoleRedirect(context);
           }
@@ -95,6 +96,7 @@ final router = GoRouter(
         } else {
           if (storage.getToken() == null) {
             buildType = TypeUserLogin.admin;
+            storage.saveBuildType(buildType: buildType.name);
           } else {
             notRoleRedirect(context);
           }
@@ -116,6 +118,7 @@ final router = GoRouter(
         } else {
           if (storage.getToken() == null) {
             buildType = TypeUserLogin.kitchen;
+            storage.saveBuildType(buildType: buildType.name);
           } else {
             notRoleRedirect(context);
           }

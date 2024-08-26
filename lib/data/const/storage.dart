@@ -4,6 +4,15 @@ void saveToken({required String token}) async {
   PrefUtil.setToken(token: token);
 }
 
+void saveBuildType({required String buildType}) async {
+  PrefUtil.setBuildType(buildType: buildType);
+}
+
+String? getBuildType() {
+  var ref = PrefUtil.getBuildType();
+  return ref;
+}
+
 String? getToken() {
   var ref = PrefUtil.getToken();
   return ref;
