@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
+import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
@@ -64,7 +65,7 @@ class LoginKitchenPage extends StatelessWidget {
                               Padding(
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 64),
-                                child: Image.asset(AssetPath().icLogin),
+                                child: Image.asset(AssetPath().icLogin, height: 48.height,),
                               ),
                               Text(
                                 StringContent.login.text,

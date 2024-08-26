@@ -71,7 +71,7 @@ class LoginIdolPage extends StatelessWidget {
                               Padding(
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 64),
-                                child: Image.asset(AssetPath().icLogin),
+                                child: Image.asset(AssetPath().icLogin, height: 48.height,),
                               ),
                               Text(
                                 StringContent.login.text,
