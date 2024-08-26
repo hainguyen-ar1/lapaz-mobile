@@ -43,15 +43,15 @@ class CenterViewHomePage extends StatelessWidget {
                     children: [
                       SimpleButtonHome(
                         onTap: () {
-                          context
-                              .read<ListenStatusUserFirebaseCubit>()
-                              .callHadGuest();
                           context.read<NavbarCubit>().resetTimer();
                           var userId =
                               context.read<UserRepository>().getUser()?.id;
                           print('---tablet ID: $userId');
                           context.showLoadingDialog(
-                            callback: (callback) {
+                            callback: (callback) async{
+                               await context
+                              .read<ListenStatusUserFirebaseCubit>()
+                              .callHadGuest();
                               context.read<CustomerCallCubit>().startCall(
                                   onError: (errMessage) {
                                     print('----show dialog err on homepage');

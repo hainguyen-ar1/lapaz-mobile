@@ -68,14 +68,17 @@ class ItemOrder extends StatelessWidget {
                       Container(
                         width: (MediaQuery.of(context).size.width / 3 -
                                 130.width) /
-                            3,
+                            3 -5,
                         height: 24.height,
                         alignment: Alignment.centerLeft,
-                        child: Text(
-                          '${data.item.price ?? 0}${StringContent.unitCurrency.text}',
-                          style: MyTextStyle.weight400With(
-                                  size: 14.height, lineHeight: 18.height)
-                              .copyWith(color: MyColor.neutral700),
+                        margin: const EdgeInsets.only(right: 5),
+                        child: FittedBox(
+                          child: Text(
+                            '${data.item.price ?? 0}${StringContent.unitCurrency.text}',
+                            style: MyTextStyle.weight400With(
+                                    size: 14.height, lineHeight: 18.height)
+                                .copyWith(color: MyColor.neutral700),
+                          ),
                         ),
                       ),
                       Container(
@@ -121,14 +124,17 @@ class ItemOrder extends StatelessWidget {
                       Container(
                         width: (MediaQuery.of(context).size.width / 3 -
                                 130.width) /
-                            3,
+                            3 - 5,
                         height: 24.height,
                         alignment: Alignment.centerRight,
-                        child: Text(
-                          '${(data.item.price ?? 1) * data.quantity}${StringContent.unitCurrency.text}',
-                          style: MyTextStyle.weight400With(
-                                  size: 14.height, lineHeight: 18.height)
-                              .copyWith(color: MyColor.neutral700),
+                        margin: const EdgeInsets.only(left: 5),
+                        child: FittedBox(
+                          child: Text(
+                            '${(data.item.price ?? 1) * data.quantity}${StringContent.unitCurrency.text}',
+                            style: MyTextStyle.weight400With(
+                                    size: 14.height, lineHeight: 18.height)
+                                .copyWith(color: MyColor.neutral700),
+                          ),
                         ),
                       ),
                     ],

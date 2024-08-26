@@ -108,8 +108,8 @@ class AuthenticationRepository {
     tokenFirebase = token;
   }
 
-  callHadGuest() {
-    _serviceUser.callHadGuest();
+  callHadGuest() async{
+    await _serviceUser.callHadGuest();
   }
 
   callStaff() async {

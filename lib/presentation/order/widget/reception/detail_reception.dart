@@ -92,22 +92,31 @@ class BottomDetailReception extends StatelessWidget {
           SimpleButton(
               type: TypeSimpButton.orange,
               onTap: () {
-                context.showLoadingDialog(callback: (dContext) {
-                  context.read<ReceptionCubit>().createOrder(onRes: (sucess) {
-                    sucess.when(
-                      success: (success) {
-                        dContext.pop();
-                        context.read<ReceptionCubit>().showHistory();
-                        // context.showSnackBar(
-                        //     content: sucess.response.message ?? '');
-                      },
-                      error: (error) {
-                        dContext.pop();
-                        context.showSnackBar(content: error.content ?? '');
-                      },
-                    );
-                  });
-                });
+                context.showDialogAcceptOrNot(
+                  title: StringContent.titleComfirmOrder.text,
+                  content: StringContent.contentComfirmOrder.text,
+                  buttonContent: StringContent.order.us,
+                  buttonCancel: StringContent.cancel.us,
+                  onClick: () async {
+                    context.showLoadingDialog(callback: (dContext) {
+                      context.read<ReceptionCubit>().createOrder(
+                          onRes: (sucess) {
+                        sucess.when(
+                          success: (success) {
+                            dContext.pop();
+                            context.pop();
+                            context.read<ReceptionCubit>().showHistory();
+                          },
+                          error: (error) {
+                            dContext.pop();
+                            context.showSnackBar(content: error.content ?? '');
+                          },
+                        );
+                      });
+                    });
+                  },
+                  onCancel: () {},
+                );
               },
               content: StringContent.confirm.text,
               enable: context.read<ReceptionCubit>().totalItemOrderCart > 0,
