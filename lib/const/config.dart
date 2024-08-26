@@ -1,7 +1,14 @@
 import 'package:lapaz/data/model/enum/type_user.login.dart';
+import 'package:lapaz/data/const/storage.dart'
+    if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
+    if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
 
 // TypeUserLogin buildType = TypeUserLogin.admin;
-TypeUserLogin buildType = TypeUserLogin.talent;
+// TypeUserLogin buildType = TypeUserLogin.talent;
+TypeUserLogin buildType = TypeUserLogin.values.firstWhere(
+  (element) => element.toString() == storage.getBuildType(),
+  orElse: () => TypeUserLogin.talent,
+);
 bool isWeb = true;
 // TypeUserLogin buildType = TypeUserLogin.tablet;
 // const TypeUserLogin buildType = TypeUserLogin.kitchen;

@@ -5,6 +5,14 @@ void saveToken({required String token}) {
   window.localStorage['auth_token'] = token;
 }
 
+void saveBuildType({required String buildType}) {
+  window.localStorage['build_type'] = buildType;
+}
+
+String? getBuildType() {
+  return window.localStorage['build_type'];
+}
+
 String? getToken() {
   return window.localStorage['auth_token'];
 }

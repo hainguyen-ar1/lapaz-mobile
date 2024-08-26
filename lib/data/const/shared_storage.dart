@@ -50,6 +50,14 @@ class PrefUtil {
     await preferences.setString('token', token);
   }
 
+  static setBuildType({required String buildType}) async {
+    await preferences.setString('build_type', buildType);
+  }
+
+  static String? getBuildType() {
+    return preferences.getString('build_type');
+  }
+
   static setCurrentPath({required String path}) async {
     await preferences.setString('current_path', path);
   }
