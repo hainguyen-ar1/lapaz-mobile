@@ -17,9 +17,11 @@ class ManagerOrderCubit extends Cubit<ManagerOrderCubitState> {
   int idUpdate = -1;
   ManagerOrderCubit({required this.roomId, required this.adminRepo})
       : super(const ManagerOrderCubitState(
-            listTemplate: [],
-            status: VtuberStatus.initial,
-            openPopupAddNew: false)) {
+          listTemplate: [],
+          listHandle: [],
+          status: VtuberStatus.initial,
+          openPopupAddNew: false,
+        )) {
     getListTemplates();
   }
 
@@ -27,8 +29,14 @@ class ManagerOrderCubit extends Cubit<ManagerOrderCubitState> {
     emit(state.copyWith(status: VtuberStatus.loading));
     var response =
         await adminRepo.getTemplateMessage(roomType: RoomTypeEnum.chatCustomer);
+    List<bool> listHandleGen = [];
+    if (response.response.data != null) {
+      listHandleGen = response.response.data!.map((item) => false).toList();
+    }
     emit(state.copyWith(
-        status: VtuberStatus.success, listTemplate: response.response.data));
+        status: VtuberStatus.success,
+        listTemplate: response.response.data,
+        listHandle: listHandleGen));
   }
 
   void onPopupAddMessage(
@@ -80,6 +88,7 @@ class ManagerOrderCubit extends Cubit<ManagerOrderCubitState> {
           newList[index] = response.response.data!;
           emit(state.copyWith(
               status: VtuberStatus.success, listTemplate: newList));
+          onChangeEdit(index, false);
         } else {
           emit(state.copyWith(status: VtuberStatus.error));
         }
@@ -98,7 +107,8 @@ class ManagerOrderCubit extends Cubit<ManagerOrderCubitState> {
         controllerContentTemplate.text = "";
         emit(state.copyWith(
             status: VtuberStatus.success,
-            listTemplate: [response.response.data!, ...state.listTemplate]));
+            listTemplate: [response.response.data!, ...state.listTemplate],
+            listHandle: [false, ...state.listHandle]));
       } else {
         emit(state.copyWith(status: VtuberStatus.error));
       }
@@ -112,13 +122,22 @@ class ManagerOrderCubit extends Cubit<ManagerOrderCubitState> {
       await adminRepo.deleteTemplate(id: state.listTemplate[index].id ?? -1);
     } catch (e) {}
     List<TemplateMessageModel> newList = List.from(state.listTemplate);
+    List<bool> newListHandle = List.from(state.listHandle);
     newList.removeAt(index);
+    newListHandle.removeAt(index);
     if (isUpdate) {
       offPopupAddMessage();
     }
     emit(state.copyWith(
       status: VtuberStatus.success,
       listTemplate: newList,
+      listHandle: newListHandle,
     ));
+  }
+
+  void onChangeEdit(int index, bool p0) {
+    List<bool> newList = List.from(state.listHandle);
+    newList[index] = p0;
+    emit(state.copyWith(listHandle: newList));
   }
 }

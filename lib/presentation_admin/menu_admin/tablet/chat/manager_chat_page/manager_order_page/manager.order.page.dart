@@ -34,7 +34,10 @@ class ManagerOrderPage extends StatelessWidget {
                             ItemTemplateMessage(
                               item: state.listTemplate[i],
                               onSend: () {
-                                 context.read<ConversationOrderCubit>().sendMessageTemplate(state.listTemplate[i].content??"");
+                                context
+                                    .read<ConversationOrderCubit>()
+                                    .sendMessageTemplate(
+                                        state.listTemplate[i].content ?? "");
                               },
                               onEdit: () {
                                 context
@@ -49,6 +52,13 @@ class ManagerOrderPage extends StatelessWidget {
                                 context
                                     .read<ManagerOrderCubit>()
                                     .deleteTempalate(i);
+                              },
+                              openMenu: state.listHandle[i],
+                              handleOpenMenu: (p0) {
+                                print("object:");
+                                context
+                                    .read<ManagerOrderCubit>()
+                                    .onChangeEdit(i, p0);
                               },
                             ),
                           SizedBox(
@@ -127,7 +137,8 @@ class ManagerOrderPage extends StatelessWidget {
                                               BorderRadius.circular(16.height),
                                         ),
                                         child: Center(
-                                          child: Text(StringContent.sendTemplate.text,
+                                          child: Text(
+                                              StringContent.sendTemplate.text,
                                               textAlign: TextAlign.center,
                                               style: MyTextStyle.weight700With(
                                                       size: 16.height,

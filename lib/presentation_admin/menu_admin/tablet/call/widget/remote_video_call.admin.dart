@@ -59,56 +59,25 @@ class RemoteVideoCallAdmin extends StatelessWidget {
           ),
         ),
       ),
-      Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 24, right: 24, bottom: 24),
-                child: SizedBox(
-                  width: 160,
-                  height: 90,
-                  child: Center(
-                      child: ClipRRect(
-                          borderRadius: BorderRadius.circular(24),
-                          child: Image.asset(AssetPath().idolV1)
-                          // AgoraVideoView(
-                          //   controller: VideoViewController(
-                          //     rtcEngine:
-                          //         context.read<CallIdolCubit>().callRepo.engine,
-                          //     // canvas: VideoCanvas(uid: 0),
-                          //     canvas: const VideoCanvas(uid: 0),
-                          //   ),
-                          // ), // your widget
-                          )),
-                ),
-              ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 24),
-            child: BlocBuilder<CallAdminCubit, CallAdminState>(
-              buildWhen: (previous, current) =>
-                  previous.showMotion != current.showMotion ||
-                  previous.channelName != current.channelName,
-              builder: (context, state) {
-                return state.showMotion
-                    ? BlocProvider(
-                        lazy: false,
-                        create: (context) => ListenIdolAndMotionCubit(
-                            callRepo: context.read<CallAdminCubit>().callRepo,
-                            roomId: state.channelName),
-                        child: const ListenIdolAndMotion(),
-                      )
-                    : const SizedBox.shrink();
-              },
-            ),
-          )
-        ],
-      ),
+      Positioned(
+          top: 24,
+          right: 24,
+          child: BlocBuilder<CallAdminCubit, CallAdminState>(
+            buildWhen: (previous, current) =>
+                previous.showMotion != current.showMotion ||
+                previous.channelName != current.channelName,
+            builder: (context, state) {
+              return state.showMotion
+                  ? BlocProvider(
+                      lazy: false,
+                      create: (context) => ListenIdolAndMotionCubit(
+                          callRepo: context.read<CallAdminCubit>().callRepo,
+                          roomId: state.channelName),
+                      child: const ListenIdolAndMotion(),
+                    )
+                  : const SizedBox.shrink();
+            },
+          ))
     ]);
   }
 }

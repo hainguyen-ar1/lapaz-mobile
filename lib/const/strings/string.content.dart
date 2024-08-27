@@ -120,7 +120,7 @@ class StringContent {
       StringRegion(jp: 'お支払いは正常に完了しました', us: '', vn: '');
 
   static var paymentFailure =
-      StringRegion(jp: '決済完了決済に失敗しました', us: '(Payment failed)', vn: '');
+      StringRegion(jp: '決済に失敗しました', us: '(Payment failed)', vn: '');
   static var paymentFailureDes =
       StringRegion(jp: '再度決済をお試しいただくか、\nスタッフをお呼び出しください', us: '', vn: '');
   static var backButton = StringRegion(jp: 'ホーム', us: '(Back)', vn: '');
@@ -145,7 +145,7 @@ class StringContent {
   static StringRegion sendTemplate = StringRegion(jp: '保存');
   static StringRegion hintTextTemplate = StringRegion(jp: '新しい定型文を追加');
   static StringRegion titleTemplate = StringRegion(jp: 'タイトル');
-  static StringRegion contentTemplate = StringRegion(jp: 'コンテンツ');
+  static StringRegion contentTemplate = StringRegion(jp: '内容');
 
   static StringRegion contentMessageOperation(String name) =>
       StringRegion(jp: '$nameさんがボイスメッセージを送信しました。');

@@ -53,6 +53,13 @@ class ManagerVtuberPage extends StatelessWidget {
                                     .read<ManagerVtuberCubit>()
                                     .deleteTempalate(i);
                               },
+                              openMenu: state.listHandle[i],
+                              handleOpenMenu: (p0) {
+                                print("object:");
+                                context
+                                    .read<ManagerVtuberCubit>()
+                                    .onChangeEdit(i, p0);
+                              },
                             ),
                           SizedBox(
                             height: 60.height,

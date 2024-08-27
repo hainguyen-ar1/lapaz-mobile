@@ -19,7 +19,7 @@ class ManagerVtuberCubit extends Cubit<ManagerVtuberCubitState> {
       : super(const ManagerVtuberCubitState(
             listTemplate: [],
             status: VtuberStatus.initial,
-            openPopupAddNew: false)) {
+            openPopupAddNew: false, listHandle: [])) {
     getListTemplates();
   }
 
@@ -27,8 +27,14 @@ class ManagerVtuberCubit extends Cubit<ManagerVtuberCubitState> {
     emit(state.copyWith(status: VtuberStatus.loading));
     var response =
         await adminRepo.getTemplateMessage(roomType: RoomTypeEnum.chatTalent);
+    List<bool> listHandleGen = [];
+    if (response.response.data != null) {
+      listHandleGen = response.response.data!.map((item) => false).toList();
+    }
     emit(state.copyWith(
-        status: VtuberStatus.success, listTemplate: response.response.data));
+        status: VtuberStatus.success,
+        listTemplate: response.response.data,
+        listHandle: listHandleGen));
   }
 
   void onPopupAddMessage(
@@ -80,6 +86,7 @@ class ManagerVtuberCubit extends Cubit<ManagerVtuberCubitState> {
           newList[index] = response.response.data!;
           emit(state.copyWith(
               status: VtuberStatus.success, listTemplate: newList));
+          onChangeEdit(index, false);
         } else {
           emit(state.copyWith(status: VtuberStatus.error));
         }
@@ -98,7 +105,8 @@ class ManagerVtuberCubit extends Cubit<ManagerVtuberCubitState> {
         controllerContentTemplate.text = "";
         emit(state.copyWith(
             status: VtuberStatus.success,
-            listTemplate: [response.response.data!, ...state.listTemplate]));
+            listTemplate: [response.response.data!, ...state.listTemplate],
+            listHandle: [false, ...state.listHandle]));
       } else {
         emit(state.copyWith(status: VtuberStatus.error));
       }
@@ -112,13 +120,22 @@ class ManagerVtuberCubit extends Cubit<ManagerVtuberCubitState> {
       await adminRepo.deleteTemplate(id: state.listTemplate[index].id ?? -1);
     } catch (e) {}
     List<TemplateMessageModel> newList = List.from(state.listTemplate);
+    List<bool> newListHandle = List.from(state.listHandle);
     newList.removeAt(index);
+    newListHandle.removeAt(index);
     if (isUpdate) {
       offPopupAddMessage();
     }
     emit(state.copyWith(
       status: VtuberStatus.success,
       listTemplate: newList,
+      listHandle: newListHandle,
     ));
+  }
+
+    void onChangeEdit(int index, bool p0) {
+    List<bool> newList = List.from(state.listHandle);
+    newList[index] = p0;
+    emit(state.copyWith(listHandle: newList));
   }
 }
