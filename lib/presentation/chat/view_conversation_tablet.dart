@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
+import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/repositories/message.repo.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/another_message.dart';
@@ -32,6 +33,16 @@ class ConversationTablet extends StatelessWidget {
             var messNext = index == dataMess.length - 1
                 ? ItemConversation()
                 : dataMess[index + 1];
+            if (mess.messageType == MessageType.noti) {
+              return Center(
+                child: Text(
+                  mess.content ?? '',
+                  style: MyTextStyle.weight500With(
+                          size: 14.height, lineHeight: 18.height)
+                      .copyWith(color: Colors.white),
+                ),
+              );
+            }
             if (_isOnwUser(mess, currentUserId)) {
               return RepositoryProvider.value(
                 value: MessageRepo(roomId: roomId, messId: mess.id ?? 0),

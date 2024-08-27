@@ -8,24 +8,22 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/chat/template.message.model.dart';
 
-class ItemTemplateMessage extends StatefulWidget {
+class ItemTemplateMessage extends StatelessWidget {
   final TemplateMessageModel item;
   final Function() onSend;
   final Function() onEdit;
   final Function() onDelete;
+  final bool openMenu;
+  final Function(bool) handleOpenMenu;
   const ItemTemplateMessage(
       {super.key,
       required this.item,
       required this.onSend,
       required this.onEdit,
-      required this.onDelete});
+      required this.onDelete,
+      required this.openMenu,
+      required this.handleOpenMenu});
 
-  @override
-  State<ItemTemplateMessage> createState() => _ItemTemplateMessageState();
-}
-
-class _ItemTemplateMessageState extends State<ItemTemplateMessage> {
-  bool openMenu = false;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -38,12 +36,12 @@ class _ItemTemplateMessageState extends State<ItemTemplateMessage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                 Text(
-                  widget.item.name ?? "",
+                  item.name ?? "",
                   style: MyTextStyle.heading5.copyWith(fontSize: 16.height),
-                    overflow: TextOverflow.ellipsis,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  widget.item.content ?? "",
+                  item.content ?? "",
                   style: MyTextStyle.heading5.copyWith(
                       color: MyColor.colorTextTitleTable,
                       fontSize: 16.height,
@@ -52,7 +50,7 @@ class _ItemTemplateMessageState extends State<ItemTemplateMessage> {
                 )
               ])),
           GestureDetector(
-            onTap: widget.onSend,
+            onTap: onSend,
             child: Container(
               height: 40.height,
               width: 80.width,
@@ -74,7 +72,7 @@ class _ItemTemplateMessageState extends State<ItemTemplateMessage> {
               ? Row(
                   children: [
                     GestureDetector(
-                      onTap: widget.onEdit,
+                      onTap: onEdit,
                       child: Container(
                         margin: EdgeInsets.all(4.height),
                         padding: EdgeInsets.all(4.height),
@@ -87,7 +85,7 @@ class _ItemTemplateMessageState extends State<ItemTemplateMessage> {
                       ),
                     ),
                     GestureDetector(
-                      onTap: widget.onDelete,
+                      onTap: onDelete,
                       child: Container(
                         margin: EdgeInsets.all(4.height),
                         padding: EdgeInsets.all(4.height),
@@ -104,9 +102,7 @@ class _ItemTemplateMessageState extends State<ItemTemplateMessage> {
               : const SizedBox.shrink(),
           GestureDetector(
             onTap: () {
-              setState(() {
-                openMenu = !openMenu;
-              });
+              handleOpenMenu(!openMenu);
             },
             child: SizedBox(
               height: 40.height,
@@ -119,7 +115,9 @@ class _ItemTemplateMessageState extends State<ItemTemplateMessage> {
               ),
             ),
           ),
-          SizedBox(width: 5.width,)
+          SizedBox(
+            width: 5.width,
+          )
         ],
       ),
     );

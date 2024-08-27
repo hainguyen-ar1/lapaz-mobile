@@ -97,7 +97,7 @@ class BottomActionCallAdmin extends StatelessWidget {
             height: 52.width,
             onTap: () async {
               print('---to order');
-              await launchUrl(Uri.parse('/talent/users/$tabletId/orders'));
+              await launchUrl(Uri.parse('/admin/users/$tabletId/orders'));
             },
           ),
         ],

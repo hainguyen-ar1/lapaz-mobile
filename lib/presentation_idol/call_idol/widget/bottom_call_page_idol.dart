@@ -11,6 +11,7 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
+import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button_icon.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
@@ -35,9 +36,10 @@ class BottomCallPageIdol extends StatelessWidget {
                 previous != current && previous.micOn != current.micOn ||
                 previous.adminIdFirebase != current.adminIdFirebase ||
                 previous.listUserInRoom != current.listUserInRoom ||
+                previous.callStatus != current.callStatus ||
                 previous.listChange != current.listChange,
             builder: (context, state) {
-              return WrapDisableMultiClick(
+              return (state.callStatus == CallStatus.connected)? WrapDisableMultiClick(
                 onTap: () {
                   if (!state.listUserInRoom
                       .contains(int.tryParse(state.adminIdFirebase))) {
@@ -47,7 +49,7 @@ class BottomCallPageIdol extends StatelessWidget {
                 child: SvgPicture.asset(
                   state.micOn ? AssetPath().icMic : AssetPath().icMicDisable,
                 ),
-              );
+              ):const SizedBox.shrink();
             },
           ),
           SizedBox(
