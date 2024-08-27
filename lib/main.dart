@@ -25,7 +25,7 @@ import 'package:lapaz/router/router.path.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/url_strategy.dart';
 import 'package:path_provider/path_provider.dart';
-import 'dart:html' as html;
+// import 'dart:html' as html;
 import 'package:lapaz/data/const/storage.dart'
     if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
     if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
@@ -65,7 +65,7 @@ void main() async {
     DeviceOrientation.landscapeLeft,
     DeviceOrientation.landscapeRight,
   ]).then((_) {
-    configureApp();
+    // configureApp();
     runApp(MyApp(
       authenticationRepository: authenticationRepository,
       firebaseRepo: firebaseRepo,
@@ -157,8 +157,8 @@ class MyApp extends StatelessWidget {
                               // storage.saveCurrentPath(path: '/homePageKitchen');
                               // await delay();
                               // keyRouter.currentContext?.push('/fakeOrder');
-                              html.window
-                                  .open('$hostBase/kitchen/orders', '_self');
+                              // html.window
+                              //     .open('$hostBase/kitchen/orders', '_self');
                             }
                             break;
                         }
@@ -224,10 +224,11 @@ delay() async {
 
 String getCurrentPath() {
   // Sử dụng Uri để phân tích cú pháp URL hiện tại
-  Uri uri = Uri.parse(html.window.location.href);
+  // Uri uri = Uri.parse(html.window.location.href);
 
   // Lấy ra phần path của URI
-  return uri.path;
+  return '';
+  // return uri.path;
 }
 
 Future<void> copyAssetToLocal(String assetPath, String fileName) async {
