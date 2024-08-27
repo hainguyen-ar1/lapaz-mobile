@@ -203,45 +203,45 @@ class BaseService {
     }
   }
 
-  Future<void> getByteFromLink({
+  Future<List<int>> getByteFromLink({
     required String route,
     required Function(List<int> data) callBack,
     int? timeout,
   }) async {
     var httpClient = http.Client();
     var request = http.Request('GET', Uri.parse(route));
-    var response =
-        httpClient.send(request).timeout(Duration(seconds: timeout ?? 30));
+    var response = await httpClient
+        .send(request)
+        .timeout(Duration(seconds: timeout ?? 30));
+    var responseGetData = await response.stream.first;
+    return responseGetData;
 
-    List<List<int>> chunks = [];
-    int downloaded = 0;
+    // response.asStream().listen((http.StreamedResponse r) {
+    //   r.stream.listen((List<int> chunk) {
+    //     // Display percentage of completion
+    //     // print(
+    //     //     'downloadPercentage ${route}: ${downloaded / (r.contentLength ?? -1) * 100}');
 
-    response.asStream().listen((http.StreamedResponse r) {
-      r.stream.listen((List<int> chunk) {
-        // Display percentage of completion
-        // print(
-        //     'downloadPercentage ${route}: ${downloaded / (r.contentLength ?? -1) * 100}');
+    //     chunks.add(chunk);
+    //     downloaded += chunk.length;
+    //   }, onDone: () async {
+    //     // Display percentage of completion
+    //     print(
+    //         'downloadPercentage: ${route} ${downloaded / (r.contentLength??0) * 100}');
+    //     // Save the file
+    //     if (r.contentLength != null) {
+    //       final Uint8List bytes = Uint8List(r.contentLength ?? 0);
+    //       int offset = 0;
+    //       for (List<int> chunk in chunks) {
+    //         bytes.setRange(offset, offset + chunk.length, chunk);
+    //         offset += chunk.length;
+    //       }
+    //       callBack(bytes);
+    //       return;
+    //     }
 
-        chunks.add(chunk);
-        downloaded += chunk.length;
-      }, onDone: () async {
-        // Display percentage of completion
-        print(
-            'downloadPercentage: ${route} ${downloaded / (r.contentLength??0) * 100}');
-        // Save the file
-        if (r.contentLength != null) {
-          final Uint8List bytes = Uint8List(r.contentLength ?? 0);
-          int offset = 0;
-          for (List<int> chunk in chunks) {
-            bytes.setRange(offset, offset + chunk.length, chunk);
-            offset += chunk.length;
-          }
-          callBack(bytes);
-          return;
-        }
-       
-      });
-    });
+    //   });
+    // });
   }
 
   Future<void> getByte({

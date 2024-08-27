@@ -12,7 +12,9 @@ class SettingRepository {
     return await _settingService.getAllData(headerToken, isFirstTime);
   }
 
-  Future<void> downloadFile(String path, Function(List<int>) callBack) async {
-    _settingService.getByteFromLink(route: path, callBack: callBack);
+  Future<List<int>> downloadFile(
+      String path, Function(List<int>) callBack) async {
+    return await _settingService.getByteFromLink(
+        route: path, callBack: callBack);
   }
 }

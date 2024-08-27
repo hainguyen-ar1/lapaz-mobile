@@ -21,7 +21,7 @@ class SplashBloc extends Cubit<SplashState> {
         "Token": PrefUtil.getToken() ?? '',
         "Accept": "*/*",
       };
-       bool isFirstTime = PrefUtil.getIsFirstDownLoad() ?? true;
+      bool isFirstTime = PrefUtil.getIsFirstDownLoad() ?? true;
       // bool isFirstTime = true;
       // bool isFirstTime = true;
       // bool isFirstTime = PrefUtil.getValue('isFirstTime', true) as bool;
@@ -34,13 +34,12 @@ class SplashBloc extends Cubit<SplashState> {
           for (var element in settingData.data!) {
             await Future.delayed(const Duration(milliseconds: 100));
             print('---@ each dowload file ${element.path}');
-            await settingRepository.downloadFile(element.path ?? '',
-                ((data) async {
-              var file = File('$path/${element.name}');
-              await file.writeAsBytes(
-                data,
-              );
-            }));
+            var responseFile = await settingRepository.downloadFile(
+                element.path ?? '', ((data) async {}));
+            var file = File('$path/${element.name}');
+            await file.writeAsBytes(
+              responseFile,
+            );
             PrefUtil.setFirstDownLoad(isFirst: false);
           }
         }

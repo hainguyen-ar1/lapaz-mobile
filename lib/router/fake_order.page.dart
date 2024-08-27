@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
-import 'dart:html' as html;
+// import 'dart:html' as html;
 
 class FakeOrderPage extends StatelessWidget {
   const FakeOrderPage({super.key});
@@ -10,7 +10,7 @@ class FakeOrderPage extends StatelessWidget {
     return Center(
       child: GestureDetector(
           onTap: () {
-            html.window.open('http://localhost:8000/homePageKitchen', '_self');
+            // html.window.open('http://localhost:8000/homePageKitchen', '_self');
           },
           child: Text(
             'Go to HomepageKitchen',
