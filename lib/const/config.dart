@@ -5,8 +5,9 @@ import 'package:lapaz/data/const/storage.dart'
 
 // TypeUserLogin buildType = TypeUserLogin.admin;
 // TypeUserLogin buildType = TypeUserLogin.talent;
+var buildTypeStorage = storage.getBuildType();
 TypeUserLogin buildType = TypeUserLogin.values.firstWhere(
-  (element) => element.toString() == storage.getBuildType(),
+  (element) => element.name == buildTypeStorage,
   orElse: () => TypeUserLogin.talent,
 );
 bool isWeb = true;

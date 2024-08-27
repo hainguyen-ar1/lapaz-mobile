@@ -73,7 +73,7 @@ class AuthenticationRepository {
     var token = storage.getToken();
     storage.setSession(token ?? '');
     storage.setPermanentCookie('auth_token', token ?? '');
-    print('---call logInWithToken');
+    print('---call logInWithToken $token');
     var res = await _serviceUser.getUserModel();
     res.when(
       success: (success) {
@@ -108,7 +108,7 @@ class AuthenticationRepository {
     tokenFirebase = token;
   }
 
-  callHadGuest() async{
+  callHadGuest() async {
     await _serviceUser.callHadGuest();
   }
 

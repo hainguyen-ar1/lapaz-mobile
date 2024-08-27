@@ -26,6 +26,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lapaz/url_strategy.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:html' as html;
+import 'package:lapaz/data/const/storage.dart'
+    if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
+    if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
 
 import 'presentation/home_page/time_call_cubit/time_call_cubit.dart';
 
@@ -143,21 +146,26 @@ class MyApp extends StatelessWidget {
                                 ?.push(MainRouterPath.routerHomePageIdol);
                             break;
                           case TypeUserLogin.kitchen:
-                            if (Uri.base.path == "/homePageKitchen") {
+                            var getPath = getCurrentPath();
+                            print('---@ getPath : $getPath');
+                            storage.saveBuildType(
+                                buildType: TypeUserLogin.kitchen.name);
+                            if (getPath == "/homePageKitchen") {
                               keyRouter.currentContext
                                   ?.push(MainRouterPath.routerHomePageKitchen);
                             } else {
+                              // storage.saveCurrentPath(path: '/homePageKitchen');
+                              // await delay();
+                              // keyRouter.currentContext?.push('/fakeOrder');
                               html.window
                                   .open('$hostBase/kitchen/orders', '_self');
                             }
-                            keyRouter.currentContext
-                                ?.push(MainRouterPath.routerHomePageKitchen);
-
                             break;
                         }
 
                         break;
                       case AuthenticationStatus.unauthenticated:
+                        print('---# on UNauthenticated');
                         keyRouter.currentContext?.popUntilPath('/');
                         print('---buildType when logout: ${buildType.name}');
                         switch (buildType) {
@@ -208,6 +216,18 @@ class MyApp extends StatelessWidget {
       ),
     );
   }
+}
+
+delay() async {
+  await Future.delayed(const Duration(milliseconds: 100));
+}
+
+String getCurrentPath() {
+  // Sử dụng Uri để phân tích cú pháp URL hiện tại
+  Uri uri = Uri.parse(html.window.location.href);
+
+  // Lấy ra phần path của URI
+  return uri.path;
 }
 
 Future<void> copyAssetToLocal(String assetPath, String fileName) async {

@@ -23,7 +23,7 @@ void removeToken() {
 }
 
 void saveCurrentPath({required String path}) async {
-  PrefUtil.setCurrentPath(path: path);
+  await PrefUtil.setCurrentPath(path: path);
 }
 
 String? getCurrentPath() {

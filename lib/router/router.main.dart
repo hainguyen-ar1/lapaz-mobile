@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/config.dart';
@@ -35,6 +36,7 @@ import 'package:lapaz/presentation_idol/home_page_idol/home_page_idol.dart';
 import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/home_page.kitchen.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
+import 'package:lapaz/router/fake_order.page.dart';
 import 'package:lapaz/router/router.path.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:lapaz/data/const/storage.dart'
@@ -262,18 +264,28 @@ final router = GoRouter(
         path: MainRouterPath.routerHomePageKitchen,
         // parentNavigatorKey: keyRouter,
         builder: (context, state) {
-          if (buildType == TypeUserLogin.kitchen) {
-            storage.saveCurrentPath(path: MainRouterPath.routerHomePageKitchen);
-          } else {
-            notRoleRedirect(context);
-          }
+          SchedulerBinding.instance.addPostFrameCallback((_) {
+            print('----buildTypem in homepagekitchen: $buildType');
+            if (buildType == TypeUserLogin.kitchen) {
+              storage.saveCurrentPath(
+                  path: MainRouterPath.routerHomePageKitchen);
+            } else {
+              notRoleRedirect(context);
+            }
+          });
+
           return BlocProvider(
             lazy: false,
             create: (context) => MenuKitchenCubit(),
             child: const HomePageKitchen(),
           );
         }),
-
+    GoRoute(
+      path: '/fakeOrder',
+      builder: (context, state) {
+        return const FakeOrderPage();
+      },
+    ),
     GoRoute(
         path: MainRouterPath.routerIdolCallPage,
         // parentNavigatorKey: keyRouter,
