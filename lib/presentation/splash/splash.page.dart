@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/component/loading/loading.cubit.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'splash.bloc.dart';
@@ -56,21 +57,44 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return BlocListener<SplashBloc, SplashState>(
+      listenWhen: (previous, current) =>
+          previous.splashStatus != current.splashStatus,
       listener: (context, state) {
         if (state.splashStatus == SplashStatus.loading) {
-          context.read<LoadingCubit>().makeLoading(seconds: 100);
+          context.read<LoadingCubit>().makeLoading(seconds: 10000);
         } else {
           context.read<LoadingCubit>().makeNoneLoading();
         }
       },
       child: Scaffold(
-        body: Container(
-          width: double.infinity,
-          height: double.infinity,
-          child: Image.asset(
-            AssetPath().bgrSplash,
-            fit: BoxFit.cover,
-          ),
+        body: Stack(
+          children: [
+            Container(
+              width: double.infinity,
+              height: double.infinity,
+              child: Image.asset(
+                AssetPath().bgrSplash,
+                fit: BoxFit.cover,
+              ),
+            ),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 24),
+                child: BlocBuilder<SplashBloc, SplashState>(
+                  buildWhen: (previous, current) =>
+                      previous.currentDowload != current.currentDowload ||
+                      previous.totalDowload != current.totalDowload,
+                  builder: (context, state) {
+                    return Text(
+                      'Dowloading ... ${state.currentDowload}/${state.totalDowload == -1 ? '0' : state.totalDowload}',
+                      style: MyTextStyle.weight700With(size: 50, lineHeight: 70)
+                          .copyWith(color: Colors.white),
+                    );
+                  },
+                ),
+              ),
+            )
+          ],
         ),
       ),
     );

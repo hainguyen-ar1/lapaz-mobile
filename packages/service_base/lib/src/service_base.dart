@@ -227,7 +227,7 @@ class BaseService {
       }, onDone: () async {
         // Display percentage of completion
         print(
-            'downloadPercentage: ${route} ${downloaded / (r.contentLength??0) * 100}');
+            'downloadPercentage5: ${route} ${downloaded / (r.contentLength ?? 0) * 100}');
         // Save the file
         if (r.contentLength != null) {
           final Uint8List bytes = Uint8List(r.contentLength ?? 0);
@@ -238,8 +238,11 @@ class BaseService {
           }
           callBack(bytes);
           return;
+        } else {
+          callBack(Uint8List(0));
         }
-       
+      }, onError: (e) {
+        print('downloadPercentage5err: ${route} $e');
       });
     });
   }
@@ -258,13 +261,13 @@ class BaseService {
     response.asStream().listen((http.StreamedResponse r) {
       r.stream.listen((List<int> chunk) {
         // Display percentage of completion
-        print('downloadPercentage: ${downloaded / r.contentLength! * 100}');
+        print('downloadPercentage6: ${downloaded / r.contentLength! * 100}');
 
         chunks.add(chunk);
         downloaded += chunk.length;
       }, onDone: () async {
         // Display percentage of completion
-        print('downloadPercentage: ${downloaded / r.contentLength! * 100}');
+        print('downloadPercentage7: ${downloaded / r.contentLength! * 100}');
 
         // Save the file
         final Uint8List bytes = Uint8List(r.contentLength!);

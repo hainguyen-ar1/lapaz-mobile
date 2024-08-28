@@ -326,13 +326,13 @@ class BaseService {
     response.asStream().listen((http.StreamedResponse r) {
       r.stream.listen((List<int> chunk) {
         // Display percentage of completion
-        print('downloadPercentage: ${downloaded / r.contentLength! * 100}');
+        print('downloadPercentage1: ${downloaded / r.contentLength! * 100}');
 
         chunks.add(chunk);
         downloaded += chunk.length;
       }, onDone: () async {
         // Display percentage of completion
-        print('downloadPercentage: ${downloaded / r.contentLength! * 100}');
+        print('downloadPercentage2: ${downloaded / r.contentLength! * 100}');
 
         // Save the file
         final Uint8List bytes = Uint8List(r.contentLength!);
@@ -361,13 +361,13 @@ class BaseService {
     response.asStream().listen((http.StreamedResponse r) {
       r.stream.listen((List<int> chunk) {
         // Display percentage of completion
-        print('downloadPercentage: ${downloaded / r.contentLength! * 100}');
+        print('downloadPercentage3: ${downloaded / r.contentLength! * 100}');
 
         chunks.add(chunk);
         downloaded += chunk.length;
       }, onDone: () async {
         // Display percentage of completion
-        print('downloadPercentage: ${downloaded / r.contentLength! * 100}');
+        print('downloadPercentage4: ${downloaded / r.contentLength! * 100}');
 
         // Save the file
         final Uint8List bytes = Uint8List(r.contentLength!);

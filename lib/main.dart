@@ -127,15 +127,19 @@ class MyApp extends StatelessWidget {
                         // keyRouter.currentContext?.pop();
                         // var token = await MySharedPreferences.getToken();
                         // context.push(MainRouterPath.routerHomePage);
-                        if (!isWeb) {
-                          await context.read<SplashBloc>().getAllData();
-                          copyAssetToLocal('assets/index.html', 'index.html');
-                        }
 
                         switch (buildType) {
                           case TypeUserLogin.tablet:
-                            keyRouter.currentContext
-                                ?.push(MainRouterPath.routerHomePage);
+                            if (!isWeb) {
+                              // await context.read<SplashBloc>().testDownload();
+                              await context.read<SplashBloc>().getAllData(
+                                  onDone: () {
+                                keyRouter.currentContext
+                                    ?.push(MainRouterPath.routerHomePage);
+                              });
+                              copyAssetToLocal(
+                                  'assets/index.html', 'index.html');
+                            }
                             break;
                           case TypeUserLogin.admin:
                             keyRouter.currentContext

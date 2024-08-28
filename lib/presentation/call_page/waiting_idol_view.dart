@@ -91,7 +91,9 @@ class WaitingIdol extends StatelessWidget {
                                 .changePageView(type: PageViewType.home);
                             context.read<CustomerCallCubit>().backHome();
                             context.read<NavbarCubit>().resetShowNavBar();
-                            context.read<SplashBloc>().getAllData();
+                            context
+                                .read<SplashBloc>()
+                                .getAllData(onDone: () {});
                           },
                           type: TypeSimpButton.orange,
                           content: StringContent.endCall.text,

@@ -35,6 +35,7 @@ class CenterViewCall extends StatelessWidget {
               MultiBlocProvider(
                 providers: [
                   BlocProvider(
+                    lazy: false,
                     create: (context) => IdolCallViewCubit(),
                   ),
                   BlocProvider(
