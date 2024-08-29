@@ -37,6 +37,17 @@ class ConversationGlobal extends StatelessWidget {
         var messNext = index == listConversation.length - 1
             ? ItemConversation()
             : listConversation[index + 1];
+        if (mess.messageType == MessageType.noti) {
+          return Center(
+            child: Text(
+              mess.content ?? '',
+              style: const TextStyle(
+                color: Colors.black,
+                fontSize: 14,
+              ),
+            ),
+          );
+        }
         if (_isOnwUser(mess, currentUserId)) {
           return RepositoryProvider.value(
             value: MessageRepo(roomId: roomId, messId: mess.id ?? 0),

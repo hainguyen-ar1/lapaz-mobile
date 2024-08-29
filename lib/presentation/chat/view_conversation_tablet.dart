@@ -34,14 +34,7 @@ class ConversationTablet extends StatelessWidget {
                 ? ItemConversation()
                 : dataMess[index + 1];
             if (mess.messageType == MessageType.noti) {
-              return Center(
-                child: Text(
-                  mess.content ?? '',
-                  style: MyTextStyle.weight500With(
-                          size: 14.height, lineHeight: 18.height)
-                      .copyWith(color: Colors.white),
-                ),
-              );
+              return const SizedBox();
             }
             if (_isOnwUser(mess, currentUserId)) {
               return RepositoryProvider.value(
