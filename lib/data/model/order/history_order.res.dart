@@ -31,13 +31,20 @@ class OrderHistory {
   final int? total;
   @JsonKey(name: "created_at")
   final String? createdAt;
+  @JsonKey(name: "ordered_at")
+  final String? orderedAt;
   @JsonKey(name: "order_products")
   final List<OrderProduct>? orderProducts;
 
   factory OrderHistory.fromJson(Map<String, dynamic> json) =>
       _$OrderHistoryFromJson(json);
 
-  OrderHistory({this.id, this.total, this.createdAt, this.orderProducts});
+  OrderHistory(
+      {this.id,
+      this.total,
+      this.createdAt,
+      this.orderProducts,
+      this.orderedAt});
   Map<String, dynamic> toJson() => _$OrderHistoryToJson(this);
 }
 

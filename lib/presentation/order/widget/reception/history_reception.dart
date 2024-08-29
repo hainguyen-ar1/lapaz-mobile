@@ -59,7 +59,7 @@ class ItemOrderHistory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var timeCreate = data.createdAt.toString().revokeTimeZone();
+    var timeCreate = data.orderedAt.toString().revokeTimeZone();
     var timemShow = timeCreate.toFormatTime(formatOutput: 'yyyy/MM/dd hh:mm');
     var itemCount = data.orderProducts?.length ?? 0;
     return Column(

@@ -51,6 +51,7 @@ OrderHistory _$OrderHistoryFromJson(Map<String, dynamic> json) => OrderHistory(
       orderProducts: (json['order_products'] as List<dynamic>?)
           ?.map((e) => OrderProduct.fromJson(e as Map<String, dynamic>))
           .toList(),
+      orderedAt: json['ordered_at'] as String?,
     );
 
 Map<String, dynamic> _$OrderHistoryToJson(OrderHistory instance) =>
@@ -58,6 +59,7 @@ Map<String, dynamic> _$OrderHistoryToJson(OrderHistory instance) =>
       'id': instance.id,
       'total': instance.total,
       'created_at': instance.createdAt,
+      'ordered_at': instance.orderedAt,
       'order_products': instance.orderProducts,
     };
 
