@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/left_menu.kitchen.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu.kitchen.dart';
@@ -13,12 +14,14 @@ class HomePageKitchen extends StatelessWidget {
       body: Row(
         children: [
           const LeftMenuKitchen(),
-          BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
-            buildWhen: (previous, current) =>
-                previous.typeSelected != current.typeSelected,
-            builder: (context, state) {
-              return MenuKitchen(type: state.typeSelected);
-            },
+          Expanded(
+            child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
+              buildWhen: (previous, current) =>
+                  previous.typeSelected != current.typeSelected,
+              builder: (context, state) {
+                return MenuKitchen(type: state.typeSelected);
+              },
+            ),
           )
         ],
       ),

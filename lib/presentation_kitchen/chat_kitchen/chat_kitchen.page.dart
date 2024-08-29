@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
@@ -35,83 +36,85 @@ class ChatKitchenPage extends StatelessWidget {
           ),
           child: const ManagerChatKitchen(),
         ),
-        SizedBox(
-          width: 1444.width,
-          height: double.infinity,
-          child: PageView(
-            controller: context.read<MenuKitchenCubit>().pageController,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              RepositoryProvider(
-                create: (context) => ConversationGlobalRepository(),
-                child: MultiBlocProvider(
-                  providers: [
-                    BlocProvider(
-                      lazy: false,
-                      create: (context) => RecordInputGlobalCubit(
-                          type: ConversationType.adminOperation),
+        Expanded(
+          child: SizedBox(
+            width: 1444.width,
+            height: double.infinity,
+            child: PageView(
+              controller: context.read<MenuKitchenCubit>().pageController,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                RepositoryProvider(
+                  create: (context) => ConversationGlobalRepository(),
+                  child: MultiBlocProvider(
+                    providers: [
+                      BlocProvider(
+                        lazy: false,
+                        create: (context) => RecordInputGlobalCubit(
+                            type: ConversationType.adminOperation),
+                      ),
+                    ],
+                    child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
+                      buildWhen: (previous, current) =>
+                          previous.tableSelected != current.tableSelected,
+                      builder: (context, state) {
+                        var room = context
+                            .read<MenuKitchenCubit>()
+                            .state
+                            .tableMapRoom[state.tableSelected];
+                        return BlocProvider(
+                          create: (context) => ConversationOperationCubit(
+                              tabletId: state.tableSelected,
+                              currentUserId: currentUserId),
+                          child: SizedBox(
+                            width: 1444.width,
+                            height: double.infinity,
+                            child: ConversationOperationPage(
+                                roomOperation: room ?? 0, maxWidth: 420.width),
+                          ),
+                        );
+                      },
                     ),
-                  ],
-                  child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
-                    buildWhen: (previous, current) =>
-                        previous.tableSelected != current.tableSelected,
-                    builder: (context, state) {
-                      var room = context
-                          .read<MenuKitchenCubit>()
-                          .state
-                          .tableMapRoom[state.tableSelected];
-                      return BlocProvider(
-                        create: (context) => ConversationOperationCubit(
-                            tabletId: state.tableSelected,
-                            currentUserId: currentUserId),
-                        child: SizedBox(
-                          width: 1444.width,
-                          height: double.infinity,
-                          child: ConversationOperationPage(
-                              roomOperation: room ?? 0, maxWidth: 420.width),
-                        ),
-                      );
-                    },
                   ),
                 ),
-              ),
-              RepositoryProvider(
-                create: (context) => ConversationGlobalRepository(),
-                child: MultiBlocProvider(
-                  providers: [
-                    BlocProvider(
-                      lazy: false,
-                      create: (context) => RecordInputGlobalCubit(
-                          type: ConversationType.adminKitchen),
+                RepositoryProvider(
+                  create: (context) => ConversationGlobalRepository(),
+                  child: MultiBlocProvider(
+                    providers: [
+                      BlocProvider(
+                        lazy: false,
+                        create: (context) => RecordInputGlobalCubit(
+                            type: ConversationType.adminKitchen),
+                      ),
+                    ],
+                    child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
+                      buildWhen: (previous, current) =>
+                          previous.tableSelectedKitchen !=
+                          current.tableSelectedKitchen,
+                      builder: (context, state) {
+                        var room = context
+                            .read<MenuKitchenCubit>()
+                            // .read<ManagerChatKitchenCubit>()
+                            .state
+                            // .tableMapRoom[1];
+                            .tableMapRoomKitchen[state.tableSelectedKitchen];
+                        return BlocProvider(
+                          create: (context) => ConversationKitchenCubit(
+                              tabletId: state.tableSelectedKitchen,
+                              currentUserId: currentUserId),
+                          child: SizedBox(
+                            width: 1444.width,
+                            height: double.infinity,
+                            child: ConversationKitchenPage(
+                                roomKitchen: room ?? 0, maxWidth: 420.width),
+                          ),
+                        );
+                      },
                     ),
-                  ],
-                  child: BlocBuilder<MenuKitchenCubit, MenuKitchenState>(
-                    buildWhen: (previous, current) =>
-                        previous.tableSelectedKitchen !=
-                        current.tableSelectedKitchen,
-                    builder: (context, state) {
-                      var room = context
-                          .read<MenuKitchenCubit>()
-                          // .read<ManagerChatKitchenCubit>()
-                          .state
-                          // .tableMapRoom[1];
-                          .tableMapRoomKitchen[state.tableSelectedKitchen];
-                      return BlocProvider(
-                        create: (context) => ConversationKitchenCubit(
-                            tabletId: state.tableSelectedKitchen,
-                            currentUserId: currentUserId),
-                        child: SizedBox(
-                          width: 1444.width,
-                          height: double.infinity,
-                          child: ConversationKitchenPage(
-                              roomKitchen: room ?? 0, maxWidth: 420.width),
-                        ),
-                      );
-                    },
                   ),
-                ),
-              )
-            ],
+                )
+              ],
+            ),
           ),
         ),
         //get chat cubit by map in menukitchen cubit
