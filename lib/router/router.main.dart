@@ -270,15 +270,14 @@ final router = GoRouter(
         path: MainRouterPath.routerHomePageKitchen,
         // parentNavigatorKey: keyRouter,
         builder: (context, state) {
-          SchedulerBinding.instance.addPostFrameCallback((_) {
-            print('----buildTypem in homepagekitchen: $buildType');
-            if (buildType == TypeUserLogin.kitchen) {
-              storage.saveCurrentPath(
-                  path: MainRouterPath.routerHomePageKitchen);
-            } else {
-              notRoleRedirect(context);
-            }
-          });
+          // SchedulerBinding.instance.addPostFrameCallback((_) {
+          print('----buildTypem in homepagekitchen: $buildType');
+          if (buildType == TypeUserLogin.kitchen) {
+            storage.saveCurrentPath(path: MainRouterPath.routerHomePageKitchen);
+          } else {
+            notRoleRedirect(context);
+          }
+          // });
 
           return BlocProvider(
             lazy: false,
@@ -376,6 +375,13 @@ class MyNavigatorObserver extends NavigatorObserver {
       currentRouter.add(listRoute.last);
     }
     print('didPush route ${listRoute.join(',')}');
+  }
+
+  String? get lastRoute {
+    if (listRoute.isNotEmpty) {
+      return listRoute.last;
+    }
+    return null;
   }
 
   @override

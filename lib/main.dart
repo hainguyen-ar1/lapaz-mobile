@@ -142,12 +142,20 @@ class MyApp extends StatelessWidget {
                             }
                             break;
                           case TypeUserLogin.admin:
-                            keyRouter.currentContext
-                                ?.push(MainRouterPath.routerHomePageAdmin);
+                            String? lastRoute = MyNavigatorObserver().lastRoute;
+                            if (lastRoute !=
+                                MainRouterPath.routerHomePageAdmin) {
+                              keyRouter.currentContext
+                                  ?.push(MainRouterPath.routerHomePageAdmin);
+                            }
                             break;
                           case TypeUserLogin.talent:
-                            keyRouter.currentContext
-                                ?.push(MainRouterPath.routerHomePageIdol);
+                            String? lastRoute = MyNavigatorObserver().lastRoute;
+                            if (lastRoute !=
+                                MainRouterPath.routerHomePageIdol) {
+                              keyRouter.currentContext
+                                  ?.push(MainRouterPath.routerHomePageIdol);
+                            }
                             break;
                           case TypeUserLogin.kitchen:
                             var getPath = getCurrentPath();
@@ -178,16 +186,27 @@ class MyApp extends StatelessWidget {
                                 ?.push(MainRouterPath.routerLogin);
                             break;
                           case TypeUserLogin.admin:
-                            keyRouter.currentContext
-                                ?.push(MainRouterPath.routerLoginAdmin);
+                            String? lastRoute = MyNavigatorObserver().lastRoute;
+                            if (lastRoute != MainRouterPath.routerLoginAdmin) {
+                              keyRouter.currentContext
+                                  ?.push(MainRouterPath.routerLoginAdmin);
+                            }
+                            print('---last route: $lastRoute');
                             break;
                           case TypeUserLogin.talent:
-                            keyRouter.currentContext
-                                ?.push(MainRouterPath.routerLoginIdol);
+                            String? lastRoute = MyNavigatorObserver().lastRoute;
+                            if (lastRoute != MainRouterPath.routerLoginIdol) {
+                              keyRouter.currentContext
+                                  ?.push(MainRouterPath.routerLoginIdol);
+                            }
                             break;
                           case TypeUserLogin.kitchen:
-                            keyRouter.currentContext
-                                ?.push(MainRouterPath.routerLoginKitchen);
+                            String? lastRoute = MyNavigatorObserver().lastRoute;
+                            if (lastRoute !=
+                                MainRouterPath.routerLoginKitchen) {
+                              keyRouter.currentContext
+                                  ?.push(MainRouterPath.routerLoginKitchen);
+                            }
                             break;
                         }
 

@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/component/loading/loading.cubit.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'splash.bloc.dart';
@@ -77,23 +79,26 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
                 fit: BoxFit.cover,
               ),
             ),
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: BlocBuilder<SplashBloc, SplashState>(
-                  buildWhen: (previous, current) =>
-                      previous.currentDowload != current.currentDowload ||
-                      previous.totalDowload != current.totalDowload,
-                  builder: (context, state) {
-                    return Text(
-                      'Dowloading ... ${state.currentDowload}/${state.totalDowload == -1 ? '0' : state.totalDowload}',
-                      style: MyTextStyle.weight700With(size: 50, lineHeight: 70)
-                          .copyWith(color: Colors.white),
-                    );
-                  },
-                ),
-              ),
-            )
+            buildType == TypeUserLogin.tablet
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 24),
+                      child: BlocBuilder<SplashBloc, SplashState>(
+                        buildWhen: (previous, current) =>
+                            previous.currentDowload != current.currentDowload ||
+                            previous.totalDowload != current.totalDowload,
+                        builder: (context, state) {
+                          return Text(
+                            'Dowloading ... ${state.currentDowload}/${state.totalDowload == -1 ? '0' : state.totalDowload}',
+                            style: MyTextStyle.weight700With(
+                                    size: 50, lineHeight: 70)
+                                .copyWith(color: Colors.white),
+                          );
+                        },
+                      ),
+                    ),
+                  )
+                : const SizedBox(),
           ],
         ),
       ),
