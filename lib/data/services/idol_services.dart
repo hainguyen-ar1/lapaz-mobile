@@ -232,4 +232,19 @@ class IdolServices extends BaseService {
       print("Error: $e");
     }
   }
+
+  Future<WrapResponse<GetTabletResponse>> getStoreTablets(
+      {required String storeId}) async {
+    var res = await get(
+      route: 'tablet/tablets/store_tablets?store_id=$storeId',
+      onConvert: (p0) {
+        return GetTabletResponse.fromJson(p0 ?? {});
+      },
+    );
+    return WrapResponse(
+        statusResponse: isStatusSuccess(status: res?.status)
+            ? StatusSucess()
+            : StatusError(content: res?.message ?? MyError.getTabletFailure),
+        response: res ?? GetTabletResponse());
+  }
 }

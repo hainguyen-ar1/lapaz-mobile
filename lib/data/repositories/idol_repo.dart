@@ -108,7 +108,12 @@ class IdolRepo {
     await _idolServices.callKitchen(tabletId: tabletId);
   }
 
-  report({required int tabletId}) async{
+  report({required int tabletId}) async {
     await _idolServices.report(tabletId: tabletId);
+  }
+
+  Future<WrapResponse<GetTabletResponse>> getStoreTablets(
+      {required String storeId}) async {
+    return await _idolServices.getStoreTablets(storeId: storeId);
   }
 }

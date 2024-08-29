@@ -31,6 +31,7 @@ import 'package:lapaz/presentation_admin/home_page_admin/menu_admin_cubit/menu_a
 import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol.page.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
+import 'package:lapaz/presentation_idol/call_idol/listen_all_tablet/listen.all.tablet.cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/home_page_idol/home_page_idol.dart';
 import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
@@ -226,6 +227,11 @@ final router = GoRouter(
                 lazy: false,
                 create: (context) =>
                     SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
+              ),
+               BlocProvider(
+                lazy: false,
+                create: (context) =>
+                    ListenAllTabletCubit(context.read<IdolRepo>()),
               ),
             ],
             child: const TalentHomePage(),
