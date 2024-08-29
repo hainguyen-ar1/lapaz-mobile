@@ -228,11 +228,6 @@ final router = GoRouter(
                 create: (context) =>
                     SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
               ),
-               BlocProvider(
-                lazy: false,
-                create: (context) =>
-                    ListenAllTabletCubit(context.read<IdolRepo>()),
-              ),
             ],
             child: const TalentHomePage(),
           ),
@@ -352,6 +347,11 @@ final router = GoRouter(
                   create: (context) =>
                       SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
                 ),
+                BlocProvider(
+                    lazy: false,
+                    create: (context) => ListenAllTabletCubit(
+                          context.read<IdolRepo>(),
+                        ))
               ],
               child: IdolCallPage(
                 extra: extra,

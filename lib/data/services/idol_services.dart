@@ -236,7 +236,7 @@ class IdolServices extends BaseService {
   Future<WrapResponse<GetTabletResponse>> getStoreTablets(
       {required String storeId}) async {
     var res = await get(
-      route: 'tablet/tablets/store_tablets?store_id=$storeId',
+      route: 'talent/tablets/store_tablets?store_id=$storeId',
       onConvert: (p0) {
         return GetTabletResponse.fromJson(p0 ?? {});
       },
