@@ -29,6 +29,12 @@ class GetUserResponse {
 // "avatar_link": null,
 // "store_id": 1,
 // "zone_id": 1,
+//  "zone": {
+//             "name": "zone 4"
+//         },
+//         "seat": {
+//             "name": "42"
+//         }
 // "created_at": "2024-05-27T07:10:19.374Z",
 // "updated_at": "2024-05-27T07:10:19.374Z"
 @JsonSerializable()
@@ -54,6 +60,8 @@ class UserData {
   final int? storeId;
   @JsonKey(name: 'zone_id')
   final int? zoneId;
+  final Zone? zone;
+  final Seat? seat;
 
   UserData({
     this.id,
@@ -68,8 +76,26 @@ class UserData {
     this.avatarLink,
     this.storeId,
     this.zoneId,
+    this.seat,
+    this.zone,
   });
   factory UserData.fromJson(Map<String, dynamic> json) =>
       _$UserDataFromJson(json);
   Map<String, dynamic> toJson() => _$UserDataToJson(this);
+}
+
+@JsonSerializable()
+class Zone {
+  final String? name;
+  factory Zone.fromJson(Map<String, dynamic> json) => _$ZoneFromJson(json);
+  Zone({this.name});
+  Map<String, dynamic> toJson() => _$ZoneToJson(this);
+}
+
+@JsonSerializable()
+class Seat {
+  final String? name;
+  factory Seat.fromJson(Map<String, dynamic> json) => _$SeatFromJson(json);
+  Seat({this.name});
+  Map<String, dynamic> toJson() => _$SeatToJson(this);
 }

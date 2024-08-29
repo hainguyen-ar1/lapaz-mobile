@@ -36,6 +36,12 @@ UserData _$UserDataFromJson(Map<String, dynamic> json) => UserData(
       avatarLink: json['avatar_link'] as String?,
       storeId: (json['store_id'] as num?)?.toInt(),
       zoneId: (json['zone_id'] as num?)?.toInt(),
+      seat: json['seat'] == null
+          ? null
+          : Seat.fromJson(json['seat'] as Map<String, dynamic>),
+      zone: json['zone'] == null
+          ? null
+          : Zone.fromJson(json['zone'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
@@ -51,6 +57,8 @@ Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
       'avatar_link': instance.avatarLink,
       'store_id': instance.storeId,
       'zone_id': instance.zoneId,
+      'zone': instance.zone,
+      'seat': instance.seat,
     };
 
 const _$TypeUserLoginEnumMap = {
@@ -59,3 +67,19 @@ const _$TypeUserLoginEnumMap = {
   TypeUserLogin.talent: 'talent',
   TypeUserLogin.kitchen: 'kitchen',
 };
+
+Zone _$ZoneFromJson(Map<String, dynamic> json) => Zone(
+      name: json['name'] as String?,
+    );
+
+Map<String, dynamic> _$ZoneToJson(Zone instance) => <String, dynamic>{
+      'name': instance.name,
+    };
+
+Seat _$SeatFromJson(Map<String, dynamic> json) => Seat(
+      name: json['name'] as String?,
+    );
+
+Map<String, dynamic> _$SeatToJson(Seat instance) => <String, dynamic>{
+      'name': instance.name,
+    };
