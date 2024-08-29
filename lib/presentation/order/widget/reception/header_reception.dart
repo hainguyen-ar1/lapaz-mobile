@@ -49,7 +49,7 @@ class HeaderReception extends StatelessWidget {
                     width: 8.width,
                   ),
                   Text(
-                    '端末${(context.read<UserRepository>().getUser()?.id ?? '').toString()}-${(context.read<UserRepository>().getUser()?.id ?? '').toString()}',
+                    '${(context.read<UserRepository>().getUser()?.seat?.name ?? '').toString()}-${(context.read<UserRepository>().getUser()?.zone?.name ?? '').toString()}',
                     style: MyTextStyle.weight500With(
                             size: 20.height, lineHeight: 24.height)
                         .copyWith(color: MyColor.neutral900),
@@ -75,35 +75,37 @@ class HeaderReception extends StatelessWidget {
                               .itemOrderCart;
                           int totalQuantity = itemOrderCart.fold(
                               0, (sum, item) => sum + item.quantity);
-                          return totalQuantity > 0 ? SizedBox(
-                            width: 50.width,
-                            child: Row(
-                              children: [
-                                SizedBox(
-                                  width: 30.width,
-                                ),
-                                Container(
-                                  height: 20.height,
-                                  width: 20.width,
-                                  decoration: BoxDecoration(
-                                    color: Colors.red,
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: MyColor.neutral100,
-                                    ),
+                          return totalQuantity > 0
+                              ? SizedBox(
+                                  width: 50.width,
+                                  child: Row(
+                                    children: [
+                                      SizedBox(
+                                        width: 30.width,
+                                      ),
+                                      Container(
+                                        height: 20.height,
+                                        width: 20.width,
+                                        decoration: BoxDecoration(
+                                          color: Colors.red,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: MyColor.neutral100,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          '$totalQuantity',
+                                          style: MyTextStyle.weight500With(
+                                                  size: 12.height,
+                                                  lineHeight: 16.height)
+                                              .copyWith(color: Colors.white),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  child: Text(
-                                    '$totalQuantity',
-                                    style: MyTextStyle.weight500With(
-                                            size: 12.height,
-                                            lineHeight: 16.height)
-                                        .copyWith(color: Colors.white),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ):const SizedBox.shrink();
+                                )
+                              : const SizedBox.shrink();
                         },
                       )
                     ]),

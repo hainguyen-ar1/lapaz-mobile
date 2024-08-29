@@ -61,6 +61,7 @@ Map<String, dynamic> _$DataSendVoiceToJson(DataSendVoice instance) =>
 const _$MessageTypeEnumMap = {
   MessageType.text: 'text',
   MessageType.voice: 'voice',
+  MessageType.noti: 'noti',
 };
 
 const _$TypeUserLoginEnumMap = {
