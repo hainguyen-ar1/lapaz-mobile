@@ -162,15 +162,19 @@ class MyApp extends StatelessWidget {
                             print('---@ getPath : $getPath');
                             storage.saveBuildType(
                                 buildType: TypeUserLogin.kitchen.name);
-                            if (getPath == "/homePageKitchen") {
-                              keyRouter.currentContext
-                                  ?.push(MainRouterPath.routerHomePageKitchen);
-                            } else {
-                              // storage.saveCurrentPath(path: '/homePageKitchen');
-                              // await delay();
-                              // keyRouter.currentContext?.push('/fakeOrder');
-                              html.window
-                                  .open('$hostBase/kitchen/orders', '_self');
+                            String? lastRoute = MyNavigatorObserver().lastRoute;
+                            if (lastRoute !=
+                                MainRouterPath.routerHomePageKitchen) {
+                              if (getPath == "/homePageKitchen") {
+                                keyRouter.currentContext?.push(
+                                    MainRouterPath.routerHomePageKitchen);
+                              } else {
+                                // storage.saveCurrentPath(path: '/homePageKitchen');
+                                // await delay();
+                                // keyRouter.currentContext?.push('/fakeOrder');
+                                html.window
+                                    .open('$hostBase/kitchen/orders', '_self');
+                              }
                             }
                             break;
                         }
