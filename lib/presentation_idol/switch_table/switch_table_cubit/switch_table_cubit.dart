@@ -25,7 +25,7 @@ class SwitchTableCubit extends Cubit<SwitchTableState> {
   void getZone() async {
     var res = await idolRepo.getZone(storeId: '1');
     if (res.response.data != null) {
-    await  getTableOfZone(zoneId: res.response.data![0].id ?? 0);
+      await getTableOfZone(zoneId: res.response.data![0].id ?? 0);
     }
     emit(state.copyWith(zones: res.response));
   }
@@ -37,9 +37,13 @@ class SwitchTableCubit extends Cubit<SwitchTableState> {
     emit(state.copyWith(tablets: res.response));
   }
 
-  void changeZoneSelectedIndex({required int index, required int zoneId}) {
+  void changeZoneSelectedIndex(
+      {required int index,
+      required int zoneId,
+      required Function onDone}) async {
     emit(state.copyWith(zoneSelectedIndex: index));
-    getTableOfZone(zoneId: zoneId);
+    await getTableOfZone(zoneId: zoneId);
+    onDone();
   }
 
   checkJoinCall(

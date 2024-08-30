@@ -55,15 +55,16 @@ class ViewItem extends StatelessWidget {
     return InkWell(
       onTap: element.status == TypeCalendarIdol.started
           ? () {
-              var switchTableCubitOutside = context.read<SwitchTableCubit>();
+              // var switchTableCubitOutside = context.read<SwitchTableCubit>();
               var idolRepoOutside = context.read<IdolRepo>();
-              context.read<SwitchTableCubit>().getZone();
               showDialog(
                   context: context,
                   builder: (context) => RepositoryProvider(
                         create: (context) => idolRepoOutside,
-                        child: BlocProvider.value(
-                          value: switchTableCubitOutside,
+                        child: BlocProvider(
+                          lazy: false,
+                          create: (context) =>
+                              SwitchTableCubit(idolRepo: idolRepoOutside),
                           child: const SwitchTable(),
                         ),
                       ));

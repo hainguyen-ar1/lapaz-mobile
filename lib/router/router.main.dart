@@ -223,11 +223,11 @@ final router = GoRouter(
                 lazy: false,
                 create: (context) => MenuTalentCubit(),
               ),
-              BlocProvider(
-                lazy: false,
-                create: (context) =>
-                    SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
-              ),
+              // BlocProvider(
+              //   lazy: false,
+              //   create: (context) =>
+              //       SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
+              // ),
             ],
             child: const TalentHomePage(),
           ),
@@ -342,11 +342,11 @@ final router = GoRouter(
                     zoneId: zoneId,
                   ),
                 ),
-                BlocProvider(
-                  lazy: false,
-                  create: (context) =>
-                      SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
-                ),
+                // BlocProvider(
+                //   lazy: false,
+                //   create: (context) =>
+                //       SwitchTableCubit(idolRepo: context.read<IdolRepo>()),
+                // ),
                 BlocProvider(
                     lazy: false,
                     create: (context) => ListenAllTabletCubit(

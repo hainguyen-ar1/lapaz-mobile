@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
@@ -74,13 +75,20 @@ class SwitchTable extends StatelessWidget {
                                 itemBuilder: (context, index) {
                                   return WrapDisableMultiClick(
                                     onTap: () {
-                                      context
-                                          .read<SwitchTableCubit>()
-                                          .changeZoneSelectedIndex(
+                                      context.showLoadingDialog(
+                                          callback: (dContext) {
+                                        context
+                                            .read<SwitchTableCubit>()
+                                            .changeZoneSelectedIndex(
                                               index: index,
                                               zoneId:
                                                   state.zones.data?[index].id ??
-                                                      0);
+                                                      0,
+                                              onDone: () {
+                                                dContext.pop();
+                                              },
+                                            );
+                                      });
                                     },
                                     child: HeaderZone(
                                       isSelected:
