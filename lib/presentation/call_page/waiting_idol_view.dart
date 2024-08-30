@@ -15,7 +15,13 @@ import 'package:lapaz/presentation/splash/splash.bloc.dart';
 
 class WaitingIdol extends StatelessWidget {
   final CallStatus callStatus;
-  const WaitingIdol({super.key, required this.callStatus});
+  final bool hadPartnerInRoom;
+  final bool wasOnTheCall;
+  const WaitingIdol(
+      {super.key,
+      required this.callStatus,
+      required this.hadPartnerInRoom,
+      required this.wasOnTheCall});
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +67,8 @@ class WaitingIdol extends StatelessWidget {
                     height: 16.height,
                   ),
                   Text(
-                    callStatus == CallStatus.end
+                    // (callStatus == CallStatus.end || hadPartnerInRoom)
+                    wasOnTheCall
                         ? StringContent.callEnd.text
                         : StringContent.calling.text,
                     style: MyTextStyle.weight500With(
@@ -71,7 +78,8 @@ class WaitingIdol extends StatelessWidget {
                   SizedBox(
                     height: 24.height,
                   ),
-                  callStatus == CallStatus.end
+                  // (callStatus == CallStatus.end || hadPartnerInRoom)
+                  wasOnTheCall
                       ? const SizedBox()
                       : Text(
                           StringContent.happyWaiting.text,
@@ -82,7 +90,8 @@ class WaitingIdol extends StatelessWidget {
                   SizedBox(
                     height: 32.height,
                   ),
-                  callStatus == CallStatus.end
+                  // (callStatus == CallStatus.end || hadPartnerInRoom)
+                  wasOnTheCall
                       ? SimpleButton(
                           // onTap: ,
                           onTap: () {

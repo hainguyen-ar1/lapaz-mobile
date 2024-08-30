@@ -41,6 +41,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
             timeInteruptCounting: 5,
             talentIdFirebase: '',
             adminIdFirebase: '',
+            wasOnTheCall: false,
             listUserInRoom: [])) {
     callRepo.partnerRemoteUid.listen((event) {
       if (firstStartCallTime) {
@@ -62,6 +63,9 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
       print('---callRepo.userLeave.listen: $event');
       var list = state.listUserInRoom;
       list.remove(event);
+      if (list.isEmpty) {
+        emit(state.copyWith(wasOnTheCall: true));
+      }
       emit(state.copyWith(
           listUserInRoom: list, listChange: state.listChange + 1));
       print('---list after remove: ${state.listUserInRoom}');
@@ -72,6 +76,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
             onSucess: () {
               firstStartCallTime = true;
               onEndTimer();
+              emit(state.copyWith(wasOnTheCall: true));
             });
       }
     });
@@ -200,6 +205,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
         timeInteruptCounting: 5,
         talentIdFirebase: '',
         adminIdFirebase: '',
+        wasOnTheCall: false,
         listUserInRoom: const [],
       ),
     );
@@ -226,6 +232,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     emit(state.copyWith(
         callStatus: CallStatus.end,
         listUserInRoom: [],
+        wasOnTheCall: true,
         listChange: state.listChange + 1));
   }
 

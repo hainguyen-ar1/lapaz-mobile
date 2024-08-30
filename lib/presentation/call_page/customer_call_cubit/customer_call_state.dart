@@ -19,6 +19,7 @@ class CustomerCallState extends Equatable {
   final int timeInteruptCounting;
   final String talentIdFirebase;
   final String adminIdFirebase;
+  final bool wasOnTheCall;
 
   const CustomerCallState(
       {required this.micOn,
@@ -34,6 +35,7 @@ class CustomerCallState extends Equatable {
       required this.timeInteruptCounting,
       required this.talentIdFirebase,
       required this.adminIdFirebase,
+      required this.wasOnTheCall,
       required this.channelName});
 
   @override
@@ -51,7 +53,8 @@ class CustomerCallState extends Equatable {
         showInteruptCounting,
         talentIdFirebase,
         adminIdFirebase,
-        timeInteruptCounting
+        timeInteruptCounting,
+        wasOnTheCall
       ];
 
   CustomerCallState copyWith(
@@ -68,6 +71,7 @@ class CustomerCallState extends Equatable {
       int? timeInteruptCounting,
       String? talentIdFirebase,
       String? adminIdFirebase,
+      bool? wasOnTheCall,
       bool? showInteruptCounting}) {
     return CustomerCallState(
         micOn: micOn ?? this.micOn,
@@ -83,6 +87,7 @@ class CustomerCallState extends Equatable {
         timeInteruptCounting: timeInteruptCounting ?? this.timeInteruptCounting,
         talentIdFirebase: talentIdFirebase ?? this.talentIdFirebase,
         adminIdFirebase: adminIdFirebase ?? this.adminIdFirebase,
+        wasOnTheCall: wasOnTheCall ?? this.wasOnTheCall,
         showInteruptCounting:
             showInteruptCounting ?? this.showInteruptCounting);
   }

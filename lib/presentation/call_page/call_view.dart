@@ -29,7 +29,8 @@ class CallView extends StatelessWidget {
               buildWhen: (previous, current) =>
                   previous.channelName != current.channelName ||
                   previous.listUserInRoom != current.listUserInRoom ||
-                  previous.listChange != current.listChange,
+                  previous.listChange != current.listChange ||
+                  previous.wasOnTheCall != current.wasOnTheCall,
               builder: (context, state) {
                 return
                     // BlocProvider(
@@ -59,6 +60,7 @@ class CallView extends StatelessWidget {
                   channel: state.channelName,
                   hadPartnerInRoom: state.listUserInRoom.isNotEmpty,
                   callStatus: callStatus,
+                  wasOnTheCall: state.wasOnTheCall,
                   touch: () {
                     context.read<NavbarCubit>().touchShowNavBar();
                   },
@@ -120,6 +122,7 @@ class CallView extends StatelessWidget {
   Widget _remoteVideo(
       {required bool hadPartnerInRoom,
       required RtcEngine engine,
+      required bool wasOnTheCall,
       required String channel,
       required VoidCallback touch,
       required CallStatus callStatus,
@@ -172,6 +175,8 @@ class CallView extends StatelessWidget {
           },
           child: WaitingIdol(
             callStatus: callStatus,
+            hadPartnerInRoom: hadPartnerInRoom,
+            wasOnTheCall: wasOnTheCall,
           ),
         )
     ]);

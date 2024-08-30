@@ -53,8 +53,9 @@ class TextMess extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: 284.width,
       padding: EdgeInsets.symmetric(vertical: 12.height, horizontal: 16.width),
-      constraints: BoxConstraints(maxWidth: 234.width),
+      constraints: BoxConstraints(maxWidth: 284.width),
       decoration: BoxDecoration(
           color: isAnother ? Colors.white : MyColor.primary500,
           borderRadius: BorderRadius.circular(24)),
