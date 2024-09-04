@@ -11,10 +11,12 @@ class IconLeftMenuIdol extends StatelessWidget {
   final bool isSelect;
   final IconLeftMenuIdolType type;
   final Function() onTap;
+  final double? sizeIcon;
   const IconLeftMenuIdol(
       {super.key,
       required this.isSelect,
       required this.type,
+      this.sizeIcon,
       required this.onTap});
 
   @override
@@ -33,7 +35,7 @@ class IconLeftMenuIdol extends StatelessWidget {
               color: isSelect ? MyColor.primary500 : Colors.white,
             ),
             SizedBox(
-              width: 68.width,
+              width: sizeIcon ?? 68.width,
               child: SvgPicture.asset(type.iconPath,
                   color: isSelect ? MyColor.primary500 : MyColor.neutral500),
               //  Icon(

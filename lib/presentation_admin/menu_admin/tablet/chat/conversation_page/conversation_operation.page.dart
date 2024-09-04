@@ -36,19 +36,21 @@ class ConversationOperationPage extends StatelessWidget {
             previous.conversations != current.conversations ||
             previous.sendMess != current.sendMess,
         builder: (context, state) {
-          return state.conversations.isEmpty
-              ? const Center(
-                  child: SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
-                  ),
-                ))
-              : Column(
-                  children: [
-                    Expanded(
+          return Column(
+            children: [
+              state.conversations.isEmpty
+                  ? const Expanded(
+                      child: Center(
+                          child: SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )),
+                    )
+                  : Expanded(
                       child: Padding(
                         padding: EdgeInsets.symmetric(
                             horizontal: 24.width, vertical: 24.height),
@@ -62,45 +64,43 @@ class ConversationOperationPage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 24.width, vertical: 24.height),
-                      child: BlocBuilder<RecordInputGlobalCubit,
-                          RecordInputGlobalState>(
-                        buildWhen: (previous, current) =>
-                            previous.recordStatus != current.recordStatus,
-                        builder: (context, state) {
-                          return AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 1000),
-                            child: state.recordStatus == RecordStatus.sended
-                                ? SimpleButtonVoice(
-                                    type: conversationType,
-                                    content: StringContent.record.text,
-                                    width: 192.width,
-                                    icon: SvgPicture.asset(
-                                      AssetPath().icRecordMic,
-                                      width: 24.height,
-                                      height: 24.height,
-                                    ),
-                                    paddingIconText: 8.width,
-                                    height: 52.height,
-                                    onTap: () {
-                                      context
-                                          .read<RecordInputGlobalCubit>()
-                                          .start();
-                                    },
-                                    colorBorder: MyColor.secondary300,
-                                  )
-                                : RecordInputGlobal(
-                                    type: ConversationType.adminOperation,
-                                    widthRecordInput: 463.width,
-                                  ),
-                          );
-                        },
-                      ),
-                    )
-                  ],
-                );
+              Padding(
+                padding: EdgeInsets.symmetric(
+                    horizontal: 24.width, vertical: 24.height),
+                child:
+                    BlocBuilder<RecordInputGlobalCubit, RecordInputGlobalState>(
+                  buildWhen: (previous, current) =>
+                      previous.recordStatus != current.recordStatus,
+                  builder: (context, state) {
+                    return AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 1000),
+                      child: state.recordStatus == RecordStatus.sended
+                          ? SimpleButtonVoice(
+                              type: conversationType,
+                              content: StringContent.record.text,
+                              width: 192.width,
+                              icon: SvgPicture.asset(
+                                AssetPath().icRecordMic,
+                                width: 24.height,
+                                height: 24.height,
+                              ),
+                              paddingIconText: 8.width,
+                              height: 52.height,
+                              onTap: () {
+                                context.read<RecordInputGlobalCubit>().start();
+                              },
+                              colorBorder: MyColor.secondary300,
+                            )
+                          : RecordInputGlobal(
+                              type: ConversationType.adminOperation,
+                              widthRecordInput: 463.width,
+                            ),
+                    );
+                  },
+                ),
+              )
+            ],
+          );
         },
       ),
     );

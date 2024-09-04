@@ -36,6 +36,7 @@ class LeftMenuIdolCall extends StatelessWidget {
               ),
               IconLeftMenuIdol(
                 isSelect: state.menuSelected == IconLeftMenuIdolType.chat,
+                sizeIcon: 24.width,
                 type: IconLeftMenuIdolType.chat,
                 onTap: () {
                   context
