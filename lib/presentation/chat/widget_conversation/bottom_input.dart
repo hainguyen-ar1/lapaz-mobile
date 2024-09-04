@@ -18,6 +18,9 @@ class BottomInputTablet extends StatelessWidget {
       height: 56.height,
       width: 396.width,
       child: TextFormField(
+        keyboardType: TextInputType.multiline,
+        maxLines: 3,
+        minLines: 1,
         controller: context.read<TabletConversationCubit>().textController,
         decoration: InputDecoration(
           hintText: '文字を入力またはボイスチャットする',

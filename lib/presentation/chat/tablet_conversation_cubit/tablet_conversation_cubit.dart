@@ -11,6 +11,7 @@ import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/v
 part 'tablet_conversation_state.dart';
 
 class TabletConversationCubit extends Cubit<TabletConversationState> {
+  final ScrollController controller = ScrollController();
   final TabletChatRepo tabletChatRepo;
   final Map<int, VoiceMessageCubit> listCubit = {};
   final TextEditingController textController = TextEditingController();
@@ -52,6 +53,9 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
     list.addAll(state.conversations);
 
     emit(state.copyWith(conversations: list));
+    if (newMess.userId == currentUserId) {
+      controller.animateTo(0, duration: const Duration(milliseconds: 500), curve: Curves.ease);
+    }
   }
 
   sendMessage() async {
