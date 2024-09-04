@@ -62,7 +62,7 @@ class TextMess extends StatelessWidget {
       child: Text(
         item.content ?? '',
         style: MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
-            .copyWith(color: Colors.black),
+            .copyWith(color:isAnother? Colors.black : Colors.white),
       ),
     );
   }

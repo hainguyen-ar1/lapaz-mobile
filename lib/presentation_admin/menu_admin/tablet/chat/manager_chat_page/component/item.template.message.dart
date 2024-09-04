@@ -37,16 +37,18 @@ class ItemTemplateMessage extends StatelessWidget {
                   children: [
                 Text(
                   item.name ?? "",
+                  maxLines: 1,
                   style: MyTextStyle.heading5.copyWith(fontSize: 16.height),
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
                   item.content ?? "",
+                  maxLines: 1,
                   style: MyTextStyle.heading5.copyWith(
                       color: MyColor.colorTextTitleTable,
                       fontSize: 16.height,
                       fontWeight: FontWeight.w400),
-                  overflow: TextOverflow.ellipsis,
+                  overflow: TextOverflow.ellipsis, 
                 )
               ])),
           GestureDetector(

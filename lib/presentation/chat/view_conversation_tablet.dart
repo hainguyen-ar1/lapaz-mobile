@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
-import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/repositories/message.repo.dart';
 import 'package:lapaz/presentation/chat/widget_conversation/another_message.dart';
@@ -22,6 +21,7 @@ class ConversationTablet extends StatelessWidget {
         var roomId = context.read<TabletConversationCubit>().state.roomId;
         var dataMess = state.conversations;
         return ListView.separated(
+          controller: context.read<TabletConversationCubit>().controller,
           reverse: true,
           cacheExtent: 1000,
           addAutomaticKeepAlives: true,
