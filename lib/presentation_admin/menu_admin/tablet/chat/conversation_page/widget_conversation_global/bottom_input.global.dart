@@ -20,82 +20,97 @@ class BottomInputGlobal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool _shouldSubmit(String text) {
+      return !text.endsWith('\n');
+    }
+
     return SizedBox(
       height: 56.height,
-      child: KeyboardListener(
-        focusNode: context.read<FocusNodeCubit>().focusNode,
-        onKeyEvent: (KeyEvent event) {
-          if (event.logicalKey == LogicalKeyboardKey.enter) {
-            // Chặn sự kiện Enter để không mất focus
-
+      child: TextFormField(
+        onChanged: (text) {
+          if (HardwareKeyboard.instance.isShiftPressed &&
+              HardwareKeyboard.instance
+                  .isPhysicalKeyPressed(PhysicalKeyboardKey.enter)) {
+            _controllerInConversationType(
+                    type: conversationType, context: context)
+                .text = text;
+            _controllerInConversationType(
+                    type: conversationType, context: context)
+                .selection = TextSelection.fromPosition(
+              TextPosition(
+                  offset: _controllerInConversationType(
+                          type: conversationType, context: context)
+                      .text
+                      .length),
+            );
+          } else if (HardwareKeyboard.instance
+              .isPhysicalKeyPressed(PhysicalKeyboardKey.enter)) {
             _sendMessage(context: context, type: conversationType);
             _retainFocus(context);
           }
         },
-        child: TextFormField(
-          controller: _controllerInConversationType(
-              type: conversationType, context: context),
-          focusNode: context.read<FocusNodeCubit>().focusNode1,
-          canRequestFocus: true,
-          style:
+        maxLines: null,
+        controller: _controllerInConversationType(
+            type: conversationType, context: context),
+        focusNode: context.read<FocusNodeCubit>().focusNode1,
+        canRequestFocus: true,
+        style: MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
+            .copyWith(color: MyColor.neutral900),
+        decoration: InputDecoration(
+          hintText: StringContent.typeOrVoice.text,
+          contentPadding: EdgeInsets.only(
+            top: 28.height,
+          ),
+          hintStyle:
               MyTextStyle.weight500With(size: 14.height, lineHeight: 18.height)
-                  .copyWith(color: MyColor.neutral900),
-          decoration: InputDecoration(
-            hintText: StringContent.typeOrVoice.text,
-            contentPadding: EdgeInsets.only(
-              top: 28.height,
+                  .copyWith(color: MyColor.neutral400),
+          filled: true,
+          fillColor: Colors.white,
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(56.height),
+            borderSide: const BorderSide(
+              color: MyColor.neutral400,
+              width: 1,
             ),
-            hintStyle: MyTextStyle.weight500With(
-                    size: 14.height, lineHeight: 18.height)
-                .copyWith(color: MyColor.neutral400),
-            filled: true,
-            fillColor: Colors.white,
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(56.height),
-              borderSide: const BorderSide(
-                color: MyColor.neutral400,
-                width: 1,
-              ),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(56.height),
+            borderSide: const BorderSide(
+              color: MyColor.neutral400,
+              width: 1,
             ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(56.height),
-              borderSide: const BorderSide(
-                color: MyColor.neutral400,
-                width: 1,
-              ),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(56.height),
+            borderSide: const BorderSide(
+              color: MyColor.neutral400,
+              width: 1,
             ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(56.height),
-              borderSide: const BorderSide(
-                color: MyColor.neutral400,
-                width: 1,
-              ),
-            ),
-            prefixIcon: Padding(
-              padding: EdgeInsets.all(16.height),
-              child: WrapDisableMultiClick(
-                onTap: () {
-                  context.read<RecordInputGlobalCubit>().start();
-                },
-                child: SvgPicture.asset(
-                  AssetPath().icRecord,
-                  width: 24.height,
-                  height: 24.height,
-                ),
-              ),
-            ),
-            suffixIcon: WrapDisableMultiClick(
+          ),
+          prefixIcon: Padding(
+            padding: EdgeInsets.all(16.height),
+            child: WrapDisableMultiClick(
               onTap: () {
-                _sendMessage(context: context, type: conversationType);
-                _retainFocus(context);
+                context.read<RecordInputGlobalCubit>().start();
               },
-              child: Padding(
-                padding: EdgeInsets.all(8.height),
-                child: SvgPicture.asset(
-                  AssetPath().icSendMess,
-                  width: 40.height,
-                  height: 40.height,
-                ),
+              child: SvgPicture.asset(
+                AssetPath().icRecord,
+                width: 24.height,
+                height: 24.height,
+              ),
+            ),
+          ),
+          suffixIcon: WrapDisableMultiClick(
+            onTap: () {
+              _sendMessage(context: context, type: conversationType);
+              _retainFocus(context);
+            },
+            child: Padding(
+              padding: EdgeInsets.all(8.height),
+              child: SvgPicture.asset(
+                AssetPath().icSendMess,
+                width: 40.height,
+                height: 40.height,
               ),
             ),
           ),
