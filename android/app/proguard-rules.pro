@@ -1,0 +1,2 @@
+-keep class com.google.devtools.build.android.desugar.runtime.ThrowableExtension { *; }
+-keep class com.google.devtools.build.android.desugar.runtime.** { *; }

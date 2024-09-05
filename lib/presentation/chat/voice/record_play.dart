@@ -10,40 +10,19 @@ class RecordPlayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        return Expanded(
-          // AudioFileWaveforms(
-          //               size: Size(width, 16.0),
-          //               playerController: bloc.playerController,
-          //               enableSeekGesture: true,
-          //               animationDuration: const Duration(milliseconds: 10),
-          //               waveformType: WaveformType.fitWidth,
-          //               waveformData: const [],
-          //               playerWaveStyle: const PlayerWaveStyle(
-          //                   waveThickness: 1,
-          //                   showSeekLine: false,
-          //                   fixedWaveColor: Colors.white,
-          //                   spacing: 2,
-          //                   liveWaveColor: MyColor.neutralDivider),
-          //             )
-          child: AudioFileWaveforms(
-            size: Size(double.infinity, 50.height),
-            playerController:
-                context.read<RecordTabletCubit>().playerController,
-            enableSeekGesture: true,
-            animationDuration: const Duration(milliseconds: 10),
-            waveformType: WaveformType.fitWidth,
-            waveformData: const [],
-            playerWaveStyle: const PlayerWaveStyle(
-                waveThickness: 1,
-                showSeekLine: false,
-                fixedWaveColor: Colors.white,
-                spacing: 2,
-                liveWaveColor: MyColor.neutralDivider),
-          ),
-        );
-      },
+    return AudioFileWaveforms(
+      size: Size(double.infinity, 50.height),
+      playerController: context.read<RecordTabletCubit>().playerController,
+      enableSeekGesture: true,
+      animationDuration: const Duration(milliseconds: 10),
+      waveformType: WaveformType.fitWidth,
+      waveformData: const [],
+      playerWaveStyle: const PlayerWaveStyle(
+          waveThickness: 1,
+          showSeekLine: false,
+          fixedWaveColor: Colors.white,
+          spacing: 2,
+          liveWaveColor: MyColor.neutralDivider),
     );
   }
 }

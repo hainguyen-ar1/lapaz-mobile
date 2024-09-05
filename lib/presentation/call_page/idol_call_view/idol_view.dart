@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/data/model/call/room_call.res.dart';
 import 'package:lapaz/data/model/call/user_mute.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 
@@ -30,13 +31,14 @@ class IdolVrmCallView extends StatefulWidget {
 
 class _IdolVrmCallViewState extends State<IdolVrmCallView> {
   late InAppWebViewController? _controller;
+  StreamSubscription<RoomCallFirebase>? _listen;
   bool isTalking = false;
   @override
   void initState() {
     super.initState();
     _controller = context.read<CustomerCallCubit>().controller;
     var roomId = context.read<CustomerCallCubit>().state.channelName;
-    context
+    _listen = context
         .read<CustomerCallCubit>()
         .listenRoomFirebase(
           roomId: roomId,
@@ -183,6 +185,12 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
         );
       },
     );
+  }
+
+  @override
+  void dispose() {
+    _listen?.cancel();
+    super.dispose();
   }
 
   InAppWebViewSettings _getInAppWebViewSettings() {

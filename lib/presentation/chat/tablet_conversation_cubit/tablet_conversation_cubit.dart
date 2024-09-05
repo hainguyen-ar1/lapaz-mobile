@@ -34,7 +34,9 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
           tabletChatRepo.initForNewMess(
               roomId: '${response.chatRoom?.id!}',
               onNewMess: (newMess) {
-                if (newMess.userId != currentUserId && newMess.id != 0) {
+                if ((newMess.userId != currentUserId && newMess.id != 0) ||
+                    (newMess.id != 0 &&
+                        newMess.messageType == MessageType.voice)) {
                   _addNewMess(newMess: newMess);
                 }
               });
@@ -54,7 +56,8 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
 
     emit(state.copyWith(conversations: list));
     if (newMess.userId == currentUserId) {
-      controller.animateTo(0, duration: const Duration(milliseconds: 500), curve: Curves.ease);
+      controller.animateTo(0,
+          duration: const Duration(milliseconds: 500), curve: Curves.ease);
     }
   }
 
@@ -114,32 +117,32 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
         isLocalMessage: true,
         userSendType: buildType);
 
-    _addNewMess(newMess: itemMessLocal);
+    // _addNewMess(newMess: itemMessLocal);
     var res =
         await tabletChatRepo.sendVoiceMessage(file: file, roomId: state.roomId);
-    res.when(
-      success: (response) {
-        print('---send voice success');
-        updateStatusSend(
-          idCompare: idCompare,
-          status: SendStatus.sent,
-          sendAt: res.response.data?.createdAt ?? '',
-          id: res.response.data?.id ?? 0,
-          read: res.response.data?.read ?? false,
-        );
-        // _addNewMess(newMess: response.data!);
-      },
-      error: (error) {
-        updateStatusSend(
-          idCompare: idCompare,
-          status: SendStatus.error,
-          sendAt: res.response.data?.createdAt ?? '',
-          id: res.response.data?.id ?? 0,
-          read: res.response.data?.read ?? false,
-        );
-        print('---error voice: $error');
-      },
-    );
+    // res.when(
+    //   success: (response) {
+    //     print('---send voice success');
+    //     updateStatusSend(
+    //       idCompare: idCompare,
+    //       status: SendStatus.sent,
+    //       sendAt: res.response.data?.createdAt ?? '',
+    //       id: res.response.data?.id ?? 0,
+    //       read: res.response.data?.read ?? false,
+    //     );
+    //     // _addNewMess(newMess: response.data!);
+    //   },
+    //   error: (error) {
+    //     updateStatusSend(
+    //       idCompare: idCompare,
+    //       status: SendStatus.error,
+    //       sendAt: res.response.data?.createdAt ?? '',
+    //       id: res.response.data?.id ?? 0,
+    //       read: res.response.data?.read ?? false,
+    //     );
+    //     print('---error voice: $error');
+    //   },
+    // );
   }
 
   updateStatusSend(

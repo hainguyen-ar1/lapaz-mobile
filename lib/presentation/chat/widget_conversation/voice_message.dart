@@ -73,34 +73,30 @@ class _VoiceMessState extends State<VoiceMess>
                           width: 8.width,
                         ),
                         Expanded(
-                          child: LayoutBuilder(builder: (context, constrain) {
-                            var width = constrain.constrainWidth();
-                            return AudioFileWaveforms(
-                              size: Size(width, 16.0),
-                              playerController: context
-                                  .read<MessageVoiceCubit>()
-                                  .playerController,
-                              enableSeekGesture: true,
-                              animationDuration:
-                                  const Duration(milliseconds: 10),
-                              waveformType: WaveformType.fitWidth,
-                              waveformData: const [],
-                              playerWaveStyle: PlayerWaveStyle(
-                                  waveThickness: 1,
-                                  showSeekLine: false,
-                                  fixedWaveColor: widget.isAnother
-                                      ? MyColor.primary500
-                                      // ? MyColor.primary500
-                                      : Colors.white,
-                                  // fixedWaveColor: widget.isAnother
+                            child: AudioFileWaveforms(
+                          size: Size(MediaQuery.of(context).size.width, 16.0),
+                          // size: Size(width, 16.0),
+                          playerController: context
+                              .read<MessageVoiceCubit>()
+                              .playerController,
+                          enableSeekGesture: true,
+                          animationDuration: const Duration(milliseconds: 10),
+                          waveformType: WaveformType.fitWidth,
+                          waveformData: const [],
+                          playerWaveStyle: PlayerWaveStyle(
+                              waveThickness: 1,
+                              showSeekLine: false,
+                              fixedWaveColor: widget.isAnother
+                                  ? MyColor.primary500
                                   // ? MyColor.primary500
-                                  // // ? MyColor.primary500
-                                  // : Colors.white,
-                                  spacing: 2,
-                                  liveWaveColor: MyColor.neutral300),
-                            );
-                          }),
-                        ),
+                                  : Colors.white,
+                              // fixedWaveColor: widget.isAnother
+                              // ? MyColor.primary500
+                              // // ? MyColor.primary500
+                              // : Colors.white,
+                              spacing: 2,
+                              liveWaveColor: MyColor.neutral300),
+                        )),
                         // Text('${item.id}'),
                         StreamBuilder<int>(
                             stream: context
