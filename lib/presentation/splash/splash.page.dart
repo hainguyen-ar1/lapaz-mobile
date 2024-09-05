@@ -88,12 +88,14 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
                             previous.currentDowload != current.currentDowload ||
                             previous.totalDowload != current.totalDowload,
                         builder: (context, state) {
-                          return Text(
-                            'Dowloading ... ${state.currentDowload}/${state.totalDowload == -1 ? '0' : state.totalDowload}',
-                            style: MyTextStyle.weight700With(
-                                    size: 50, lineHeight: 70)
-                                .copyWith(color: Colors.white),
-                          );
+                          return (state.totalDowload != 0)
+                              ? Text(
+                                  'Dowloading ... ${state.currentDowload}/${state.totalDowload == -1 ? '0' : state.totalDowload}',
+                                  style: MyTextStyle.weight700With(
+                                          size: 50, lineHeight: 70)
+                                      .copyWith(color: Colors.white),
+                                )
+                              : const SizedBox();
                         },
                       ),
                     ),

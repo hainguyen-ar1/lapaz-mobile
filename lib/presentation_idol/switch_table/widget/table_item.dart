@@ -108,7 +108,7 @@ class TableItem extends StatelessWidget {
                 : SizedBox(
                     height: 34.height,
                   ),
-            status == StatusUserFirebase.hadGuest
+            status != StatusUserFirebase.available
                 ? Text(
                     hadGuestTime,
                     style: MyTextStyle.body1

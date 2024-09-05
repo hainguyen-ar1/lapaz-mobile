@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/gradient/gradient.text.dart';
 import 'package:lapaz/const/style/gradient/my.gradient.dart';
@@ -13,19 +15,34 @@ extension ExtensionDialog on BuildContext {
   Future showLoadingDialog(
       {required Function(BuildContext context) callback}) async {
     AlertDialog alert = AlertDialog(
-      content: Row(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const CircularProgressIndicator(),
-          Container(
-              margin: const EdgeInsets.only(left: 7),
-              child: const Text("Loading...")),
+          SizedBox(
+            width: 50,
+            height: 50,
+            child: Image.asset(AssetPath().logoLapaz),
+          ),
+          Row(
+            children: [
+              const CircularProgressIndicator(),
+              Container(
+                  margin: const EdgeInsets.only(left: 7),
+                  child: const Text("Loading...")),
+            ],
+          ),
         ],
       ),
     );
+
     callback.call(this);
     return await showDialog(
       barrierDismissible: false,
       context: this,
+      barrierColor: Colors.transparent,
       builder: (BuildContext context) {
         return alert;
       },
