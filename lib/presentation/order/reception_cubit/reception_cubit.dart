@@ -43,22 +43,22 @@ class ReceptionCubit extends Cubit<ReceptionState> {
     required this.currentUser,
     required this.paymentReq,
   }) : super(ReceptionState(
-          status: ReceptionStatus.loading,
-          showHistory: false,
-          itemOrderCart: const [],
-          changeItemOrderCart: 1,
-          orders: const [],
-          orderChange: 1,
-          total: 0,
-          showBoxSearch: false,
-          listSearch: const [],
-          listSearchChange: 1,
-          paymentResult: PaymentResult(isSuccess: false),
-          ableShowPaymentDialog: false,
-          showPaymentDialog: false,
-          lastOrder: 0,
-          reqPayment: 0,
-        )) {
+            status: ReceptionStatus.loading,
+            showHistory: false,
+            itemOrderCart: const [],
+            changeItemOrderCart: 1,
+            orders: const [],
+            orderChange: 1,
+            total: 0,
+            showBoxSearch: false,
+            listSearch: const [],
+            listSearchChange: 1,
+            paymentResult: PaymentResult(isSuccess: false),
+            ableShowPaymentDialog: false,
+            showPaymentDialog: false,
+            lastOrder: 0,
+            reqPayment: 0,
+            orderProductChangeId: 0)) {
     getHistoryOrder();
     textController.addListener(() {
       // var value = textController.value.text;
@@ -101,24 +101,25 @@ class ReceptionCubit extends Cubit<ReceptionState> {
       bool? ableShowPaymentDialog,
       bool? showPaymentDialog,
       int? lastOrder,
-      int? reqPayment}) {
+      int? reqPayment,
+      int? orderProductChangeId}) {
     emit(state.copyWith(
-      status: status,
-      showHistory: showHistory,
-      itemOrderCart: itemOrderCart,
-      changeItemOrderCart: changeItemOrderCart,
-      orders: orders,
-      orderChange: orderChange,
-      total: total,
-      showBoxSearch: showBoxSearch,
-      listSearch: listSearch,
-      listSearchChange: listSearchChange,
-      paymentResult: paymentResult,
-      ableShowPaymentDialog: ableShowPaymentDialog,
-      showPaymentDialog: showPaymentDialog,
-      lastOrder: lastOrder,
-      reqPayment: reqPayment,
-    ));
+        status: status,
+        showHistory: showHistory,
+        itemOrderCart: itemOrderCart,
+        changeItemOrderCart: changeItemOrderCart,
+        orders: orders,
+        orderChange: orderChange,
+        total: total,
+        showBoxSearch: showBoxSearch,
+        listSearch: listSearch,
+        listSearchChange: listSearchChange,
+        paymentResult: paymentResult,
+        ableShowPaymentDialog: ableShowPaymentDialog,
+        showPaymentDialog: showPaymentDialog,
+        lastOrder: lastOrder,
+        reqPayment: reqPayment,
+        orderProductChangeId: orderProductChangeId));
   }
 
   Future<void> _receiveFromMainActivity(MethodCall call) async {

@@ -25,7 +25,9 @@ class PaymentDialogCubit extends Cubit<PaymentDialogState> {
     var user =
         await _orderReposisotry.getUserFirebase(userId: currentUser.toString());
     receptionCubit.copyWithOutside(
-        lastOrder: user.lastOrderId, reqPayment: user.paymentRequest);
+        lastOrder: user.lastOrderId,
+        reqPayment: user.paymentRequest,
+        orderProductChangeId: user.orderProductChangeId);
     // emit(state.copyWith(
     // lastOrder: user.lastOrderId, reqPayment: user.paymentRequest));
 
@@ -47,7 +49,9 @@ class PaymentDialogCubit extends Cubit<PaymentDialogState> {
               showPaymentDialog: true, reqPayment: event.paymentRequest);
         }
         if (receptionCubit.state.showPaymentDialog &&
-            event.lastOrderId != receptionCubit.state.lastOrder) {
+            (event.lastOrderId != receptionCubit.state.lastOrder ||
+                event.orderProductChangeId !=
+                    receptionCubit.state.orderProductChangeId)) {
           //close dialog payment
           cancelPaymentReq();
           print('---close dialog payment');

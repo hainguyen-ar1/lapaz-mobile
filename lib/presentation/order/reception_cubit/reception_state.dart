@@ -16,6 +16,7 @@ class ReceptionState extends Equatable {
   final bool showPaymentDialog;
   final int lastOrder;
   final int reqPayment;
+  final int orderProductChangeId;
 
   const ReceptionState({
     required this.status,
@@ -33,6 +34,7 @@ class ReceptionState extends Equatable {
     required this.showPaymentDialog,
     required this.lastOrder,
     required this.reqPayment,
+    required this.orderProductChangeId,
   });
 
   @override
@@ -52,6 +54,7 @@ class ReceptionState extends Equatable {
         showPaymentDialog,
         lastOrder,
         reqPayment,
+        orderProductChangeId
       ];
 
   ReceptionState copyWith(
@@ -69,7 +72,8 @@ class ReceptionState extends Equatable {
       bool? ableShowPaymentDialog,
       bool? showPaymentDialog,
       int? lastOrder,
-      int? reqPayment}) {
+      int? reqPayment,
+      int? orderProductChangeId}) {
     return ReceptionState(
         status: status ?? this.status,
         showHistory: showHistory ?? this.showHistory,
@@ -86,7 +90,9 @@ class ReceptionState extends Equatable {
             ableShowPaymentDialog ?? this.ableShowPaymentDialog,
         showPaymentDialog: showPaymentDialog ?? this.showPaymentDialog,
         lastOrder: lastOrder ?? this.lastOrder,
-        reqPayment: reqPayment ?? this.reqPayment);
+        reqPayment: reqPayment ?? this.reqPayment,
+        orderProductChangeId:
+            orderProductChangeId ?? this.orderProductChangeId);
   }
 }
 

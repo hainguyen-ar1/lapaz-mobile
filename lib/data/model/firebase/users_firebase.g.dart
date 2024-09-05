@@ -18,6 +18,7 @@ UserFirebase _$UserFirebaseFromJson(Map<String, dynamic> json) => UserFirebase(
       waitPayment: json['wait_payment'] as bool?,
       paymentRequest: (json['payment_request'] as num?)?.toInt(),
       lastOrderId: (json['last_order_id'] as num?)?.toInt(),
+      orderProductChangeId: (json['order_product_change_id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$UserFirebaseToJson(UserFirebase instance) =>
@@ -32,6 +33,7 @@ Map<String, dynamic> _$UserFirebaseToJson(UserFirebase instance) =>
       'wait_payment': instance.waitPayment,
       'payment_request': instance.paymentRequest,
       'last_order_id': instance.lastOrderId,
+      'order_product_change_id': instance.orderProductChangeId,
     };
 
 const _$StatusUserFirebaseEnumMap = {

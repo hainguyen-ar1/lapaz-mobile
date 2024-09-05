@@ -15,7 +15,8 @@ class UserFirebase {
       this.lastNotificationKind,
       this.waitPayment,
       this.paymentRequest,
-      this.lastOrderId});
+      this.lastOrderId,
+      this.orderProductChangeId});
 
   factory UserFirebase.fromJson(Map<String, dynamic> json) =>
       _$UserFirebaseFromJson(json);
@@ -36,6 +37,8 @@ class UserFirebase {
   final int? paymentRequest;
   @JsonKey(name: 'last_order_id')
   final int? lastOrderId;
+  @JsonKey(name: 'order_product_change_id')
+  final int? orderProductChangeId;
 
   Map<String, dynamic> toJson() => _$UserFirebaseToJson(this);
 }
