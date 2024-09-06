@@ -14,16 +14,16 @@ class MenuCubit extends Cubit<MenuState> {
   MenuCubit()
       : super(
           MenuState(
-            dishEntities: DishEntities(),
-            categoryLv1: const [],
-            changeCate1: 1,
-            categoryLv2: const [],
-            changeCate2: 2,
-            categoryLv3: const [],
-            changeCate3: 3,
-            idCate1selected: 0,
-            idCate2selected: 0,
-          ),
+              dishEntities: DishEntities(),
+              categoryLv1: const [],
+              changeCate1: 1,
+              categoryLv2: const [],
+              changeCate2: 2,
+              categoryLv3: const [],
+              changeCate3: 3,
+              idCate1selected: 0,
+              idCate2selected: 0,
+              currentIndexLv1: 0),
         ) {
     getDishEntities();
     init3LevelCategory();

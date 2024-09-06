@@ -15,27 +15,32 @@ class BottomInputTablet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 56.height,
       width: 396.width,
       child: TextFormField(
         keyboardType: TextInputType.multiline,
-        maxLines: 3,
+        maxLines: 4,
         minLines: 1,
         controller: context.read<TabletConversationCubit>().textController,
         decoration: InputDecoration(
           hintText: '文字を入力またはボイスチャットする',
           hintStyle:
-              MyTextStyle.weight500With(size: 14.height, lineHeight: 21.height)
+              MyTextStyle.weight500With(size: 14.height, lineHeight: 14.height)
                   .copyWith(color: MyColor.neutral400),
           filled: true,
           fillColor: Colors.white,
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(1000),
+            borderRadius: BorderRadius.circular(20),
             borderSide: const BorderSide(
               color: MyColor.neutral400,
               width: 1,
             ),
           ),
+          contentPadding: EdgeInsets.only(
+              left: 16.width,
+              right: 16.width,
+              top: 12.height,
+              bottom: 12.height),
+          isCollapsed: true,
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(1000),
             borderSide: const BorderSide(

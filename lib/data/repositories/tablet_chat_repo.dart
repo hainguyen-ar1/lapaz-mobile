@@ -76,8 +76,8 @@ class TabletChatRepo {
     return await _tabletChatService.dowloadAudio(url: url, filename: filename);
   }
 
-  Future<bool> cleanMessage() async{
-     return await _tabletChatService.cleanMessage();
+  Future<bool> cleanMessage() async {
+    return await _tabletChatService.cleanMessage();
   }
 
   cleanTable() async {
