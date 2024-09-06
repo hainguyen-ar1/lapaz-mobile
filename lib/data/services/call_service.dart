@@ -67,7 +67,8 @@ class CallService extends BaseService {
     //create the engine
     _engine = createAgoraRtcEngine();
     await _engine.initialize(const RtcEngineContext(
-      appId: 'dde173f80f0e423b982456dbb05fcb9d',
+      appId: appIdAgora,
+      // appId: 'dde173f80f0e423b982456dbb05fcb9d',
       channelProfile: ChannelProfileType.channelProfileLiveBroadcasting,
     ));
 
@@ -278,7 +279,6 @@ class CallService extends BaseService {
     });
   }
 
-
   Stream<int> listenMotionIdInCall({required String callId}) {
     return FirebaseFirestore.instance
         .collection('calls')
@@ -318,7 +318,6 @@ class CallService extends BaseService {
       return event.data() ?? 0;
     });
   }
-
 
   Future<List<MotionIdolModel>> getListMotionNew(int idolId) async {
     try {

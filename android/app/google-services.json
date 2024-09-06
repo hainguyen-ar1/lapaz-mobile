@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "238590770514",
-    "project_id": "lapaz-e71ed",
-    "storage_bucket": "lapaz-e71ed.appspot.com"
+    "project_number": "1075267082990",
+    "project_id": "v-cast-e7fb5",
+    "storage_bucket": "v-cast-e7fb5.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:238590770514:android:85a658a58fa0fc094c4e8b",
+        "mobilesdk_app_id": "1:1075267082990:android:f3680736fe77b5aa5ff1ff",
         "android_client_info": {
-          "package_name": "com.example.lapaz"
+          "package_name": "com.amco.vcast"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB8T7nFSAyZBRjBuw_AMryfqYDSbxFoUA4"
+          "current_key": "AIzaSyDyN1uOHTQ7DimjwFeLGGERNudvyTcenkU"
         }
       ],
       "services": {

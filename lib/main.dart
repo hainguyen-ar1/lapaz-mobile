@@ -42,14 +42,25 @@ void main() async {
     await Firebase.initializeApp();
   } else {
     await Firebase.initializeApp(
-        options: const FirebaseOptions(
-            apiKey: "AIzaSyA5fKnB9FmGH9hZ60T-Qf-lUFicO9tkxKQ",
-            authDomain: "lapaz-e71ed.firebaseapp.com",
-            projectId: "lapaz-e71ed",
-            storageBucket: "lapaz-e71ed.appspot.com",
-            messagingSenderId: "238590770514",
-            appId: "1:238590770514:web:14ac71b07c58749f4c4e8b",
-            measurementId: "G-Y07306W7CB"));
+      options: const FirebaseOptions(
+        apiKey: "AIzaSyDxUgOlzrVRzdMDKDwN4RQ3ytvYEClSR4w",
+        authDomain: "v-cast-e7fb5.firebaseapp.com",
+        projectId: "v-cast-e7fb5",
+        storageBucket: "v-cast-e7fb5.appspot.com",
+        messagingSenderId: "1075267082990",
+        appId: "1:1075267082990:web:bd34f33e9ced94b45ff1ff",
+        measurementId: "G-VMZ8N9ZR6G",
+      ),
+    );
+    //     await Firebase.initializeApp(
+    // options: const FirebaseOptions(
+    //     apiKey: "AIzaSyA5fKnB9FmGH9hZ60T-Qf-lUFicO9tkxKQ",
+    //     authDomain: "lapaz-e71ed.firebaseapp.com",
+    //     projectId: "lapaz-e71ed",
+    //     storageBucket: "lapaz-e71ed.appspot.com",
+    //     messagingSenderId: "238590770514",
+    //     appId: "1:238590770514:web:14ac71b07c58749f4c4e8b",
+    //     measurementId: "G-Y07306W7CB"));
   }
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.landscapeLeft,

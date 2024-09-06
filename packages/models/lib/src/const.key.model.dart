@@ -17,5 +17,6 @@ class ConstKeyModel {
   static const String socketService =
       'wss://pcumedh3ka.execute-api.ap-northeast-1.amazonaws.com/production';
   // static const String baseHost = 'http://192.168.181.98:3000/api/v1';
-  static const String baseHost = 'https://3.139.77.118/api/v1';
+  static const String baseHost = 'https://v-cast.app/api/v1';
+  // static const String baseHost = 'https://3.139.77.118/api/v1';
 }
