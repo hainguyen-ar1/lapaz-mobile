@@ -107,25 +107,27 @@ class IdolCallPage extends StatelessWidget {
                                                                   messageErr:
                                                                       err);
                                                         }, onSuccess: () {
-                                                          // loading.pop();
+                                                          loading.pop();
                                                           print(
                                                               '---encall from idol success');
-                                                          // GoRouter.of(context).pop();
+                                                          GoRouter.of(context)
+                                                              .pop();
                                                         });
                                                       });
                                                     },
                                                     child: Container(
                                                       height: 40.height,
                                                       width: 88.width,
-                                                      alignment: Alignment.center,
+                                                      alignment:
+                                                          Alignment.center,
                                                       decoration: BoxDecoration(
                                                         color: Colors.white,
                                                         borderRadius:
-                                                            BorderRadius.circular(
-                                                                12),
+                                                            BorderRadius
+                                                                .circular(12),
                                                         border: Border.all(
-                                                          color:
-                                                              MyColor.primary500,
+                                                          color: MyColor
+                                                              .primary500,
                                                           width: 2,
                                                         ),
                                                       ),
@@ -134,10 +136,10 @@ class IdolCallPage extends StatelessWidget {
                                                             .switchTable.text,
                                                         style: MyTextStyle
                                                                 .weight700With(
-                                                                    size:
-                                                                        14.height,
-                                                                    lineHeight:
-                                                                        20.height)
+                                                                    size: 14
+                                                                        .height,
+                                                                    lineHeight: 20
+                                                                        .height)
                                                             .copyWith(
                                                                 color: MyColor
                                                                     .primary500),

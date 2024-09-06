@@ -137,19 +137,20 @@ class SwitchTable extends StatelessWidget {
                                       children: [
                                         Positioned.fill(
                                           child: TableItem(
-                                              status: snapshot.data?.status ??
-                                                  StatusUserFirebase.none,
-                                              // status: StatusUserFirebase.waiting,
-                                              tableId: state.tablets
-                                                      .data?[index].id ??
-                                                  0,
-                                              tableName:
-                                                  "${state.tablets.data?[index].seat?.name ?? ""}-${state.tablets.data?[index].zone?.name ?? ""}",
-                                              hadGuestTime: state
-                                                      .tablets
-                                                      .data?[index]
-                                                      .hadGuestTime ??
-                                                  ""),
+                                            status: snapshot.data?.status ??
+                                                StatusUserFirebase.none,
+                                            // status: StatusUserFirebase.waiting,
+                                            tableId:
+                                                state.tablets.data?[index].id ??
+                                                    0,
+                                            tableName:
+                                                "${state.tablets.data?[index].seat?.name ?? ""}-${state.tablets.data?[index].zone?.name ?? ""}",
+                                            hadGuestTime: state
+                                                    .tablets
+                                                    .data?[index]
+                                                    .hadGuestTime ??
+                                                "",
+                                          ),
                                         ),
                                         Positioned(
                                           top: 9,
