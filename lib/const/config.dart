@@ -11,6 +11,7 @@ TypeUserLogin buildType = TypeUserLogin.values.firstWhere(
   orElse: () => TypeUserLogin.talent,
 );
 bool isWeb = true;
+// bool isWeb = false;
 // TypeUserLogin buildType = TypeUserLogin.tablet;
 // const TypeUserLogin buildType = TypeUserLogin.kitchen;
 final Uri homePageUrl =

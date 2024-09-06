@@ -1,4 +1,4 @@
-package com.example.lapaz;
+package com.amco.vcast;
 
 import android.os.Bundle;
 import android.app.Activity;
