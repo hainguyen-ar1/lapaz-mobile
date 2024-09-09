@@ -340,6 +340,7 @@ final router = GoRouter(
                     tabletId: extra.tabletId,
                     idolRepo: context.read<IdolRepo>(),
                     zoneId: zoneId,
+                    userRepository: context.read<UserRepository>(),
                   ),
                 ),
                 // BlocProvider(
@@ -350,7 +351,8 @@ final router = GoRouter(
                 BlocProvider(
                     lazy: false,
                     create: (context) => ListenAllTabletCubit(
-                          context.read<IdolRepo>(),
+                          idolRepo: context.read<IdolRepo>(),
+                          userRepository: context.read<UserRepository>(),
                         ))
               ],
               child: IdolCallPage(

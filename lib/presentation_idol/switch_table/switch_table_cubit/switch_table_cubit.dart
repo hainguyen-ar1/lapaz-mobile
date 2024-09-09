@@ -4,14 +4,18 @@ import 'package:lapaz/data/model/idol/get_tablet.res.dart';
 import 'package:lapaz/data/model/idol/get_zone.res.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
 
 part 'switch_table_state.dart';
 
 class SwitchTableCubit extends Cubit<SwitchTableState> {
   final IdolRepo idolRepo;
+  final UserRepository userRepository;
   final CallRepo callRepo = CallRepo();
-  SwitchTableCubit({required this.idolRepo})
-      : super(
+  SwitchTableCubit({
+    required this.idolRepo,
+    required this.userRepository,
+  }) : super(
           SwitchTableState(
             status: SwitchTableStatus.initial,
             zones: GetZoneRes(data: []),
@@ -23,7 +27,8 @@ class SwitchTableCubit extends Cubit<SwitchTableState> {
   }
   int get zoneId => state.zones.data![state.zoneSelectedIndex].id ?? 0;
   void getZone() async {
-    var res = await idolRepo.getZone(storeId: '1');
+    var res = await idolRepo.getZone(
+        storeId: '${userRepository.getUser()?.storeId ?? 1}');
     if (res.response.data != null) {
       await getTableOfZone(zoneId: res.response.data![0].id ?? 0);
     }
@@ -32,7 +37,8 @@ class SwitchTableCubit extends Cubit<SwitchTableState> {
 
   getTableOfZone({required int zoneId}) async {
     var res = await idolRepo.getTabletAvilableForTalent(
-        storeId: '1', zoneId: '$zoneId');
+        storeId: '${userRepository.getUser()?.storeId ?? 1}',
+        zoneId: '$zoneId');
     print(res.response.data);
     emit(state.copyWith(tablets: res.response));
   }

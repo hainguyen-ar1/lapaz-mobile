@@ -5,10 +5,12 @@ import 'package:lapaz/const/component/error/error.cubit.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
+import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/model/firebase/status_user.enum.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/web_check.dart';
 import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
 import 'package:lapaz/router/router.path.dart';
 
@@ -52,34 +54,41 @@ class TableItem extends StatelessWidget {
                     onTap: () {
                       // if (true) {
                       if (status == StatusUserFirebase.waiting) {
-                        context.showLoadingDialog(callback: (loading) async {
-                          context.read<SwitchTableCubit>().checkJoinCall(
-                              onSuccess: (channelName, agoraToken) {
-                                var zoneId =
-                                    context.read<SwitchTableCubit>().zoneId;
+                        checkMicrophonePermissionAndCallFunction(
+                            hasPermission: () {
+                          context.showLoadingDialog(callback: (loading) async {
+                            context.read<SwitchTableCubit>().checkJoinCall(
+                                onSuccess: (channelName, agoraToken) {
+                                  var zoneId =
+                                      context.read<SwitchTableCubit>().zoneId;
 
-                                // var tabletExtra =
-                                //     ListTabletExtra(data: listTablet);
+                                  // var tabletExtra =
+                                  //     ListTabletExtra(data: listTablet);
 
-                                var extra = IdolCallExtra(
-                                    channelName: channelName,
-                                    agoraToken: agoraToken,
-                                    tabletId: tableId,
-                                    tabletName: tableName);
-                                String encodedToken =
-                                    Uri.encodeComponent(agoraToken);
-                                loading.pop();
-                                context.push(
-                                  '${MainRouterPath.routerIdolCallPage}?extra=${extra.toJson()}&agoraToken=$encodedToken&zone=$zoneId',
-                                );
-                              },
-                              onErr: (errMessage) {
-                                loading.pop();
-                                context
-                                    .read<ErrorCubit>()
-                                    .showDialog(messageErr: errMessage);
-                              },
-                              tabletId: '$tableId');
+                                  var extra = IdolCallExtra(
+                                      channelName: channelName,
+                                      agoraToken: agoraToken,
+                                      tabletId: tableId,
+                                      tabletName: tableName);
+                                  String encodedToken =
+                                      Uri.encodeComponent(agoraToken);
+                                  loading.pop();
+                                  context.push(
+                                    '${MainRouterPath.routerIdolCallPage}?extra=${extra.toJson()}&agoraToken=$encodedToken&zone=$zoneId',
+                                  );
+                                },
+                                onErr: (errMessage) {
+                                  loading.pop();
+                                  context
+                                      .read<ErrorCubit>()
+                                      .showDialog(messageErr: errMessage);
+                                },
+                                tabletId: '$tableId');
+                          });
+                        }, noPermission: (noPermission) {
+                          context.showErrorDialog(
+                              title: StringContent.errPermission.text,
+                              content: noPermission);
                         });
                       }
                     },

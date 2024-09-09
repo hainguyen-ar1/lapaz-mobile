@@ -23,6 +23,7 @@ class TabletAdminCubit extends Cubit<TabletAdminState> {
             roomKitchen: 0,
             tabletSelectedId: 0,
             currentPageView: RoomTypeEnum.chatCustomer.index,
+            loadListTabletDone: false,
             listTablet: const [])) {
     getListTabletAdmin();
   }
@@ -38,8 +39,14 @@ class TabletAdminCubit extends Cubit<TabletAdminState> {
   getListTabletAdmin() async {
     var res = await _adminRepo.getListTabletAdmin();
     res.when(success: (success) {
-      emit(state.copyWith(listTablet: success.data ?? []));
+      emit(state.copyWith(
+        listTablet: success.data ?? [],
+        loadListTabletDone: true,
+      ));
     }, error: (error) {
+      emit(state.copyWith(
+        loadListTabletDone: true,
+      ));
       print('---err getListTabletAdmin ${error.content}');
     });
   }

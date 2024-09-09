@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/helper/not_click_multi.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
@@ -12,6 +13,7 @@ import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_vtuber_cubit/conversation_vtuber_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/web_check.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/focus_node_cubit/focus_node_cubit.dart';
 
 class BottomInputGlobal extends StatelessWidget {
@@ -91,7 +93,17 @@ class BottomInputGlobal extends StatelessWidget {
             padding: EdgeInsets.all(16.height),
             child: WrapDisableMultiClick(
               onTap: () {
-                context.read<RecordInputGlobalCubit>().start();
+                checkMicrophonePermissionAndCallFunction(
+                  hasPermission: () {
+                    context.read<RecordInputGlobalCubit>().start();
+                  },
+                  noPermission: (e) {
+                    context.showErrorDialog(
+                      title: StringContent.errPermission.text,
+                      content: e,
+                    );
+                  },
+                );
               },
               child: SvgPicture.asset(
                 AssetPath().icRecord,

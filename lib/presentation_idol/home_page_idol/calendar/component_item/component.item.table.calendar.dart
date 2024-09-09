@@ -5,6 +5,7 @@ import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type.calendar.idol.dart';
 import 'package:lapaz/data/model/idol/calendar.idol.model.dart';
 import 'package:lapaz/data/repositories/idol_repo.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation_idol/switch_table/switch_table.popup.dart';
 import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
 import 'component.item.table.calendar.cubit.dart';
@@ -63,8 +64,9 @@ class ViewItem extends StatelessWidget {
                         create: (context) => idolRepoOutside,
                         child: BlocProvider(
                           lazy: false,
-                          create: (context) =>
-                              SwitchTableCubit(idolRepo: idolRepoOutside),
+                          create: (context) => SwitchTableCubit(
+                              idolRepo: idolRepoOutside,
+                              userRepository: context.read<UserRepository>()),
                           child: const SwitchTable(),
                         ),
                       ));

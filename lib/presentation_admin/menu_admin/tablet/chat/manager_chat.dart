@@ -21,6 +21,7 @@ import 'package:lapaz/data/repositories/admin_repos.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation/share_widget/simple_button.admin.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/web_check.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_operation_page/manager.operation.page.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/manager_chat_page/manager_vtuber_page/manager.vtuber.page.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
@@ -154,22 +155,31 @@ class _ManagerChatState extends State<ManagerChat>
                             // var mic =
                             //     context.read<CallAdminCubit>().state.micOn;
                             // print('---micon $mic');
-                            context.showLoadingDialog(callback: (loading) {
-                              context.read<CallAdminCubit>().checkJoinCall(
-                                  onSuccess: (channel, agoraToken) {
-                                    loading.pop();
-                                    context.read<CallAdminCubit>().callAgora(
-                                        channelName: channel,
-                                        agoraToken: agoraToken);
-                                    context.read<TabletAdminCubit>().showCall();
-                                  },
-                                  onErr: (errMessage) {
-                                    loading.pop();
-                                    context
-                                        .read<ErrorCubit>()
-                                        .showDialog(messageErr: errMessage);
-                                  },
-                                  tabletId: '$tabletId');
+                            checkMicrophonePermissionAndCallFunction(
+                                hasPermission: () {
+                              context.showLoadingDialog(callback: (loading) {
+                                context.read<CallAdminCubit>().checkJoinCall(
+                                    onSuccess: (channel, agoraToken) {
+                                      loading.pop();
+                                      context.read<CallAdminCubit>().callAgora(
+                                          channelName: channel,
+                                          agoraToken: agoraToken);
+                                      context
+                                          .read<TabletAdminCubit>()
+                                          .showCall();
+                                    },
+                                    onErr: (errMessage) {
+                                      loading.pop();
+                                      context
+                                          .read<ErrorCubit>()
+                                          .showDialog(messageErr: errMessage);
+                                    },
+                                    tabletId: '$tabletId');
+                              });
+                            }, noPermission: (noPermission) {
+                              context.showErrorDialog(
+                                  title: StringContent.errPermission.text,
+                                  content: noPermission);
                             });
                           },
                           enable: (snapshot.data?.status ==
@@ -188,8 +198,14 @@ class _ManagerChatState extends State<ManagerChat>
                     height: 76.height,
                     onTap: () async {
                       context.read<LoadingCubit>().makeLoading(seconds: 10);
-                      await context.read<CallAdminCubit>().callKitchen(tabletId: tabletId);
-                      showToast(context: context, color: const Color(0xFFCEF6CA), timeHint: 5, msg: StringContent.notifyCallKitchenSuccess.text);
+                      await context
+                          .read<CallAdminCubit>()
+                          .callKitchen(tabletId: tabletId);
+                      showToast(
+                          context: context,
+                          color: const Color(0xFFCEF6CA),
+                          timeHint: 5,
+                          msg: StringContent.notifyCallKitchenSuccess.text);
                       context.read<LoadingCubit>().makeNoneLoading();
                     },
                     enable: true,

@@ -11,6 +11,7 @@ class TabletAdminState extends Equatable {
   final int roomKitchen;
   final int tabletSelectedId;
   final int currentPageView;
+  final bool loadListTabletDone;
 
   const TabletAdminState(
       {required this.screenShow,
@@ -20,6 +21,7 @@ class TabletAdminState extends Equatable {
       required this.roomKitchen,
       required this.tabletSelectedId,
       required this.currentPageView,
+      required this.loadListTabletDone,
       required this.listTablet});
 
   @override
@@ -31,6 +33,7 @@ class TabletAdminState extends Equatable {
         roomKitchen,
         tabletSelectedId,
         currentPageView,
+        loadListTabletDone,
         listTablet
       ];
 
@@ -41,6 +44,7 @@ class TabletAdminState extends Equatable {
           int? roomOperation,
           int? roomKitchen,
           int? currentPageView,
+          bool? loadListTabletDone,
           int? tabletSelectedId,
           List<TabletItemAdmin>? listTablet}) =>
       TabletAdminState(
@@ -51,5 +55,6 @@ class TabletAdminState extends Equatable {
           roomKitchen: roomKitchen ?? this.roomKitchen,
           tabletSelectedId: tabletSelectedId ?? this.tabletSelectedId,
           currentPageView: currentPageView ?? this.currentPageView,
+          loadListTabletDone: loadListTabletDone ?? this.loadListTabletDone,
           listTablet: listTablet ?? this.listTablet);
 }

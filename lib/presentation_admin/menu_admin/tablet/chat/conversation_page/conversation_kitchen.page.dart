@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
@@ -13,6 +14,7 @@ import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/c
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/conversation.global.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/record_input.global.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/web_check.dart';
 
 class ConversationKitchenPage extends StatelessWidget {
   final ConversationType conversationType = ConversationType.adminKitchen;
@@ -83,9 +85,19 @@ class ConversationKitchenPage extends StatelessWidget {
                                 paddingIconText: 8.width,
                                 height: 52.height,
                                 onTap: () {
-                                  context
-                                      .read<RecordInputGlobalCubit>()
-                                      .start();
+                                  checkMicrophonePermissionAndCallFunction(
+                                    hasPermission: () {
+                                      context
+                                          .read<RecordInputGlobalCubit>()
+                                          .start();
+                                    },
+                                    noPermission: (e) {
+                                      context.showErrorDialog(
+                                        title: StringContent.errPermission.text,
+                                        content: e,
+                                      );
+                                    },
+                                  );
                                 },
                                 colorBorder: const Color(0xFF6BA2C3),
                               )

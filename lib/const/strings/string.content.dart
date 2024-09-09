@@ -162,7 +162,10 @@ class StringContent {
   static var notifyReportSuccess = StringRegion(jp: "マネージャーを呼び出しました！");
   static var notifyCallKitchenSuccess = StringRegion(jp: "キッチンを呼び出しました！");
   static var titleExceededQuantity = StringRegion(jp: "在庫の数量を超えています");
-  static StringRegion contentExceededQuantity(int number) => StringRegion(jp: "この商品は在庫に$numberつあります。");
+  static StringRegion contentExceededQuantity(int number) =>
+      StringRegion(jp: "この商品は在庫に$numberつあります。");
   static var titleComfirmOrder = StringRegion(jp: "注文を確定 (Confirm )");
   static var contentComfirmOrder = StringRegion(jp: "本当に注文してもよろしいですか?");
+  static var noData = StringRegion(jp: "データがありません。");
+  static var errPermission = StringRegion(jp: "エラー権限");
 }
