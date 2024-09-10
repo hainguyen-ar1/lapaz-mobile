@@ -34,7 +34,7 @@ import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubi
 import 'package:lapaz/presentation_idol/call_idol/listen_all_tablet/listen.all.tablet.cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/home_page_idol/home_page_idol.dart';
-import 'package:lapaz/presentation_idol/switch_table/switch_table_cubit/switch_table_cubit.dart';
+import 'package:lapaz/presentation_kitchen/home_page_kitchen/get_user_web_cubit/get_user_web_cubit.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/home_page.kitchen.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
 import 'package:lapaz/router/fake_order.page.dart';
@@ -274,9 +274,17 @@ final router = GoRouter(
           }
           // });
 
-          return BlocProvider(
-            lazy: false,
-            create: (context) => MenuKitchenCubit(),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                lazy: false,
+                create: (context) => MenuKitchenCubit(),
+              ),
+              BlocProvider(
+                lazy: false,
+                create: (context) => GetUserWebCubit(),
+              ),
+            ],
             child: const HomePageKitchen(),
           );
         }),

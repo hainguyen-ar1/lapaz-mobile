@@ -13,3 +13,13 @@ void checkMicrophonePermissionAndCallFunction(
     await [Permission.microphone, Permission.camera].request();
   });
 }
+
+void stopMicrophoneAndCamera() {
+  html.window.navigator.getUserMedia(audio: true, video: true).then((stream) {
+    stream.getTracks().forEach((track) {
+      track.stop();
+    });
+  }).catchError((err) {
+    print("Error: $err");
+  });
+}

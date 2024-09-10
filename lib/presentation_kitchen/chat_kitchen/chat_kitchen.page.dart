@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/data/repositories/conversation_global.repo.dart';
-import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_kitchen_cubit/conversation_kitchen_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_operation_cubit/conversation_operation_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
@@ -15,11 +13,11 @@ import 'package:lapaz/presentation_kitchen/chat_kitchen/manager_chat.kitchen.dar
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
 
 class ChatKitchenPage extends StatelessWidget {
-  const ChatKitchenPage({super.key});
+  final int currentUserId;
+  const ChatKitchenPage({super.key, required this.currentUserId});
 
   @override
   Widget build(BuildContext context) {
-    var currentUserId = context.read<UserRepository>().getUser()?.id ?? 0;
     return Row(
       children: [
         Container(
@@ -63,6 +61,8 @@ class ChatKitchenPage extends StatelessWidget {
                             .state
                             .tableMapRoom[state.tableSelected];
                         return BlocProvider(
+                          lazy: false,
+                          key: const Key('conversationOperationCubit_key'),
                           create: (context) => ConversationOperationCubit(
                               tabletId: state.tableSelected,
                               currentUserId: currentUserId),

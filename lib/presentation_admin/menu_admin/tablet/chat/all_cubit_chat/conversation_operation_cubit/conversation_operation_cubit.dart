@@ -47,7 +47,7 @@ class ConversationOperationCubit extends Cubit<ConversationOperationState> {
           _conversationGlobalRepository.initForNewMess(
               roomId: '${state.roomId}',
               onNewMess: (newMess) {
-                if (currentUserId != newMess.userId) {
+                if (currentUserId != newMess.userId && (currentUserId != 0)) {
                   _addNewMess(newMess: newMess);
                 }
               });

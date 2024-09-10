@@ -16,6 +16,7 @@ import 'package:lapaz/data/model/call/user_mute.dart';
 import 'package:lapaz/data/model/idol/get.motion.idol.dart';
 import 'package:lapaz/data/model/idol/motion.idol.model.dart';
 import 'package:lapaz/data/services/base_services.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/web_check.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -124,6 +125,7 @@ class CallService extends BaseService {
   endCallAgora() async {
     await _engine.leaveChannel();
     await _engine.release();
+    stopMicrophoneAndCamera();
     // userRemoteUid.add(null);
     // userJoinRoom.add(null);
   }
