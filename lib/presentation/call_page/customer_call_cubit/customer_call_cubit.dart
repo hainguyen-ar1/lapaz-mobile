@@ -86,16 +86,20 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
       callRepo.updateUidFirebase(uid: event ?? 0, channel: state.channelName);
     });
   }
-  changeVrm({required RoomCallFirebase roomCallFirebase}) {
+  changeVrm({required RoomCallFirebase roomCallFirebase}) async {
     var userShowVrm = roomCallFirebase.userShowVrm ?? UserShowVrm.talent;
-    var vrmIdol = roomCallFirebase.idol ?? 'file.vrm';
-    var vrmAdmin = roomCallFirebase.idolAdmin ?? 'file.vrm';
-    var motionIdol = roomCallFirebase.motion ?? 'VRMA_04';
-    var motionAdmin = roomCallFirebase.motionAdmin ?? 'VRMA_04';
+    var vrmIdol = roomCallFirebase.idol ?? '';
+    var vrmAdmin = roomCallFirebase.idolAdmin ?? '';
+    var motionIdol = roomCallFirebase.motion ?? '';
+    var motionAdmin = roomCallFirebase.motionAdmin ?? '';
     //first load idol
     if (firstLoadIdol) {
       changeIdol(
           fileName: userShowVrm == UserShowVrm.talent ? vrmIdol : vrmAdmin);
+      await Future.delayed(const Duration(milliseconds: 2000));
+      changeMotion(
+          motionName:
+              userShowVrm == UserShowVrm.talent ? motionIdol : motionAdmin);
       emit(state.copyWith(
           userShowVrm: userShowVrm == UserShowVrm.talent
               ? UserShowVrm.talent
@@ -110,6 +114,10 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     if (state.userShowVrm != userShowVrm) {
       changeIdol(
           fileName: userShowVrm == UserShowVrm.talent ? vrmIdol : vrmAdmin);
+      await Future.delayed(const Duration(milliseconds: 3000));
+      changeMotion(
+          motionName:
+              userShowVrm == UserShowVrm.talent ? motionIdol : motionAdmin);
     } else {
       //check idol
       if (state.currentVrm !=
