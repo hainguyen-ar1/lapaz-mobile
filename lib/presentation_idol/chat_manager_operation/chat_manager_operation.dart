@@ -30,10 +30,9 @@ class ChatManagerOperation extends StatelessWidget {
             BlocProvider(
               lazy: false,
               create: (context) => ConversationVtuberCubit(
-                tabletId: context.read<ManagerIdolCubit>().tabletId,
-                currentUserId: currentUserId,
-                roomVtuber: state.roomVtuber
-              ),
+                  tabletId: context.read<ManagerIdolCubit>().tabletId,
+                  currentUserId: currentUserId,
+                  roomVtuber: state.roomVtuber),
             ),
             BlocProvider(
               lazy: false,
@@ -53,17 +52,22 @@ class ChatManagerOperation extends StatelessWidget {
                   Container(
                     height: MediaQuery.of(context).size.height - 72.height,
                     width: 1444.width,
-                    color: Colors.blue,
+                    color: Colors.black.withOpacity(0.1),
                     child: PageView(
                       controller:
                           context.read<ManagerIdolCubit>().pageController,
                       physics: const NeverScrollableScrollPhysics(),
                       children: [
                         (state.roomVtuber == 0)
-                            ? const SizedBox(
-                                height: 50,
-                                width: 50,
-                                child: CircularProgressIndicator())
+                            ? const Center(
+                                child: SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeAlign: 2,
+                                  ),
+                                ),
+                              )
                             : RepositoryProvider(
                                 create: (context) =>
                                     ConversationGlobalRepository(),
@@ -83,10 +87,14 @@ class ChatManagerOperation extends StatelessWidget {
                                 ),
                               ),
                         (state.roomOperation == 0)
-                            ? const SizedBox(
-                                height: 50,
-                                width: 50,
-                                child: CircularProgressIndicator(),
+                            ? const Center(
+                                child: SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeAlign: 2,
+                                  ),
+                                ),
                               )
                             : RepositoryProvider(
                                 create: (context) =>

@@ -248,6 +248,7 @@ class ReceptionCubit extends Cubit<ReceptionState> {
     emit(state.copyWith(
         itemOrderCart: newList,
         changeItemOrderCart: state.changeItemOrderCart + 1));
+    showReception();
   }
 
   Future<WrapResponse<SimpRes>> paymentLate() async {

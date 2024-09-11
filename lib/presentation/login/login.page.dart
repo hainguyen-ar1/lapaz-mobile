@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:lapaz/const/component/error/error.cubit.dart';
-import 'package:lapaz/const/component/loading/loading.cubit.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
 import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
@@ -114,22 +113,24 @@ class LoginPage extends StatelessWidget {
                                       onTap: () async {
                                         print('---login2');
                                         if (state.validLogin) {
-                                          context.read<LoadingCubit>().makeLoading(seconds:  20);
-                                          var res = await context
-                                              .read<LoginCubit>()
-                                              .login();
-                                           context.read<LoadingCubit>().makeNoneLoading();
-                                          if (res.statusResponse.status !=
-                                              StatusRes.success.text) {
-                                            // ignore: use_build_context_synchronously
-                                            context
-                                                .read<ErrorCubit>()
-                                                .showDialog(
-                                                    messageErr: res
-                                                            .statusResponse
-                                                            .content ??
-                                                        '');
-                                          }
+                                          context.showLoadingDialog(
+                                              callback: (dContext) async {
+                                            var res = await context
+                                                .read<LoginCubit>()
+                                                .login();
+                                            res.when(
+                                              success: (response) {
+                                                dContext.pop();
+                                              },
+                                              error: (error) {
+                                                dContext.pop();
+                                                context.showErrorDialog(
+                                                    title: StatusRes.error.name,
+                                                    content:
+                                                        error.content ?? '');
+                                              },
+                                            );
+                                          });
                                         }
                                       },
                                       width: double.infinity,

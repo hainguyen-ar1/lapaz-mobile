@@ -56,6 +56,7 @@ class CategoryLv1 extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Text(
                         state.categoryLv1[index].name ?? '',
+                        textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: MyTextStyle.weight500With(
