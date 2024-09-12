@@ -96,7 +96,8 @@ class TabletItemsAdmin extends StatelessWidget {
                                       children: [
                                         Text(
                                           // '${StringContent.numTable.text} ${state.tabletItemAdmin.id}',
-                                          state.tabletItemAdmin.seat?.name ?? "",
+                                          state.tabletItemAdmin.seat?.name ??
+                                              "",
                                           style: MyTextStyle.weight500With(
                                                   size: 18.height,
                                                   lineHeight: 24.height)

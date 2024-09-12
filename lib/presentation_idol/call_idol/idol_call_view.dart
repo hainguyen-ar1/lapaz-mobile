@@ -2,7 +2,7 @@ import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
-import 'package:lapaz/const/strings/asset_path.dart';
+import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 
 import 'listen_idol_and_motion/listen.idol.and.motion.cubit.dart';
@@ -61,56 +61,67 @@ class IdolCallView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Align(
-              alignment: Alignment.topRight,
-              child: StreamBuilder<int?>(
-                  stream: context.read<CallIdolCubit>().callRepo.userLocalUid,
-                  builder: (context, snapshot) {
-                    print('---current view id: ${snapshot.data}  ');
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 24, right: 24),
-                          child: SizedBox(
-                            width: 240,
-                            height: 150,
-                            child: Center(
-                                child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(24),
-                                    child: Image.asset(AssetPath().idolV1)
-                                    // AgoraVideoView(
-                                    //   controller: VideoViewController(
-                                    //     rtcEngine:
-                                    //         context.read<CallIdolCubit>().callRepo.engine,
-                                    //     // canvas: VideoCanvas(uid: 0),
-                                    //     canvas: const VideoCanvas(uid: 0),
-                                    //   ),
-                                    // ), // your widget
-                                    )),
-                          ),
-                        ),
-                      ],
-                    );
-                  }),
-            ),
-          BlocBuilder<CallIdolCubit, CallIdolState>(
-            buildWhen: (previous, current) =>
-                previous.showMotion != current.showMotion ||
-                previous.channelName != current.channelName,
-            builder: (context, state) {
-              return state.showMotion
-                  ? BlocProvider(
-                      lazy: false,
-                      create: (context) => ListenIdolAndMotionCubit(
-                          callRepo: context.read<CallIdolCubit>().callRepo,
-                          roomId: state.channelName),
-                      child: const ListenIdolAndMotion(),
-                    )
-                  : const SizedBox.shrink();
-            },
-          )
+            // Align(
+            //   alignment: Alignment.topRight,
+            //   child: StreamBuilder<int?>(
+            //       stream: context.read<CallIdolCubit>().callRepo.userLocalUid,
+            //       builder: (context, snapshot) {
+            //         print('---current view id: ${snapshot.data}  ');
+            //         return Row(
+            //           mainAxisAlignment: MainAxisAlignment.end,
+            //           children: [
+            //             Padding(
+            //               padding: const EdgeInsets.only(top: 24, right: 24),
+            //               child: SizedBox(
+            //                 width: 240,
+            //                 height: 150,
+            //                 child: Center(
+            //                     child: ClipRRect(
+            //                         borderRadius: BorderRadius.circular(24),
+            //                         child: Image.asset(AssetPath().idolV1)
+            //                         // AgoraVideoView(
+            //                         //   controller: VideoViewController(
+            //                         //     rtcEngine:
+            //                         //         context.read<CallIdolCubit>().callRepo.engine,
+            //                         //     // canvas: VideoCanvas(uid: 0),
+            //                         //     canvas: const VideoCanvas(uid: 0),
+            //                         //   ),
+            //                         // ), // your widget
+            //                         )),
+            //               ),
+            //             ),
+            //           ],
+            //         );
+            //       }),
+            // ),
+            BlocBuilder<CallIdolCubit, CallIdolState>(
+              buildWhen: (previous, current) =>
+                  previous.showMotion != current.showMotion ||
+                  previous.channelName != current.channelName,
+              builder: (context, state) {
+                return state.showMotion
+                    ? BlocProvider(
+                        lazy: false,
+                        create: (context) => ListenIdolAndMotionCubit(
+                            callRepo: context.read<CallIdolCubit>().callRepo,
+                            roomId: state.channelName),
+                        child: const ListenIdolAndMotion(),
+                      )
+                    : const SizedBox.shrink();
+              },
+            )
           ],
+        ),
+        Center(
+          child: BlocBuilder<CallIdolCubit, CallIdolState>(
+            buildWhen: (previous, current) =>
+                previous.adminInCall != current.adminInCall,
+            builder: (context, state) {
+              return state.adminInCall
+                  ? Text(StringContent.adminInCall.text)
+                  : const SizedBox();
+            },
+          ),
         )
       ],
     );

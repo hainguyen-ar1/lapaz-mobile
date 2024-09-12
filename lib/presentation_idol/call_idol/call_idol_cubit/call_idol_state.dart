@@ -12,6 +12,7 @@ class CallIdolState extends Equatable {
   final int listChange;
   final String tabletIdFirebase;
   final String adminIdFirebase;
+  final bool adminInCall;
   const CallIdolState(
       {required this.micOn,
       required this.showMotion,
@@ -23,6 +24,7 @@ class CallIdolState extends Equatable {
       required this.listChange,
       required this.tabletIdFirebase,
       required this.adminIdFirebase,
+      required this.adminInCall,
       required this.channelName});
 
   @override
@@ -38,6 +40,7 @@ class CallIdolState extends Equatable {
         listChange,
         tabletIdFirebase,
         adminIdFirebase,
+        adminInCall,
       ];
 
   CallIdolState copyWith({
@@ -52,6 +55,7 @@ class CallIdolState extends Equatable {
     int? listChange,
     String? tabletIdFirebase,
     String? adminIdFirebase,
+    bool? adminInCall,
   }) {
     return CallIdolState(
       micOn: micOn ?? this.micOn,
@@ -65,6 +69,7 @@ class CallIdolState extends Equatable {
       listChange: listChange ?? this.listChange,
       tabletIdFirebase: tabletIdFirebase ?? this.tabletIdFirebase,
       adminIdFirebase: adminIdFirebase ?? this.adminIdFirebase,
+      adminInCall: adminInCall ?? this.adminInCall,
     );
   }
 }

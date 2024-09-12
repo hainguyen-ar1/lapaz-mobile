@@ -40,6 +40,7 @@ class CallIdolCubit extends Cubit<CallIdolState> {
             listChange: 1,
             tabletIdFirebase: '',
             adminIdFirebase: '',
+            adminInCall: false,
           ),
         ) {
     callAgora(channelName: extra.channelName, agoraToken: extra.agoraToken);
@@ -67,6 +68,7 @@ class CallIdolCubit extends Cubit<CallIdolState> {
           listUserInRoom: newList, listChange: state.listChange + 1));
       if (state.listUserInRoom.contains(int.tryParse(state.adminIdFirebase))) {
         disableMic();
+        emit(state.copyWith(adminInCall: true));
       }
       print(
           '---listUserInRoom ${state.listUserInRoom} in callRepo.partnerRemoteUid ');
@@ -93,6 +95,7 @@ class CallIdolCubit extends Cubit<CallIdolState> {
       }
       if ('$event' == state.adminIdFirebase) {
         enableMic();
+        emit(state.copyWith(adminInCall: false));
       }
     });
   }
@@ -153,6 +156,7 @@ class CallIdolCubit extends Cubit<CallIdolState> {
       listChange: 1,
       tabletIdFirebase: '',
       adminIdFirebase: '',
+      adminInCall: false,
     ));
     getMotion();
     callRepo.listenConnecting(

@@ -168,4 +168,5 @@ class StringContent {
   static var contentComfirmOrder = StringRegion(jp: "本当に注文してもよろしいですか?");
   static var noData = StringRegion(jp: "データがありません。");
   static var errPermission = StringRegion(jp: "エラー権限");
+  static var adminInCall = StringRegion(jp: "マネージャーが出演しています。");
 }

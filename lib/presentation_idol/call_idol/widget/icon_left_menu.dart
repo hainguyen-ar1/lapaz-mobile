@@ -34,9 +34,13 @@ class IconLeftMenuIdol extends StatelessWidget {
               width: 4.width,
               color: isSelect ? MyColor.primary500 : Colors.white,
             ),
-            SizedBox(
-              width: sizeIcon ?? 68.width,
+            Container(
+              width: 68.width,
+              // width: sizeIcon ?? 68.width,
+              alignment: Alignment.center,
               child: SvgPicture.asset(type.iconPath,
+                  width: sizeIcon ?? 68.width,
+                  height: sizeIcon ?? 68.width,
                   color: isSelect ? MyColor.primary500 : MyColor.neutral500),
               //  Icon(
               //   type.icon,

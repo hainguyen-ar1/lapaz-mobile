@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
-import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/model/firebase/status_user.enum.dart';
 import 'package:lapaz/data/model/firebase/users_firebase.dart';
 import 'package:lapaz/presentation_idol/call_idol/listen_all_tablet/listen.all.tablet.cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/widget/tag_table_available.dart';
+
 class HeaderIdolCall extends StatelessWidget {
   final IdolCallExtra extra;
   const HeaderIdolCall({super.key, required this.extra});
@@ -57,16 +57,16 @@ class HeaderIdolCall extends StatelessWidget {
               },
             ),
           ),
-          Padding(
-            padding: EdgeInsets.only(
-                top: 16.height, bottom: 16.height, right: 24.width),
-            child: SizedBox(
-                height: 40.height,
-                width: 60.width,
-                child: Image.asset(
-                  AssetPath().avatarCall,
-                )),
-          ),
+          // Padding(
+          //   padding: EdgeInsets.only(
+          //       top: 16.height, bottom: 16.height, right: 24.width),
+          //   child: SizedBox(
+          //       height: 40.height,
+          //       width: 60.width,
+          //       child: Image.asset(
+          //         AssetPath().avatarCall,
+          //       )),
+          // ),
         ],
       ),
     );
