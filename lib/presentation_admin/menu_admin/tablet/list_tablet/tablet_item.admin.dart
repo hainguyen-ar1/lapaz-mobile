@@ -23,7 +23,8 @@ import 'tablet.item.admin.cubit.dart';
 import 'tablet.item.admin.cubit.state.dart';
 
 class TabletItemsAdmin extends StatelessWidget {
-  const TabletItemsAdmin({super.key});
+  final String hasGuestTime;
+  const TabletItemsAdmin({super.key, required this.hasGuestTime});
 
   @override
   Widget build(BuildContext context) {
@@ -112,15 +113,9 @@ class TabletItemsAdmin extends StatelessWidget {
                                               .copyWith(
                                                   color: MyColor.neutral500),
                                         ),
-                                        state.tabletItemAdmin.hadGuestTime !=
-                                                    null &&
-                                                state.tabletItemAdmin
-                                                        .hadGuestTime !=
-                                                    ""
+                                        hasGuestTime != ""
                                             ? Text(
-                                                state.tabletItemAdmin
-                                                        .hadGuestTime ??
-                                                    "",
+                                                hasGuestTime,
                                                 style:
                                                     MyTextStyle.weight500With(
                                                             size: 12.height,
@@ -131,6 +126,25 @@ class TabletItemsAdmin extends StatelessWidget {
                                                                 .neutral500),
                                               )
                                             : const SizedBox.shrink(),
+                                        // state.tabletItemAdmin.hadGuestTime !=
+                                        //         null &&
+                                        //     state.tabletItemAdmin
+                                        //             .hadGuestTime !=
+                                        //         ""
+                                        // ? Text(
+                                        //     state.tabletItemAdmin
+                                        //             .hadGuestTime ??
+                                        //         "",
+                                        //     style:
+                                        //         MyTextStyle.weight500With(
+                                        //                 size: 12.height,
+                                        //                 lineHeight:
+                                        //                     18.height)
+                                        //             .copyWith(
+                                        //                 color: MyColor
+                                        //                     .neutral500),
+                                        //   )
+                                        // : const SizedBox.shrink(),
                                       ],
                                     ),
                                     state.tabletItemAdmin

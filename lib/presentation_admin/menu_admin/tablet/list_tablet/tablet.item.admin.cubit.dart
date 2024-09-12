@@ -11,9 +11,13 @@ class TabletItemAdminCubit extends Cubit<TabletItemAdminCubitState> {
   final TabletItemAdmin tabletItemAdmin;
   final AdminRepo adminRepo;
   late StreamSubscription<UserFirebase> _listenUserFirebase;
+  final Function callBack;
 
-  TabletItemAdminCubit({required this.tabletItemAdmin, required this.adminRepo})
-      : super(TabletItemAdminCubitState(
+  TabletItemAdminCubit({
+    required this.tabletItemAdmin,
+    required this.adminRepo,
+    required this.callBack,
+  }) : super(TabletItemAdminCubitState(
           status: TabletItemStatus.initial,
           tabletItemAdmin: tabletItemAdmin,
           notifications: tabletItemAdmin.notifications ?? [],
@@ -30,6 +34,7 @@ class TabletItemAdminCubit extends Cubit<TabletItemAdminCubitState> {
             status: event.status,
           )));
       getListNotification();
+      callBack();
     });
   }
 

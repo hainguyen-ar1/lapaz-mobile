@@ -24,6 +24,7 @@ class TabletAdminCubit extends Cubit<TabletAdminState> {
             tabletSelectedId: 0,
             currentPageView: RoomTypeEnum.chatCustomer.index,
             loadListTabletDone: false,
+            listTabletChange: 0,
             listTablet: const [])) {
     getListTabletAdmin();
   }
@@ -41,6 +42,7 @@ class TabletAdminCubit extends Cubit<TabletAdminState> {
     res.when(success: (success) {
       emit(state.copyWith(
         listTablet: success.data ?? [],
+        listTabletChange: state.listTabletChange + 1,
         loadListTabletDone: true,
       ));
     }, error: (error) {

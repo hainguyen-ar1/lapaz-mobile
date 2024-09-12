@@ -15,7 +15,8 @@ class ListTabletAdmin extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<TabletAdminCubit, TabletAdminState>(
       buildWhen: (previous, current) =>
-          previous.listTablet != current.listTablet,
+          previous.listTablet != current.listTablet ||
+          previous.listTabletChange != current.listTabletChange,
       builder: (context, state) {
         return (state.listTablet.isEmpty)
             ? (state.loadListTabletDone)
@@ -37,10 +38,17 @@ class ListTabletAdmin extends StatelessWidget {
                 itemCount: state.listTablet.length,
                 itemBuilder: (context, index) {
                   return BlocProvider(
+                    lazy: false,
                     create: (context) => TabletItemAdminCubit(
-                        tabletItemAdmin: state.listTablet[index],
-                        adminRepo: context.read<AdminRepo>()),
-                    child: const TabletItemsAdmin(),
+                      tabletItemAdmin: state.listTablet[index],
+                      adminRepo: context.read<AdminRepo>(),
+                      callBack: () {
+                        context.read<TabletAdminCubit>().getListTabletAdmin();
+                      },
+                    ),
+                    child: TabletItemsAdmin(
+                      hasGuestTime: state.listTablet[index].hadGuestTime ?? "",
+                    ),
                   );
                 });
       },

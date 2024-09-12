@@ -12,6 +12,7 @@ class TabletAdminState extends Equatable {
   final int tabletSelectedId;
   final int currentPageView;
   final bool loadListTabletDone;
+  final int listTabletChange;
 
   const TabletAdminState(
       {required this.screenShow,
@@ -22,7 +23,8 @@ class TabletAdminState extends Equatable {
       required this.tabletSelectedId,
       required this.currentPageView,
       required this.loadListTabletDone,
-      required this.listTablet});
+      required this.listTablet,
+      required this.listTabletChange});
 
   @override
   List<Object> get props => [
@@ -34,7 +36,8 @@ class TabletAdminState extends Equatable {
         tabletSelectedId,
         currentPageView,
         loadListTabletDone,
-        listTablet
+        listTablet,
+        listTabletChange
       ];
 
   TabletAdminState copyWith(
@@ -46,6 +49,7 @@ class TabletAdminState extends Equatable {
           int? currentPageView,
           bool? loadListTabletDone,
           int? tabletSelectedId,
+          int? listTabletChange,
           List<TabletItemAdmin>? listTablet}) =>
       TabletAdminState(
           screenShow: screenShow ?? this.screenShow,
@@ -56,5 +60,6 @@ class TabletAdminState extends Equatable {
           tabletSelectedId: tabletSelectedId ?? this.tabletSelectedId,
           currentPageView: currentPageView ?? this.currentPageView,
           loadListTabletDone: loadListTabletDone ?? this.loadListTabletDone,
+          listTabletChange: listTabletChange ?? this.listTabletChange,
           listTablet: listTablet ?? this.listTablet);
 }

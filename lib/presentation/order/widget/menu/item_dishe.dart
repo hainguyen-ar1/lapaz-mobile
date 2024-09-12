@@ -107,12 +107,14 @@ class ItemDishe extends StatelessWidget {
                           }
                         }
                         if (count >= (dataItem.quantity ?? 0)) {
-                          showPaymentResultFailure(context: context, number: dataItem.quantity ?? 0);
+                          showPaymentResultFailure(
+                              context: context, number: dataItem.quantity ?? 0);
                           return;
                         }
                         context.read<ReceptionCubit>().showReception();
                         context.read<ReceptionCubit>().addItemOrderCart(
-                            newItem: ItemOrderCart(item: dataItem, quantity: 1));
+                            newItem:
+                                ItemOrderCart(item: dataItem, quantity: 1));
                       },
                       child: SvgPicture.asset(
                         AssetPath().icPlus,
@@ -128,90 +130,92 @@ class ItemDishe extends StatelessWidget {
     );
   }
 }
-  void showPaymentResultFailure(
-      {required BuildContext context, required int number}) {
-    showDialogVertical(
-      context: context,
-      title: StringContent.titleExceededQuantity.text,
-      content: StringContent.contentExceededQuantity(number).text,
-      // content: StringContent.paymentFailureDes.text,
-      iconTop: Image.asset(
-        AssetPath().icFailure,
-        width: 80.width,
-        height: 80.height,
-      ),
-      canClickOutside: true,
-      button: SimpleButton(
-          type: TypeSimpButton.orange,
-          content: StringContent.navHome.text,
-          width: 312.width,
-          height: 52.height,
-          onTap: () {
-            context.pop();
-          }),
-    );
-  }
-  Future showDialogVertical({
-    required BuildContext context,
-    required String title,
-    required String content,
-    Widget? iconTop,
-    Widget? button,
-    VoidCallback? onTap,
-    bool? canClickOutside,
-  }) async {
-    await showDialog(
-      context: context,
-      barrierDismissible: canClickOutside ?? false,
-      builder: (context) {
-        return PopScope(
-          canPop: true,
-          child: Center(
-            child: Container(
-              width: 360.width,
-              decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(32.height)),
-              padding: EdgeInsets.symmetric(
-                  horizontal: 24.width, vertical: 32.height),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                        bottom: (iconTop != null) ? 32.height : 0),
-                    child: iconTop ?? const SizedBox(),
-                  ),
-                  Text(
-                    title,
+
+void showPaymentResultFailure(
+    {required BuildContext context, required int number}) {
+  showDialogVertical(
+    context: context,
+    title: StringContent.titleExceededQuantity.text,
+    content: StringContent.contentExceededQuantity(number).text,
+    // content: StringContent.paymentFailureDes.text,
+    iconTop: Image.asset(
+      AssetPath().icFailure,
+      width: 80.width,
+      height: 80.height,
+    ),
+    canClickOutside: true,
+    button: SimpleButton(
+        type: TypeSimpButton.orange,
+        content: StringContent.close.text,
+        width: 312.width,
+        height: 52.height,
+        onTap: () {
+          context.pop();
+        }),
+  );
+}
+
+Future showDialogVertical({
+  required BuildContext context,
+  required String title,
+  required String content,
+  Widget? iconTop,
+  Widget? button,
+  VoidCallback? onTap,
+  bool? canClickOutside,
+}) async {
+  await showDialog(
+    context: context,
+    barrierDismissible: canClickOutside ?? false,
+    builder: (context) {
+      return PopScope(
+        canPop: true,
+        child: Center(
+          child: Container(
+            width: 360.width,
+            decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(32.height)),
+            padding:
+                EdgeInsets.symmetric(horizontal: 24.width, vertical: 32.height),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                      bottom: (iconTop != null) ? 32.height : 0),
+                  child: iconTop ?? const SizedBox(),
+                ),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: MyTextStyle.weight500With(
+                          size: 20.height, lineHeight: 24.height)
+                      .copyWith(color: MyColor.neutral900),
+                ),
+                SizedBox(
+                  height: 16.height,
+                ),
+                Text(content,
                     textAlign: TextAlign.center,
-                    maxLines: 2,
-                    style: MyTextStyle.weight500With(
-                            size: 20.height, lineHeight: 24.height)
-                        .copyWith(color: MyColor.neutral900),
-                  ),
-                  SizedBox(
-                    height: 16.height,
-                  ),
-                  Text(content,
-                      textAlign: TextAlign.center,
-                      style: MyTextStyle.weight400With(
-                              size: 14.height, lineHeight: 18.height)
-                          .copyWith(color: MyColor.neutral500)),
-                  SizedBox(
-                    height: 32.height,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      onTap?.call();
-                    },
-                    child: button ?? const SizedBox(),
-                  ),
-                ],
-              ),
+                    style: MyTextStyle.weight400With(
+                            size: 14.height, lineHeight: 18.height)
+                        .copyWith(color: MyColor.neutral500)),
+                SizedBox(
+                  height: 32.height,
+                ),
+                GestureDetector(
+                  onTap: () {
+                    onTap?.call();
+                  },
+                  child: button ?? const SizedBox(),
+                ),
+              ],
             ),
           ),
-        );
-      },
-    );
-  }
+        ),
+      );
+    },
+  );
+}
