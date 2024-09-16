@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
@@ -28,9 +26,9 @@ class CategoryProductLv3 extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
                     minHeight: 0,
-                    maxHeight: MediaQuery.of(context)
-                        .size
-                        .height, // Giới hạn chiều cao
+                    // maxHeight: MediaQuery.of(context)
+                    //     .size
+                    //     .height, // Giới hạn chiều cao
                   ),
                   child: Wrap(
                     spacing: 8
