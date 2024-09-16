@@ -4,6 +4,10 @@ void saveToken({required String token}) async {
   PrefUtil.setToken(token: token);
 }
 
+void saveUserLogin({required String userLogin}) async {
+  PrefUtil.setUserLogin(userLogin: userLogin);
+}
+
 void saveBuildType({required String buildType}) async {
   PrefUtil.setBuildType(buildType: buildType);
 }
@@ -15,6 +19,11 @@ String? getBuildType() {
 
 String? getToken() {
   var ref = PrefUtil.getToken();
+  return ref;
+}
+
+String? getUserLogin() {
+  var ref = PrefUtil.getUserLogin();
   return ref;
 }
 

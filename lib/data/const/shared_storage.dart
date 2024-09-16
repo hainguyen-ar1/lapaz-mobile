@@ -50,6 +50,14 @@ class PrefUtil {
     await preferences.setString('token', token);
   }
 
+  static setUserLogin({required String userLogin}) async {
+    await preferences.setString('user_login', userLogin);
+  }
+
+  static String? getUserLogin() {
+    return preferences.getString('user_login');
+  }
+
   static setBuildType({required String buildType}) async {
     await preferences.setString('build_type', buildType);
   }

@@ -5,6 +5,10 @@ void saveToken({required String token}) {
   window.localStorage['auth_token'] = token;
 }
 
+void saveUserLogin({required String userLogin}) {
+  window.localStorage['user_login'] = userLogin;
+}
+
 void saveBuildType({required String buildType}) {
   window.localStorage['build_type'] = buildType;
 }
@@ -15,6 +19,10 @@ String? getBuildType() {
 
 String? getToken() {
   return window.localStorage['auth_token'];
+}
+
+String? getUserLogin() {
+  return window.localStorage['user_login'];
 }
 
 void removeToken() {

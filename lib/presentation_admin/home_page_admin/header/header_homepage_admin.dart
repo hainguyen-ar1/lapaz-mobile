@@ -15,6 +15,9 @@ import 'package:lapaz/presentation_admin/home_page_admin/header/header_tablet.ac
 import 'package:lapaz/presentation_admin/home_page_admin/icon_menu_admin.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/menu_admin_cubit/menu_admin_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/tablet_admin_cubit/tablet_admin_cubit.dart';
+import 'package:lapaz/data/const/storage.dart'
+    if (dart.library.html) 'package:lapaz/data/const/web_storage.dart'
+    if (dart.library.io) 'package:lapaz/data/const/storage.dart' as storage;
 
 class HeaderHomePageAdmin extends StatelessWidget {
   const HeaderHomePageAdmin({super.key});
@@ -73,6 +76,7 @@ class AvatarHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var loginId = storage.getUserLogin() ?? '';
     return Padding(
       padding: const EdgeInsets.only(top: 16, bottom: 16, right: 24),
       child: SizedBox(
@@ -140,9 +144,10 @@ class AvatarHeader extends StatelessWidget {
                                                     height: 40,
                                                     decoration: BoxDecoration(
                                                         image: DecorationImage(
-                                                            image: AssetImage(
-                                                                MyImageAsset
-                                                                    .imageAvatar)),
+                                                          image: AssetImage(
+                                                              AssetPath()
+                                                                  .avatarCall),
+                                                        ),
                                                         borderRadius:
                                                             BorderRadius
                                                                 .circular(20),
@@ -162,7 +167,7 @@ class AvatarHeader extends StatelessWidget {
                                                                 size: 16,
                                                                 lineHeight:
                                                                     20)),
-                                                    Text("sakura01@gmail.com",
+                                                    Text(loginId,
                                                         maxLines: 1,
                                                         overflow: TextOverflow
                                                             .ellipsis,

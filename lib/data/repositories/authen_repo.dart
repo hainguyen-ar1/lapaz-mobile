@@ -77,6 +77,7 @@ class AuthenticationRepository {
     var res = await _serviceUser.getUserModel();
     res.when(
       success: (success) {
+        storage.saveUserLogin(userLogin: success.data!.loginId ?? '');
         if (success.data?.userType != null) {
           buildType = success.data!.userType!;
         }
