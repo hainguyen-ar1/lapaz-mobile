@@ -46,7 +46,7 @@ class OwnMessageGlobal extends StatelessWidget {
                           StringContent.read.text,
                           // 'api ${StringContent.read.text} - ${item.id ?? 0} ',
                           style: MyTextStyle.weight500With(
-                                  size: 7.height, lineHeight: 9.height)
+                                  size: 12.height, lineHeight: 14.height)
                               .copyWith(color: Colors.black),
                         )
                       : StreamBuilder<ItemConversation>(
@@ -62,14 +62,14 @@ class OwnMessageGlobal extends StatelessWidget {
                               // : 'stream $idListen ${StringContent.unread.text} - ${item.id ?? 0}',
 
                               style: MyTextStyle.weight500With(
-                                      size: 7.height, lineHeight: 9.height)
+                                      size: 12.height, lineHeight: 14.height)
                                   .copyWith(color: Colors.black),
                             );
                           }),
                   Text(
                     (item.createdAt ?? '').revokeTimeZone().toHHmm(),
                     style: MyTextStyle.weight500With(
-                            size: 7.height, lineHeight: 9.height)
+                            size: 12.height, lineHeight: 14.height)
                         .copyWith(color: Colors.black),
                   ),
                 ],
