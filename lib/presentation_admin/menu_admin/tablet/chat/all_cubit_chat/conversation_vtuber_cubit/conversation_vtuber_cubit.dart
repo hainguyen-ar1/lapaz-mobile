@@ -63,43 +63,45 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
       if (mess.endsWith('\n')) {
         mess = mess.substring(0, mess.length - 1);
       }
-      var idCompare = genUid(length: 5);
-      var itemMessLocal = ItemConversation(
-          id: 0,
-          userId: currentUserId,
-          content: mess,
-          messageType: MessageType.text,
-          idCompare: idCompare,
-          sendStatus: SendStatus.sending,
-          read: false,
-          userSendType: buildType);
-
-      _addNewMess(newMess: itemMessLocal);
-
-      textController.clear();
-      var res = await _conversationGlobalRepository.sendTextMessage(
-          content: mess, roomId: state.roomId);
-
-      res.when(
-        success: (response) {
-          updateStatusSend(
+      if (mess.trim().isNotEmpty) {
+        var idCompare = genUid(length: 5);
+        var itemMessLocal = ItemConversation(
+            id: 0,
+            userId: currentUserId,
+            content: mess,
+            messageType: MessageType.text,
             idCompare: idCompare,
-            status: SendStatus.sent,
-            sendAt: res.response.data?.createdAt ?? '',
-            read: res.response.data?.read ?? false,
-            id: res.response.data?.id ?? 0,
-          );
-        },
-        error: (error) {
-          print('---error: $error');
-          updateStatusSend(
+            sendStatus: SendStatus.sending,
+            read: false,
+            userSendType: buildType);
+
+        _addNewMess(newMess: itemMessLocal);
+
+        textController.clear();
+        var res = await _conversationGlobalRepository.sendTextMessage(
+            content: mess, roomId: state.roomId);
+
+        res.when(
+          success: (response) {
+            updateStatusSend(
               idCompare: idCompare,
-              status: SendStatus.error,
-              sendAt: '',
-              read: false,
-              id: res.response.data?.id ?? 0);
-        },
-      );
+              status: SendStatus.sent,
+              sendAt: res.response.data?.createdAt ?? '',
+              read: res.response.data?.read ?? false,
+              id: res.response.data?.id ?? 0,
+            );
+          },
+          error: (error) {
+            print('---error: $error');
+            updateStatusSend(
+                idCompare: idCompare,
+                status: SendStatus.error,
+                sendAt: '',
+                read: false,
+                id: res.response.data?.id ?? 0);
+          },
+        );
+      }
     }
   }
 
