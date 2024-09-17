@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/config.dart';
-import 'package:lapaz/data/const/shared_storage.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
@@ -19,12 +17,14 @@ import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_convers
 import 'package:lapaz/presentation/cubit/listen.background.image.cubit.dart';
 import 'package:lapaz/presentation/cubit/listen.status.user.firebase.cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
+import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/home_page/time_call_cubit/time_call_cubit.dart';
 import 'package:lapaz/presentation/login/login.page.dart';
 import 'package:lapaz/presentation/login/login_admin.page.dart';
 import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/login/login_kitchen.page.dart';
 import 'package:lapaz/presentation/login/login_web.page.dart';
+import 'package:lapaz/presentation/splash/splash.bloc.dart';
 import 'package:lapaz/presentation/splash/splash.page.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/admin_home_page.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/menu_admin_cubit/menu_admin_cubit.dart';
@@ -156,6 +156,14 @@ final router = GoRouter(
                   onEndTimer: () {
                     context.read<TimeCallCubit>().endTimer();
                     // context.read<CustomerCallCubit>().firstStartCallTime = true;
+                  },
+                  onEndCall: () {
+                    context
+                        .read<NavbarCubit>()
+                        .changePageView(type: PageViewType.home);
+                    context.read<CustomerCallCubit>().backHome();
+                    context.read<NavbarCubit>().resetShowNavBar();
+                    context.read<SplashBloc>().getAllData(onDone: () {});
                   },
                 ),
                 // create: (context) => CustomerCallCubit(callRepo: CallRepo()),

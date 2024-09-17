@@ -22,12 +22,14 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
   Timer? timer;
   final Function onStartTimer;
   final Function onEndTimer;
+  final Function onEndCall;
 
-  CustomerCallCubit(
-      {required this.callRepo,
-      required this.onStartTimer,
-      required this.onEndTimer})
-      : super(const CustomerCallState(
+  CustomerCallCubit({
+    required this.callRepo,
+    required this.onStartTimer,
+    required this.onEndCall,
+    required this.onEndTimer,
+  }) : super(const CustomerCallState(
             micOn: true,
             cameraOn: true,
             callStatus: CallStatus.connecting,
@@ -78,6 +80,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
               onEndTimer();
               emit(state.copyWith(wasOnTheCall: true));
             });
+        onEndCall();
       }
     });
 

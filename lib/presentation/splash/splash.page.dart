@@ -90,7 +90,7 @@ class _SplashPageState extends State<SplashPage> with WidgetsBindingObserver {
                         builder: (context, state) {
                           return (state.totalDowload != 0)
                               ? Text(
-                                  'Dowloading ... ${state.currentDowload}/${state.totalDowload == -1 ? '0' : state.totalDowload}',
+                                  'Downloading ... ${state.currentDowload}/${state.totalDowload == -1 ? '0' : state.totalDowload}',
                                   style: MyTextStyle.weight700With(
                                           size: 50, lineHeight: 70)
                                       .copyWith(color: Colors.white),
