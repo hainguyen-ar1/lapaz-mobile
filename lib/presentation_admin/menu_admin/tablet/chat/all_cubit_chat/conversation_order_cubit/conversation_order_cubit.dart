@@ -66,6 +66,9 @@ class ConversationOrderCubit extends Cubit<ConversationOrderState> {
   sendMessage() async {
     if (textController.text.isNotEmpty) {
       var mess = textController.text;
+      if (mess.endsWith('\n')) {
+        mess = mess.substring(0, mess.length - 1);
+      }
       var idCompare = genUid(length: 5);
       var itemMessLocal = ItemConversation(
           id: 0,

@@ -22,10 +22,6 @@ class BottomInputGlobal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool _shouldSubmit(String text) {
-      return !text.endsWith('\n');
-    }
-
     return SizedBox(
       height: 56.height,
       child: TextFormField(

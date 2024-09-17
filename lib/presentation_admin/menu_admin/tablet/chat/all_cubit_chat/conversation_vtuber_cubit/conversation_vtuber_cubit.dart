@@ -60,6 +60,9 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
   sendMessage() async {
     if (textController.text.isNotEmpty) {
       var mess = textController.text;
+      if (mess.endsWith('\n')) {
+        mess = mess.substring(0, mess.length - 1);
+      }
       var idCompare = genUid(length: 5);
       var itemMessLocal = ItemConversation(
           id: 0,
@@ -101,7 +104,7 @@ class ConversationVtuberCubit extends Cubit<ConversationVtuberState> {
   }
 
   sendMessageTemplate(String content) async {
-    if(content.isEmpty){
+    if (content.isEmpty) {
       return;
     }
     var idCompare = genUid(length: 5);
