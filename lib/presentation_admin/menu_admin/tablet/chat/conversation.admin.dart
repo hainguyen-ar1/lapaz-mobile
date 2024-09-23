@@ -28,21 +28,6 @@ class ConversationAdmin extends StatelessWidget {
           child: MultiBlocProvider(
             providers: [
               BlocProvider(
-                create: (context) =>
-                    RecordInputGlobalCubit(type: ConversationType.adminVtuber),
-              ),
-            ],
-            child: ConversationVtuberPage(
-              maxWidth: 430.width,
-              roomVtuber: stateAdmin.roomVtuber,
-            ),
-          ),
-        ),
-        RepositoryProvider(
-          create: (context) => ConversationGlobalRepository(),
-          child: MultiBlocProvider(
-            providers: [
-              BlocProvider(
                 lazy: false,
                 create: (context) =>
                     RecordInputGlobalCubit(type: ConversationType.adminOrder),
@@ -51,6 +36,21 @@ class ConversationAdmin extends StatelessWidget {
             child: ConversationOrderPage(
               roomOrder: stateAdmin.roomOrder,
               maxWidth: 430.width,
+            ),
+          ),
+        ),
+        RepositoryProvider(
+          create: (context) => ConversationGlobalRepository(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) =>
+                    RecordInputGlobalCubit(type: ConversationType.adminVtuber),
+              ),
+            ],
+            child: ConversationVtuberPage(
+              maxWidth: 430.width,
+              roomVtuber: stateAdmin.roomVtuber,
             ),
           ),
         ),

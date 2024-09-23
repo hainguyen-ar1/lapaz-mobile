@@ -4,7 +4,7 @@
 //   #chat_operation : admin - idol - kitchen
 //   #chat_kitchen : admin - kitchen
 
-enum RoomTypeEnum { chatTalent, chatCustomer, chatOperation, chatKitchen }
+enum RoomTypeEnum { chatCustomer, chatTalent, chatOperation, chatKitchen }
 
 enum RoomTypeKitchenEnum { chatOperation, chatKitchen }
 

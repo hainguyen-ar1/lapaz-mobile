@@ -80,8 +80,8 @@ class _ManagerChatState extends State<ManagerChat>
                 indicatorWeight: 2,
                 unselectedLabelColor: MyColor.neutral300,
                 tabs: [
-                  Tab(text: StringContent.vtuber.text),
                   Tab(text: StringContent.orders.text),
+                  Tab(text: StringContent.vtuber.text),
                   Tab(text: StringContent.operation.text),
                   Tab(text: StringContent.kitchen.text),
                 ],
@@ -95,21 +95,21 @@ class _ManagerChatState extends State<ManagerChat>
                   children: [
                     BlocProvider(
                       lazy: false,
-                      create: (context) => ManagerVtuberCubit(
-                        roomId:
-                            context.read<TabletAdminCubit>().state.roomVtuber,
-                        adminRepo: context.read<AdminRepo>(),
-                      ),
-                      child: const ManagerVtuberPage(),
-                    ),
-                    BlocProvider(
-                      lazy: false,
                       create: (context) => ManagerOrderCubit(
                         roomId:
                             context.read<TabletAdminCubit>().state.roomOrder,
                         adminRepo: context.read<AdminRepo>(),
                       ),
                       child: const ManagerOrderPage(),
+                    ),
+                    BlocProvider(
+                      lazy: false,
+                      create: (context) => ManagerVtuberCubit(
+                        roomId:
+                            context.read<TabletAdminCubit>().state.roomVtuber,
+                        adminRepo: context.read<AdminRepo>(),
+                      ),
+                      child: const ManagerVtuberPage(),
                     ),
                     BlocProvider(
                       lazy: false,
