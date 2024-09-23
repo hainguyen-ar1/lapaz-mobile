@@ -33,16 +33,16 @@ class LeftMenuAdmin extends StatelessWidget {
               ),
               IconMenuAdmin(
                 typeSelect: state.typeSelected,
-                type: IconLeftMenuAdminType.order,
+                type: IconLeftMenuAdminType.speaker,
                 onTap: () async {
-                  await launchUrl(Uri.parse('/admin/orders'));
+                  await launchUrl(Uri.parse('/admin/vtubers'));
                 },
               ),
               IconMenuAdmin(
                 typeSelect: state.typeSelected,
-                type: IconLeftMenuAdminType.speaker,
+                type: IconLeftMenuAdminType.order,
                 onTap: () async {
-                  await launchUrl(Uri.parse('/admin/vtubers'));
+                  await launchUrl(Uri.parse('/admin/orders'));
                 },
               ),
               IconMenuAdmin(

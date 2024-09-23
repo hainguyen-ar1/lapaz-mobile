@@ -142,6 +142,7 @@ class MyString {
   static const String sendGiftSuccess = "ギフトを送りました。";
 
   static const String noInternet = "インターネットなし";
+  static const String noInternet2 = "インターネット接続がありません";
   static const String tryAgain = "もう一度試してみて";
   static const String ok = "OK";
   static const String close = "閉じる";
@@ -209,5 +210,4 @@ class MyString {
   static const String titleStarted = "開始";
   static const String titleNotYetCompleted = "未対応";
   static const String titleCancelled = "キャンセル済";
-
 }

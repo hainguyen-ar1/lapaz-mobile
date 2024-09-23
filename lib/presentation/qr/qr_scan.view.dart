@@ -1,8 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -16,7 +14,6 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/type_simp_button.enum.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
-import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/qr/qr_code.label.dart';
 import 'package:lapaz/presentation/qr/qr_scan_cubit/qr_scan_cubit.dart';
 import 'package:lapaz/presentation/qr/simple_button.with_child.dart';
@@ -186,21 +183,36 @@ class QrScanView extends StatelessWidget {
                                       previous.isQrMode != current.isQrMode,
                                   builder: (context, state) {
                                     return SimpButtonWithChild(
-                                      type: TypeSimpButton.orange,
-                                      onTap: () {
-                                        context
-                                            .read<QrScanCubit>()
-                                            .changeModeScan();
-                                      },
-                                      height: 52.height,
-                                      width: 150.width,
-                                      child: state.isQrMode
-                                          ? SvgPicture.asset(AssetPath().icJan)
-                                          : SvgPicture.asset(
-                                              AssetPath().icQR,
-                                              color: Colors.white,
-                                            ),
-                                    );
+                                        type: TypeSimpButton.orange,
+                                        onTap: () {
+                                          context
+                                              .read<QrScanCubit>()
+                                              .changeModeScan();
+                                        },
+                                        height: 52.height,
+                                        width: 150.width,
+                                        child: state.isQrMode
+                                            ? Text(StringContent.janBtn.text,
+                                                style:
+                                                    MyTextStyle.weight700With(
+                                                            size: 16,
+                                                            lineHeight: 23)
+                                                        .copyWith(
+                                                            color:
+                                                                Colors.white))
+                                            // ? SgPicture.asset(AssetPath().icJan)
+                                            : Text(StringContent.qrBtn.text,
+                                                style: MyTextStyle
+                                                        .weight700With(
+                                                            size: 16,
+                                                            lineHeight: 23)
+                                                    .copyWith(
+                                                        color: Colors.white))
+                                        // : SvgPicture.asset(
+                                        //     AssetPath().icQR,
+                                        //     color: Colors.white,
+                                        //   ),
+                                        );
                                   },
                                 ),
                                 const Spacer(),
@@ -270,6 +282,7 @@ class HeaderScan extends StatelessWidget {
             isQrMode
                 ? StringContent.scanQrDescript.text
                 : StringContent.scanJanDescript.text,
+            textAlign: TextAlign.center,
             style: MyTextStyle.weight500With(
                     size: 14.height, lineHeight: 18.height)
                 .copyWith(color: MyColor.neutral500),

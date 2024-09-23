@@ -76,6 +76,8 @@ void main() async {
     DeviceOrientation.landscapeRight,
   ]).then((_) {
     configureApp();
+    SystemChrome.setEnabledSystemUIMode(
+        SystemUiMode.immersiveSticky); // Toàn màn hình
     runApp(MyApp(
       authenticationRepository: authenticationRepository,
       firebaseRepo: firebaseRepo,
