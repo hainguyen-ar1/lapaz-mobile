@@ -23,3 +23,7 @@ void stopMicrophoneAndCamera() {
     print("Error: $err");
   });
 }
+
+void setTitleWeb({required String title}) {
+  html.document.title = title;
+}

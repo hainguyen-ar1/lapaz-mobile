@@ -25,9 +25,15 @@ class TabletAdminCubit extends Cubit<TabletAdminState> {
             currentPageView: RoomTypeEnum.chatCustomer.index,
             loadListTabletDone: false,
             listTabletChange: 0,
+            roomNameCustomer: '',
+            roomType: RoomTypeEnum.chatCustomer,
             listTablet: const [])) {
     getListTabletAdmin();
   }
+  changeTablet({required String roomNameCustomer}) {
+    emit(state.copyWith(roomNameCustomer: roomNameCustomer));
+  }
+
   String get nameTablet {
     var currentTablet = state.listTablet.firstWhere(
         (element) => element.id == state.tabletSelectedId,
@@ -62,7 +68,7 @@ class TabletAdminCubit extends Cubit<TabletAdminState> {
     } else {
       pageController.jumpToPage(index);
     }
-    emit(state.copyWith(currentPageView: index));
+    emit(state.copyWith(currentPageView: index, roomType: type));
   }
 
   getRoomVtuber(

@@ -1,8 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/web_check.dart';
 import 'calendar/calendar.cubit.dart';
 import 'calendar/calendar.page.dart';
 import 'header/header_homepage_talent.dart';
@@ -16,6 +15,7 @@ class TalentHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var name = context.read<UserRepository>().getUser()?.name ?? '';
+    setTitleWeb(title: 'V-CAST|予約詳細');
     print('--name talent; $name');
     return Scaffold(
       body: SizedBox(

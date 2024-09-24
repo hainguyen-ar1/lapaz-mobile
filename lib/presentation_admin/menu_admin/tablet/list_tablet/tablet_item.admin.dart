@@ -1,8 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -25,7 +23,6 @@ import 'tablet.item.admin.cubit.state.dart';
 class TabletItemsAdmin extends StatelessWidget {
   final String hasGuestTime;
   const TabletItemsAdmin({super.key, required this.hasGuestTime});
-
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<TabletItemAdminCubit, TabletItemAdminCubitState>(
@@ -36,6 +33,12 @@ class TabletItemsAdmin extends StatelessWidget {
               return;
             }
             var selectIdTablet = state.tabletItemAdmin.id ?? 0;
+            var seat = state.tabletItemAdmin.seat?.name ?? "";
+            var zone = state.tabletItemAdmin.zone?.name ?? '';
+            var roomName = '$seat-$zone';
+            context
+                .read<TabletAdminCubit>()
+                .changeTablet(roomNameCustomer: roomName);
             context.read<TabletAdminCubit>().selectTablet(id: selectIdTablet);
             context.showLoadingDialog(callback: (dialog) async {
               context.read<TabletAdminCubit>().getRoomVtuber(

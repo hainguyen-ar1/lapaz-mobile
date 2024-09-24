@@ -172,4 +172,5 @@ class StringContent {
   static var errPermission = StringRegion(jp: "エラー権限");
   static var adminInCall = StringRegion(jp: "マネージャーが出演しています。");
   static var close = StringRegion(jp: "閉じる");
+  static var loginTitle = StringRegion(jp: "サインイン画面");
 }

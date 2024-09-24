@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/const/helper/helper.dart';
@@ -14,6 +13,7 @@ import 'package:lapaz/presentation/login/login_cubit/login_cubit.dart';
 import 'package:lapaz/presentation/login/widget/login_input.dart';
 import 'package:lapaz/presentation/login/widget/password_input.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/web_check.dart';
 
 class LoginAdminPage extends StatelessWidget {
   const LoginAdminPage({super.key});
@@ -26,6 +26,7 @@ class LoginAdminPage extends StatelessWidget {
     // } else {
     //   context.pop();
     // }
+    setTitleWeb(title: StringContent.loginTitle.text);
     return PopScope(
       canPop: false,
       child: SafeArea(
@@ -64,7 +65,9 @@ class LoginAdminPage extends StatelessWidget {
                               Padding(
                                 padding:
                                     EdgeInsets.symmetric(vertical: 32.height),
-                                child: SizedBox(height: 48.height,child: Image.asset(AssetPath().icLogin)),
+                                child: SizedBox(
+                                    height: 48.height,
+                                    child: Image.asset(AssetPath().icLogin)),
                               ),
                               Text(
                                 StringContent.login.text,

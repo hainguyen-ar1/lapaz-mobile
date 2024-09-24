@@ -15,6 +15,7 @@ import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/conversation_order.page.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/web_check.dart';
 import 'package:lapaz/presentation_idol/call_idol/call_idol_cubit/call_idol_cubit.dart';
 import 'package:lapaz/presentation_idol/call_idol/idol_call_view.dart';
 import 'package:lapaz/presentation_idol/call_idol/manager_idol_cubit/manager_idol_cubit.dart';
@@ -33,6 +34,7 @@ class IdolCallPage extends StatelessWidget {
   Widget build(BuildContext context) {
     print('---agoraToken: ${extra.agoraToken}');
     print('---extra call idol : ${extra.toString()}');
+    setTitleWeb(title: 'V-CAST|予約詳細');
     return Scaffold(
       body: BlocBuilder<ManagerIdolCubit, ManagerIdolState>(
         buildWhen: (previous, current) =>

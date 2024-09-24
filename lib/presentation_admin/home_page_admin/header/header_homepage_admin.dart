@@ -10,6 +10,7 @@ import 'package:lapaz/const/strings/string.asset.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/data/model/enum/room_type.enum.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/header/header_tablet.action.dart';
 import 'package:lapaz/presentation_admin/home_page_admin/icon_menu_admin.dart';
@@ -61,6 +62,24 @@ class HeaderHomePageAdmin extends StatelessWidget {
                     },
                   ),
                 ),
+                const Spacer(),
+                BlocBuilder<TabletAdminCubit, TabletAdminState>(
+                  buildWhen: (previous, current) =>
+                      previous.roomType != current.roomType ||
+                      previous.roomNameCustomer != current.roomNameCustomer,
+                  builder: (context, state) {
+                    return Text(
+                        state.roomType == RoomTypeEnum.chatCustomer
+                            ? context
+                                .read<TabletAdminCubit>()
+                                .state
+                                .roomNameCustomer
+                            : state.roomType.titleRoomChat,
+                        style: MyTextStyle.weight500With(
+                            size: 20.height, lineHeight: 24.height));
+                  },
+                ),
+                const Spacer(),
               ],
             ),
           ),

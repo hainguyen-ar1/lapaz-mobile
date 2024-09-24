@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lapaz/presentation_kitchen/home_page_kitchen/get_user_web_cubit/get_user_web_cubit.dart';
+import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/conversation_page/widget_conversation_global/web_check.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/left_menu.kitchen.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu.kitchen.dart';
 import 'package:lapaz/presentation_kitchen/home_page_kitchen/menu_kitchen_cubit/menu_kitchen_cubit.dart';
@@ -10,6 +10,7 @@ class HomePageKitchen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    setTitleWeb(title: 'V-CAST|キッチン');
     return Scaffold(
       body: Row(
         children: [
