@@ -58,8 +58,8 @@ class IdolCallView extends StatelessWidget {
           ),
         ),
         Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Align(
             //   alignment: Alignment.topRight,
@@ -105,7 +105,10 @@ class IdolCallView extends StatelessWidget {
                         create: (context) => ListenIdolAndMotionCubit(
                             callRepo: context.read<CallIdolCubit>().callRepo,
                             roomId: state.channelName),
-                        child: const ListenIdolAndMotion(),
+                        child: Center(
+                            child: SizedBox(
+                                width: 971.width,
+                                child: const ListenIdolAndMotion())),
                       )
                     : const SizedBox.shrink();
               },

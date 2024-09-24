@@ -2,7 +2,6 @@ import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/helper/helper.dart';
-import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/call/call_admin_cubit/call_admin_cubit.dart';
 
 import '../listen_idol_and_motion/listen.idol.and.motion.cubit.dart';
@@ -59,25 +58,24 @@ class RemoteVideoCallAdmin extends StatelessWidget {
           ),
         ),
       ),
-      Positioned(
-          top: 24,
-          right: 24,
-          child: BlocBuilder<CallAdminCubit, CallAdminState>(
-            buildWhen: (previous, current) =>
-                previous.showMotion != current.showMotion ||
-                previous.channelName != current.channelName,
-            builder: (context, state) {
-              return state.showMotion
-                  ? BlocProvider(
-                      lazy: false,
-                      create: (context) => ListenIdolAndMotionCubit(
-                          callRepo: context.read<CallAdminCubit>().callRepo,
-                          roomId: state.channelName),
-                      child: const ListenIdolAndMotion(),
-                    )
-                  : const SizedBox.shrink();
-            },
-          ))
+      Center(
+        child: BlocBuilder<CallAdminCubit, CallAdminState>(
+          buildWhen: (previous, current) =>
+              previous.showMotion != current.showMotion ||
+              previous.channelName != current.channelName,
+          builder: (context, state) {
+            return state.showMotion
+                ? BlocProvider(
+                    lazy: false,
+                    create: (context) => ListenIdolAndMotionCubit(
+                        callRepo: context.read<CallAdminCubit>().callRepo,
+                        roomId: state.channelName),
+                    child: const ListenIdolAndMotion(),
+                  )
+                : const SizedBox.shrink();
+          },
+        ),
+      )
     ]);
   }
 }
