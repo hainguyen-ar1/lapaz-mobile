@@ -10,6 +10,7 @@ import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
+import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_vtuber_cubit/conversation_vtuber_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/record_input_global_cubit/record_input_global_cubit.dart';
@@ -18,7 +19,13 @@ import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/focus_node_cubit
 
 class BottomInputGlobal extends StatelessWidget {
   final ConversationType conversationType;
-  const BottomInputGlobal({super.key, required this.conversationType});
+  final bool? isCustomer;
+  final Function(String)? callbackSendText;
+  const BottomInputGlobal(
+      {super.key,
+      required this.conversationType,
+      this.isCustomer,
+      this.callbackSendText});
 
   @override
   Widget build(BuildContext context) {
@@ -43,8 +50,12 @@ class BottomInputGlobal extends StatelessWidget {
             );
           } else if (HardwareKeyboard.instance
               .isPhysicalKeyPressed(PhysicalKeyboardKey.enter)) {
-            _sendMessage(context: context, type: conversationType);
-            _retainFocus(context);
+            if (isCustomer ?? false) {
+              callbackSendText?.call(text);
+            } else {
+              _sendMessage(context: context, type: conversationType);
+              _retainFocus(context);
+            }
           }
         },
         maxLines: null,
@@ -110,8 +121,15 @@ class BottomInputGlobal extends StatelessWidget {
           ),
           suffixIcon: WrapDisableMultiClick(
             onTap: () {
-              _sendMessage(context: context, type: conversationType);
-              _retainFocus(context);
+              if (isCustomer ?? false) {
+                callbackSendText?.call(context
+                    .read<TabletConversationCubit>()
+                    .textController
+                    .text);
+              } else {
+                _sendMessage(context: context, type: conversationType);
+                _retainFocus(context);
+              }
             },
             child: Padding(
               padding: EdgeInsets.all(8.height),
@@ -143,6 +161,9 @@ void _sendMessage(
     //no case
     case ConversationType.vtuberAdmin:
     //TODO add
+    case ConversationType.customer:
+      //#webC
+      print('---_sendMessage customer ');
   }
 }
 
@@ -167,5 +188,8 @@ TextEditingController _controllerInConversationType(
       return TextEditingController();
     case ConversationType.vtuberAdmin:
       return TextEditingController();
+    case ConversationType.customer:
+      //#webC
+      return context.read<TabletConversationCubit>().textController;
   }
 }

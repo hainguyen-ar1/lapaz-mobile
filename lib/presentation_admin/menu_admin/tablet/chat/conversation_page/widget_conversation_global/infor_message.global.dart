@@ -83,6 +83,9 @@ VoiceMessageCubit getVoiceCubit({
           .getVoiceMessageCubit(item.id ?? -1);
     case ConversationType.vtuberAdmin:
       return VoiceMessageCubit(uriVoice: 'uriVoice', item: ItemConversation());
+    case ConversationType.customer:
+      //#webC
+      return VoiceMessageCubit(uriVoice: 'uriVoice', item: ItemConversation());
   }
 }
 

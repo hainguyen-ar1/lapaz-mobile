@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/const/config.dart';
 import 'package:lapaz/const/helper/helper.dart';
@@ -64,62 +65,67 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
   sendMessage() async {
     if (textController.text.isNotEmpty) {
       var mess = textController.text;
-      var idCompare = genUid(length: 5);
-      var itemMessLocal = ItemConversation(
-          id: 0,
-          userId: currentUserId,
-          content: mess,
-          messageType: MessageType.text,
-          idCompare: idCompare,
-          sendStatus: SendStatus.sending,
-          userSendType: buildType);
-
-      _addNewMess(newMess: itemMessLocal);
-      textController.clear();
-      var res = await tabletChatRepo.sendTextMessage(
-          content: mess, roomId: state.roomId);
-      res.when(
-        success: (response) {
-          print('---send mess success');
-          updateStatusSend(
+      if (mess.endsWith('\n')) {
+        mess = mess.substring(0, mess.length - 1);
+      }
+      if (mess.trim().isNotEmpty) {
+        var idCompare = genUid(length: 5);
+        var itemMessLocal = ItemConversation(
+            id: 0,
+            userId: currentUserId,
+            content: mess,
+            messageType: MessageType.text,
             idCompare: idCompare,
-            status: SendStatus.sent,
-            sendAt: res.response.data?.createdAt ?? '',
-            id: res.response.data?.id ?? 0,
-            read: res.response.data?.read ?? false,
-          );
-          // _addNewMess(newMess: response.data!);
-        },
-        error: (error) {
-          updateStatusSend(
+            sendStatus: SendStatus.sending,
+            userSendType: buildType);
+
+        _addNewMess(newMess: itemMessLocal);
+        textController.clear();
+        var res = await tabletChatRepo.sendTextMessage(
+            content: mess, roomId: state.roomId);
+        res.when(
+          success: (response) {
+            print('---send mess success');
+            updateStatusSend(
               idCompare: idCompare,
-              status: SendStatus.error,
-              read: false,
-              sendAt: '',
-              id: 0);
-          print('---error: $error');
-        },
-      );
+              status: SendStatus.sent,
+              sendAt: res.response.data?.createdAt ?? '',
+              id: res.response.data?.id ?? 0,
+              read: res.response.data?.read ?? false,
+            );
+            // _addNewMess(newMess: response.data!);
+          },
+          error: (error) {
+            updateStatusSend(
+                idCompare: idCompare,
+                status: SendStatus.error,
+                read: false,
+                sendAt: '',
+                id: 0);
+            print('---error: $error');
+          },
+        );
+      }
     }
   }
 
   sendVoice({required String path}) async {
     File file = File(path);
-    var idCompare = genUid(length: 5);
-    var itemMessLocal = ItemConversation(
-        id: genIntId(length: 5),
-        userId: currentUserId,
-        content: '',
-        messageType: MessageType.voice,
-        documentsVoice: [path],
-        idCompare: idCompare,
-        sendStatus: SendStatus.sending,
-        isLocalMessage: true,
-        userSendType: buildType);
+    // var idCompare = genUid(length: 5);
+    // var itemMessLocal = ItemConversation(
+    //     id: genIntId(length: 5),
+    //     userId: currentUserId,
+    //     content: '',
+    //     messageType: MessageType.voice,
+    //     documentsVoice: [path],
+    //     idCompare: idCompare,
+    //     sendStatus: SendStatus.sending,
+    //     isLocalMessage: true,
+    //     userSendType: buildType);
 
     // _addNewMess(newMess: itemMessLocal);
-    var res =
-        await tabletChatRepo.sendVoiceMessage(file: file, roomId: state.roomId);
+    // var res =
+    await tabletChatRepo.sendVoiceMessage(file: file, roomId: state.roomId);
     // res.when(
     //   success: (response) {
     //     print('---send voice success');
@@ -141,6 +147,43 @@ class TabletConversationCubit extends Cubit<TabletConversationState> {
     //       read: res.response.data?.read ?? false,
     //     );
     //     print('---error voice: $error');
+    //   },
+    // );
+  }
+
+  sendVoiceMessage(
+      {required Uint8List recordData, required String fileName}) async {
+    // var res =
+    await tabletChatRepo.sendVoiceMessageUint8(
+        recordData: recordData, fileName: fileName, roomId: state.roomId);
+
+    // res.when(
+    //   success: (response) {
+    //     var itemMessLocal = ItemConversation(
+    //         id: response.data!.id,
+    //         userId: response.data!.userId,
+    //         content: response.data!.content,
+    //         messageType: MessageType.voice,
+    //         createdAt: response.data!.createdAt,
+    //         documentsVoice: response.data!.documentsVoice,
+    //         sendStatus: SendStatus.sent,
+    //         isLocalMessage: true,
+    //         userSendType: buildType);
+    //     _addNewMess(newMess: itemMessLocal);
+    //   },
+    //   error: (error) {
+    //     print('---error: $error');
+    //     var itemMessLocal = ItemConversation(
+    //         id: 0,
+    //         userId: currentUserId,
+    //         content: '',
+    //         messageType: MessageType.voice,
+    //         documentsVoice: [],
+    //         idCompare: genUid(length: 5),
+    //         sendStatus: SendStatus.error,
+    //         isLocalMessage: true,
+    //         userSendType: buildType);
+    //     _addNewMess(newMess: itemMessLocal);
     //   },
     // );
   }

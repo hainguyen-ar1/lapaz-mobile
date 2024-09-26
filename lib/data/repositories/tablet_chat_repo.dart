@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/services.dart';
 import 'package:lapaz/data/model/admin/send_text.res.dart';
 import 'package:lapaz/data/model/admin/send_voice.res.dart';
-import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
 import 'package:lapaz/data/model/chat/get_conversation.res.dart';
 import 'package:lapaz/data/services/tablet_chat_service.dart';
@@ -69,6 +69,14 @@ class TabletChatRepo {
       {required File file, required int roomId}) async {
     return await _tabletChatService.sendVoiceMessage(
         file: file, roomId: roomId);
+  }
+
+  Future<WrapResponse<SendVoidRes>> sendVoiceMessageUint8(
+      {required int roomId,
+      required Uint8List recordData,
+      required String fileName}) async {
+    return await _tabletChatService.sendVoiceMessageUint8(
+        recordData: recordData, fileName: fileName, roomId: roomId);
   }
 
   Future<String> dowloadAudio(

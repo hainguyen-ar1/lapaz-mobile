@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/admin/send_text.res.dart';
 import 'package:lapaz/data/model/admin/send_voice.res.dart';
@@ -96,6 +97,37 @@ class TabletChatService extends BaseService {
             ? StatusSucess()
             : StatusError(content: MyError.sendVoiceMessageErr),
         response: SendVoidRes(),
+      );
+    } catch (e) {
+      return WrapResponse(
+        statusResponse: StatusError(content: e.toString()),
+        response: SendVoidRes(),
+      );
+    }
+  }
+
+  Future<WrapResponse<SendVoidRes>> sendVoiceMessageUint8(
+      {required Uint8List recordData,
+      required String fileName,
+      required int roomId}) async {
+    try {
+      var req = {
+        "chat_room_id": '$roomId',
+        "content": '',
+        "message_type": MessageType.voice.name
+      };
+      var res = await sendAudioFile(
+        fileBytes: recordData,
+        fileName: fileName,
+        params: req,
+        path: 'tablet/messages/send_message',
+        onConvert: (p0) => SendVoidRes.fromJson(p0 ?? {}),
+      );
+      return WrapResponse(
+        statusResponse: isStatusSuccess(status: res?.status)
+            ? StatusSucess()
+            : StatusError(content: MyError.sendVoiceMessageErr),
+        response: res ?? SendVoidRes(),
       );
     } catch (e) {
       return WrapResponse(

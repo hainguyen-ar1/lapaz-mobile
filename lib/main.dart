@@ -37,7 +37,7 @@ import 'presentation/home_page/time_call_cubit/time_call_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (buildType == TypeUserLogin.tablet) {
+  if (buildType == TypeUserLogin.tablet && !isWeb) {
     await Firebase.initializeApp();
   } else {
     await Firebase.initializeApp(
@@ -151,6 +151,9 @@ class MyApp extends StatelessWidget {
                               });
                               copyAssetToLocal(
                                   'assets/index.html', 'index.html');
+                            } else {
+                              keyRouter.currentContext
+                                  ?.push(MainRouterPath.routerHomePage);
                             }
                             break;
                           case TypeUserLogin.admin:

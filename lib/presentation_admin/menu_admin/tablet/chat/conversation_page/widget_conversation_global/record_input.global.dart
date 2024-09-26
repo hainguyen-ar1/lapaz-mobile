@@ -6,6 +6,7 @@ import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/time.convert.dart';
 import 'package:lapaz/data/model/enum/conversation.type.dart';
 import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
+import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_kitchen_cubit/conversation_kitchen_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_operation_cubit/conversation_operation_cubit.dart';
 import 'package:lapaz/presentation_admin/menu_admin/tablet/chat/all_cubit_chat/conversation_order_cubit/conversation_order_cubit.dart';
@@ -160,6 +161,14 @@ class RecordInputGlobal extends StatelessWidget {
                                         fileName: fileName);
                               case ConversationType.vtuberAdmin:
                               // NO CASE
+                              case ConversationType.customer:
+                                print('----send recored customer');
+                                context
+                                    .read<TabletConversationCubit>()
+                                    .sendVoiceMessage(
+                                        recordData: recordData,
+                                        fileName: fileName);
+                              //#webC
                             }
                           });
                         },

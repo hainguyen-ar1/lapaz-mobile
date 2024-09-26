@@ -6,7 +6,8 @@ enum ConversationType {
   adminOrder,
   adminOperation,
   adminKitchen,
-  vtuberAdmin
+  vtuberAdmin,
+  customer
 }
 
 extension ValueOnConversationType on ConversationType {
@@ -106,6 +107,25 @@ extension ValueOnConversationType on ConversationType {
           otherVoiceButton: const Color(0xFFF28DA8),
           otherWaveFormBackground: MyColor.neutral200,
           otherWaveFormProgress: Colors.white,
+        );
+      case ConversationType.customer:
+        return ColorConversationType(
+          ownerText: Colors.white,
+          ownerBackground: MyColor.primary500,
+          otherText: Colors.black,
+          otherBackground: Colors.white,
+          voiceDuration: Colors.white,
+          voiceBackground: MyColor.primary500,
+          voiceBackgroundButton: Colors.white,
+          voiceButton: MyColor.primary500,
+          waveFormBackground: MyColor.neutral200,
+          waveFormProgress: Colors.white,
+          otherVoiceDuration: MyColor.neutral500,
+          otherVoiceBackground: Colors.white,
+          otherVoiceBackgroundButton: MyColor.primary500,
+          otherVoiceButton: Colors.white,
+          otherWaveFormBackground: MyColor.neutral200,
+          otherWaveFormProgress: MyColor.primary500,
         );
     }
   }
