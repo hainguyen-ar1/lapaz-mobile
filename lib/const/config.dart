@@ -10,8 +10,8 @@ import 'package:lapaz/data/const/storage.dart'
 //   (element) => element.name == buildTypeStorage,
 //   orElse: () => TypeUserLogin.talent,
 // );
-bool isWeb = true;
-// bool isWeb = false;
+// bool isWeb = true;
+bool isWeb = false;
 TypeUserLogin buildType = TypeUserLogin.tablet;
 // const TypeUserLogin buildType = TypeUserLogin.kitchen;
 final Uri homePageUrl =
