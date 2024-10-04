@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/enum/button_navbar.type.dart';
 import 'package:lapaz/data/model/enum/page_view.enum.dart';
+import 'package:rxdart/rxdart.dart';
 
 part 'navbar_state.dart';
 
@@ -14,7 +15,8 @@ class NavbarCubit extends Cubit<NavbarState> {
   int timeShowPopupMessage = 60;
   int timeCounter = 0;
   bool isFirst = true;
-  NavbarCubit()
+  final ValueStream<int> idolCallSessionStream;
+  NavbarCubit({required this.idolCallSessionStream})
       : super(NavbarState(
           indexSelected: TypeNavBar.none,
           showMessagePopup: false,
@@ -22,6 +24,10 @@ class NavbarCubit extends Cubit<NavbarState> {
           showOrderStack: false,
           showNavBar: true,
         )) {
+    idolCallSessionStream.listen((event) {
+      print('---catch idolCallSessionStream: $event');
+      changeOrderStack(showOrderStack: false);
+    });
     startTimer();
     pageController = PageController();
   }

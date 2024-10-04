@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/config.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/data/model/enum/type_user.login.dart';
 import 'package:lapaz/data/model/extra_route/idol_call_extra.dart';
 import 'package:lapaz/data/repositories/admin_repos.dart';
@@ -14,6 +15,7 @@ import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
 import 'package:lapaz/presentation/chat/record_tablet_cubit/record_tablet_cubit.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
+import 'package:lapaz/presentation/cubit/firebase_single_cubit/firebase_single_cubit.dart';
 import 'package:lapaz/presentation/cubit/listen.background.image.cubit.dart';
 import 'package:lapaz/presentation/cubit/listen.status.user.firebase.cubit.dart';
 import 'package:lapaz/presentation/home_page/home.page.dart';
@@ -165,6 +167,50 @@ final router = GoRouter(
                     context.read<NavbarCubit>().resetShowNavBar();
                     context.read<SplashBloc>().getAllData(onDone: () {});
                   },
+                  idolCallSessionStream:
+                      context.read<FirebaseSingleCubit>().idolCallSessionStream,
+                  contextJoinCall: context,
+                  roomId: context
+                          .read<UserRepository>()
+                          .getUser()
+                          ?.callRoomTablet
+                          ?.id ??
+                      0,
+
+                  // contextJoinCall: () {
+                  //   // context.read<NavbarCubit>().resetTimer();
+                  //   var roomId = context
+                  //           .read<UserRepository>()
+                  //           .getUser()
+                  //           ?.callRoomTablet
+                  //           ?.id ??
+                  //       0;
+                  //   print('---channelName join call: $roomId');
+                  //   context.read<CustomerCallCubit>().checkCall();
+                  //   // context.showLoadingDialog(
+                  //   //   callback: (callback) async {
+                  //   //     // await context
+                  //   //     //     .read<ListenStatusUserFirebaseCubit>()
+                  //   //     //     .callHadGuest();
+                  //   //     context.read<CustomerCallCubit>().customerJoinCall(
+                  //   //           onError: (errMessage) {
+                  //   //             print('----show dialog err on homepage');
+                  //   //             callback.pop();
+                  //   //           },
+                  //   //           onSuccess: (channel) {
+                  //   //             callback.pop();
+                  //   //             print(
+                  //   //                 '--- start call succes : channel - $channel');
+                  //   //             context
+                  //   //                 .read<NavbarCubit>()
+                  //   //                 .changePageView(type: PageViewType.call);
+                  //   //             // context.read<TimeCallCubit>().startTimer();
+                  //   //           },
+                  //   //           roomId: roomId.toString(),
+                  //   //         );
+                  //   //   },
+                  //   // );
+                  // },
                 ),
                 // create: (context) => CustomerCallCubit(callRepo: CallRepo()),
               ),

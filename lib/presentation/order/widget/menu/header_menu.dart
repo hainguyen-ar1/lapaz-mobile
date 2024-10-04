@@ -7,6 +7,7 @@ import 'package:lapaz/const/strings/asset_path.dart';
 import 'package:lapaz/const/strings/string.content.dart';
 import 'package:lapaz/const/style/color.asset.dart';
 import 'package:lapaz/const/style/text.style.asset.dart';
+import 'package:lapaz/presentation/cubit/firebase_single_cubit/firebase_single_cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/home_page/time_call_cubit/time_call_cubit.dart';
 import 'package:lapaz/presentation/order/reception_cubit/reception_cubit.dart';
@@ -109,7 +110,15 @@ class HeaderMenu extends StatelessWidget {
                   builder: (context) => MultiBlocProvider(
                         providers: [
                           BlocProvider(
-                            create: (context) => QrScanCubit(),
+                            lazy: false,
+                            create: (context) => QrScanCubit(
+                              idolCallSessionStream: context
+                                  .read<FirebaseSingleCubit>()
+                                  .idolCallSessionStream,
+                              callBackPopQr: () {
+                                // Navigator.pop(context);
+                              },
+                            ),
                           ),
                           BlocProvider.value(value: receptionCubit),
                         ],

@@ -43,7 +43,7 @@ class CallRepo {
   }
 
   changeMic({required bool micOn}) async {
-    micOn ? await _callService.unMuteVoice() :await _callService.muteVoice();
+    micOn ? await _callService.unMuteVoice() : await _callService.muteVoice();
   }
 
   void changeCamera({required bool cameraOn}) async {
@@ -58,6 +58,12 @@ class CallRepo {
   Future<WrapResponse<JoinCallRes>> joinCallServer(
       {required String tabletId}) async {
     final res = await _callService.joinCall(tabletId: tabletId);
+    return res;
+  }
+
+  Future<WrapResponse<JoinCallRes>> tabletJoinCall(
+      {required String roomId}) async {
+    final res = await _callService.tabletJoinCall(roomId: roomId);
     return res;
   }
 

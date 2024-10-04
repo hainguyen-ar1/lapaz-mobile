@@ -42,6 +42,10 @@ UserData _$UserDataFromJson(Map<String, dynamic> json) => UserData(
       zone: json['zone'] == null
           ? null
           : Zone.fromJson(json['zone'] as Map<String, dynamic>),
+      callRoomTablet: json['call_room_tablet'] == null
+          ? null
+          : CallRoomTablet.fromJson(
+              json['call_room_tablet'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
@@ -59,6 +63,7 @@ Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
       'zone_id': instance.zoneId,
       'zone': instance.zone,
       'seat': instance.seat,
+      'call_room_tablet': instance.callRoomTablet,
     };
 
 const _$TypeUserLoginEnumMap = {
@@ -82,4 +87,14 @@ Seat _$SeatFromJson(Map<String, dynamic> json) => Seat(
 
 Map<String, dynamic> _$SeatToJson(Seat instance) => <String, dynamic>{
       'name': instance.name,
+    };
+
+CallRoomTablet _$CallRoomTabletFromJson(Map<String, dynamic> json) =>
+    CallRoomTablet(
+      id: (json['id'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$CallRoomTabletToJson(CallRoomTablet instance) =>
+    <String, dynamic>{
+      'id': instance.id,
     };

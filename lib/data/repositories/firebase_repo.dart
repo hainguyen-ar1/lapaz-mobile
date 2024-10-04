@@ -5,8 +5,10 @@ import 'package:lapaz/data/model/firebase/users_firebase.dart';
 class FirebaseRepo {
   final CollectionReference<Map<String, dynamic>> _userCollecotion;
 
-  final CollectionReference<Map<String, dynamic>> _settingCollecotion = FirebaseFirestore.instance.collection('settings');
-  final CollectionReference<Map<String, dynamic>> _callCollecotion = FirebaseFirestore.instance.collection('calls');
+  final CollectionReference<Map<String, dynamic>> _settingCollecotion =
+      FirebaseFirestore.instance.collection('settings');
+  final CollectionReference<Map<String, dynamic>> _callCollecotion =
+      FirebaseFirestore.instance.collection('calls');
 
   FirebaseRepo({CollectionReference<Map<String, dynamic>>? userCollecotion})
       : _userCollecotion =
@@ -61,6 +63,22 @@ class FirebaseRepo {
             return null;
           },
           toFirestore: (value, options) => {"background_image": value},
+        )
+        .snapshots()
+        .map((event) => event.data());
+  }
+
+  Stream<int?> listenIdolCall({required String roomId}) {
+    return _callCollecotion
+        .doc(roomId)
+        .withConverter<int?>(
+          fromFirestore: (snapshot, options) {
+            if (snapshot.data()?.containsKey('status_idol') ?? false) {
+              return snapshot.data()?['status_idol'];
+            }
+            return null;
+          },
+          toFirestore: (value, options) => {"status_idol": value},
         )
         .snapshots()
         .map((event) => event.data());

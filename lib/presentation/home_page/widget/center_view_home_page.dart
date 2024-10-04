@@ -41,47 +41,52 @@ class CenterViewHomePage extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      SimpleButtonHome(
-                        onTap: () {
-                          context.read<NavbarCubit>().resetTimer();
-                          var userId =
-                              context.read<UserRepository>().getUser()?.id;
-                          print('---tablet ID: $userId');
-                          context.showLoadingDialog(
-                            callback: (callback) async{
-                               await context
-                              .read<ListenStatusUserFirebaseCubit>()
-                              .callHadGuest();
-                              context.read<CustomerCallCubit>().startCall(
-                                  onError: (errMessage) {
-                                    print('----show dialog err on homepage');
-                                    callback.pop();
-                                  },
-                                  onSuccess: (channel) {
-                                    callback.pop();
-                                    print(
-                                        '--- start call succes : channel - $channel');
-                                    context.read<NavbarCubit>().changePageView(
-                                        type: PageViewType.call);
-                                    // context.read<TimeCallCubit>().startTimer();
-                                  },
-                                  tabletId: '$userId');
-                            },
-                          );
+                      BlocListener<CustomerCallCubit, CustomerCallState>(
+                        listener: (context, state) {},
+                        child: SimpleButtonHome(
+                          onTap: () {
+                            context.read<NavbarCubit>().resetTimer();
+                            var userId =
+                                context.read<UserRepository>().getUser()?.id;
+                            print('---tablet ID: $userId');
+                            context.showLoadingDialog(
+                              callback: (callback) async {
+                                await context
+                                    .read<ListenStatusUserFirebaseCubit>()
+                                    .callHadGuest();
+                                context.read<CustomerCallCubit>().startCall(
+                                    onError: (errMessage) {
+                                      print('----show dialog err on homepage');
+                                      callback.pop();
+                                    },
+                                    onSuccess: (channel) {
+                                      callback.pop();
+                                      print(
+                                          '--- start call succes : channel - $channel');
+                                      context
+                                          .read<NavbarCubit>()
+                                          .changePageView(
+                                              type: PageViewType.call);
+                                      // context.read<TimeCallCubit>().startTimer();
+                                    },
+                                    tabletId: '$userId');
+                              },
+                            );
 
-                          // context.read<CustomerCallCubit>().call();
-                        },
-                        type: TypeSimpButton.orange,
-                        content: StringContent.callIdol.jp,
-                        content2: StringContent.callIdol.us ?? '',
-                        width: 290.width,
-                        height: 72.height,
-                        icon: Image.asset(
-                          AssetPath().icCallIdol,
-                          width: 48.width,
+                            // context.read<CustomerCallCubit>().call();
+                          },
+                          type: TypeSimpButton.orange,
+                          content: StringContent.callIdol.jp,
+                          content2: StringContent.callIdol.us ?? '',
+                          width: 290.width,
+                          height: 72.height,
+                          icon: Image.asset(
+                            AssetPath().icCallIdol,
+                            width: 48.width,
+                          ),
+                          paddingIconText: 8.width,
+                          paddingHorizontal: 24.width,
                         ),
-                        paddingIconText: 8.width,
-                        paddingHorizontal: 24.width,
                       ),
                       SizedBox(
                         width: 16.width,

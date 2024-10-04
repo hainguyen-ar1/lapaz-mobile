@@ -62,6 +62,8 @@ class UserData {
   final int? zoneId;
   final Zone? zone;
   final Seat? seat;
+  @JsonKey(name: 'call_room_tablet')
+  final CallRoomTablet? callRoomTablet;
 
   UserData({
     this.id,
@@ -78,6 +80,7 @@ class UserData {
     this.zoneId,
     this.seat,
     this.zone,
+    this.callRoomTablet,
   });
   factory UserData.fromJson(Map<String, dynamic> json) =>
       _$UserDataFromJson(json);
@@ -98,4 +101,13 @@ class Seat {
   factory Seat.fromJson(Map<String, dynamic> json) => _$SeatFromJson(json);
   Seat({this.name});
   Map<String, dynamic> toJson() => _$SeatToJson(this);
+}
+
+@JsonSerializable()
+class CallRoomTablet {
+  final int? id;
+  factory CallRoomTablet.fromJson(Map<String, dynamic> json) =>
+      _$CallRoomTabletFromJson(json);
+  CallRoomTablet({required this.id});
+  Map<String, dynamic> toJson() => _$CallRoomTabletToJson(this);
 }

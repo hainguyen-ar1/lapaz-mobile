@@ -4,10 +4,15 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/data/model/call/room_call.res.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
+import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
+import 'package:rxdart/rxdart.dart';
 
 part 'customer_call_state.dart';
 
@@ -23,12 +28,19 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
   final Function onStartTimer;
   final Function onEndTimer;
   final Function onEndCall;
+  final ValueStream<int> idolCallSessionStream;
+  int firstCreate = 0;
+  final BuildContext contextJoinCall;
+  final int roomId;
 
   CustomerCallCubit({
     required this.callRepo,
     required this.onStartTimer,
     required this.onEndCall,
     required this.onEndTimer,
+    required this.idolCallSessionStream,
+    required this.contextJoinCall,
+    required this.roomId,
   }) : super(const CustomerCallState(
             micOn: true,
             cameraOn: true,
@@ -44,7 +56,35 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
             talentIdFirebase: '',
             adminIdFirebase: '',
             wasOnTheCall: false,
-            listUserInRoom: [])) {
+            listUserInRoom: [],
+            idolCallSession: 0)) {
+    idolCallSessionStream.listen((event) {
+      if (event != state.idolCallSession && firstCreate > 0) {
+        contextJoinCall.showLoadingDialog(
+          callback: (callback) async {
+            // await context
+            //     .read<ListenStatusUserFirebaseCubit>()
+            //     .callHadGuest();
+            customerJoinCall(
+              onError: (errMessage) {
+                print('----show dialog err on homepage');
+                callback.pop();
+              },
+              onSuccess: (channel) {
+                callback.pop();
+                print('--- start call succes : channel - $channel');
+                contextJoinCall
+                    .read<NavbarCubit>()
+                    .changePageView(type: PageViewType.call);
+                // context.read<TimeCallCubit>().startTimer();
+              },
+              roomId: roomId.toString(),
+            );
+          },
+        );
+      }
+      firstCreate++;
+    });
     callRepo.partnerRemoteUid.listen((event) {
       if (firstStartCallTime) {
         onStartTimer();
@@ -200,6 +240,21 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     });
   }
 
+  customerJoinCall(
+      {required Function(String) onError,
+      required Function(String) onSuccess,
+      required String roomId}) async {
+    var res = await callRepo.tabletJoinCall(roomId: roomId);
+    res.when(success: (response) async {
+      onSuccess('${response.data?.channelName}');
+      callAgora(
+          channelName: '${response.data?.channelName}',
+          agoraToken: response.data?.agoraToken ?? '');
+    }, error: (error) {
+      onError(error.content ?? '');
+    });
+  }
+
   void callAgora({required String channelName, required String agoraToken}) {
     emit(
       CustomerCallState(
@@ -218,6 +273,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
         adminIdFirebase: '',
         wasOnTheCall: false,
         listUserInRoom: const [],
+        idolCallSession: 0,
       ),
     );
     callRepo.listenConnecting(

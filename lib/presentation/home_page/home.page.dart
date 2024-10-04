@@ -11,6 +11,7 @@ import 'package:lapaz/data/repositories/call_repo.dart';
 import 'package:lapaz/presentation/call_page/center_view_call.dart';
 import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_conversation_cubit.dart';
 import 'package:lapaz/presentation/chat/wrap_stack_message.dart';
+import 'package:lapaz/presentation/cubit/firebase_single_cubit/firebase_single_cubit.dart';
 import 'package:lapaz/presentation/cubit/listen.background.image.cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/home_page/widget/center_view_home_page.dart';
@@ -181,7 +182,15 @@ class HomePage extends StatelessWidget {
                                                 BlocProvider(
                                                   lazy: false,
                                                   create: (dcontext) =>
-                                                      QrScanCubit(),
+                                                      QrScanCubit(
+                                                          idolCallSessionStream: context
+                                                              .read<
+                                                                  FirebaseSingleCubit>()
+                                                              .idolCallSessionStream,
+                                                          callBackPopQr: () {
+                                                            // Navigator.pop(
+                                                            //     dcontext);
+                                                          }),
                                                 ),
                                                 BlocProvider.value(
                                                     value: receptionCubit),

@@ -192,6 +192,21 @@ class CallService extends BaseService {
     );
   }
 
+  Future<WrapResponse<JoinCallRes>> tabletJoinCall(
+      {required String roomId}) async {
+    var res = await postWithBody(
+      api: '${buildType.name}/calls/$roomId/join',
+      body: {},
+      onConvert: (p0) => JoinCallRes.fromJson(p0 ?? {}),
+    );
+    return WrapResponse(
+      statusResponse: isSuccess(status: res?.status)
+          ? StatusSucess()
+          : StatusError(content: res?.message ?? MyError.joinCallFailure),
+      response: res ?? JoinCallRes(),
+    );
+  }
+
   Future<WrapResponse<SimpResponse>> endCall(
       {required String channelName}) async {
     // await Future.delayed(const Duration(seconds: 1));

@@ -15,6 +15,7 @@ import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:lapaz/data/services/override_handshake.dart';
+import 'package:lapaz/presentation/cubit/firebase_single_cubit/firebase_single_cubit.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication_cubit/authentication_cubit.dart';
 // import 'package:lapaz/presentation/splash/authentication/authentication.bloc.dart';
@@ -78,12 +79,12 @@ void main() async {
     // configureApp();
     SystemChrome.setEnabledSystemUIMode(
         SystemUiMode.immersiveSticky); // Toàn màn hình
+    authenticationRepository.logInWithToken();
     runApp(MyApp(
       authenticationRepository: authenticationRepository,
       firebaseRepo: firebaseRepo,
       userRepository: userRepository,
     ));
-    authenticationRepository.logInWithToken();
   });
 }
 
@@ -106,150 +107,169 @@ class MyApp extends StatelessWidget {
         RepositoryProvider.value(value: userRepository),
         RepositoryProvider.value(value: firebaseRepo),
       ],
-      child: MultiBlocProvider(
-        providers: [
-          BlocProvider(
-            lazy: false,
-            create: (_) => AuthenticationCubit(
-                authenticationRepository: authenticationRepository,
-                contextForAuthen: context),
-          ),
-          BlocProvider(
-            create: (context) => NavbarCubit(),
-          ),
-          BlocProvider(create: (_) => TimeCallCubit()),
-          BlocProvider(create: (_) => SplashBloc()),
-        ],
-        child: ConnectivityWrapper(
-          child: ErrorWrapper(
-            child: LoadingWrapper(
-              child: GestureDetector(
-                onTap: () {
-                  FocusScope.of(context).requestFocus(FocusNode());
-                },
-                child: BlocListener<AuthenticationCubit, AuthenticationState>(
-                  listenWhen: (previous, current) =>
-                      previous != current && previous.status != current.status,
-                  listener: (context, state) async {
-                    print(
-                        '---listener authen cubit in main ${state.status.name}');
-                    switch (state.status) {
-                      case AuthenticationStatus.authenticated:
-                        keyRouter.currentContext?.popUntilPath('/');
-                        // keyRouter.currentContext?.pop();
-                        // var token = await MySharedPreferences.getToken();
-                        // context.push(MainRouterPath.routerHomePage);
+      child: BlocProvider(
+        lazy: false,
+        create: (_) => FirebaseSingleCubit(
+          firebaseRepo: firebaseRepo,
+          authenRepo: authenticationRepository,
+        ),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              lazy: false,
+              create: (_) => AuthenticationCubit(
+                  authenticationRepository: authenticationRepository,
+                  contextForAuthen: context),
+            ),
+            BlocProvider(
+              lazy: false,
+              create: (context) => NavbarCubit(
+                  idolCallSessionStream: context
+                      .read<FirebaseSingleCubit>()
+                      .idolCallSessionStream),
+            ),
+            BlocProvider(create: (_) => TimeCallCubit()),
+            BlocProvider(create: (_) => SplashBloc()),
+          ],
+          child: ConnectivityWrapper(
+            child: ErrorWrapper(
+              child: LoadingWrapper(
+                child: GestureDetector(
+                  onTap: () {
+                    FocusScope.of(context).requestFocus(FocusNode());
+                  },
+                  child: BlocListener<AuthenticationCubit, AuthenticationState>(
+                    listenWhen: (previous, current) =>
+                        previous != current &&
+                        previous.status != current.status,
+                    listener: (context, state) async {
+                      print(
+                          '---listener authen cubit in main ${state.status.name}');
+                      switch (state.status) {
+                        case AuthenticationStatus.authenticated:
+                          keyRouter.currentContext?.popUntilPath('/');
+                          // keyRouter.currentContext?.pop();
+                          // var token = await MySharedPreferences.getToken();
+                          // context.push(MainRouterPath.routerHomePage);
 
-                        switch (buildType) {
-                          case TypeUserLogin.tablet:
-                            if (!isWeb) {
-                              // await context.read<SplashBloc>().testDownload();
-                              await context.read<SplashBloc>().getAllData(
-                                  onDone: () {
+                          switch (buildType) {
+                            case TypeUserLogin.tablet:
+                              if (!isWeb) {
+                                // await context.read<SplashBloc>().testDownload();
+                                await context.read<SplashBloc>().getAllData(
+                                    onDone: () {
+                                  keyRouter.currentContext
+                                      ?.push(MainRouterPath.routerHomePage);
+                                });
+                                copyAssetToLocal(
+                                    'assets/index.html', 'index.html');
+                              } else {
                                 keyRouter.currentContext
                                     ?.push(MainRouterPath.routerHomePage);
-                              });
-                              copyAssetToLocal(
-                                  'assets/index.html', 'index.html');
-                            } else {
-                              keyRouter.currentContext
-                                  ?.push(MainRouterPath.routerHomePage);
-                            }
-                            break;
-                          case TypeUserLogin.admin:
-                            String? lastRoute = MyNavigatorObserver().lastRoute;
-                            if (lastRoute !=
-                                MainRouterPath.routerHomePageAdmin) {
-                              keyRouter.currentContext
-                                  ?.push(MainRouterPath.routerHomePageAdmin);
-                            }
-                            break;
-                          case TypeUserLogin.talent:
-                            String? lastRoute = MyNavigatorObserver().lastRoute;
-                            if (lastRoute !=
-                                MainRouterPath.routerHomePageIdol) {
-                              keyRouter.currentContext
-                                  ?.push(MainRouterPath.routerHomePageIdol);
-                            }
-                            break;
-                          case TypeUserLogin.kitchen:
-                            var getPath = getCurrentPath();
-                            print('---@ getPath : $getPath');
-                            storage.saveBuildType(
-                                buildType: TypeUserLogin.kitchen.name);
-                            String? lastRoute = MyNavigatorObserver().lastRoute;
-                            if (lastRoute !=
-                                MainRouterPath.routerHomePageKitchen) {
-                              if (getPath == "/homePageKitchen") {
-                                keyRouter.currentContext?.push(
-                                    MainRouterPath.routerHomePageKitchen);
-                              } else {
-                                // storage.saveCurrentPath(path: '/homePageKitchen');
-                                // await delay();
-                                // keyRouter.currentContext?.push('/fakeOrder');
-                                // html.window
-                                //     .open('$hostBase/kitchen/orders', '_self');
                               }
-                            }
-                            break;
-                        }
+                              break;
+                            case TypeUserLogin.admin:
+                              String? lastRoute =
+                                  MyNavigatorObserver().lastRoute;
+                              if (lastRoute !=
+                                  MainRouterPath.routerHomePageAdmin) {
+                                keyRouter.currentContext
+                                    ?.push(MainRouterPath.routerHomePageAdmin);
+                              }
+                              break;
+                            case TypeUserLogin.talent:
+                              String? lastRoute =
+                                  MyNavigatorObserver().lastRoute;
+                              if (lastRoute !=
+                                  MainRouterPath.routerHomePageIdol) {
+                                keyRouter.currentContext
+                                    ?.push(MainRouterPath.routerHomePageIdol);
+                              }
+                              break;
+                            case TypeUserLogin.kitchen:
+                              var getPath = getCurrentPath();
+                              print('---@ getPath : $getPath');
+                              storage.saveBuildType(
+                                  buildType: TypeUserLogin.kitchen.name);
+                              String? lastRoute =
+                                  MyNavigatorObserver().lastRoute;
+                              if (lastRoute !=
+                                  MainRouterPath.routerHomePageKitchen) {
+                                if (getPath == "/homePageKitchen") {
+                                  keyRouter.currentContext?.push(
+                                      MainRouterPath.routerHomePageKitchen);
+                                } else {
+                                  // storage.saveCurrentPath(path: '/homePageKitchen');
+                                  // await delay();
+                                  // keyRouter.currentContext?.push('/fakeOrder');
+                                  // html.window
+                                  //     .open('$hostBase/kitchen/orders', '_self');
+                                }
+                              }
+                              break;
+                          }
 
-                        break;
-                      case AuthenticationStatus.unauthenticated:
-                        print('---# on UNauthenticated');
-                        keyRouter.currentContext?.popUntilPath('/');
-                        print('---buildType when logout: ${buildType.name}');
-                        switch (buildType) {
-                          case TypeUserLogin.tablet:
-                            keyRouter.currentContext
-                                ?.push(MainRouterPath.routerLogin);
-                            break;
-                          case TypeUserLogin.admin:
-                            String? lastRoute = MyNavigatorObserver().lastRoute;
-                            if (lastRoute != MainRouterPath.routerLoginAdmin) {
+                          break;
+                        case AuthenticationStatus.unauthenticated:
+                          print('---# on UNauthenticated');
+                          keyRouter.currentContext?.popUntilPath('/');
+                          print('---buildType when logout: ${buildType.name}');
+                          switch (buildType) {
+                            case TypeUserLogin.tablet:
                               keyRouter.currentContext
-                                  ?.push(MainRouterPath.routerLoginAdmin);
-                            }
-                            print('---last route: $lastRoute');
-                            break;
-                          case TypeUserLogin.talent:
-                            String? lastRoute = MyNavigatorObserver().lastRoute;
-                            if (lastRoute != MainRouterPath.routerLoginIdol) {
-                              keyRouter.currentContext
-                                  ?.push(MainRouterPath.routerLoginIdol);
-                            }
-                            break;
-                          case TypeUserLogin.kitchen:
-                            String? lastRoute = MyNavigatorObserver().lastRoute;
-                            if (lastRoute !=
-                                MainRouterPath.routerLoginKitchen) {
-                              keyRouter.currentContext
-                                  ?.push(MainRouterPath.routerLoginKitchen);
-                            }
-                            break;
-                        }
+                                  ?.push(MainRouterPath.routerLogin);
+                              break;
+                            case TypeUserLogin.admin:
+                              String? lastRoute =
+                                  MyNavigatorObserver().lastRoute;
+                              if (lastRoute !=
+                                  MainRouterPath.routerLoginAdmin) {
+                                keyRouter.currentContext
+                                    ?.push(MainRouterPath.routerLoginAdmin);
+                              }
+                              print('---last route: $lastRoute');
+                              break;
+                            case TypeUserLogin.talent:
+                              String? lastRoute =
+                                  MyNavigatorObserver().lastRoute;
+                              if (lastRoute != MainRouterPath.routerLoginIdol) {
+                                keyRouter.currentContext
+                                    ?.push(MainRouterPath.routerLoginIdol);
+                              }
+                              break;
+                            case TypeUserLogin.kitchen:
+                              String? lastRoute =
+                                  MyNavigatorObserver().lastRoute;
+                              if (lastRoute !=
+                                  MainRouterPath.routerLoginKitchen) {
+                                keyRouter.currentContext
+                                    ?.push(MainRouterPath.routerLoginKitchen);
+                              }
+                              break;
+                          }
 
-                        break;
-                      default:
-                    }
-                  },
-                  child: MaterialApp.router(
-                    debugShowCheckedModeBanner: false,
-                    scrollBehavior: const MaterialScrollBehavior().copyWith(
-                      dragDevices: {
-                        buildType == TypeUserLogin.tablet
-                            ? PointerDeviceKind.touch
-                            : PointerDeviceKind.mouse,
-                        PointerDeviceKind.touch
-                      },
+                          break;
+                        default:
+                      }
+                    },
+                    child: MaterialApp.router(
+                      debugShowCheckedModeBanner: false,
+                      scrollBehavior: const MaterialScrollBehavior().copyWith(
+                        dragDevices: {
+                          buildType == TypeUserLogin.tablet
+                              ? PointerDeviceKind.touch
+                              : PointerDeviceKind.mouse,
+                          PointerDeviceKind.touch
+                        },
+                      ),
+                      theme: ThemeData(
+                          primarySwatch: Colors.blue,
+                          fontFamily: 'NotoSansJP',
+                          scaffoldBackgroundColor: Colors.white,
+                          navigationBarTheme: const NavigationBarThemeData(
+                              backgroundColor: Colors.white)),
+                      routerConfig: router,
                     ),
-                    theme: ThemeData(
-                        primarySwatch: Colors.blue,
-                        fontFamily: 'NotoSansJP',
-                        scaffoldBackgroundColor: Colors.white,
-                        navigationBarTheme: const NavigationBarThemeData(
-                            backgroundColor: Colors.white)),
-                    routerConfig: router,
                   ),
                 ),
               ),

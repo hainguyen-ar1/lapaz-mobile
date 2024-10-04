@@ -20,6 +20,7 @@ class CustomerCallState extends Equatable {
   final String talentIdFirebase;
   final String adminIdFirebase;
   final bool wasOnTheCall;
+  final int idolCallSession;
 
   const CustomerCallState(
       {required this.micOn,
@@ -36,7 +37,8 @@ class CustomerCallState extends Equatable {
       required this.talentIdFirebase,
       required this.adminIdFirebase,
       required this.wasOnTheCall,
-      required this.channelName});
+      required this.channelName,
+      required this.idolCallSession});
 
   @override
   List<Object> get props => [
@@ -54,7 +56,8 @@ class CustomerCallState extends Equatable {
         talentIdFirebase,
         adminIdFirebase,
         timeInteruptCounting,
-        wasOnTheCall
+        wasOnTheCall,
+        idolCallSession
       ];
 
   CustomerCallState copyWith(
@@ -72,7 +75,8 @@ class CustomerCallState extends Equatable {
       String? talentIdFirebase,
       String? adminIdFirebase,
       bool? wasOnTheCall,
-      bool? showInteruptCounting}) {
+      bool? showInteruptCounting,
+      int? idolCallSession}) {
     return CustomerCallState(
         micOn: micOn ?? this.micOn,
         cameraOn: cameraOn ?? this.cameraOn,
@@ -88,7 +92,7 @@ class CustomerCallState extends Equatable {
         talentIdFirebase: talentIdFirebase ?? this.talentIdFirebase,
         adminIdFirebase: adminIdFirebase ?? this.adminIdFirebase,
         wasOnTheCall: wasOnTheCall ?? this.wasOnTheCall,
-        showInteruptCounting:
-            showInteruptCounting ?? this.showInteruptCounting);
+        showInteruptCounting: showInteruptCounting ?? this.showInteruptCounting,
+        idolCallSession: idolCallSession ?? this.idolCallSession);
   }
 }

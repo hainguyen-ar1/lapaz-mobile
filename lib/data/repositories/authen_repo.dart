@@ -92,6 +92,19 @@ class AuthenticationRepository {
     }
   }
 
+  Future<UserData> getUserData() async {
+    var res = await _serviceUser.getUserModel();
+    res.when(
+      success: (success) {
+        return success.data!;
+      },
+      error: (error) {
+        return UserData();
+      },
+    );
+    return res.response.data ?? UserData();
+  }
+
   void requestEmptyTokenUser() {
     storage.removeToken();
     storage.clearSession();
