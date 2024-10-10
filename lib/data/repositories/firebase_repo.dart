@@ -68,19 +68,45 @@ class FirebaseRepo {
         .map((event) => event.data());
   }
 
-  Stream<int?> listenIdolCall({required String roomId}) {
+  Stream<StatusIdolType?> listenIdolCall({required String roomId}) {
     return _callCollecotion
         .doc(roomId)
-        .withConverter<int?>(
+        .withConverter<StatusIdolType?>(
           fromFirestore: (snapshot, options) {
             if (snapshot.data()?.containsKey('status_idol') ?? false) {
-              return snapshot.data()?['status_idol'];
+              return StatusIdolType(
+                  isCache: snapshot.metadata.isFromCache,
+                  statusIdol: snapshot.data()?['status_idol']);
             }
+
             return null;
           },
           toFirestore: (value, options) => {"status_idol": value},
         )
+        .snapshots(includeMetadataChanges: false)
+        .map((event) => event.data());
+  }
+
+  Stream<String?> listenIdolCallStatus({required String roomId}) {
+    return _callCollecotion
+        .doc(roomId)
+        .withConverter<String?>(
+          fromFirestore: (snapshot, options) {
+            if (snapshot.data()?.containsKey('status') ?? false) {
+              return snapshot.data()?['status'];
+            }
+            return null;
+          },
+          toFirestore: (value, options) => {"status": value},
+        )
         .snapshots()
         .map((event) => event.data());
   }
+}
+
+class StatusIdolType {
+  final bool isCache;
+  final int statusIdol;
+
+  StatusIdolType({required this.isCache, required this.statusIdol});
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:sensors_plus/sensors_plus.dart';
@@ -10,7 +11,7 @@ import 'package:sensors_plus/sensors_plus.dart';
 part 'qr_scan_state.dart';
 
 class QrScanCubit extends Cubit<QrScanState> {
-  final ValueStream<int> idolCallSessionStream;
+  final ValueStream<StatusIdolType> idolCallSessionStream;
   StreamSubscription<AccelerometerEvent>? _accelerometerSubscription;
   final Function callBackPopQr;
   int firstCreate = 0;
@@ -26,8 +27,8 @@ class QrScanCubit extends Cubit<QrScanState> {
     _startListening();
     idolCallSessionStream.listen((event) {
       print('---catch idolCallSessionStream QR: $event');
-      if (event != state.idolCallSession && firstCreate > 0) {
-        emit(state.copyWith(idolCallSession: event));
+      if (event.statusIdol != state.idolCallSession && firstCreate > 0) {
+        emit(state.copyWith(idolCallSession: event.statusIdol));
       }
       firstCreate++;
 

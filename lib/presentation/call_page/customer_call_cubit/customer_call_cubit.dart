@@ -11,6 +11,8 @@ import 'package:go_router/go_router.dart';
 import 'package:lapaz/const/dialog/extension.dialog.dart';
 import 'package:lapaz/data/model/call/room_call.res.dart';
 import 'package:lapaz/data/repositories/call_repo.dart';
+import 'package:lapaz/data/repositories/firebase_repo.dart';
+import 'package:lapaz/presentation/cubit/firebase_single_cubit/status_room_call.enum.dart';
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -28,7 +30,8 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
   final Function onStartTimer;
   final Function onEndTimer;
   final Function onEndCall;
-  final ValueStream<int> idolCallSessionStream;
+  final ValueStream<StatusIdolType> idolCallSessionStream;
+  final ValueStream<String> statusCallSession;
   int firstCreate = 0;
   final BuildContext contextJoinCall;
   final int roomId;
@@ -39,6 +42,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     required this.onEndCall,
     required this.onEndTimer,
     required this.idolCallSessionStream,
+    required this.statusCallSession,
     required this.contextJoinCall,
     required this.roomId,
   }) : super(const CustomerCallState(
@@ -59,13 +63,13 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
             listUserInRoom: [],
             idolCallSession: 0)) {
     idolCallSessionStream.listen((event) {
-      if (event != state.idolCallSession && firstCreate > 0) {
+      if (event.statusIdol != state.idolCallSession && firstCreate > 0) {
         contextJoinCall.showLoadingDialog(
           callback: (callback) async {
             // await context
             //     .read<ListenStatusUserFirebaseCubit>()
             //     .callHadGuest();
-            customerJoinCall(
+            await customerJoinCall(
               onError: (errMessage) {
                 print('----show dialog err on homepage');
                 callback.pop();
@@ -84,6 +88,18 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
         );
       }
       firstCreate++;
+    });
+    statusCallSession.listen((event) {
+      if (event == StatusRoomCall.endCall.name) {
+        endCall(
+            onError: (onError) {},
+            onSucess: () {
+              firstStartCallTime = true;
+              onEndTimer();
+              emit(state.copyWith(wasOnTheCall: true));
+            });
+        onEndCall();
+      }
     });
     callRepo.partnerRemoteUid.listen((event) {
       if (firstStartCallTime) {

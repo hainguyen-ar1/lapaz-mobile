@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lapaz/data/model/enum/button_navbar.type.dart';
 import 'package:lapaz/data/model/enum/page_view.enum.dart';
+import 'package:lapaz/data/repositories/firebase_repo.dart';
 import 'package:rxdart/rxdart.dart';
 
 part 'navbar_state.dart';
@@ -15,7 +16,7 @@ class NavbarCubit extends Cubit<NavbarState> {
   int timeShowPopupMessage = 60;
   int timeCounter = 0;
   bool isFirst = true;
-  final ValueStream<int> idolCallSessionStream;
+  final ValueStream<StatusIdolType> idolCallSessionStream;
   NavbarCubit({required this.idolCallSessionStream})
       : super(NavbarState(
           indexSelected: TypeNavBar.none,

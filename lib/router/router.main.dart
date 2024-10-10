@@ -163,12 +163,15 @@ final router = GoRouter(
                     context
                         .read<NavbarCubit>()
                         .changePageView(type: PageViewType.home);
-                    context.read<CustomerCallCubit>().backHome();
+                    // context.read<CustomerCallCubit>().backHome();
                     context.read<NavbarCubit>().resetShowNavBar();
                     context.read<SplashBloc>().getAllData(onDone: () {});
                   },
                   idolCallSessionStream:
                       context.read<FirebaseSingleCubit>().idolCallSessionStream,
+                  statusCallSession: context
+                      .read<FirebaseSingleCubit>()
+                      .statusCallSessionStream,
                   contextJoinCall: context,
                   roomId: context
                           .read<UserRepository>()
