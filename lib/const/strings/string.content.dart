@@ -44,6 +44,8 @@ class StringContent {
   static StringRegion calling = StringRegion(jp: '呼び出し中...');
   static StringRegion callEnd = StringRegion(jp: '通話終了');
   static StringRegion happyWaiting = StringRegion(jp: 'お待ちください...');
+  static StringRegion waitingIdolJoin =
+      StringRegion(jp: '出演者が入っております。少々お待ちください。');
   static StringRegion chat = StringRegion(jp: 'チャット');
   static StringRegion endCall = StringRegion(jp: 'ホームに戻る');
   static StringRegion staffOnly = StringRegion(jp: 'STAFF ONLY');

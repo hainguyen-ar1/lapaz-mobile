@@ -31,6 +31,7 @@ class WaitingIdol extends StatelessWidget {
       // decoration: BoxDecoration(
       //     image: DecorationImage(
       //         image: AssetImage(AssetPath().bgrSplash), fit: BoxFit.cover)),
+
       child: Stack(
         children: [
           Positioned.fill(
@@ -81,11 +82,19 @@ class WaitingIdol extends StatelessWidget {
                   // (callStatus == CallStatus.end || hadPartnerInRoom)
                   wasOnTheCall
                       ? const SizedBox()
-                      : Text(
-                          StringContent.happyWaiting.text,
-                          style: MyTextStyle.weight400With(
-                                  size: 16.height, lineHeight: 20.height)
-                              .copyWith(color: MyColor.neutral300),
+                      : BlocBuilder<NavbarCubit, NavbarState>(
+                          buildWhen: (previous, current) =>
+                              previous.callFromIdol != current.callFromIdol,
+                          builder: (context, state) {
+                            return Text(
+                              state.callFromIdol
+                                  ? StringContent.waitingIdolJoin.text
+                                  : StringContent.happyWaiting.text,
+                              style: MyTextStyle.weight400With(
+                                      size: 16.height, lineHeight: 20.height)
+                                  .copyWith(color: MyColor.neutral300),
+                            );
+                          },
                         ),
                   SizedBox(
                     height: 32.height,

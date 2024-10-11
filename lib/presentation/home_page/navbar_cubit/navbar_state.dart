@@ -6,13 +6,15 @@ class NavbarState extends Equatable {
   final int currentPageView;
   final bool showNavBar;
   final bool showOrderStack;
+  final bool callFromIdol;
 
   const NavbarState(
       {required this.indexSelected,
       required this.showMessagePopup,
       required this.showNavBar,
       required this.showOrderStack,
-      required this.currentPageView});
+      required this.currentPageView,
+      required this.callFromIdol});
 
   @override
   List<Object> get props => [
@@ -20,7 +22,8 @@ class NavbarState extends Equatable {
         showMessagePopup,
         currentPageView,
         showNavBar,
-        showOrderStack
+        showOrderStack,
+        callFromIdol
       ];
 
   NavbarState copyWith({
@@ -29,6 +32,7 @@ class NavbarState extends Equatable {
     int? currentPageView,
     bool? showNavBar,
     bool? showOrderStack,
+    bool? callFromIdol,
   }) {
     return NavbarState(
       indexSelected: indexSelected ?? this.indexSelected,
@@ -36,6 +40,7 @@ class NavbarState extends Equatable {
       currentPageView: currentPageView ?? this.currentPageView,
       showNavBar: showNavBar ?? this.showNavBar,
       showOrderStack: showOrderStack ?? this.showOrderStack,
+      callFromIdol: callFromIdol ?? this.callFromIdol,
     );
   }
 }

@@ -24,6 +24,7 @@ class NavbarCubit extends Cubit<NavbarState> {
           currentPageView: TypePageView.home.index,
           showOrderStack: false,
           showNavBar: true,
+          callFromIdol: false,
         )) {
     idolCallSessionStream.listen((event) {
       print('---catch idolCallSessionStream: $event');
@@ -80,7 +81,7 @@ class NavbarCubit extends Cubit<NavbarState> {
     timeCounter = timeShowPopupMessage;
   }
 
-  changePageView({required PageViewType type}) {
+  changePageView({required PageViewType type, bool? fromIdol}) {
     var index = type.index;
     if ((index - state.currentPageView).abs() == 1) {
       pageController.animateToPage(index,
@@ -89,7 +90,8 @@ class NavbarCubit extends Cubit<NavbarState> {
     } else {
       pageController.jumpToPage(index);
     }
-    emit(state.copyWith(currentPageView: index));
+    emit(state.copyWith(
+        currentPageView: index, callFromIdol: fromIdol ?? false));
   }
 
   touchShowNavBar() {

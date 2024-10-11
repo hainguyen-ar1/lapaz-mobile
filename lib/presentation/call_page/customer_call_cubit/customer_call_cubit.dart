@@ -79,7 +79,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
                 print('--- start call succes : channel - $channel');
                 contextJoinCall
                     .read<NavbarCubit>()
-                    .changePageView(type: PageViewType.call);
+                    .changePageView(type: PageViewType.call, fromIdol: true);
                 // context.read<TimeCallCubit>().startTimer();
               },
               roomId: roomId.toString(),
