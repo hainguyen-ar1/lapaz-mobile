@@ -57,12 +57,14 @@ class BottomActionCallAdmin extends StatelessWidget {
                 onTap: () {
                   context.read<CallAdminCubit>().showEmotion();
                 },
-                child: SvgPicture.asset(
-                  AssetPath().icEmotion,
-                  color: state.showMotion
-                      ? MyColor.primary300
-                      : Colors.transparent,
-                ),
+                child: state.showMotion
+                    ? SvgPicture.asset(
+                        AssetPath().icEmotion,
+                        color: MyColor.primary300,
+                      )
+                    : SvgPicture.asset(
+                        AssetPath().icEmotion,
+                      ),
               );
             },
           ),
