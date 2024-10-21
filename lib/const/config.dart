@@ -13,6 +13,7 @@ import 'package:lapaz/data/const/storage.dart'
 // bool isWeb = true;
 bool isWeb = false;
 TypeUserLogin buildType = TypeUserLogin.tablet;
+bool privateMode = false;
 // const TypeUserLogin buildType = TypeUserLogin.kitchen;
 final Uri homePageUrl =
     Uri.parse("http://policies.tinder.com/community-guidelines/intl/en/");

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/data/repositories/authen_repo.dart';
 import 'package:lapaz/data/repositories/firebase_repo.dart';
 // import 'package:lapaz/presentation/call_page/customer_call_cubit/customer_call_cubit.dart';
@@ -40,7 +41,10 @@ class FirebaseSingleCubit extends Cubit<FirebaseSingleState> {
         .listenIdolCallStatus(roomId: (res.callRoomTablet?.id ?? 0).toString())
         .listen((event) {
       print('---on change call status: $event');
-      statusCallSession.add(event ?? StatusRoomCall.startCall.name);
+      if (!privateMode) {
+        statusCallSession.add(event ?? StatusRoomCall.startCall.name);
+      }
+
       // emit(state.copyWith(idolCallStatus: event ?? ''));
     });
     print('---inttt ${res.callRoomTablet?.id ?? 0}');
@@ -56,8 +60,11 @@ class FirebaseSingleCubit extends Cubit<FirebaseSingleState> {
             event?.statusIdol != state.idolCallSession) {
           print('---on change idol_status: ${event?.statusIdol}');
           if (event?.isCache == false) {
-            idolCallSession
-                .add(event ?? StatusIdolType(statusIdol: 0, isCache: false));
+            if (!privateMode) {
+              idolCallSession
+                  .add(event ?? StatusIdolType(statusIdol: 0, isCache: false));
+            }
+
             print(
                 '---on change idol_status add : ${event?.statusIdol} changeCount:  $_changeCount');
           } else {}

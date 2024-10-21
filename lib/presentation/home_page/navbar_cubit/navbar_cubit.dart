@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lapaz/const/config.dart';
 import 'package:lapaz/data/model/enum/button_navbar.type.dart';
 import 'package:lapaz/data/model/enum/page_view.enum.dart';
 import 'package:lapaz/data/repositories/firebase_repo.dart';
@@ -82,6 +83,14 @@ class NavbarCubit extends Cubit<NavbarState> {
   }
 
   changePageView({required PageViewType type, bool? fromIdol}) {
+    switch (type) {
+      case PageViewType.home:
+        privateMode = false;
+      case PageViewType.call:
+        privateMode = false;
+      case PageViewType.private:
+        privateMode = true;
+    }
     var index = type.index;
     if ((index - state.currentPageView).abs() == 1) {
       pageController.animateToPage(index,
