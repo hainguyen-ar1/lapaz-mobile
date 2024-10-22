@@ -69,5 +69,7 @@ bool _isOnwUser(ItemConversation message, int currentUserId) {
 bool _isShowAvar(ItemConversation messageNext, ItemConversation message) {
   var nextUserId = messageNext.userId;
   var currentUserId = message.userId;
-  return nextUserId != currentUserId;
+  return (nextUserId != currentUserId) ||
+      (nextUserId == currentUserId &&
+          messageNext.messageType == MessageType.noti);
 }
