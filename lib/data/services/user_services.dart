@@ -4,6 +4,8 @@ import 'dart:convert';
 
 import 'package:lapaz/const/strings/my_error.dart';
 import 'package:lapaz/data/model/base/res.enum.dart';
+import 'package:lapaz/data/model/base/simp.res.dart';
+import 'package:lapaz/data/model/base/simp_response.dart';
 import 'package:lapaz/data/model/base/status_error.dart';
 import 'package:lapaz/data/model/base/status_success.dart';
 import 'package:lapaz/data/model/base/wrap_response.dart';
@@ -45,6 +47,22 @@ class ServiceUser extends BaseService {
       rethrow;
     } catch (e) {
       throw Exception();
+    }
+  }
+
+  Future<WrapResponse<SimpRes>> dontDistribute() async {
+    var res = await postWithBody(
+      api: 'tablet/dont_distrub',
+      body: {},
+      onConvert: (p0) => SimpRes.fromJson(p0 ?? {}),
+    );
+    if (res?.status == StatusRes.success) {
+      return WrapResponse(
+          statusResponse: StatusSucess(), response: res ?? SimpRes());
+    } else {
+      return WrapResponse(
+          statusResponse: StatusError(content: MyError.dontDistributeFailure),
+          response: SimpRes());
     }
   }
 

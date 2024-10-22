@@ -124,9 +124,9 @@ class MyApp extends StatelessWidget {
             BlocProvider(
               lazy: false,
               create: (context) => NavbarCubit(
-                  idolCallSessionStream: context
-                      .read<FirebaseSingleCubit>()
-                      .idolCallSessionStream),
+                  idolCallSessionStream:
+                      context.read<FirebaseSingleCubit>().idolCallSessionStream,
+                  userRepository: userRepository),
             ),
             BlocProvider(create: (_) => TimeCallCubit()),
             BlocProvider(create: (_) => SplashBloc()),

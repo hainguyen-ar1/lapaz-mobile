@@ -28,4 +28,5 @@ class MyError {
   static const String searchProductFailure = 'search product failure';
   static const String paymentFailure = 'payment failure';
   static const String paymentLateFailure = 'payment late failure';
+  static const String dontDistributeFailure = 'dont distribute failure';
 }

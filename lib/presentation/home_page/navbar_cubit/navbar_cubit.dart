@@ -7,6 +7,7 @@ import 'package:lapaz/const/config.dart';
 import 'package:lapaz/data/model/enum/button_navbar.type.dart';
 import 'package:lapaz/data/model/enum/page_view.enum.dart';
 import 'package:lapaz/data/repositories/firebase_repo.dart';
+import 'package:lapaz/data/repositories/user_repo.dart';
 import 'package:rxdart/rxdart.dart';
 
 part 'navbar_state.dart';
@@ -18,7 +19,9 @@ class NavbarCubit extends Cubit<NavbarState> {
   int timeCounter = 0;
   bool isFirst = true;
   final ValueStream<StatusIdolType> idolCallSessionStream;
-  NavbarCubit({required this.idolCallSessionStream})
+  final UserRepository userRepository;
+  NavbarCubit(
+      {required this.idolCallSessionStream, required this.userRepository})
       : super(NavbarState(
           indexSelected: TypeNavBar.none,
           showMessagePopup: false,
@@ -82,14 +85,16 @@ class NavbarCubit extends Cubit<NavbarState> {
     timeCounter = timeShowPopupMessage;
   }
 
-  changePageView({required PageViewType type, bool? fromIdol}) {
+  changePageView({required PageViewType type, bool? fromIdol}) async {
     switch (type) {
       case PageViewType.home:
         privateMode = false;
+        await userRepository.callHadGuest();
       case PageViewType.call:
         privateMode = false;
       case PageViewType.private:
         privateMode = true;
+        await userRepository.dontDistribute();
     }
     var index = type.index;
     if ((index - state.currentPageView).abs() == 1) {
