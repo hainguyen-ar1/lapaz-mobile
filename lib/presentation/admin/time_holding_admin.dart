@@ -16,6 +16,7 @@ import 'package:lapaz/presentation/chat/tablet_conversation_cubit/tablet_convers
 import 'package:lapaz/presentation/home_page/navbar_cubit/navbar_cubit.dart';
 import 'package:lapaz/presentation/share_widget/simp_button.dart';
 import 'package:lapaz/presentation/splash/authentication/authentication_cubit/authentication_cubit.dart';
+import 'package:lapaz/presentation/splash/splash.bloc.dart';
 
 class TimerHoldingAdmin {
   static Timer? timer;
@@ -70,6 +71,7 @@ class TimerHoldingAdmin {
             buttonContent: StringContent.logout.text,
             buttonCancel: StringContent.no.text,
             onClick: () {
+              context.read<SplashBloc>().reInitialStateDownload();
               context.read<AuthenticationCubit>().onLogoutRequested();
             },
             onCancel: () {},

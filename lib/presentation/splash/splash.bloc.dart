@@ -17,6 +17,14 @@ class SplashBloc extends Cubit<SplashState> {
             currentDowload: 0)) {
     // getAllData();
   }
+  reInitialStateDownload() {
+    emit(
+      state.copyWith(
+        totalDowload: -1,
+        currentDowload: 0,
+      ),
+    );
+  }
 
   Future<void> testDownload() async {
     var appDocumentsDirectory = await getApplicationDocumentsDirectory();
