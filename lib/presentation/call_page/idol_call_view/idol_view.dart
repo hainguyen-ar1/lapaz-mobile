@@ -188,8 +188,11 @@ class _IdolVrmCallViewState extends State<IdolVrmCallView> {
   }
 
   @override
-  void dispose() {
-    _listen?.cancel();
+  void dispose() async{
+    await _listen?.cancel();
+    // ignore: deprecated_member_use
+    await _controller?.clearCache();
+    print('---dispose VRM clear cache DONE---');
     super.dispose();
   }
 

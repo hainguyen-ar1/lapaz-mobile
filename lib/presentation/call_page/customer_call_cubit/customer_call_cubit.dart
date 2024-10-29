@@ -132,6 +132,8 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
         endCall(
             onError: (onError) {},
             onSucess: () {
+              // ignore: deprecated_member_use
+              controller?.clearCache();
               firstStartCallTime = true;
               onEndTimer();
               emit(state.copyWith(wasOnTheCall: true));
@@ -312,6 +314,7 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     }, error: (error) {
       onError(error.content ?? '');
     });
+    controller?.clearCache;
     emit(state.copyWith(
         callStatus: CallStatus.end,
         listUserInRoom: [],
