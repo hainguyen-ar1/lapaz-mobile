@@ -17,7 +17,7 @@
         }
       }
     </script>
-    
+
     <style>
         body {
             margin: 0;
@@ -44,7 +44,7 @@
         import * as THREE from 'three';
         import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
-        import { VRMLoaderPlugin, VRMUtils, VRM , VRMExpression, VRMExpressionMorphTargetBind } from '@pixiv/three-vrm';
+        import { VRMLoaderPlugin, VRMUtils, VRM, VRMExpression, VRMExpressionMorphTargetBind } from '@pixiv/three-vrm';
         import { createVRMAnimationClip, VRMAnimationLoaderPlugin, VRMLookAtQuaternionProxy } from '@pixiv/three-vrm-animation';
         console.log('hello');
         let mixer = null;
@@ -55,7 +55,7 @@
         let mapAction = new Map();
         let currentBvhFilePath = '';
 
-        
+
         // const mapBVHFile = new Map();
         const imageFile = new Map();
         var scene = new THREE.Scene();
@@ -79,7 +79,7 @@
         function startTalking() {
             for (const timeoutId of listMoraTimeOut) {
                 clearTimeout(timeoutId);
-            }   
+            }
             listMoraTimeOut.length = 0;
             console.log('startKaraoke1');
             resetMouth();
@@ -89,9 +89,9 @@
         function endTalking() {
             for (const timeoutId of listMoraTimeOut) {
                 clearTimeout(timeoutId);
-            }   
+            }
             listMoraTimeOut.length = 0;
-            resetMouth();    
+            resetMouth();
         }
 
         window.addEventListener("startTalking", (result) => {
@@ -105,15 +105,15 @@
             console.log('startKaraoke1', volumne);
             resetMouth();
             randomMora(volumne);
-            
+
         }, false);
 
         window.addEventListener("endTalking", (result) => {
             for (const timeoutId of listMoraTimeOut) {
-                    clearTimeout(timeoutId);
-            }   
+                clearTimeout(timeoutId);
+            }
             listMoraTimeOut.length = 0;
-            resetMouth();            
+            resetMouth();
         }, false);
 
         window.addEventListener("changeVrm", (result) => {
@@ -122,8 +122,8 @@
             var vrmName = data.idolName;
             console.log(vrmName);
             loadVrm(vrmName);
-            
-            
+
+
         }, false);
 
         window.addEventListener("changeBvh", (result) => {
@@ -132,8 +132,22 @@
             var idolBvh = data.idolBvh;
             console.log(idolBvh);
             applyAnimation(`${idolBvh}`, 'waiting');
-            
-            
+
+
+        }, false);
+
+        window.addEventListener("changeRig", (result) => {
+            var data = result.detail;
+
+            // Sử dụng `data` trực tiếp vì đây đã là một đối tượng JSON
+            console.log("---rigData1 object:");
+            console.log(data); // Dữ liệu JSON đầy đủ
+            //view data to json
+            console.log("---rigData1 JSON:");
+            console.log(JSON.stringify(data)); // Dữ liệu JSON đầy đủ
+            rigFace(data);
+            console.log('---change rigFace success');
+
         }, false);
 
         function randomBlink() {
@@ -149,7 +163,7 @@
         let listMora = ['a', 'i', 'u', 'e', 'o']
         let listMoraTimeOut = [];
         let prev1, prev2;
-        function randomMora(volumne){
+        function randomMora(volumne) {
             // let randIndex;
             // do {
             //     randIndex = Math.floor(Math.random() * listMora.length);
@@ -164,8 +178,8 @@
             randIndex = Math.floor(Math.random() * listMora.length);
             do {
                 randIndex = Math.floor(Math.random() * listMora.length);
-                
-            } while (listMora[randIndex] === prev1 && listMora[randIndex] === prev2);            
+
+            } while (listMora[randIndex] === prev1 && listMora[randIndex] === prev2);
             prev2 = prev1;
             prev1 = listMora[randIndex];
             console.log('randomMora to voice', listMora[randIndex], volumne);
@@ -184,12 +198,12 @@
             // console.log('playKaraoke', mora)
             console.log('voiceee', mora, volumne);
             var realVolumn = 0.8;
-            if(volumne){
+            if (volumne) {
                 realVolumn = volumne;
             }
             console.log('voiceee mora1', mora);
 
-            if (currentVrm && currentVrm.expressionManager) {     
+            if (currentVrm && currentVrm.expressionManager) {
                 // if(!listMoraTimeOut.includes(timeoutId)){
                 //     return;
                 // }
@@ -198,40 +212,40 @@
                 // isStartSetVoice = true;
                 console.log('voiceee mora', mora);
                 if (mora == "a") {
-                    
-                        currentVrm.expressionManager.setValue("aa", realVolumn);
-                        currentVrm.expressionManager.setValue("ih", 0);
-                        currentVrm.expressionManager.setValue("ee", 0);
-                        currentVrm.expressionManager.setValue("oh", 0);
-                        currentVrm.expressionManager.setValue("ou", 0);
+
+                    currentVrm.expressionManager.setValue("aa", realVolumn);
+                    currentVrm.expressionManager.setValue("ih", 0);
+                    currentVrm.expressionManager.setValue("ee", 0);
+                    currentVrm.expressionManager.setValue("oh", 0);
+                    currentVrm.expressionManager.setValue("ou", 0);
                 } else if (mora == "i") {
-                   
-                        currentVrm.expressionManager.setValue("aa", 0);
+
+                    currentVrm.expressionManager.setValue("aa", 0);
                     currentVrm.expressionManager.setValue("ih", realVolumn);
                     currentVrm.expressionManager.setValue("ee", 0);
                     currentVrm.expressionManager.setValue("oh", 0);
                     currentVrm.expressionManager.setValue("ou", 0);
                 } else if (mora == "e") {
-                    
-                        currentVrm.expressionManager.setValue("aa", 0);
-                        currentVrm.expressionManager.setValue("ih", 0);
-                        currentVrm.expressionManager.setValue("ee", realVolumn);
-                        currentVrm.expressionManager.setValue("oh", 0);
-                        currentVrm.expressionManager.setValue("ou", 0);
+
+                    currentVrm.expressionManager.setValue("aa", 0);
+                    currentVrm.expressionManager.setValue("ih", 0);
+                    currentVrm.expressionManager.setValue("ee", realVolumn);
+                    currentVrm.expressionManager.setValue("oh", 0);
+                    currentVrm.expressionManager.setValue("ou", 0);
                 } else if (mora == "o") {
-                    
-                        currentVrm.expressionManager.setValue("aa", 0);
-                        currentVrm.expressionManager.setValue("ih", 0);
-                        currentVrm.expressionManager.setValue("ee", 0);
-                        currentVrm.expressionManager.setValue("oh", realVolumn);
-                        currentVrm.expressionManager.setValue("ou", 0);
+
+                    currentVrm.expressionManager.setValue("aa", 0);
+                    currentVrm.expressionManager.setValue("ih", 0);
+                    currentVrm.expressionManager.setValue("ee", 0);
+                    currentVrm.expressionManager.setValue("oh", realVolumn);
+                    currentVrm.expressionManager.setValue("ou", 0);
                 } else if (mora == "u") {
-                    
-                        currentVrm.expressionManager.setValue("aa", 0);
-                        currentVrm.expressionManager.setValue("ih", 0);
-                        currentVrm.expressionManager.setValue("ee", 0);
-                        currentVrm.expressionManager.setValue("oh", 0);
-                        currentVrm.expressionManager.setValue("ou", realVolumn);
+
+                    currentVrm.expressionManager.setValue("aa", 0);
+                    currentVrm.expressionManager.setValue("ih", 0);
+                    currentVrm.expressionManager.setValue("ee", 0);
+                    currentVrm.expressionManager.setValue("oh", 0);
+                    currentVrm.expressionManager.setValue("ou", realVolumn);
                 } else {
                     currentVrm.expressionManager.setValue("aa", 0);
                     currentVrm.expressionManager.setValue("ih", 0);
@@ -244,7 +258,7 @@
             // resetMouth();
         }
 
-        function resetMouth(){
+        function resetMouth() {
             currentVrm.expressionManager.setValue("aa", 0);
             currentVrm.expressionManager.setValue("ih", 0);
             currentVrm.expressionManager.setValue("ee", 0);
@@ -253,7 +267,9 @@
         }
 
 
-        loadVrm(`file.vrm`);
+        // loadVrm(`file.vrm`);
+        loadVrm(`admin_4_Ayame_Shiratori_normal.vrm`);
+        // loadVrm(`talent_2_miyagi.vrm`);
         function loadVrm(fileName) {
 
             const loader = new GLTFLoader();
@@ -286,7 +302,7 @@
                     loading = false;
                     currentAction;
                     pendingAnimation = null;
-                    if(currentVrm) {
+                    if (currentVrm) {
                         scene.remove(currentVrm.scene);
                         currentVrm = null;
                     }
@@ -302,25 +318,25 @@
                     //     for (const meshAnnotation of currentVrm.firstPerson.meshAnnotations) {
                     //         if(meshAnnotation.meshes && meshAnnotation.meshes[0].name.includes('Face')){
                     //             listSkinFaceMesh.push(...meshAnnotation.meshes);
-                               
-                               
+
+
                     //         }
-                          
+
                     //     }
                     //     var vrmNewExpressionA = new VRMExpression(`test`);
-                                        
+
                     //     var index = getIndex('Fcl_EX_ase');
                     //     console.log("keyyyy", index);
                     //     vrmNewExpressionA.addBind(new VRMExpressionMorphTargetBind({index : index, primitives: listSkinFaceMesh, weight: 1}));
                     //     currentVrm.expressionManager.registerExpression(vrmNewExpressionA);
                     //     console.log(currentVrm.expressionManager.getExpression(`test`));
-                     
-                    
+
+
                     // }
 
                     if (currentVrm) {
                         console.log('success');
-                        applyAnimation('VRMA_01.vrma', 'waiting');
+                        // applyAnimation('VRMA_01.vrma', 'waiting');
                     }
                     setTimeout(() => {
                         console.log('success');
@@ -340,7 +356,7 @@
             );
         }
 
-        function resetBlink(){
+        function resetBlink() {
             isBlink = false;
             // console.log("valueBlink", "resetBlink");
             _listTimeOutBlink.forEach(timeoutId => {
@@ -364,18 +380,18 @@
             var timeTimeout = timeReset / count;
             for (let index = 0; index < count / 2; index++) {
                 var timeOut = setTimeout(() => {
-                    if(isBlink && currentVrm){
+                    if (isBlink && currentVrm) {
                         var valueBlink = currentVrm.expressionManager.getValue("blink");
-                        if(valueBlink >= 0 && valueBlink < 1){
+                        if (valueBlink >= 0 && valueBlink < 1) {
                             currentVrm.expressionManager.setValue("blink", valueBlink < 1 ? valueBlink + value : 1);
-                        } 
+                        }
                     }
                 }, index * timeTimeout);
                 _listTimeOutBlink.push(timeOut);
             }
             for (let index = count / 2 + 2; index < count; index++) {
                 var timeOut = setTimeout(() => {
-                    if(isBlink && currentVrm){
+                    if (isBlink && currentVrm) {
                         var valueBlink = currentVrm.expressionManager.getValue("blink");
                         console.log('valueBlink3', valueBlink);
                         currentVrm.expressionManager.setValue("blink", valueBlink > value ? valueBlink - value : 0);
@@ -424,11 +440,11 @@
 
                 loading = true;
                 const loader1 = new GLTFLoader();
-                loader1.register( ( parser ) => {
+                loader1.register((parser) => {
 
-                    return new VRMAnimationLoaderPlugin( parser );
+                    return new VRMAnimationLoaderPlugin(parser);
 
-                } );
+                });
                 loader1.load(bvhFilePath, function (result) {
                     console.log(result.animations[0]);
                     for (let i = result.animations[0].tracks.length; i--;) {
@@ -438,17 +454,18 @@
                         // console.log(track.name);
                         // console.log(extension);
                         let map = new Map(Object.entries(currentVrm.humanoid.humanBones));
-                        var exists = Array.from(map.keys()).find(obj => { 
-                            return track.name.toLowerCase().includes(obj.toLowerCase())});
-                        if(exists){
-                            if(extension){
+                        var exists = Array.from(map.keys()).find(obj => {
+                            return track.name.toLowerCase().includes(obj.toLowerCase())
+                        });
+                        if (exists) {
+                            if (extension) {
                                 track.name = `${map.get(exists).node.name}.${extension}`
                             } else {
                                 track.name = `${map.get(exists).node.name}`
                             }
                         };
                         if (track.name.toLowerCase().match(/.+\.([^?]+)(\?|$)/)[1] === "position") {
-                            
+
                             if ([].includes(track.name)) {
                                 continue;
                             } else {
@@ -474,7 +491,7 @@
                             track.times = track.times.subarray(1);
                         }
                     }
-    
+
                     if (!mixer) {
                         mixer = new THREE.AnimationMixer(currentVrm.scene);
                     }
@@ -482,7 +499,7 @@
                     animationClip.name = bvhFilePath;
                     animationClip.duration = calculateDuration(result.animations[0]);
                     console.log('duration', animationClip.duration);
-                    
+
                     loading = false;
                     if (isFading || loading) {
 
@@ -499,13 +516,13 @@
 
         }
 
-        function getIndex(nameKey){
+        function getIndex(nameKey) {
             var index = -1;
             currentVrm.scene.traverse((obj) => {
-                if(index >= 0) return;
-                if(obj.isMesh && obj.name.toLowerCase().includes('face')){
+                if (index >= 0) return;
+                if (obj.isMesh && obj.name.toLowerCase().includes('face')) {
                     console.log(obj.geometry.userData['targetNames']);
-                    if(obj.geometry.userData['targetNames']){
+                    if (obj.geometry.userData['targetNames']) {
                         var thisIndex = obj.geometry.userData['targetNames'].indexOf(nameKey)
                         console.log(thisIndex);
                         index = thisIndex;
@@ -518,9 +535,9 @@
 
         function synchronizeCrossFade(bvhFilePath, duration) {
             var currentDate = new Date().getTime();
-            console.log("lastTimeUpdateMotion",currentDate - lastTimeUpdateMotion)
+            console.log("lastTimeUpdateMotion", currentDate - lastTimeUpdateMotion)
             if ((currentDate - lastTimeUpdateMotion) < 1000) {
-                console.log("lastTimeUpdateMotion",currentDate - lastTimeUpdateMotion)
+                console.log("lastTimeUpdateMotion", currentDate - lastTimeUpdateMotion)
                 return;
             }
             lastTimeUpdateMotion = currentDate;
@@ -578,12 +595,12 @@
         function animate() {
 
 
-            requestAnimationFrame( animate );
+            requestAnimationFrame(animate);
 
             const delta = clock.getDelta();
 
 
-            renderer.render( scene, camera );
+            renderer.render(scene, camera);
 
 
             if (mixer) mixer.update(delta);

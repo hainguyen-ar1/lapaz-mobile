@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -16,6 +18,107 @@ import 'package:lapaz/presentation/splash/splash.bloc.dart';
 
 import '../cubit/listen.background.call.cubit.dart';
 import 'idol_call_view/idol_view_cubit.dart';
+
+var rig1 = {
+  "head": {
+    "y": -0.15484438739153344,
+    "x": -0.19353348450999164,
+    "z": -0.8555135748218982,
+    "width": 125.86770363709144,
+    "height": 88.53043127434148,
+    "position": {
+      "x": 790.4212379455566,
+      "y": 284.58182394504547,
+      "z": 39.525535106658936
+    },
+    "normalized": {
+      "y": -0.049288499326797804,
+      "x": -0.06160362142712786,
+      "z": -0.2723184286302463
+    },
+    "degrees": {
+      "y": -8.871929878823604,
+      "x": -11.088651856883015,
+      "z": -49.01731715344433
+    }
+  },
+  "eye": {"l": 1, "r": 1},
+  "brow": 0,
+  "pupil": {"x": -0.42645376768241283, "y": -0.9899554980300815},
+  "mouth": {
+    "x": -0.32811140613638723,
+    "y": 0,
+    "shape": {"A": 0, "E": 0, "I": 0, "O": 0, "U": 0}
+  }
+};
+
+var rig2 = {
+  "head": {
+    "y": 0.1726275484417221,
+    "x": -0.38076292094183195,
+    "z": 1.172926243624374,
+    "width": 130.72716364920177,
+    "height": 98.17446432427045,
+    "position": {
+      "x": 555.2779769897461,
+      "y": 332.244930267334,
+      "z": 35.2987901866436
+    },
+    "normalized": {
+      "y": 0.05494905529667137,
+      "x": -0.12120060202800222,
+      "z": 0.3733540191100556
+    },
+    "degrees": {
+      "y": 9.890829953400846,
+      "x": -21.8161083650404,
+      "z": 67.20372343981
+    }
+  },
+  "eye": {"l": 1, "r": 1},
+  "brow": 0,
+  "pupil": {"x": 0.36059957387046215, "y": -0.3177202960171916},
+  "mouth": {
+    "x": -0.4373573279719747,
+    "y": 0.7735387810710959,
+    "shape": {"A": 1, "E": 0, "I": 0, "O": 0.4, "U": 0.1}
+  }
+};
+
+var rig3 = {
+  "head": {
+    "y": -0.3312536023327176,
+    "x": -0.18492705489090322,
+    "z": -0.12826430336032257,
+    "width": 121.99980067405363,
+    "height": 100.27589360734598,
+    "position": {
+      "x": 706.1809158325195,
+      "y": 272.99630641937256,
+      "z": 35.03050938248634
+    },
+    "normalized": {
+      "y": -0.10544129645649801,
+      "x": -0.058864109794627015,
+      "z": -0.04082779580406748
+    },
+    "degrees": {
+      "y": -18.97943336216964,
+      "x": -10.595539763032862,
+      "z": -7.349003244732146
+    }
+  },
+  "eye": {"l": 0, "r": 0.434987479653726},
+  "brow": 0,
+  "pupil": {"x": -0.6312143977134234, "y": -0.35470911745255074},
+  "mouth": {
+    "x": -0.18132383417925863,
+    "y": 0.979421445522771,
+    "shape": {"A": 1, "E": 0, "I": 0, "O": 0.4, "U": 0.1}
+  }
+};
+
+var listRig = [rig1, rig2, rig3];
 
 class CenterViewCall extends StatelessWidget {
   const CenterViewCall({
@@ -100,6 +203,12 @@ class CenterViewCall extends StatelessWidget {
                                           context
                                               .read<CustomerCallCubit>()
                                               .changeMic();
+                                          //change rig
+                                          context
+                                              .read<CustomerCallCubit>()
+                                              .changeRig(
+                                                  rigData: listRig[
+                                                      Random().nextInt(3)]);
                                         },
                                         child: BlocBuilder<CustomerCallCubit,
                                             CustomerCallState>(

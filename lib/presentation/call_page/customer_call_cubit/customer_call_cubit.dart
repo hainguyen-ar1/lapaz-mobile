@@ -230,6 +230,14 @@ class CustomerCallCubit extends Cubit<CustomerCallState> {
     """);
   }
 
+  void changeRig({required Map<String, dynamic> rigData}) {
+    final jsonData = jsonEncode(rigData);
+    print('---change rig : $jsonData');
+    controller?.evaluateJavascript(source: """
+    window.dispatchEvent(new CustomEvent("changeRig", { detail: $jsonData }));
+  """);
+  }
+
   Stream<RoomCallFirebase> listenRoomFirebase({required String roomId}) {
     return _collectionRoom
         .doc(roomId)
